@@ -9,6 +9,18 @@ import numpy as np
 from tools.prepare_model import DEFAULT_OUTPUT
 
 
+def text_hash_variants(data):
+    """Accept Git LF conversion of assets whose legacy hash was recorded on Windows.
+
+    Only CRLF/LF differences are ignored; all other source changes still fail.
+    """
+    normalized = data.replace(b"\r\n", b"\n")
+    return {
+        hashlib.sha256(value).hexdigest()
+        for value in (data, normalized, normalized.replace(b"\n", b"\r\n"))
+    }
+
+
 def check(directory=DEFAULT_OUTPUT):
     from pxr import Usd, UsdGeom, UsdPhysics
 
@@ -22,8 +34,8 @@ def check(directory=DEFAULT_OUTPUT):
         ("robot.urdf", "prepared_urdf_sha256"),
         ("model.json", "prepared_model_sha256"),
     ):
-        expected = hashlib.sha256((directory / name).read_bytes()).hexdigest()
-        if root.GetCustomDataByKey(key) != expected:
+        expected = text_hash_variants((directory / name).read_bytes())
+        if root.GetCustomDataByKey(key) not in expected:
             raise RuntimeError(f"USD is stale relative to {name}; regenerate with prepare_usd")
     bodies = {p.GetName(): p for p in stage.Traverse() if p.HasAPI(UsdPhysics.RigidBodyAPI)}
     joints = {p.GetName(): p for p in stage.Traverse() if p.IsA(UsdPhysics.RevoluteJoint)}

@@ -47,11 +47,11 @@ def convert(directory=DEFAULT_OUTPUT):
         variants.SetVariantSelection("mujoco")
         root.SetCustomDataByKey(
             "prepared_urdf_sha256",
-            hashlib.sha256((directory / "robot.urdf").read_bytes()).hexdigest(),
+            hashlib.sha256((directory / "robot.urdf").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         )
         root.SetCustomDataByKey(
             "prepared_model_sha256",
-            hashlib.sha256((directory / "model.json").read_bytes()).hexdigest(),
+            hashlib.sha256((directory / "model.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         )
         bodies = {p.GetName(): p for p in stage.Traverse() if p.HasAPI(UsdPhysics.RigidBodyAPI)}
         expected = set(metadata["source_to_runtime_links"].values())
