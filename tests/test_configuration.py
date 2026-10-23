@@ -16,7 +16,7 @@ def test_registered_tasks_configure_ten_motors_and_two_feet():
     import gymnasium as gym
 
     import doublefeet_rl.tasks  # noqa: F401
-    from doublefeet_rl.parameters import JOINT_NAMES
+    from doublefeet_rl.parameters import JOINT_NAMES, MOTOR_ARMATURE
     from doublefeet_rl.tasks.env_cfg import DoubleFeetStandEnvCfg, DoubleFeetWalkEnvCfg
 
     for task, cls in (("Stand", DoubleFeetStandEnvCfg), ("Walk", DoubleFeetWalkEnvCfg)):
@@ -24,6 +24,7 @@ def test_registered_tasks_configure_ten_motors_and_two_feet():
         cfg = cls()
         cfg.validate()
         assert cfg.actions.joint_pos.joint_names == list(JOINT_NAMES)
+        assert cfg.scene.robot.actuators["motors"].armature == MOTOR_ARMATURE
         assert cfg.scene.height_scanner is None
         assert cfg.observations.policy.history_length == 5
         assert cfg.observations.critic.history_length == 0
@@ -99,6 +100,7 @@ def test_line_follow_config_copy_keeps_sensors_rewards_and_interface():
     cfg.validate()
     assert cfg.scene.terrain is None
     assert cfg.scene.line_camera.width == 160
+    assert cfg.sim.dt * cfg.sim.render_interval == pytest.approx(0.04)
     assert cfg.scene.imu is not None
     assert cfg.commands.base_velocity.target_speed == 0.06
     assert cfg.observations.policy.history_length == 5

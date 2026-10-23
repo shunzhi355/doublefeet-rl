@@ -14,6 +14,10 @@ FOOT_NAMES = ("right_foot", "left_foot")  # right, left; same order everywhere
 ARM_NAMES = ("j3", "j4")
 STALL_TORQUE = 1.6671305
 NO_LOAD_SPEED = 5.235987756
+# Initial output-shaft reflected rotor/gear inertia, NOT a measured LX824 value.
+# CAD link inertia alone omits this term. GPU zero-action tests at 2 ms are
+# unstable without it; calibrate against real servo transients before deployment.
+MOTOR_ARMATURE = 0.0002  # kg m^2
 # Kept at the user-approved URDF value. A future speed cap is a separate parameter.
 ACTION_SCALE = (0.20, 0.40, 0.50, 0.25, 0.20, 0.40, 0.50, 0.25, 0.20, 0.20)
 DEFAULT_JOINT_POS = (0.0,) * 10

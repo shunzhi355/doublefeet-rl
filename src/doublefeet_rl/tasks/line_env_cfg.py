@@ -87,7 +87,7 @@ class DoubleFeetLineFollowEnvCfg(DoubleFeetTrackPreviewEnvCfg):
         self.rewards.track_ang_vel.params["std"] = 0.15
         self.terminations = LineTerminationsCfg()
         self.episode_length_s = 30.0
-        self.sim.render_interval = 20
+        self.sim.render_interval = 2 * self.decimation
 
     def play_mode(self):
         super().play_mode()

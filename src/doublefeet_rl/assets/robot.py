@@ -5,7 +5,13 @@ from isaaclab.assets import ArticulationCfg
 
 from doublefeet_rl.actuators import LX824ActuatorCfg
 from doublefeet_rl.assets import ASSET_DIR
-from doublefeet_rl.parameters import DEFAULT_JOINT_POS, JOINT_NAMES, NO_LOAD_SPEED, model_metadata
+from doublefeet_rl.parameters import (
+    DEFAULT_JOINT_POS,
+    JOINT_NAMES,
+    MOTOR_ARMATURE,
+    NO_LOAD_SPEED,
+    model_metadata,
+)
 
 MODEL = model_metadata()
 DOUBLEFEET_CFG = ArticulationCfg(
@@ -24,6 +30,7 @@ DOUBLEFEET_CFG = ArticulationCfg(
             joint_names_expr=list(JOINT_NAMES),
             stiffness=8.0,
             damping=0.15,
+            armature=MOTOR_ARMATURE,
             joint_effort_limit=float("inf"),
             joint_velocity_limit=NO_LOAD_SPEED,
         ),

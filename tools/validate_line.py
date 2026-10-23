@@ -30,8 +30,11 @@ def main():
     import doublefeet_rl.tasks  # noqa: F401
     from doublefeet_rl.arena import SPEC
     from doublefeet_rl.navigation import sample_centerline
+    from doublefeet_rl.parameters import NO_LOAD_SPEED
 
-    cfg, _ = resolve_task_config("DoubleFeet-LineFollow-v0", "", overrides=["physics=newton_mjwarp"])
+    cfg, _ = resolve_task_config(
+        "DoubleFeet-LineFollow-v0", "", overrides=["physics=newton_mjwarp"]
+    )
     cfg.scene.num_envs = 6
     cfg.events.reset_base.params = {"randomize": False, "lateral_range": 0.0, "yaw_range": 0.0}
     cfg.observations.policy.enable_corruption = False
@@ -89,6 +92,8 @@ def main():
                     "confidence": command.confidence[i].item(),
                 })
             report = {"captures": captures, "steps": args.steps, "trace": []}
+            report["physics_dt"] = cfg.sim.dt
+            report["motor_armature_kg_m2"] = cfg.scene.robot.actuators["motors"].armature
             terminations = {name: 0 for name in env.termination_manager.active_terms}
             max_joint_speed = 0.0
             for step in range(args.steps):
@@ -116,8 +121,10 @@ def main():
             print(json.dumps(report, indent=2))
             if not report["camera_passed"]:
                 raise RuntimeError("Camera could not acquire the middle line at all test poses")
-            if max_joint_speed > 100:
-                raise RuntimeError("Zero-action dynamics unstable (>100 rad/s); inspect collisions/actuators")
+            if max_joint_speed > 2 * NO_LOAD_SPEED:
+                raise RuntimeError("Zero-action joint speed exceeds twice the motor no-load speed")
+            if any(value for name, value in terminations.items() if name != "time_out"):
+                raise RuntimeError("Zero-action baseline fell or lost its line; inspect report.json")
         finally:
             env.close()
 
