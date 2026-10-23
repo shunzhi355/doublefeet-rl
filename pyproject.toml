@@ -1,0 +1,60 @@
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "doublefeet-rl"
+version = "0.1.0"
+description = "Ten-servo biped standing and walking tasks for Isaac Lab 3"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["isaaclab[rsl-rl]==3.0.0rc1", "numpy>=2.2,<3"]
+
+[project.optional-dependencies]
+video = ["isaaclab[video]==3.0.0rc1"]
+viser = ["isaaclab[viser]==3.0.0rc1"]
+
+[project.entry-points."isaaclab.tasks"]
+doublefeet_rl = "doublefeet_rl.tasks"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.15", "pyright>=1.1.414,<2"]
+assets = ["isaaclab[importers]==3.0.0rc1"]
+
+[[tool.uv.index]]
+url = "https://pypi.nvidia.com"
+explicit = false
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+# Keep the core runtime aligned with the reference project's tested rc1 stack.
+constraint-dependencies = [
+    "torch==2.11.0", "torchvision==0.26.0", "torchaudio==2.11.0",
+    "newton==1.5.0", "rsl-rl-lib==5.4.1",
+]
+
+[tool.uv.build-backend]
+module-name = "doublefeet_rl"
+source-include = [
+    "tools/**", "tests/**", "models/**", "docs/**",
+    "DEVELOPMENT.md", "VALIDATION.md", "uv.lock", ".gitignore",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["integration: requires Isaac Lab 3.0.0rc1 (not a physics smoke test)"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["src", "tools", "tests"]
+exclude = ["logs", ".venv", "models/doublefeet/source"]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+

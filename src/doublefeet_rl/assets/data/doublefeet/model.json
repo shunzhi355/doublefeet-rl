@@ -1,0 +1,153 @@
+{
+  "links": 11,
+  "joints": 10,
+  "mass_kg": 0.8626931772903091,
+  "joint_names": [
+    "j1",
+    "j11",
+    "j111",
+    "j1111",
+    "j2",
+    "j21",
+    "j211",
+    "j2111",
+    "j3",
+    "j4"
+  ],
+  "foot_names": [
+    "right_foot",
+    "left_foot"
+  ],
+  "source_to_runtime_links": {
+    "base_link": "base_link",
+    "1Link": "right_hip",
+    "11Link": "right_thigh",
+    "111Link": "right_shank",
+    "1111Link": "right_foot",
+    "2Link": "left_hip",
+    "21Link": "left_thigh",
+    "211Link": "left_shank",
+    "2111Link": "left_foot",
+    "3Link": "right_arm",
+    "4Link": "left_arm"
+  },
+  "base_frame_shift_from_source_m": [
+    -0.00490228718366534,
+    -0.0001253380461724,
+    0.181272810560366
+  ],
+  "nominal_root_height_m": 0.18127281022505706,
+  "spawn_clearance_m": 0.002,
+  "foot_sole_offsets": [
+    [
+      -0.024342095479369164,
+      0.00027696043252944946,
+      -0.014999999664723873
+    ],
+    [
+      -0.024042093195021152,
+      -0.00027696043252944946,
+      -0.014999999664723873
+    ]
+  ],
+  "foot_sole_box_sizes": [
+    [
+      0.11000000312924385,
+      0.07400000095367432,
+      0.005000000000000001
+    ],
+    [
+      0.1099999975413084,
+      0.07400000095367432,
+      0.005000000000000001
+    ]
+  ],
+  "nominal_foot_xy": [
+    [
+      -0.0037222987041854658,
+      -0.05191270152126401
+    ],
+    [
+      -0.003538564343175052,
+      0.051247982563364367
+    ]
+  ],
+  "joint_limits": {
+    "j1": {
+      "lower": -1.0,
+      "upper": 1.0,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j11": {
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j111": {
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j1111": {
+      "lower": -1.0,
+      "upper": 1.0,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j2": {
+      "lower": -1.0,
+      "upper": 1.0,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j21": {
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j211": {
+      "lower": -1.5,
+      "upper": 1.5,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j2111": {
+      "lower": -1.0,
+      "upper": 1.0,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j3": {
+      "lower": -2.0,
+      "upper": 2.0,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    },
+    "j4": {
+      "lower": -2.0,
+      "upper": 2.0,
+      "effort": 1.6671305,
+      "velocity": 5.235987756
+    }
+  },
+  "source_sha256": "380c3fc7fca6ccf29a2912e51bb31049961a35039cbd77f172dbd483241acab0",
+  "mesh_sha256": {
+    "base_link.STL": "088e8031be7bff2c0ed425b61e1307f4b11712565118919871e6123b3f90e5bd",
+    "1Link.STL": "e3a293e8301b619416cb9e19d34fde302ef9926f174fc79742f5e537053bbce8",
+    "11Link.STL": "9b7147eb6ae3174df299ad7eedb847f60c2498f7c52d4fa75eca2ba9e42dc1dc",
+    "111Link.STL": "3e1ca68337c119ff76ab31315ac5aa6543d7e06028076d6189b55a1779fc04e3",
+    "1111Link.STL": "88c3fa032556cd2fc81ce97ebecc1ad4a6580bad9db9dc2d4fd4e9f8b62df1b3",
+    "2Link.STL": "04756e7e108425f67c59f8efca67b1e0c257da7ffddf2b1fc0d09893f3842cb0",
+    "21Link.STL": "e05bbb8178b7808dcc8fdcba1049bee803f316e603e02d1643765bf8f2c935ee",
+    "211Link.STL": "69582d0c76061faa1de57ae9ab4dc331b4a231b7c67d994d942fda6c2365691a",
+    "2111Link.STL": "1aabbe460d4153a9517223f584090309e30a928a0c21c9f1e049662e9087d4dd",
+    "3Link.STL": "8f5fe7f1b514007554476ed4da708fa226b2fa12bd117b10215f81c28e476ba6",
+    "4Link.STL": "06243f794a5bd5b851bb1b20f7aca8db86967292d7acc58abdda6416f1e73c5b"
+  },
+  "collision_note": "5 mm sole box + ankle AABB per foot; other links use importer convex hull",
+  "validation": "Static geometry/inertia checks only; dynamic stability not established"
+}

@@ -1,0 +1,40 @@
+{
+  "renderer": "MuJoCo 3.11.0 offscreen OpenGL",
+  "physics_steps": 0,
+  "robot_source": "packaged robot.urdf and original STL visual meshes",
+  "field_source": "doublefeet_rl.arena.arena_meshes (also used by USD generator)",
+  "robot_scale": 1.0,
+  "dimensions": {
+    "units": "metres",
+    "source": "User-supplied dimensioned track drawing, 2026-10-23",
+    "dimensions": {
+      "board_length": 3.66,
+      "board_width": 2.44,
+      "straight_length": 1.22,
+      "inner_radius": 0.52,
+      "center_radius": 0.77,
+      "outer_radius": 1.02,
+      "line_width": 0.02,
+      "frame_width": 0.01,
+      "board_thickness": 0.04,
+      "paint_bottom": 0.0003,
+      "paint_top": 0.0006,
+      "arc_segments": 192
+    },
+    "track_width_m": 0.5,
+    "centerline_length_m": 7.278052686528282,
+    "longitudinal_margin_m": 0.20000000000000018,
+    "lateral_margin_m": 0.19999999999999996,
+    "spawn_xy_m": [
+      -0.45999999999999996,
+      0.77
+    ],
+    "assumptions": [
+      "Dimensions and radii refer to paint centre lines, not stroke edges.",
+      "Line width 20 mm, outer rectangular border 10 mm: not specified in drawing.",
+      "Board thickness 40 mm extends below z=0; not a raised obstacle course.",
+      "Paint is offset by 0.3-0.6 mm for display only and has no collision.",
+      "Start is on the upper-left tangent; illustrative forward direction is +X."
+    ]
+  }
+}
