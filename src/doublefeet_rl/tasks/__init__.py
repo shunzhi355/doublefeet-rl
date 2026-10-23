@@ -27,3 +27,14 @@ gym.register(
         "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.ppo_cfg:DoubleFeetPPORunnerCfg",
     },
 )
+
+gym.register(
+    id="DoubleFeet-LineFollow-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": "doublefeet_rl.tasks.line_env_cfg:DoubleFeetLineFollowEnvCfg",
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.ppo_cfg:DoubleFeetPPORunnerCfg",
+    },
+)

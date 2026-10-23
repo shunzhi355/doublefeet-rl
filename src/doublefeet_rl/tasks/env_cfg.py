@@ -1,5 +1,7 @@
 """Independent ten-joint biped tasks using Isaac Lab's native velocity scene."""
 
+from copy import deepcopy
+
 from isaaclab.envs import mdp
 from isaaclab.managers import (
     EventTermCfg as EventTerm,
@@ -230,7 +232,9 @@ class DoubleFeetStandEnvCfg(LocomotionVelocityRoughEnvCfg):
         self.sim.physics.newton_mjwarp.num_substeps = 1
         self.sim.physics.newton_mjwarp.solver_cfg.nconmax = 300
         # configclass deep-copies preset fields: default is not the same object.
-        self.sim.physics.default = self.sim.physics.newton_mjwarp.copy()
+        # rc1 NewtonCfg.copy() re-passes its derived class_type to __init__,
+        # which rejects it. A deep copy preserves the already-validated config.
+        self.sim.physics.default = deepcopy(self.sim.physics.newton_mjwarp)
         self.sim.default_visualizer_cfg = VisualizerCfg(
             eye=(0.65, -0.65, 0.40), lookat=(0.0, 0.0, 0.15)
         )

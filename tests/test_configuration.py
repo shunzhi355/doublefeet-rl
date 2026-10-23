@@ -86,3 +86,30 @@ def test_track_preview_preserves_arena_and_does_not_mutate_training_tasks():
     assert baseline.scene.num_envs == 256
     assert baseline.scene.terrain is not None
     assert baseline.scene.robot.init_state.pos[:2] == (0.0, 0.0)
+
+
+def test_line_follow_config_copy_keeps_sensors_rewards_and_interface():
+    import gymnasium as gym
+
+    import doublefeet_rl.tasks  # noqa: F401
+    from doublefeet_rl.tasks.line_env_cfg import DoubleFeetLineFollowEnvCfg
+
+    assert gym.spec("DoubleFeet-LineFollow-v0")
+    cfg = DoubleFeetLineFollowEnvCfg()
+    cfg.validate()
+    assert cfg.scene.terrain is None
+    assert cfg.scene.line_camera.width == 160
+    assert cfg.scene.imu is not None
+    assert cfg.commands.base_velocity.target_speed == 0.06
+    assert cfg.observations.policy.history_length == 5
+    cfg.scene.num_envs = 7
+    copied = cfg.copy()
+    copied.validate()
+    assert copied.scene.num_envs == 7
+    assert copied.rewards.constant_speed.weight == 3.0
+    assert copied.terminations.line_lost is not None
+    assert copied.scene.line_camera is not cfg.scene.line_camera
+    copied.play_mode()
+    assert copied.scene.num_envs == 1
+    assert copied.events.reset_base.params["randomize"] is False
+    assert cfg.scene.num_envs == 7
