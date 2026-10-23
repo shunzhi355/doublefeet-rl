@@ -124,7 +124,7 @@ def main():
             if max_joint_speed > 2 * NO_LOAD_SPEED:
                 raise RuntimeError("Zero-action joint speed exceeds twice the motor no-load speed")
             if any(value for name, value in terminations.items() if name != "time_out"):
-                raise RuntimeError("Zero-action baseline fell or lost its line; inspect report.json")
+                raise RuntimeError("Zero-action baseline fell/lost line; inspect report.json")
         finally:
             env.close()
 

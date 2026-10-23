@@ -141,6 +141,13 @@ uv run tensorboard --logdir logs/rsl_rl
 
 每次仅改少量参数、保留独立 run 名称、记录失败原因。没有动力学回放前不增加速度、不引入复杂地形，不用扩大真实电机力矩来掩盖不稳定。
 
+## 摄像头循线任务与工作站部署
+
+新增 `DoubleFeet-LineFollow-v0`，不改变 `DoubleFeet-Walk-v0` 的纯直行任务含义。
+工作站项目位于 `/home/up70/dog/doublefeet-rl`，使用自己的 `.venv`；不使用邻接项目的环境。
+建议入口为 `uv run python -m tools.train_line --num-envs 32 --iterations 1500`，它先执行资产、摄像头与零动作动力学检查，再启动 PPO。
+传感器参数、匀速目标、反射惯量假设及最新验证记录见 [LINE_FOLLOW.md](docs/LINE_FOLLOW.md)。
+
 ## 9. 打包
 
 ```bash
