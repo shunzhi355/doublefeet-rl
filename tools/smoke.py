@@ -14,7 +14,9 @@ from tools.check_usd import check
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=("DoubleFeet-Stand-v0", "DoubleFeet-Walk-v0"))
+    parser.add_argument(
+        "--task", choices=("DoubleFeet-Stand-v0", "DoubleFeet-Walk-v0", "DoubleFeet-LineFollow-v0")
+    )
     args = parser.parse_args()
     check()
     tasks = [args.task] if args.task else ["DoubleFeet-Stand-v0", "DoubleFeet-Walk-v0"]
