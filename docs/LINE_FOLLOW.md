@@ -66,4 +66,21 @@ uv run python -m tools.train_line --num-envs 32 --iterations 1500 --seed 43
 
 日志与检查点写入 `logs/rsl_rl/doublefeet_line/`。可用 `tmux` 启动并保留训练会话；密码、GitHub 令牌不能写入命令脚本、日志或仓库。
 
+### 2026-10-23 已启动的首次正式任务
+
+- 会话：`doublefeet-line-20261023_151157`。
+- 配置：32 环境、1500 次 PPO 迭代、seed 43；0.06 m/s 目标速度；后台运行并渲染机载 RGB。
+- 启动日志：`logs/launch_20261023_151157.log`。
+- 检查点目录：`logs/rsl_rl/doublefeet_line/2026-10-23_15-12-10_camera_imu_20261023_151208/`。
+- 启动后核验时已到第 50 次迭代，产生 `model_0.pt` 和 `model_50.pt`，进程存活、GPU 正在运行。此处是核验快照，不代表阅读时的最新进度。
+
+在工作站查看实时日志：
+
+```bash
+cd /home/up70/dog/doublefeet-rl
+tail -f logs/launch_20261023_151157.log
+```
+
+断开 SSH 不会停止该任务。运行产物未上传 GitHub。第一次正式任务的目标是学习与验证，不应把早期检查点发送到真实机器人。
+
 训练完成后必须验证实际沿线速度、横向偏差、存活时间、丢线率、跌倒率和连续整圈表现，不能只看总奖励或是否生成了 `.pt` 文件。
