@@ -13,6 +13,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", type=int, default=100)
     parser.add_argument("--output", type=Path, default=Path("outputs/line_validation"))
+    parser.add_argument("--armature", type=float)
+    parser.add_argument("--kp", type=float)
+    parser.add_argument("--kd", type=float)
+    parser.add_argument("--physics-dt", type=float)
+    parser.add_argument("--save-mjcf", type=str)
     args = parser.parse_args()
 
     import gymnasium as gym
@@ -30,6 +35,17 @@ def main():
     cfg.scene.num_envs = 6
     cfg.events.reset_base.params = {"randomize": False, "lateral_range": 0.0, "yaw_range": 0.0}
     cfg.observations.policy.enable_corruption = False
+    for name in ("armature", "kp", "kd"):
+        value = getattr(args, name)
+        if value is not None:
+            field = {"kp": "stiffness", "kd": "damping"}.get(name, name)
+            setattr(cfg.scene.robot.actuators["motors"], field, value)
+    if args.physics_dt is not None:
+        cfg.sim.dt = args.physics_dt
+        cfg.decimation = round(0.02 / args.physics_dt)
+        cfg.sim.render_interval = 2 * cfg.decimation
+    if args.save_mjcf:
+        cfg.sim.physics.solver_cfg.save_to_mjcf = args.save_mjcf
     args.output.mkdir(parents=True, exist_ok=True)
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
         env = gym.make("DoubleFeet-LineFollow-v0", cfg=cfg).unwrapped
