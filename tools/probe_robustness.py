@@ -57,6 +57,12 @@ def main():
                 assert torch.isfinite(obs["policy"]).all()
             solver = env.sim.physics_manager._solver
             data = solver.mjw_data
+            solver_masses = solver.mjw_model.body_mass.numpy()
+            public_masses = robot.data.body_mass.torch.cpu().numpy()
+            assert solver_masses.shape == (8, 12), solver_masses.shape
+            mass_solver_pass = bool(np.allclose(np.sort(solver_masses[:, 1:], axis=1),
+                                                np.sort(public_masses, axis=1), atol=1e-6))
+            assert mass_solver_pass, (solver_masses, public_masses)
             count = int(data.nacon.numpy()[0])
             assert count > 0
             friction = data.contact.friction.numpy()[:count]
@@ -98,6 +104,8 @@ def main():
                 "geom_priority_unique": np.unique(solver.mjw_model.geom_priority.numpy()).tolist(),
                 "contact_geom_ids": data.contact.geom.numpy()[:count].tolist(),
                 "loaded_base_masses_kg": masses, "servo_ranges": gains,
+                "solver_body_masses_kg": solver_masses.tolist(),
+                "solver_mass_pass": mass_solver_pass,
                 "action_delay_steps": action.transport.delay.cpu().tolist(),
                 "impulse_pass": impulse_pass, "actual_delta_v": actual_delta.cpu().tolist(),
                 "actor_shape": list(obs["policy"].shape),
