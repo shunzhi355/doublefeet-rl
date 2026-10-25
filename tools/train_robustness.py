@@ -16,31 +16,58 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
-    seeds = {"stage1": 91, "anchored": 92, "precision": 93, "barrier": 94}
+    seeds = {"stage1": 91, "anchored": 92, "precision": 93, "barrier": 94, "refresh": 95}
     if profile not in seeds:
         raise ValueError("Unknown reviewed training profile")
     settings = overrides(usd, 2.5, overflow_weight=200)
     if profile == "anchored":
-        settings = [*overrides(usd, 3.5, overflow_weight=300), "env.nominal_fraction=0.25",
-                    "env.rewards.clearance.weight=-2.0"]
-    elif profile in ("precision", "barrier"):
+        settings = [
+            *overrides(usd, 3.5, overflow_weight=300),
+            "env.nominal_fraction=0.25",
+            "env.rewards.clearance.weight=-2.0",
+        ]
+    elif profile in ("precision", "barrier", "refresh"):
         settings = overrides(usd, 4.0, overflow_weight=500)
         replaced = {"agent.actor.distribution_cfg.std_range": "[0.03,0.12]"}
-        settings = [s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0],
-                                                          s.split("=", 1)[1]) for s in settings]
-        settings += ["env.nominal_fraction=0.25", "env.rewards.clearance.weight=-2.0",
-                     "env.rewards.support.weight=-4.0", "agent.algorithm.entropy_coef=0.005",
-                     "agent.algorithm.desired_kl=0.005"]
-        if profile == "barrier":
-            replaced = {"env.rewards.forward_error.weight": "-2.0",
-                        "env.rewards.action_overflow.params.margin": "0.95",
-                        "agent.actor.distribution_cfg.std_range": "[0.015,0.08]",
-                        "agent.algorithm.entropy_coef": "0.001"}
-            settings = [s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0],
-                                                              s.split("=", 1)[1]) for s in settings]
-            settings += ["env.rewards.yaw_error.params.tolerance=0.06",
-                         "env.rewards.core_clearance.weight=-4.0",
-                         "env.rewards.raw_excess.weight=-500.0"]
+        settings = [
+            s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0], s.split("=", 1)[1])
+            for s in settings
+        ]
+        settings += [
+            "env.nominal_fraction=0.25",
+            "env.rewards.clearance.weight=-2.0",
+            "env.rewards.support.weight=-4.0",
+            "agent.algorithm.entropy_coef=0.005",
+            "agent.algorithm.desired_kl=0.005",
+        ]
+        if profile in ("barrier", "refresh"):
+            replaced = {
+                "env.rewards.forward_error.weight": "-2.0",
+                "env.rewards.action_overflow.params.margin": "0.95",
+                "agent.actor.distribution_cfg.std_range": "[0.015,0.08]",
+                "agent.algorithm.entropy_coef": "0.001",
+            }
+            settings = [
+                s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0], s.split("=", 1)[1])
+                for s in settings
+            ]
+            settings += [
+                "env.rewards.yaw_error.params.tolerance=0.06",
+                "env.rewards.core_clearance.weight=-4.0",
+                "env.rewards.raw_excess.weight=-500.0",
+            ]
+            if profile == "refresh":
+                settings = [
+                    s
+                    if not s.startswith("agent.actor.distribution_cfg.std_range=")
+                    else "agent.actor.distribution_cfg.std_range=[0.04,0.04]"
+                    for s in settings
+                ]
+                settings += [
+                    "agent.actor.distribution_cfg.learn_std=False",
+                    "agent.algorithm.schedule=fixed",
+                    "agent.algorithm.learning_rate=0.00003",
+                ]
     return seeds[profile], settings
 
 
@@ -67,18 +94,33 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--iterations", type=int, default=600)
     parser.add_argument("--num-envs", type=int, choices=(256, 512), default=256)
-    parser.add_argument("--profile", choices=("stage1", "anchored", "precision", "barrier"),
-                        default="stage1")
+    parser.add_argument(
+        "--profile",
+        choices=("stage1", "anchored", "precision", "barrier", "refresh"),
+        default="stage1",
+    )
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
     args = parser.parse_args()
-    if (not args.name.replace("_", "").replace("-", "").isalnum()
-            or not 1 <= args.iterations <= 1000):
+    if (
+        not args.name.replace("_", "").replace("-", "").isalnum()
+        or not 1 <= args.iterations <= 1000
+    ):
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
+    if args.profile == "refresh":
+        metadata = json.loads(args.checkpoint.with_suffix(".json").read_text())
+        if (
+            metadata.get("output_sha256") != args.checkpoint_sha256
+            or not metadata.get("actor_and_critic_mean_bitwise_preserved")
+            or not metadata.get("optimizer_moments_reset")
+            or metadata.get("training_std") != 0.04
+            or metadata.get("training_lr") != 3e-5
+        ):
+            raise ValueError("Refresh profile requires the explicitly verified training-only input")
     root = Path(__file__).resolve().parents[1]
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
         raise ValueError("Commit reviewed experiment code before freezing")
@@ -87,8 +129,11 @@ def main():
     frozen, hashes, environment = freeze_source(root, output)
     usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
     training_seed, setup = training_setup(args.profile, usd)
-    training_task = ("DoubleFeet-BarrierWalk-v4" if args.profile == "barrier"
-                     else "DoubleFeet-RobustWalk-v3")
+    training_task = (
+        "DoubleFeet-BarrierWalk-v4"
+        if args.profile in ("barrier", "refresh")
+        else "DoubleFeet-RobustWalk-v3"
+    )
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -97,16 +142,27 @@ def main():
         resume = frozen / "outputs/robust_inputs/resume.pt"
         shutil.copy2(args.checkpoint, resume)
     arguments = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
-    manifest = {"status": "preflight", "started_utc": datetime.now(UTC).isoformat(),
-                "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
-                .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
-                "arguments": arguments,
-                "training_seed": training_seed, "training_task": training_task,
-                "training_num_envs": args.num_envs,
-                "baseline_sha256": MODEL_SHA,
-                "resume_sha256": sha(resume), "resume_checkpoint": str(resume),
-                "payload_sha256": PAYLOAD_SHA, "hardware_qualified": False,
-                "accepted": False, "cases": [], "results": []}
+    manifest = {
+        "status": "preflight",
+        "started_utc": datetime.now(UTC).isoformat(),
+        "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
+        .decode()
+        .strip(),
+        "source_hashes": hashes,
+        "frozen_root": str(frozen),
+        "arguments": arguments,
+        "training_seed": training_seed,
+        "training_task": training_task,
+        "training_num_envs": args.num_envs,
+        "baseline_sha256": MODEL_SHA,
+        "resume_sha256": sha(resume),
+        "resume_checkpoint": str(resume),
+        "payload_sha256": PAYLOAD_SHA,
+        "hardware_qualified": False,
+        "accepted": False,
+        "cases": [],
+        "results": [],
+    }
 
     def save():
         (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -115,8 +171,14 @@ def main():
         manifest["current_job"] = name
         save()
         with (output / f"{name}.log").open("x", encoding="utf-8") as log:
-            subprocess.run(command, cwd=frozen, env=environment, stdout=log,
-                           stderr=subprocess.STDOUT, check=True)
+            subprocess.run(
+                command,
+                cwd=frozen,
+                env=environment,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                check=True,
+            )
 
     noise = policy_noise_overrides(2)
     manifest["training_overrides"] = [*setup, *noise]
@@ -126,56 +188,130 @@ def main():
         ("mixed_line", "DoubleFeet-RobustLineFollow-v3", True, 3311),
         ("nominal_line", "DoubleFeet-LineFollow-v2", True, 3312),
     ):
-        manifest["cases"].append({
-            "name": label, "task": task, "seed": seed, "num_envs": 8 if line else 16,
-            "seconds": 150 if line else 30,
-            "overrides": [*overrides(usd, 2.5, line=line, yaw=0.0, overflow_weight=200,
-                                     far_consistency_gate=.35, direction_filter=True),
-                          *(noise if label.startswith("mixed") else [])],
-        })
+        manifest["cases"].append(
+            {
+                "name": label,
+                "task": task,
+                "seed": seed,
+                "num_envs": 8 if line else 16,
+                "seconds": 150 if line else 30,
+                "overrides": [
+                    *overrides(
+                        usd,
+                        2.5,
+                        line=line,
+                        yaw=0.0,
+                        overflow_weight=200,
+                        far_consistency_gate=0.35,
+                        direction_filter=True,
+                    ),
+                    *(noise if label.startswith("mixed") else []),
+                ],
+            }
+        )
 
     def evaluate(phase, checkpoint, selected):
         for case in selected:
             name = phase + "_" + case["name"]
             path = output / (name + ".json")
-            command = [sys.executable, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
-                       "--checkpoint", str(checkpoint), "--seconds", str(case["seconds"]),
-                       "--num-envs", str(case["num_envs"]), "--seed", str(case["seed"]),
-                       "--observation-noise", "--output", str(path)]
+            command = [
+                sys.executable,
+                "-u",
+                "-m",
+                "tools.evaluate_policy",
+                "--task",
+                case["task"],
+                "--checkpoint",
+                str(checkpoint),
+                "--seconds",
+                str(case["seconds"]),
+                "--num-envs",
+                str(case["num_envs"]),
+                "--seed",
+                str(case["seed"]),
+                "--observation-noise",
+                "--output",
+                str(path),
+            ]
             for item in case["overrides"]:
                 command += ["--override", item]
             run(name, command)
             report = json.loads(path.read_text())
             assert report["checkpoint"] == str(checkpoint)
             assert report["overrides"] == case["overrides"] and report["observations_corruption"]
-            manifest["results"].append({"name": name, "passed": passed_starts(case, report),
-                                        "attempts": case["num_envs"], "report_sha256": sha(path)})
+            manifest["results"].append(
+                {
+                    "name": name,
+                    "passed": passed_starts(case, report),
+                    "attempts": case["num_envs"],
+                    "report_sha256": sha(path),
+                }
+            )
             save()
 
     save()
     try:
-        for task, label in ((training_task, "walk"),
-                            ("DoubleFeet-RobustLineFollow-v3", "line")):
-            run("probe_" + label, [sys.executable, "-u", "-m", "tools.probe_robustness", "--task",
-                                  task, "--output", str(output / ("probe_" + label + ".json"))])
+        for task, label in ((training_task, "walk"), ("DoubleFeet-RobustLineFollow-v3", "line")):
+            run(
+                "probe_" + label,
+                [
+                    sys.executable,
+                    "-u",
+                    "-m",
+                    "tools.probe_robustness",
+                    "--task",
+                    task,
+                    "--output",
+                    str(output / ("probe_" + label + ".json")),
+                ],
+            )
         if args.profile != "stage1":
-            run("probe_anchor", [sys.executable, "-u", "-m", "tools.probe_robustness",
-                                 "--task", training_task, "--nominal-fraction", ".25",
-                                 "--output", str(output / "probe_anchor.json")])
+            run(
+                "probe_anchor",
+                [
+                    sys.executable,
+                    "-u",
+                    "-m",
+                    "tools.probe_robustness",
+                    "--task",
+                    training_task,
+                    "--nominal-fraction",
+                    ".25",
+                    "--output",
+                    str(output / "probe_anchor.json"),
+                ],
+            )
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
         manifest["status"] = "training"
-        run("train", [sys.executable, "-u", "-m", "tools.train_iteration",
-                      "--task", training_task, "--name", args.name,
-                      "--iterations", str(args.iterations), "--num-envs", str(args.num_envs),
-                      "--seed", str(training_seed),
-                      "--checkpoint", str(resume),
-                      *[arg for item in [*setup, *noise] for arg in ("--override", item)]])
+        run(
+            "train",
+            [
+                sys.executable,
+                "-u",
+                "-m",
+                "tools.train_iteration",
+                "--task",
+                training_task,
+                "--name",
+                args.name,
+                "--iterations",
+                str(args.iterations),
+                "--num-envs",
+                str(args.num_envs),
+                "--seed",
+                str(training_seed),
+                "--checkpoint",
+                str(resume),
+                *[arg for item in [*setup, *noise] for arg in ("--override", item)],
+            ],
+        )
         inner_path = frozen / "outputs/iterations" / args.name / "manifest.json"
         inner = json.loads(inner_path.read_text())
         checkpoint = Path(inner["checkpoint"])
-        manifest.update(status="evaluating", candidate=str(checkpoint),
-                        candidate_sha256=sha(checkpoint))
+        manifest.update(
+            status="evaluating", candidate=str(checkpoint), candidate_sha256=sha(checkpoint)
+        )
         # Same mixed control before/after; nominal checks and fresh line starts are not training.
         evaluate("after", checkpoint, manifest["cases"])
         # Freeze code inventory through all subprocesses, including evaluation.
