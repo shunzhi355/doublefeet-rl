@@ -16,6 +16,19 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "margin_refine":
+        _, settings = training_setup("phase_support", usd)
+        replacements = {
+            "env.rewards.yaw_error.weight": "-5.0",
+            "env.rewards.raw_excess.weight": "-1500.0",
+            "env.rewards.core_clearance.weight": "-6.0",
+        }
+        return 101, [
+            item.split("=", 1)[0]
+            + "="
+            + replacements.get(item.split("=", 1)[0], item.split("=", 1)[1])
+            for item in settings
+        ]
     if profile == "yaw_refine":
         _, settings = training_setup("phase_support", usd)
         return 100, [
@@ -142,6 +155,7 @@ def main():
             "aligned",
             "phase_support",
             "yaw_refine",
+            "margin_refine",
         ),
         default="stage1",
     )
@@ -163,7 +177,13 @@ def main():
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
-    if args.profile in ("memory_continue", "aligned", "phase_support", "yaw_refine"):
+    if args.profile in (
+        "memory_continue",
+        "aligned",
+        "phase_support",
+        "yaw_refine",
+        "margin_refine",
+    ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
         if sha(args.checkpoint) != args.checkpoint_sha256:
@@ -243,7 +263,13 @@ def main():
     root = Path(__file__).resolve().parents[1]
     control_review = control_reference = None
     if args.repeatability_review:
-        if args.profile not in ("memory_continue", "aligned", "phase_support", "yaw_refine"):
+        if args.profile not in (
+            "memory_continue",
+            "aligned",
+            "phase_support",
+            "yaw_refine",
+            "margin_refine",
+        ):
             parser.error("A repeatability review requires a completed continuation parent")
         from tools.control_repeatability import load_review
 
@@ -268,12 +294,20 @@ def main():
             "aligned",
             "phase_support",
             "yaw_refine",
+            "margin_refine",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
-    memory = args.profile in ("memory", "memory_continue", "aligned", "phase_support", "yaw_refine")
+    memory = args.profile in (
+        "memory",
+        "memory_continue",
+        "aligned",
+        "phase_support",
+        "yaw_refine",
+        "margin_refine",
+    )
     training_task = observation_task(training_task, memory=memory)
-    if args.profile in ("aligned", "phase_support", "yaw_refine"):
+    if args.profile in ("aligned", "phase_support", "yaw_refine", "margin_refine"):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
@@ -425,7 +459,13 @@ def main():
                     *(
                         ["--trained-policy"]
                         if args.profile
-                        in ("memory_continue", "aligned", "phase_support", "yaw_refine")
+                        in (
+                            "memory_continue",
+                            "aligned",
+                            "phase_support",
+                            "yaw_refine",
+                            "margin_refine",
+                        )
                         else []
                     ),
                 ],
@@ -465,7 +505,13 @@ def main():
             )
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
-        if args.profile in ("memory_continue", "aligned", "phase_support", "yaw_refine"):
+        if args.profile in (
+            "memory_continue",
+            "aligned",
+            "phase_support",
+            "yaw_refine",
+            "margin_refine",
+        ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
                 from tools.control_repeatability import compare_control

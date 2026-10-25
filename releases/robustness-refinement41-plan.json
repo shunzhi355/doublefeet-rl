@@ -1,0 +1,33 @@
+{
+  "status":"planned_after_complete40_review_not_qualified",
+  "round40":{
+    "source_commit":"38c1815af214e71da590e6d4bdb2181c5b306fa9",
+    "candidate_sha256":"256c808297d2257dacdb635ac5da671e526b7bfde782374685d2329c170001e7",
+    "manifest_sha256":"a9c62f34ee6261936924c98254b0e880ad6cbbd25729b54836421253c8ac6497",
+    "passed_attempts":{"mixed_walk":[2,16],"nominal_walk":[1,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+    "all48_survive":true,"all16_line_starts_complete_one_lap":true,
+    "mixed_walk":{"yaw_rmse":0.048286,"raw_clip_fraction":0.016922,"contact_phase_agreement":0.858621,"j21_raw_clip_fraction":0.108879,"j21_raw_abs_p95":1.012028,"j21_raw_abs_max":1.045662,"failure_counts":{"individual_joint_saturation":13,"yaw_rate_rmse_rad_s":1},"report_sha256":"c65adfd2ef70d0419d3a0cc1fd619368ba78e8a12e2ea25e5e25383886682560"},
+    "nominal_walk":{"yaw_rmse":0.030139,"raw_clip_fraction":0.016177,"contact_phase_agreement":0.776207,"j21_raw_clip_fraction":0.107672,"clear_right_left":[0.6075928211,0.5886936188],"stance_loaded_right_left":[0.9512264729,0.8608603477],"failure_counts":{"individual_joint_saturation":15,"stance_loaded_fraction":2},"report_sha256":"544815962ccf0a013f3ef8df62eaa939c1cd9e9516d568304c414e1801685b69"},
+    "mixed_line":{"yaw_rmse":0.052172,"raw_clip_fraction":0.016096,"contact_phase_agreement":0.865252,"clear_right_left":[0.6225477457,0.7343184948],"cross_track_p95_m":0.040532,"report_sha256":"4fcfd3dc380c605600e87c3868c95cee7ad84abc81b6553073f5a1258115ed4a"},
+    "nominal_line":{"yaw_rmse":0.034879,"raw_clip_fraction":0.017758,"contact_phase_agreement":0.779564,"clear_right_left":[0.5830537081,0.5729865432],"cross_track_p95_m":0.048713,"report_sha256":"d233e25ec76c88c6e279dff1d5ef921545f1a7b2e627219c5fe46dbfe0380a11"},
+    "max50Hz_joint_speed_rad_s":[4.550616,4.338092,4.46355,4.345432],
+    "decision":"Reject40. Increasing yaw cost alone did not resolve the hard mixed yaw case and produced frequent raw hip-pitch saturation plus reduced nominal support margin. Target-slew limits remain intact, but that does not waive raw-clipping gates. Keep original reports and do not continue from this regressed candidate."
+  },
+  "parent39_additional_evidence":{
+    "factor_review":"releases/robust39-factor-review.json",
+    "single_factor_passes":[175,176],"all176_survive":true,
+    "weakness":"Only servo-gain environment13 right sole-clear fraction0.480106 below0.5. Mixed-condition yaw also remains unqualified in original39development."
+  },
+  "training":{
+    "name":"robust41_margin_refine_20261026","profile":"margin_refine",
+    "task":"DoubleFeet-AlignedMemoryWalk-v6","seed":101,"num_envs":512,"updates":600,
+    "parent":"robust39_phase_support_20261026",
+    "parent_sha256":"d7a141950512d81cb974339eb3155e93b3de9b75c7074295ee4b20c04a2d55d1",
+    "changes_from39":{"yaw_error_weight":[-4,-5],"raw_excess_weight":[-500,-1500],"core_clearance_weight":[-4,-6]},
+    "rationale":"A coupled reward-balance experiment, not a single-factor causal test: reduce yaw upweighting relative to failed40, strengthen the existing pre-clipping L1 cost to resist mean-action overflow, and strengthen existing central-swing clearance cost to protect the gain-dependent weak foot. Shorter fixed600-update batch limits drift before full review. Improvement is a hypothesis, not guaranteed.",
+    "unchanged":"Support-12 and all other costs, actual action bounds/smoothing/rate, torque-speed model, friction and disturbance distributions, actor270/critic47, optimizer moments, fixedstd0.04 andLR3e-5. No post-hoc output clamping to disguise raw saturation, no evaluation-clock or gate change.",
+    "guard":"Use parent39-only repeatability review already backed by four fixed same-source repeats; original pass counts remain13/14/15. Full parent hashes and native preflight still required. No40weight/optimizer transplant."
+  },
+  "evaluation":"Original four development cases first, then recheck single-factor gain-dependent clearance and other factors if the candidate merits further validation. No intermediate-checkpoint best-case selection. Independent3500block remains untouched. Recovery disabled, hardware qualification false.",
+  "accepted":false,"hardware_qualified":false
+}
