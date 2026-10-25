@@ -36,11 +36,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--iterations", type=int, default=600)
-    parser.add_argument("--seed", type=int, default=91)
+    parser.add_argument("--profile", choices=("stage1", "anchored"), default="stage1")
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--checkpoint-sha256")
     args = parser.parse_args()
     if (not args.name.replace("_", "").replace("-", "").isalnum()
-            or not 1 <= args.iterations <= 1000 or args.seed != 91):
-        parser.error("First experiment uses seed91 and at most1000 updates; unique safe name")
+            or not 1 <= args.iterations <= 1000):
+        parser.error("Use at most1000 updates and a unique safe name")
+    if bool(args.checkpoint) != bool(args.checkpoint_sha256):
+        parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "anchored" and not args.checkpoint:
+        parser.error("Anchored refinement requires the reviewed parent checkpoint")
+    seed = 91 if args.profile == "stage1" else 92
     root = Path(__file__).resolve().parents[1]
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
         raise ValueError("Commit reviewed experiment code before freezing")
@@ -50,10 +57,18 @@ def main():
     usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
+    resume = baseline
+    if args.checkpoint:
+        assert sha(args.checkpoint) == args.checkpoint_sha256
+        resume = frozen / "outputs/robust_inputs/resume.pt"
+        shutil.copy2(args.checkpoint, resume)
+    arguments = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
     manifest = {"status": "preflight", "started_utc": datetime.now(UTC).isoformat(),
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
                 .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
-                "arguments": vars(args), "baseline_sha256": MODEL_SHA,
+                "arguments": arguments,
+                "training_seed": seed, "baseline_sha256": MODEL_SHA,
+                "resume_sha256": sha(resume), "resume_checkpoint": str(resume),
                 "payload_sha256": PAYLOAD_SHA, "hardware_qualified": False,
                 "accepted": False, "cases": [], "results": []}
 
@@ -68,7 +83,11 @@ def main():
                            stderr=subprocess.STDOUT, check=True)
 
     setup = overrides(usd, 2.5, overflow_weight=200)
+    if args.profile == "anchored":
+        setup = [*overrides(usd, 3.5, overflow_weight=300), "env.nominal_fraction=0.25",
+                 "env.rewards.clearance.weight=-2.0"]
     noise = policy_noise_overrides(2)
+    manifest["training_overrides"] = [*setup, *noise]
     for label, task, line, seed in (
         ("mixed_walk", "DoubleFeet-RobustWalk-v3", False, 3301),
         ("nominal_walk", "DoubleFeet-CommandWalk-v2", False, 3302),
@@ -107,13 +126,18 @@ def main():
                             ("DoubleFeet-RobustLineFollow-v3", "line")):
             run("probe_" + label, [sys.executable, "-u", "-m", "tools.probe_robustness", "--task",
                                   task, "--output", str(output / ("probe_" + label + ".json"))])
+        if args.profile == "anchored":
+            run("probe_anchor", [sys.executable, "-u", "-m", "tools.probe_robustness",
+                                 "--task", "DoubleFeet-RobustWalk-v3", "--nominal-fraction", ".25",
+                                 "--output", str(output / "probe_anchor.json")])
         manifest["status"] = "baseline_evaluation"
-        evaluate("before", baseline, manifest["cases"][:1])
+        evaluate("before", resume, manifest["cases"][:1])
         manifest["status"] = "training"
         run("train", [sys.executable, "-u", "-m", "tools.train_iteration",
                       "--task", "DoubleFeet-RobustWalk-v3", "--name", args.name,
-                      "--iterations", str(args.iterations), "--num-envs", "256", "--seed", "91",
-                      "--checkpoint", str(baseline),
+                      "--iterations", str(args.iterations), "--num-envs", "256",
+                      "--seed", str(seed),
+                      "--checkpoint", str(resume),
                       *[arg for item in [*setup, *noise] for arg in ("--override", item)]])
         inner_path = frozen / "outputs/iterations" / args.name / "manifest.json"
         inner = json.loads(inner_path.read_text())

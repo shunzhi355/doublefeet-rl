@@ -3,7 +3,6 @@
 from dataclasses import fields
 from pathlib import Path
 
-from isaaclab.envs import mdp
 from isaaclab.managers import EventTermCfg, SceneEntityCfg
 from isaaclab.utils import configclass
 
@@ -20,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[3]
 @configclass
 class RobustEventsCfg(EventsCfg):
     payload_mass = EventTermCfg(
-        func=mdp.randomize_rigid_body_mass, mode="startup",
+        func=robust.RandomizePayloadMass, mode="startup",
         params={"asset_cfg": SceneEntityCfg("robot", body_names=["base_link"]),
                 "mass_distribution_params": (-0.1, 0.1), "operation": "add",
                 "recompute_inertia": False},
@@ -66,6 +65,8 @@ def configure_robust(cfg, *, line):
 
 @configclass
 class DoubleFeetRobustWalkEnvCfg(DoubleFeetCommandWalkEnvCfg):
+    nominal_fraction: float = 0.
+
     def __post_init__(self):
         super().__post_init__()
         configure_robust(self, line=False)
@@ -73,6 +74,8 @@ class DoubleFeetRobustWalkEnvCfg(DoubleFeetCommandWalkEnvCfg):
 
 @configclass
 class DoubleFeetRobustLineEnvCfg(DoubleFeetCommandLineEnvCfg):
+    nominal_fraction: float = 0.
+
     def __post_init__(self):
         super().__post_init__()
         configure_robust(self, line=True)

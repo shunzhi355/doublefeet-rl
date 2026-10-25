@@ -3,7 +3,20 @@ import importlib.util
 import pytest
 import torch
 
-from doublefeet_rl.robustness import StepDelay, impulse_metrics, material_shape_groups
+from doublefeet_rl.robustness import (
+    StepDelay,
+    impulse_metrics,
+    material_shape_groups,
+    nominal_cohort,
+)
+
+
+def test_nominal_anchor_is_opt_in_and_bounded():
+    assert not nominal_cohort(256, 0., "cpu").any()
+    assert nominal_cohort(256, .25, "cpu").sum() == 64
+    for bad in (True, -.1, .6, float("nan")):
+        with pytest.raises(ValueError):
+            nominal_cohort(8, bad, "cpu")
 
 
 def test_material_selection_handles_interleaved_static_shapes():
@@ -64,11 +77,14 @@ def test_robust_config_copy_and_nominal_preservation():
         assert cfg.actions.joint_pos.time_constant == .05
         assert cfg.observations.policy.history_length == 5
         assert cfg.observations.policy.joint_vel.scale == .05
+        assert cfg.nominal_fraction == 0
+        cfg.nominal_fraction = .25
         cfg.events.push_robot.params["x"] = .01
         cfg.actions.joint_pos.delay_steps = (0, 0)
         clone = cfg.copy()
         assert clone.events.push_robot.params["x"] == .01
         assert clone.actions.joint_pos.delay_steps == (0, 0)
+        assert clone.nominal_fraction == .25
     nominal = DoubleFeetCommandWalkEnvCfg()
     assert nominal.events.push_robot is None
     assert not hasattr(nominal.actions.joint_pos, "delay_steps")

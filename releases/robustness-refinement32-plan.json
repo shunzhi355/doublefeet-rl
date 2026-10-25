@@ -1,0 +1,36 @@
+{
+  "status": "planned_after_review_not_qualified",
+  "parent_experiment": "robust31b_stage1_20261026",
+  "parent_checkpoint": 11286,
+  "parent_sha256": "b7f4c4a53004dd8a177ae5574f8ed44a88a2ffb9cde7d2ede7ac7e37e7374072",
+  "evidence": {
+    "before_mixed_walk_passed": 0,
+    "after_mixed_walk_passed": 0,
+    "before_mixed_walk_yaw_rmse_rad_s": 0.250551,
+    "after_mixed_walk_yaw_rmse_rad_s": 0.079748,
+    "after_mixed_walk_speed_m_s": 0.062904,
+    "after_nominal_walk_yaw_rmse_rad_s": 0.075219,
+    "after_nominal_walk_swing_clear_fractions": [0.4164456129, 0.4928713441],
+    "after_mixed_line_passed_attempts": [0, 8],
+    "after_nominal_line_passed_attempts": [0, 8],
+    "line_survivors_and_laps": "Both8/8 survive150s and complete1lap, but all fail original quality gates.",
+    "line_left_hip_yaw_clip_mixed_nominal": [0.117701, 0.129648],
+    "mixed_line_impulse_diagnostics": "158 impulses, zero satisfy the strict continuous.5s settling diagnostic within3s; maximum post-push tilt16.77deg.",
+    "first_episode_walk_survivors_before_and_after": 16,
+    "interpretation": "Large improvement under disturbances, but yaw still fails and nominal sole clearance regressed. Do not promote."
+  },
+  "changes": {
+    "training_only_nominal_fraction": 0.25,
+    "remaining_environments": "Unchanged full stage-one randomization; no stress-range narrowing",
+    "nominal_semantics": "Exact 1kg payload, mu1 contact, nominal servo parameters, zero added action/measurement delay, no applied push; white actor noise remains2x.",
+    "yaw_reward_weight": -3.5,
+    "action_overflow_reward_weight": -300,
+    "sole_clearance_reward_weight": -2.0,
+    "clearance_command_m": 0.006,
+    "target_rate_and_motor_limits": "Unchanged",
+    "updates": 1000,
+    "training_seed": 92
+  },
+  "evaluation": "No nominal cohort in stress evaluation. Same paired development cases, original unmodified per-start gates, reserve3500block for later frozen delivery. Full31b line results reviewed; require native cohort preflight before launch.",
+  "hardware_qualified": false
+}

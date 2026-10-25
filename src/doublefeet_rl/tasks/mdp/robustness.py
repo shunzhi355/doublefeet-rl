@@ -6,11 +6,19 @@ from isaaclab.managers import ManagerTermBase
 from isaaclab.utils import configclass
 
 from doublefeet_rl.actuators.lx824 import LX824Actuator
-from doublefeet_rl.robustness import StepDelay, material_shape_groups
+from doublefeet_rl.robustness import StepDelay, material_shape_groups, nominal_cohort
 from doublefeet_rl.tasks.mdp.smooth_motion import (
     SmoothJointPositionAction,
     SmoothJointPositionActionCfg,
 )
+
+
+def _nominal(env):
+    if not hasattr(env, "_robust_nominal_cohort"):
+        env._robust_nominal_cohort = nominal_cohort(
+            env.num_envs, getattr(env.cfg, "nominal_fraction", 0.), env.device
+        )
+    return env._robust_nominal_cohort
 
 
 class DelayedJointAction(SmoothJointPositionAction):
@@ -27,6 +35,7 @@ class DelayedJointAction(SmoothJointPositionAction):
         super().reset(env_ids)
         if hasattr(self, "transport"):
             self.transport.reset(env_ids)
+            self.transport.delay[_nominal(self._env)] = 0
 
 
 @configclass
@@ -48,6 +57,7 @@ class DelayedMeasurement(ManagerTermBase):
 
     def reset(self, env_ids=None):
         self.buffer.reset(env_ids)
+        self.buffer.delay[_nominal(self._env)] = 0
 
     def __call__(self, env, source, asset_cfg, delay_steps):
         return self.buffer.update(self.source(env, asset_cfg=asset_cfg), env.common_step_counter)
@@ -88,11 +98,38 @@ class RandomizeContactMaterial(ManagerTermBase):
             raise ValueError("Expected a lower floor mu and zero restitution")
         ids = torch.arange(env.num_envs, device=env.device) if env_ids is None else env_ids
         self.sampled_mu[ids] = torch.empty(len(ids), device=env.device).uniform_(low, high)
+        self.sampled_mu[_nominal(env)] = 1.
         self.mu[self.robots[ids]] = self.sampled_mu[ids, None]
         self.restitution[self.robots[ids]] = 0
         self.mu[self.floors] = floor_mu
         self.restitution[self.floors] = 0
         self.manager.add_model_change(self.flags)
+
+
+class RandomizePayloadMass(ManagerTermBase):
+    """Vary the central point payload only; nominal training cohort remains exactly +1kg."""
+
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        self.robot = env.scene["robot"]
+        self.base_id = self.robot.body_names.index("base_link")
+        self.default_mass = None
+
+    def __call__(self, env, env_ids, asset_cfg, mass_distribution_params, operation,
+                 recompute_inertia):
+        low, high = mass_distribution_params
+        if operation != "add" or recompute_inertia or not -.2 <= low <= high <= .2:
+            raise ValueError("Only bounded central point-payload deltas are supported")
+        if self.default_mass is None:
+            self.default_mass = self.robot.data.body_mass.torch[:, self.base_id].clone()
+        ids = torch.arange(env.num_envs, device=env.device) if env_ids is None else env_ids
+        delta = torch.empty(len(ids), device=env.device).uniform_(low, high)
+        delta[_nominal(env)[ids]] = 0.
+        self.robot.set_masses_index(
+            masses=(self.default_mass[ids] + delta)[:, None],
+            body_ids=torch.tensor([self.base_id], device=env.device, dtype=torch.int32),
+            env_ids=ids.to(torch.int32),
+        )
 
 
 class RandomizeServos(ManagerTermBase):
@@ -115,6 +152,7 @@ class RandomizeServos(ManagerTermBase):
                 raise ValueError("Positive gain scales required; never increase motor ratings")
             baseline = self.defaults[name][ids]
             factors = torch.empty_like(baseline).uniform_(low, high)
+            factors[_nominal(env)[ids]] = 1.
             getattr(self.motor, name)[ids] = baseline * factors
 
 
@@ -147,6 +185,7 @@ class VelocityImpulse(ManagerTermBase):
         delta = torch.zeros_like(before)
         for index, limit in ((0, x), (1, y), (5, yaw)):
             delta[:, index].uniform_(-limit, limit)
+        delta[_nominal(env)[env_ids]] = 0.
         robot.write_root_velocity_to_sim_index(root_velocity=before + delta, env_ids=env_ids)
         self.count[env_ids] += 1
         self.last_step[env_ids] = env.common_step_counter

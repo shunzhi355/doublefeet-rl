@@ -10,6 +10,7 @@ def main():
     parser.add_argument("--task", choices=("DoubleFeet-RobustWalk-v3",
                                           "DoubleFeet-RobustLineFollow-v3"), required=True)
     parser.add_argument("--mu", type=float, default=.6)
+    parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists() or not .3 <= args.mu <= 1.5:
@@ -28,6 +29,7 @@ def main():
         f"env.events.physics_material.params.static_friction_range=[{args.mu},{args.mu}]",
     ])
     cfg.scene.num_envs = 8
+    cfg.nominal_fraction = args.nominal_fraction
     cfg.seed = 3290
     cfg.episode_length_s = 20
     cfg.validate()
@@ -66,7 +68,10 @@ def main():
             count = int(data.nacon.numpy()[0])
             assert count > 0
             friction = data.contact.friction.numpy()[:count]
-            material_pass = bool(np.allclose(friction[:, :2], args.mu, atol=1e-6))
+            cohort = env._robust_nominal_cohort.cpu().numpy()
+            world_ids = data.contact.worldid.numpy()[:count]
+            expected_mu = np.where(cohort[world_ids], 1., args.mu)
+            material_pass = bool(np.allclose(friction[:, :2], expected_mu[:, None], atol=1e-6))
             if not material_pass:
                 model = env.sim.physics_manager.get_model()
                 diagnostic = {
@@ -98,6 +103,12 @@ def main():
             assert impulse_pass, (actual_delta, push.last_delta)
             assert torch.equal(pose, robot.data.root_link_pos_w.torch)
             action = env.action_manager.get_term("joint_pos")
+            if cohort.any():
+                assert np.allclose(np.asarray(masses)[cohort], 1.2972317934, atol=1e-6)
+                assert not action.transport.delay[env._robust_nominal_cohort].any()
+                assert not actual_delta[env._robust_nominal_cohort].any()
+                nominal_kp = motor.stiffness[env._robust_nominal_cohort]
+                assert torch.allclose(nominal_kp, torch.full_like(nominal_kp, 8.))
             report = {
                 "task": args.task, "mu": args.mu, "contact_count": count,
                 "contact_mu_pass": material_pass, "contact_friction": friction.tolist(),
@@ -109,6 +120,7 @@ def main():
                 "action_delay_steps": action.transport.delay.cpu().tolist(),
                 "impulse_pass": impulse_pass, "actual_delta_v": actual_delta.cpu().tolist(),
                 "actor_shape": list(obs["policy"].shape),
+                "nominal_fraction": args.nominal_fraction, "nominal_cohort": cohort.tolist(),
                 "accepted_preflight": True, "hardware_qualified": False,
             }
             args.output.parent.mkdir(parents=True, exist_ok=True)

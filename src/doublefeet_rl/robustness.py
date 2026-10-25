@@ -3,6 +3,15 @@
 import torch
 
 
+def nominal_cohort(count, fraction, device):
+    """Training-only exact nominal environments; evaluation must use fraction zero."""
+    import math
+
+    if isinstance(fraction, bool) or not math.isfinite(fraction) or not 0 <= fraction <= .5:
+        raise ValueError("Nominal training fraction must be finite in [0,.5]")
+    return torch.arange(count, device=device) < round(count * fraction)
+
+
 def material_shape_groups(labels, num_envs):
     """Resolve by actual Newton shape labels, never assume contiguous robot shapes.
 
