@@ -17,12 +17,27 @@ def main():
     p.add_argument("--name", required=True)
     p.add_argument("--probe", type=Path, required=True)
     p.add_argument("--iterations", type=int, default=1000)
+    p.add_argument("--profile", choices=("initial", "holding"), default="initial")
+    p.add_argument("--checkpoint", type=Path)
+    p.add_argument("--checkpoint-sha256")
     args = p.parse_args()
     if (
         not args.name.replace("_", "").replace("-", "").isalnum()
         or not 1 <= args.iterations <= 1000
     ):
         p.error("Use unique safe name and at most 1000 updates")
+    if bool(args.checkpoint) != bool(args.checkpoint_sha256):
+        p.error("Both resume checkpoint and SHA256 are required")
+    if args.profile == "holding" and not args.checkpoint:
+        p.error("Holding refinement requires the reviewed recovery parent")
+    if args.checkpoint and sha(args.checkpoint) != args.checkpoint_sha256:
+        raise ValueError("Recovery parent checksum mismatch")
+    task = (
+        "DoubleFeet-SettledRecovery-v0"
+        if args.profile == "initial"
+        else "DoubleFeet-SettledRecovery-v1"
+    )
+    training_seed = 3401 if args.profile == "initial" else 3402
     root = Path(__file__).resolve().parents[1]
     poses = root / "outputs/robust_inputs/recovery_states_v1.json"
     probe = json.loads(args.probe.read_text())
@@ -30,6 +45,7 @@ def main():
         not probe["initialization_qualified"]
         or not probe["physics_finite"]
         or probe["settled_poses_sha256"] != sha(poses)
+        or probe["task"] != task
     ):
         raise ValueError("Physically settled native initialization preflight is required")
     output = root / "outputs" / args.name
@@ -37,10 +53,15 @@ def main():
     frozen, hashes, environment = freeze_source(root, output)
     shutil.copy2(args.probe, output / "initialization_probe.json")
     poses = frozen / "outputs/robust_inputs/recovery_states_v1.json"
+    resume = None
+    if args.checkpoint:
+        resume = frozen / "outputs/robust_inputs/recovery_resume.pt"
+        shutil.copy2(args.checkpoint, resume)
     overrides = [
         "env.events.reset_base.params.pose_file=" + str(poses),
         "env.events.reset_base.params.pose_sha256=" + sha(poses),
-        "env.events.reset_base.params.standing_probability=0.25",
+        "env.events.reset_base.params.standing_probability="
+        + ("0.25" if args.profile == "initial" else "0.5"),
     ]
     manifest = {
         "status": "training",
@@ -49,7 +70,10 @@ def main():
         ).strip(),
         "source_hashes": hashes,
         "started_utc": datetime.now(UTC).isoformat(),
-        "training_seed": 3401,
+        "training_seed": training_seed,
+        "task": task,
+        "profile": args.profile,
+        "parent_sha256": args.checkpoint_sha256,
         "iterations": args.iterations,
         "initialization_probe_sha256": sha(args.probe),
         "poses_sha256": sha(poses),
@@ -84,7 +108,7 @@ def main():
             "isaaclab",
             "train",
             "--task",
-            "DoubleFeet-SettledRecovery-v0",
+            task,
             "--rl_library",
             "rsl_rl",
             "--num_envs",
@@ -92,7 +116,7 @@ def main():
             "--max_iterations",
             str(args.iterations),
             "--seed",
-            "3401",
+            str(training_seed),
             "--experiment_name",
             "doublefeet_recovery",
             "--run_name",
@@ -102,6 +126,8 @@ def main():
             "physics=newton_mjwarp",
             *overrides,
         ]
+        if resume:
+            command += ["--checkpoint", str(resume)]
         run("train", command)
         runs = list((frozen / "logs/rsl_rl/doublefeet_recovery").glob("*" + args.name))
         if len(runs) != 1:
@@ -118,6 +144,8 @@ def main():
                     "-u",
                     "-m",
                     "tools.evaluate_recovery",
+                    "--task",
+                    task,
                     "--checkpoint",
                     str(model),
                     "--checkpoint-sha256",

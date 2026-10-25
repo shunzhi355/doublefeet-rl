@@ -1,0 +1,41 @@
+{
+  "status": "planned_after_review_requires_native_v1_preflight",
+  "parent_experiment": "recovery01_settled_20261026",
+  "parent_checkpoint": 999,
+  "parent_sha256": "38c6fe3809d59421ab10eb5913888c28b69b4e3fbce9f6ba2e5a7e4ab149e83b",
+  "evidence": {
+    "fallen_standing_success": [0, 56],
+    "first_report_sha256": "d5a72886382e9cee719fc7f7b54912d158c93f580697e40cbbee0332ec122ca0",
+    "second_report_sha256": "2449a0ed7764cd0777b091f716cc94e5a809ec1360173cbf22d360c5cd9788d2",
+    "best_tilt_deg": 3.8425710201263428,
+    "maximum_base_height_m": 0.13523708283901215,
+    "maximum_sampled_body_contact_N": 219.18048095703125,
+    "supine_raw_clip_fraction_approximately": 0.186,
+    "observed_joint_backdrive_rad_s": "Some exceed13; target slew2rad/s is NOT an actual joint-speed guarantee under gravity/contact.",
+    "upright_zero_action_control": "8/8 maintain strict standing for11.92s. The original standing gate is reachable and is not weakened.",
+    "bounded_open_loop_search": "0/84 hip-only and0/126 knee-tuck sequences stand. These failed sequences do not prove mechanical impossibility.",
+    "interpretation": "Supine rolls partly upright but stays low and saturates; prone remains about46deg tilted. Reward improvement alone is insufficient and impacts are unacceptable. No recovery qualification."
+  },
+  "changes": {
+    "separate_task": "DoubleFeet-SettledRecovery-v1",
+    "same_actor_shape_and_action_scales": true,
+    "target_slew_limit_rad_s": 1.0,
+    "episode_seconds": 20,
+    "standing_start_probability": 0.5,
+    "dense_hold_reward": 4.0,
+    "neutral_posture_weight": -0.8,
+    "joint_velocity_weight": -0.02,
+    "impact_weight": -0.5,
+    "action_overflow_weight": -50,
+    "requested_action_smoothness_weight": -0.3,
+    "training_std_bounds": [0.025, 0.12],
+    "entropy_coefficient": 0.001,
+    "desired_kl": 0.005,
+    "training_seed": 3402,
+    "updates": 1000,
+    "unchanged": "Motor torque/speed ratings,95percentURDF action bounds,1kg point payload,settled prone/supine starts,strict2s standing gate and mandatory later handoff/impact review"
+  },
+  "limitations": "Payload volume/inertia still unknown. No hardware and no mid-episode reset counted as recovery. Even a standing success is not deployable without independent trajectories, collisions and walking handoff qualification.",
+  "recovery_qualified": false,
+  "hardware_qualified": false
+}

@@ -12,15 +12,18 @@ class ResetRecovery(ManagerTermBase):
         from tools.recovery_geometry import templates
 
         rows = templates()["templates"]
-        self.angles = torch.tensor([r["tilt_deg"] for r in rows], device=env.device,
-                                   dtype=torch.float32)
-        self.poses = torch.tensor([[r["root_z_m"], *r["quat_xyzw"]] for r in rows],
-                                  device=env.device, dtype=torch.float32)
+        self.angles = torch.tensor(
+            [r["tilt_deg"] for r in rows], device=env.device, dtype=torch.float32
+        )
+        self.poses = torch.tensor(
+            [[r["root_z_m"], *r["quat_xyzw"]] for r in rows], device=env.device, dtype=torch.float32
+        )
         self.start_tilt = torch.zeros(env.num_envs, device=env.device)
         self.template_index = torch.zeros(env.num_envs, device=env.device, dtype=torch.long)
 
-    def __call__(self, env, env_ids, tilt_range_deg=(0, 90), easy_probability=.5,
-                 cycle_templates=False):
+    def __call__(
+        self, env, env_ids, tilt_range_deg=(0, 90), easy_probability=0.5, cycle_templates=False
+    ):
         low, high = tilt_range_deg
         if not 0 <= low <= high <= 90 or not 0 <= easy_probability <= 1:
             raise ValueError("Bounded reset tilt and easy-start probability required")
@@ -46,7 +49,7 @@ class ResetRecovery(ManagerTermBase):
         yaw = torch.empty(n, device=env.device).uniform_(-math.pi, math.pi) / 2
         s, c = yaw.sin(), yaw.cos()
         x, y, z, w = self.poses[chosen, 1:].unbind(-1)
-        root[:, 3:7] = torch.stack((c*x-s*y, c*y+s*x, c*z+s*w, c*w-s*z), -1)
+        root[:, 3:7] = torch.stack((c * x - s * y, c * y + s * x, c * z + s * w, c * w - s * z), -1)
         root[:, 7:] = 0
         robot.write_root_pose_to_sim_index(root_pose=root[:, :7], env_ids=env_ids)
         robot.write_root_velocity_to_sim_index(root_velocity=root[:, 7:13], env_ids=env_ids)
@@ -84,17 +87,22 @@ class ResetSettledRecovery(ManagerTermBase):
             raise ValueError("Unexpected settled-state contract")
         self.robot = env.scene["robot"]
         self.joint_ids, _ = self.robot.find_joints(list(JOINT_NAMES), preserve_order=True)
-        self.poses = torch.tensor([[s["position"][2], *s["quat_xyzw"]] for s in data["states"]],
-                                  dtype=torch.float32, device=env.device)
-        self.q = torch.tensor([s["joint_position"] for s in data["states"]],
-                              dtype=torch.float32, device=env.device)
+        self.poses = torch.tensor(
+            [[s["position"][2], *s["quat_xyzw"]] for s in data["states"]],
+            dtype=torch.float32,
+            device=env.device,
+        )
+        self.q = torch.tensor(
+            [s["joint_position"] for s in data["states"]], dtype=torch.float32, device=env.device
+        )
         self.template_index = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
         self.start_tilt = torch.zeros(env.num_envs, device=env.device)
 
-    def __call__(self, env, env_ids, pose_file, pose_sha256, standing_probability=.25,
-                 cycle_templates=False):
+    def __call__(
+        self, env, env_ids, pose_file, pose_sha256, standing_probability=0.25, cycle_templates=False
+    ):
         del pose_file, pose_sha256
-        if not 0 <= standing_probability <= .5:
+        if not 0 <= standing_probability <= 0.5:
             raise ValueError("Bounded easy standing-start fraction required")
         n = len(env_ids)
         chosen = torch.randint(len(self.poses), (n,), device=env.device)
@@ -108,23 +116,24 @@ class ResetSettledRecovery(ManagerTermBase):
         root = self.robot.data.default_root_state.torch[env_ids].clone()
         root[:, :3] = env.scene.env_origins[env_ids]
         root[:, 2] += self.poses[chosen, 0]
-        root[standing, 2] = env.scene.env_origins[env_ids][standing, 2] + .18427281022505706
+        root[standing, 2] = env.scene.env_origins[env_ids][standing, 2] + 0.18427281022505706
         root[:, 3:7] = self.poses[chosen, 1:]
-        root[standing, 3:7] = torch.tensor([0., 0., 0., 1.], device=env.device)
+        root[standing, 3:7] = torch.tensor([0.0, 0.0, 0.0, 1.0], device=env.device)
         yaw = torch.empty(n, device=env.device).uniform_(-math.pi, math.pi) / 2
         s, c = yaw.sin(), yaw.cos()
         x, y, z, w = root[:, 3:7].unbind(-1)
-        root[:, 3:7] = torch.stack((c*x-s*y, c*y+s*x, c*z+s*w, c*w-s*z), -1)
+        root[:, 3:7] = torch.stack((c * x - s * y, c * y + s * x, c * z + s * w, c * w - s * z), -1)
         root[:, 7:] = 0
         self.robot.write_root_pose_to_sim_index(root_pose=root[:, :7], env_ids=env_ids)
         self.robot.write_root_velocity_to_sim_index(root_velocity=root[:, 7:13], env_ids=env_ids)
-        self.robot.write_joint_state_to_sim_index(position=q, velocity=torch.zeros_like(q),
-                                                 joint_ids=self.joint_ids, env_ids=env_ids)
+        self.robot.write_joint_state_to_sim_index(
+            position=q, velocity=torch.zeros_like(q), joint_ids=self.joint_ids, env_ids=env_ids
+        )
         self.template_index[env_ids] = torch.where(standing, -1, chosen)
-        self.start_tilt[env_ids] = torch.where(standing, 0., 90.)
+        self.start_tilt[env_ids] = torch.where(standing, 0.0, 90.0)
 
 
-def height_score(env, target=.18127281022505706):
+def height_score(env, target=0.18127281022505706):
     height = env.scene["robot"].data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
     return (height / target).clamp(0, 1) * upright_score(env)
 
@@ -141,18 +150,39 @@ def stable_standing(env, foot_sensor_cfg, nonfoot_sensor_cfg):
     feet = forces[:, foot_sensor_cfg.body_ids]
     others = forces[:, nonfoot_sensor_cfg.body_ids]
     z = robot.data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
-    return ((-robot.data.projected_gravity_b.torch[:, 2] > math.cos(math.radians(10)))
-            & (z > .16) & (z < .22) & (feet > .5).all(-1) & (others < 1).all(-1)
-            & (robot.data.root_link_lin_vel_b.torch.norm(dim=-1) < .03)
-            & (robot.data.root_link_ang_vel_b.torch.norm(dim=-1) < .15)
-            & (robot.data.joint_pos.torch.abs().amax(-1) < .20)).float()
+    return (
+        (-robot.data.projected_gravity_b.torch[:, 2] > math.cos(math.radians(10)))
+        & (z > 0.16)
+        & (z < 0.22)
+        & (feet > 0.5).all(-1)
+        & (others < 1).all(-1)
+        & (robot.data.root_link_lin_vel_b.torch.norm(dim=-1) < 0.03)
+        & (robot.data.root_link_ang_vel_b.torch.norm(dim=-1) < 0.15)
+        & (robot.data.joint_pos.torch.abs().amax(-1) < 0.20)
+    ).float()
 
 
-def impact_cost(env, threshold=40.):
+def impact_cost(env, threshold=40.0):
     force = env.scene["contact_forces"].data.net_normal_forces_w.torch.norm(dim=-1)
     return ((force - threshold).clamp_min(0) / threshold).square().sum(-1).clamp_max(20)
 
 
+def dense_hold(env, foot_sensor_cfg, nonfoot_sensor_cfg):
+    from doublefeet_rl.recovery_math import hold_score
+
+    robot = env.scene["robot"]
+    force = env.scene["contact_forces"].data.net_normal_forces_w.torch.norm(dim=-1)
+    return hold_score(
+        -robot.data.projected_gravity_b.torch[:, 2],
+        robot.data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2],
+        robot.data.root_link_lin_vel_b.torch,
+        robot.data.root_link_ang_vel_b.torch,
+        robot.data.joint_pos.torch,
+        force[:, foot_sensor_cfg.body_ids],
+        force[:, nonfoot_sensor_cfg.body_ids],
+    )
+
+
 def escaped_recovery_area(env):
     xyz = env.scene["robot"].data.root_link_pos_w.torch - env.scene.env_origins
-    return (xyz[:, :2].norm(dim=-1) > .7) | (xyz[:, 2] > .35)
+    return (xyz[:, :2].norm(dim=-1) > 0.7) | (xyz[:, 2] > 0.35)

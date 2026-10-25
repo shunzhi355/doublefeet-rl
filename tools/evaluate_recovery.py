@@ -19,6 +19,11 @@ def main():
     p.add_argument("--seed", type=int, default=3421)
     p.add_argument("--num-envs", type=int, default=28)
     p.add_argument("--seconds", type=float, default=20.0)
+    p.add_argument(
+        "--task",
+        default="DoubleFeet-SettledRecovery-v0",
+        choices=("DoubleFeet-SettledRecovery-v0", "DoubleFeet-SettledRecovery-v1"),
+    )
     args = p.parse_args()
     if args.output.exists() or not 12 <= args.seconds <= 30 or not 7 <= args.num_envs <= 64:
         p.error("Use a fresh report, 12..30 seconds and 7..64 starts")
@@ -33,7 +38,7 @@ def main():
 
     import doublefeet_rl.tasks  # noqa: F401
 
-    task = "DoubleFeet-SettledRecovery-v0"
+    task = args.task
     cfg, agent = resolve_task_config(
         task, "rsl_rl_cfg_entry_point", overrides=["physics=newton_mjwarp"]
     )
