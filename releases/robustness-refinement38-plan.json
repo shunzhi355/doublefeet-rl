@@ -1,5 +1,7 @@
 {
   "status": "planned_after_complete_round37_review_not_qualified",
+  "38_preflight_outcome": "Preserved as error, zero PPO updates, before-mixed7/16 versus parent8/16. A fixed four-repeat audit then found7and8 on BOTH old and new frozen sources; see control-repeatability37-review.json. Do not change or overwrite38 records.",
+  "38b_restart": "Use new name robust38b_aligned_20261026 with the same seed98/1000updates/settings/parent and an explicit repeatability review. Only the pre-training consistency guard gains the tightly bounded audited exception; original per-environment delivery gates, raw reports and post-training validation remain unchanged. Counts outside7or8, new failure types, changed randomized inputs, or metrics outside the recorded numerical envelope still stop the run.",
   "round37": {
     "source_commit": "d46073531df0b4aed35025e30a6ec6e47a9338dd",
     "candidate_sha256": "5b04d905342e42f5a85b070b532f62cc17f6dca00bd15860b5cd275ca86ddde4",

@@ -129,6 +129,7 @@ def main():
     )
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
+    parser.add_argument("--repeatability-review", type=Path)
     parser.add_argument(
         "--parent-manifest",
         type=Path,
@@ -222,6 +223,15 @@ def main():
         ):
             raise ValueError("Memory profile requires a verified zero-column conversion")
     root = Path(__file__).resolve().parents[1]
+    control_review = control_reference = None
+    if args.repeatability_review:
+        if args.profile not in ("memory_continue", "aligned"):
+            parser.error("A repeatability review requires a completed continuation parent")
+        from tools.control_repeatability import load_review
+
+        control_review, control_reference = load_review(
+            root, args.repeatability_review, args.parent_manifest, parent
+        )
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
         raise ValueError("Commit reviewed experiment code before freezing")
     output = root / "outputs" / args.name
@@ -247,6 +257,15 @@ def main():
         shutil.copy2(args.checkpoint, resume)
     if args.parent_manifest:
         shutil.copy2(args.parent_manifest, output / "parent_manifest.json")
+    if args.repeatability_review:
+        shutil.copy2(args.repeatability_review, output / "control_repeatability_review.json")
+        shutil.copy2(
+            args.parent_manifest.parent / "after_mixed_walk.json", output / "control_reference.json"
+        )
+        audit_dir = output / "control_repeatability_audit"
+        audit_dir.mkdir()
+        for path in (root / control_review["audit_manifest"]).parent.glob("*.json"):
+            shutil.copy2(path, audit_dir / path.name)
     arguments = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
     manifest = {
         "status": "preflight",
@@ -268,6 +287,9 @@ def main():
         "payload_sha256": PAYLOAD_SHA,
         "hardware_qualified": False,
         "accepted": False,
+        "repeatability_review_sha256": (
+            sha(args.repeatability_review) if args.repeatability_review else None
+        ),
         "cases": [],
         "results": [],
     }
@@ -417,7 +439,18 @@ def main():
         evaluate("before", resume, manifest["cases"][:1])
         if args.profile in ("memory_continue", "aligned"):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
-            if manifest["results"][-1]["passed"] != previous["passed"]:
+            if control_review is not None:
+                from tools.control_repeatability import compare_control
+
+                compare_control(
+                    manifest["cases"][0],
+                    json.loads((output / "before_mixed_walk.json").read_text()),
+                    control_reference,
+                    control_review,
+                )
+                manifest["control_consistency"] = "within_explicit_reviewed_repeatability"
+                save()
+            elif manifest["results"][-1]["passed"] != previous["passed"]:
                 raise ValueError(
                     "Paired continuation control did not reproduce the parent pass count"
                 )

@@ -1,0 +1,20 @@
+{
+  "purpose": "development_control_repeatability_only",
+  "parent_manifest_sha256": "186e62fd6eddc931455551f5c5f4dcea5ef1c450929da77ced9acf8eff8596ce",
+  "candidate_sha256": "5b04d905342e42f5a85b070b532f62cc17f6dca00bd15860b5cd275ca86ddde4",
+  "audit_manifest": "outputs/control_repeatability37_20261026/manifest.json",
+  "audit_manifest_sha256": "137fb41d08d63e30ef00724679e3c7645b0ff1bb5c380e633ec3f95058ca9ca2",
+  "observed_pass_counts": [7, 8],
+  "aggregate_absolute_tolerances": {
+    "mean_speed_m_s": 0.0001,
+    "yaw_rate_rmse_rad_s": 0.001,
+    "contact_phase_agreement": 0.005,
+    "raw_clip_fraction": 0.0005,
+    "contact_reference_slip_m_s": 0.0005
+  },
+  "foot_fraction_absolute_tolerance": 0.01,
+  "allowed_failure_variations": {"1": ["yaw_rate_rmse_rad_s"]},
+  "evidence": "Old frozen source gives7then8 passes; new frozen source also7then8. All randomized domain values match exactly, all16survive, and only environment1 yaw-RMSE failure status varies. Its four repeated values are0.060627,0.060435,0.059303,0.059484 versus original0.059725. Aggregate metric differences are small. Same-source variability rules out attributing this count difference solely to new task registration; low-level numerical cause is not conclusively isolated.",
+  "decision": "Allow a separately named38b aligned training experiment to proceed only within this explicit control consistency envelope. This is not an acceptance envelope: original per-environment quality gates remain unchanged and reports keep their actual7or8pass counts. Do not automatically extend this exception to other parents or models.",
+  "scope": "The original38run remains error with no PPO training or candidate. No re-scoring, best-repeat selection, gate relaxation, independent holdout use, or hardware qualification."
+}
