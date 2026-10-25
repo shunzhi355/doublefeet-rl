@@ -10,11 +10,15 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--settled-poses", type=Path)
     parser.add_argument("--settled-poses-sha256")
+    parser.add_argument("--upright", action="store_true",
+                        help="Zero-action check that the standing gate is actually reachable")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Refusing to overwrite a recovery probe")
     if bool(args.settled_poses) != bool(args.settled_poses_sha256):
         parser.error("Both settled-poses path and SHA256 required")
+    if args.upright and args.settled_poses:
+        parser.error("Upright diagnostic and settled fallen starts are separate probes")
     import gymnasium as gym
     import torch
     from isaaclab.app import launch_simulation
@@ -30,6 +34,8 @@ def main():
     cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = 8, 3400, 14.
     cfg.events.reset_base.params = {"tilt_range_deg": (90, 90), "easy_probability": 0.,
                                     "cycle_templates": True}
+    if args.upright:
+        cfg.events.reset_base.params["tilt_range_deg"] = (0, 0)
     if args.settled_poses:
         cfg.events.reset_base.params = {"pose_file": str(args.settled_poses.resolve()),
                                         "pose_sha256": args.settled_poses_sha256,
@@ -94,6 +100,7 @@ def main():
                                        and velocity[3:].norm() < .05 and active[i]),
                 })
             report = {"task": task, "seed": 3400, "template_ids": template_ids,
+                      "upright_start_diagnostic": args.upright,
                       "snapshots": snapshots, "peak_torque_Nm": peak_torque,
                       "peak_joint_speed_rad_s": peak_speed, "peak_body_contact_N": peak_contact,
                       "last4s_peak_joint_speed_rad_s": late_speed,
