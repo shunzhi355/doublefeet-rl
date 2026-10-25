@@ -118,7 +118,7 @@ class ResetSettledRecovery(ManagerTermBase):
         root[:, 7:] = 0
         self.robot.write_root_pose_to_sim_index(root_pose=root[:, :7], env_ids=env_ids)
         self.robot.write_root_velocity_to_sim_index(root_velocity=root[:, 7:13], env_ids=env_ids)
-        self.robot.write_joint_state_to_sim_index(joint_pos=q, joint_vel=torch.zeros_like(q),
+        self.robot.write_joint_state_to_sim_index(position=q, velocity=torch.zeros_like(q),
                                                  joint_ids=self.joint_ids, env_ids=env_ids)
         self.template_index[env_ids] = torch.where(standing, -1, chosen)
         self.start_tilt[env_ids] = torch.where(standing, 0., 90.)

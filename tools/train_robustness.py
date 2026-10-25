@@ -47,7 +47,7 @@ def main():
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile == "anchored" and not args.checkpoint:
         parser.error("Anchored refinement requires the reviewed parent checkpoint")
-    seed = 91 if args.profile == "stage1" else 92
+    training_seed = 91 if args.profile == "stage1" else 92
     root = Path(__file__).resolve().parents[1]
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
         raise ValueError("Commit reviewed experiment code before freezing")
@@ -67,7 +67,7 @@ def main():
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
                 .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
                 "arguments": arguments,
-                "training_seed": seed, "baseline_sha256": MODEL_SHA,
+                "training_seed": training_seed, "baseline_sha256": MODEL_SHA,
                 "resume_sha256": sha(resume), "resume_checkpoint": str(resume),
                 "payload_sha256": PAYLOAD_SHA, "hardware_qualified": False,
                 "accepted": False, "cases": [], "results": []}
@@ -136,7 +136,7 @@ def main():
         run("train", [sys.executable, "-u", "-m", "tools.train_iteration",
                       "--task", "DoubleFeet-RobustWalk-v3", "--name", args.name,
                       "--iterations", str(args.iterations), "--num-envs", "256",
-                      "--seed", str(seed),
+                      "--seed", str(training_seed),
                       "--checkpoint", str(resume),
                       *[arg for item in [*setup, *noise] for arg in ("--override", item)]])
         inner_path = frozen / "outputs/iterations" / args.name / "manifest.json"

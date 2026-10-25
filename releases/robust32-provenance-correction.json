@@ -1,0 +1,11 @@
+{
+  "experiment": "robust32_anchor_20261026",
+  "frozen_source_commit": "0a1b6cf",
+  "outer_manifest_training_seed": 92,
+  "actual_training_seed": 3312,
+  "actual_seed_evidence": "outputs/robust32_anchor_20261026/frozen/outputs/iterations/robust32_anchor_20261026/manifest.json command and seed",
+  "cause": "The evaluation-case loop shadowed the training seed variable. Fixed for future runs by a separate training_seed variable.",
+  "handling": "Original manifests, logs and frozen source are preserved without rewriting. Round32 is development evidence only; seed3312 is not an independent nominal-line holdout. Final held-out seed block3500 remains unused.",
+  "round31b_actual_seed": 91,
+  "accepted": false
+}
