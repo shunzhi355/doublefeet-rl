@@ -1,0 +1,27 @@
+{
+  "status":"short_observer_diagnostic_complete_not_recovery_qualification",
+  "run":"recovery_contacts_v1_20261026",
+  "source_commit":"03ed502",
+  "manifest_sha256":"9da9588e9a38bc254e7ded1b2c7bde5e8e829c3c40818e85fd6b18ea13c3acec",
+  "report_sha256":"286a505f50607ecf4ca64a16b1440c74c4e21f69575628c401030c515f41c50d",
+  "archive_sha256":"7c87875addefb49988a2e5a57c55a46e8722dce0f2cfdf34ba6ee714d13ec375",
+  "checkpoint_sha256":"38c6fe3809d59421ab10eb5913888c28b69b4e3fbce9f6ba2e5a7e4ab149e83b",
+  "poses_sha256":"3ea4ae9e4139a8b371e727023e9cc623159814636d6c966545cbcb10258e5be1",
+  "design":"Same existing recovery01 actor and neutral-transition diagnostic, seed3442,28fallen starts, only first2.5seconds. No new targets, search, training, motor limit changes or mid-trial physical resets. Contact/body/target snapshots added only; owned native contact buffers read without extra Sensor.data refresh. This short window is not a full recovery or handoff evaluation.",
+  "native_results":{
+    "first_episode_survivors":28,
+    "transition_snapshots":12,
+    "snapshots_with_arm_force_above1N":12,
+    "snapshots_with_right_foot_force_at_most0p5N":9,
+    "snapshots_with_both_feet_above0p5N":3,
+    "snapshots_satisfying_feet_loaded_and_arms_unloaded":0,
+    "contact_history_read_checks_passed":true,
+    "peak50Hz_joint_speed_rad_s":13.231505393981934,
+    "peak50Hz_net_body_normal_force_N":231.52984619140625,
+    "peak50Hz_motor_effort_Nm":1.667130470275879
+  },
+  "interpretation":"The tilt-only trigger often fires during an arm-supported, incompletely foot-loaded configuration. Small body tilt does not establish readiness to withdraw arm support or command neutral joints. Native contact forces corroborate the earlier offline URDF near-ground geometry observation. This is evidence of an inadequate transition condition, not proof that it is the sole failure cause or that a contact-gated switch would succeed.",
+  "limits":"50Hz sampled snapshots/extrema, not continuous or500Hz maxima. Near-upright state is not a stable stand. Similar switch identities but slightly different trigger times versus old20s replay reflect observed numerical variability; no old report was replaced or best repeat selected. No contact-force hardware sensor is assumed available to the real actor; simulator support data here is diagnostic truth only.",
+  "decision":"Keep automatic recovery and tilt-only neutral handoff disabled. Do not extend the unsafe unrestricted search. Any future recovery curriculum must establish a physically supported transition, control impacts and prove complete fallen-to-standing-to-walking trajectories with deployable observations. Actual payload envelope/inertia and physical joint travel remain unverified; existing failures do not prove mechanical impossibility.",
+  "accepted":false,"recovery_qualified":false,"hardware_qualified":false
+}
