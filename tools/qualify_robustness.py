@@ -95,6 +95,23 @@ def validate_selection(manifest, checkpoint):
             raise ValueError("Do not consume holdout seeds before all development gates pass")
 
 
+def claim_holdout(root, name, checksum):
+    """Never silently reuse the frozen block for a later selection after seeing its results."""
+    claim = root / "outputs/robust_holdout_3500_claim.json"
+    with claim.open("x", encoding="utf-8") as stream:
+        json.dump(
+            {
+                "experiment": name,
+                "candidate_sha256": checksum,
+                "reserved_block": [3500, 3599],
+                "semantics": "Single selection only; even an interrupted audit retains this claim. "
+                "A later selected model requires a newly reviewed seed block.",
+            },
+            stream,
+        )
+    return claim
+
+
 def assess(case, report, checkpoint):
     expected = {
         "task": case["task"],
@@ -159,6 +176,7 @@ def main():
     shutil.copy2(args.checkpoint, model)
     shutil.copy2(args.development_manifest, output / "development_manifest.json")
     cases = holdout_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    claim = claim_holdout(root, args.name, sha(model))
     manifest = {
         "status": "evaluating",
         "candidate": str(model),
@@ -170,6 +188,8 @@ def main():
         "cases": cases,
         "results": [],
         "development_manifest_sha256": sha(args.development_manifest),
+        "holdout_claim": str(claim),
+        "holdout_claim_sha256": sha(claim),
         "accepted": False,
         "recovery_qualified": False,
         "hardware_qualified": False,

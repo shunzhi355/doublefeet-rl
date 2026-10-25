@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-from tools.qualify_robustness import assess, holdout_plan, validate_selection
+from tools.qualify_robustness import assess, claim_holdout, holdout_plan, validate_selection
 from tools.train_payload import sha
 
 
@@ -45,6 +45,15 @@ def test_failed_development_cannot_consume_holdout(tmp_path):
     manifest["candidate_sha256"] = "wrong"
     with pytest.raises(ValueError, match="candidate bytes"):
         validate_selection(manifest, checkpoint)
+
+
+def test_holdout_seed_block_cannot_be_silently_reused(tmp_path):
+    (tmp_path / "outputs").mkdir()
+    claim = claim_holdout(tmp_path, "selected_first", "hash")
+    before = claim.read_bytes()
+    with pytest.raises(FileExistsError):
+        claim_holdout(tmp_path, "selected_second", "differenthash")
+    assert claim.read_bytes() == before
 
 
 def test_long_run_does_not_count_only_one_lap():
