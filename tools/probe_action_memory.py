@@ -18,6 +18,7 @@ def main():
     import torch
     from isaaclab.app import launch_simulation
     from isaaclab_tasks.utils import resolve_task_config
+    from tensordict import TensorDict
 
     import doublefeet_rl.tasks  # noqa: F401
     from doublefeet_rl.action_memory import ActionMemoryHistory, augment_memory_mirror
@@ -28,7 +29,14 @@ def main():
     assert sha(args.checkpoint) == args.checkpoint_sha256
     task = "DoubleFeet-MemoryBarrierWalk-v5"
     cfg, _ = resolve_task_config(
-        task, "rsl_rl_cfg_entry_point", overrides=["physics=newton_mjwarp"]
+        task,
+        "rsl_rl_cfg_entry_point",
+        overrides=[
+            "physics=newton_mjwarp",
+            "env.commands.base_velocity.ranges.lin_vel_x=[0.06,0.06]",
+            "env.commands.base_velocity.ranges.ang_vel_z=[0.0,0.0]",
+            "env.commands.gait.frequency_hz=[1.0,1.0]",
+        ],
     )
     cfg.scene.num_envs = 8
     cfg.nominal_fraction = 0.25
@@ -74,7 +82,10 @@ def main():
                 error = float((old_action - action).abs().max())
                 maximum_error = max(maximum_error, error)
                 torch.testing.assert_close(old_action, action, atol=1e-5, rtol=1e-5)
-                mirrored, mirrored_actions = augment_memory_mirror(None, obs, action)
+                # Native environment returns dict; RSL wrapper supplies TensorDict.
+                mirrored, mirrored_actions = augment_memory_mirror(
+                    None, TensorDict(obs, batch_size=[8]), action
+                )
                 assert mirrored["policy"].shape == (16, 270)
                 assert mirrored["critic"].shape == (16, 47) and mirrored_actions.shape == (16, 10)
                 previous = action.detach()
