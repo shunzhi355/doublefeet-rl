@@ -1,4 +1,8 @@
-"""Predict only the next gait clock for reward alignment; never advance environment state."""
+"""Predict the next gait clock without changing state.
+
+Exact for the reviewed fixed1Hz, continuously moving training profiles. This
+does not predict a future random frequency/standing-command resampling event.
+"""
 
 import torch
 

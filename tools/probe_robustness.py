@@ -11,6 +11,7 @@ def main():
                                           "DoubleFeet-RobustLineFollow-v3",
                                           "DoubleFeet-BarrierWalk-v4",
                                           "DoubleFeet-MemoryBarrierWalk-v5",
+                                          "DoubleFeet-AlignedMemoryWalk-v6",
                                           "DoubleFeet-MemoryRobustWalk-v5",
                                           "DoubleFeet-MemoryRobustLineFollow-v5"), required=True)
     parser.add_argument("--mu", type=float, default=.6)

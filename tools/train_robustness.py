@@ -16,9 +16,9 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
-    if profile in ("memory", "memory_continue"):
+    if profile in ("memory", "memory_continue", "aligned"):
         _, settings = training_setup("refresh", usd)
-        return (96 if profile == "memory" else 97), settings
+        return {"memory": 96, "memory_continue": 97, "aligned": 98}[profile], settings
     seeds = {"stage1": 91, "anchored": 92, "precision": 93, "barrier": 94, "refresh": 95}
     if profile not in seeds:
         raise ValueError("Unknown reviewed training profile")
@@ -123,6 +123,7 @@ def main():
             "refresh",
             "memory",
             "memory_continue",
+            "aligned",
         ),
         default="stage1",
     )
@@ -143,7 +144,7 @@ def main():
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
-    if args.profile == "memory_continue":
+    if args.profile in ("memory_continue", "aligned"):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
         if sha(args.checkpoint) != args.checkpoint_sha256:
@@ -230,11 +231,13 @@ def main():
     training_seed, setup = training_setup(args.profile, usd)
     training_task = (
         "DoubleFeet-BarrierWalk-v4"
-        if args.profile in ("barrier", "refresh", "memory", "memory_continue")
+        if args.profile in ("barrier", "refresh", "memory", "memory_continue", "aligned")
         else "DoubleFeet-RobustWalk-v3"
     )
-    memory = args.profile in ("memory", "memory_continue")
+    memory = args.profile in ("memory", "memory_continue", "aligned")
     training_task = observation_task(training_task, memory=memory)
+    if args.profile == "aligned":
+        training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -370,7 +373,11 @@ def main():
                     sha(resume),
                     "--output",
                     str(output / "probe_memory.json"),
-                    *(["--trained-policy"] if args.profile == "memory_continue" else []),
+                    *(
+                        ["--trained-policy"]
+                        if args.profile in ("memory_continue", "aligned")
+                        else []
+                    ),
                 ],
             )
         for task, label in (
@@ -408,7 +415,7 @@ def main():
             )
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
-        if args.profile == "memory_continue":
+        if args.profile in ("memory_continue", "aligned"):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if manifest["results"][-1]["passed"] != previous["passed"]:
                 raise ValueError(

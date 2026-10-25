@@ -13,6 +13,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("refresh", 95),
         ("memory", 96),
         ("memory_continue", 97),
+        ("aligned", 98),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -46,6 +47,7 @@ def test_memory_profile_and_holdout_change_only_observation_task_family():
     usd = Path("payload.usd")
     assert training_setup("memory", usd)[1] == training_setup("refresh", usd)[1]
     assert training_setup("memory_continue", usd)[1] == training_setup("memory", usd)[1]
+    assert training_setup("aligned", usd)[1] == training_setup("memory", usd)[1]
     old, new = holdout_plan(usd), holdout_plan(usd, memory=True)
     assert sum(c["num_envs"] for c in new) == 416
     for a, b in zip(old, new, strict=True):
