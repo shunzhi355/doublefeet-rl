@@ -1,0 +1,30 @@
+{
+  "status": "diagnostic_complete_not_policy_or_hardware_qualification",
+  "candidate_sha256": "d7a141950512d81cb974339eb3155e93b3de9b75c7074295ee4b20c04a2d55d1",
+  "baseline_sha256": "ca64d72ea995f95d5dc40f9b1bb3794f9910f31d624a033cabd7b7eecc03a8cb",
+  "run": "physics_impacts39_v1_20261026",
+  "source_commit": "b50fd66",
+  "archive_sha256": "1fdd8068fb65435d47e86467238cbd845c12bbc8144d6d28fad4c83c2c586ff1",
+  "analysis": "outputs/physics_impacts39_analysis_v1.json",
+  "analysis_sha256": "7ee0d7c27fd4628b837f2c531a62d5a5ec4f73bf077867d730e30b45671405c6",
+  "design": "Fixed8environments10seconds seed3347, paired baseline/current and nominal/mixed; policy noise ON. All32first episodes survive.5000physical samples per environment at0.002s,10samples per policy tick. No3500holdout use.",
+  "observer_validation": "Raw Newton total-force minus friction-force reads, no extra ContactSensor.data accesses. Native ordinary50Hz normal-force buffers match exactly at every boundary in all4cases. Sensor-history/timestamp/action buffers unchanged across500read checks per case. Original scene.update is invoked once per native physics step. No reward, action, clock or observation modifications.",
+  "cases": [
+    {"name":"baseline_nominal","report_sha256":"12611e68eb4165aab944b6bae01ca8ef7c1780b5060bcd4183258f598d3aa898","all_force_peak_N":87.3075485,"peak_time_s":0.024,"after1s_force_peak_N":52.6361351,"all_joint_speed_peak_rad_s":5.1815920,"after1s_joint_speed_peak_rad_s":4.7041888,"all_motor_effort_peak_Nm":1.0545759,"after1s_motor_effort_peak_Nm":0.8168384},
+    {"name":"current_nominal","report_sha256":"d9286950bf1f7e1ec5537d07039864ec9a78777b0df6454ef28883db8f89abf9","all_force_peak_N":113.3970947,"peak_time_s":0.022,"after1s_force_peak_N":20.5528736,"all_joint_speed_peak_rad_s":4.2520223,"after1s_joint_speed_peak_rad_s":4.2520223,"all_motor_effort_peak_Nm":0.6986624,"after1s_motor_effort_peak_Nm":0.6986624},
+    {"name":"baseline_mixed","report_sha256":"b73a4eea755eba748205e491ebb36387155a0822162458335434c121f1510581","all_force_peak_N":143.1852722,"peak_time_s":0.022,"after1s_force_peak_N":71.1961136,"all_joint_speed_peak_rad_s":5.4638557,"after1s_joint_speed_peak_rad_s":5.3371520,"all_motor_effort_peak_Nm":1.1043497,"after1s_motor_effort_peak_Nm":1.0392323},
+    {"name":"current_mixed","report_sha256":"8a29ccbbce4dc0abe9b8a65e25857110a3a3a987b0c2900f9941ab5152d83f71","all_force_peak_N":150.2728577,"peak_time_s":0.022,"after1s_force_peak_N":29.3642082,"all_joint_speed_peak_rad_s":5.2368588,"after1s_joint_speed_peak_rad_s":4.4176912,"all_motor_effort_peak_Nm":0.7793560,"after1s_motor_effort_peak_Nm":0.7714046}
+  ],
+  "interpretation": "Current39 reduces walking-phase peaks in this short paired diagnostic, but whole-run force peaks increase at startup. Startup is not removed or accepted as harmless; further physical startup-state/contact/servo calibration is needed. No nonfoot contact was observed. Force is the sampled net normal force per sensing body, not peak individual contact-point force or a continuous-time bound. RMS motor load is retained in offline analysis but cannot establish thermal safety without a measured continuous-duty envelope.",
+  "visual_review": {
+    "path": "outputs/robust39_feet_replay_20261026/replay.mp4",
+    "sha256": "6253ddc0aaeaaa34bb21abf309d4428321ebcf4def6380888d295b5d3bb9d873",
+    "report_sha256": "838cf3f5687a7a16f0a3b71a0bb0610c96e091a5859cc04dbca645b2b63eb1a5",
+    "source": "Original frozen39 renderer, nominalMemoryCommandWalk-v5, seed3346, play-mode visual diagnostic",
+    "seconds":10,"frames":250,"fps":25,"resolution":[640,480],
+    "full_ffmpeg_decode_passed":true,
+    "inspected_frames":[41,51,61,71,101],
+    "finding": "Alternating leg configuration and body/sole roll visible. Sparse visual inspection does not measure millimeter sole clearance or establish smoothness/robustness.1kg payload is simulated point mass without a visible added object. Original quality gates remain authoritative."
+  },
+  "accepted":false,"hardware_qualified":false,"recovery_enabled":false
+}

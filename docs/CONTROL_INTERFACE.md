@@ -131,6 +131,20 @@ Isaac Lab 先对**每个观测项**展开历史，再拼接各项。不是把 5 
 
 v6的奖励时序预测仅用于训练，不应在部署端另加一帧相位补偿。正式评估时钟、观测和物理链未改。导出此类模型时应核验输入为 `[1,270]`；当前没有完成香橙派板端推理耗时、传感器驱动、F407通信或实机安全联调。
 
+### 带校验的离线导出
+
+`tools.export_actor_checked` 只支持已核对的float32、无观测归一化、三层128单元ELU网络，必须显式给出权重SHA256与接口版本。输出目录必须不存在；它不连接串口、不发送电机命令，也不把研究候选变成合格模型。
+
+```bash
+PYTHONPATH=src:. python -m tools.export_actor_checked \
+  --checkpoint /absolute/path/model.pt --checkpoint-sha256 CHECKED_SHA256 \
+  --contract v5_requested_action_memory_270 --output outputs/fresh_export
+```
+
+旧10687必须选择 `v2_scaled_220`。工具生成 `actor.pt`（TorchScript）、`actor.onnx`及带哈希的 `manifest.json`，并比较513组固定输入下原MLP、重新加载的TorchScript及ONNX参考解释器输出，检查固定批量1的输入/输出形状。ONNX参考解释器验证不等于香橙派ONNXRuntime实测；该主机环境没有安装ONNXRuntime，也没有为此改动训练环境依赖。
+
+导出的输出是**未限幅的确定性动作均值**，不是舵机角度。观测打包、动作限幅/缩放、2ms滤波、通信时序、反馈一致性、丢线/失联保护仍由控制系统实现，不能因导出成功而省略。当前第39轮的导出只是接口预检，策略自身仍未通过完整抗扰验收。
+
 ## 训练探索与确定性推理
 
 对称PPO配置显式暴露 `agent.actor.distribution_cfg.std_range`，默认 `(1e-6,1e6)` 与上游一致。
