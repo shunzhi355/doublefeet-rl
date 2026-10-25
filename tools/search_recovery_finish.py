@@ -240,7 +240,8 @@ def main():
                 "recovery_qualified": False,
                 "hardware_qualified": False,
                 "scope": "Feedback bootstrap then open-loop bounded finish search; "
-                "privileged gravity trigger only for feasibility. No intra-trial resets/pose edits. "
+                "privileged gravity trigger only for feasibility. "
+                "No intra-trial resets/pose edits. "
                 "Original strict2s standing gate, motor ratings and2rad/s slew. "
                 "Search trials are not independent acceptance; failure-step extrema censored. "
                 "One policy-only and one neutral-transition control per each of7initial poses, "
