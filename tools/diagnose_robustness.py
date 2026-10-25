@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -68,8 +69,16 @@ def main():
     output = root / "outputs" / args.name
     output.mkdir(parents=True, exist_ok=False)
     frozen, hashes, environment = freeze_source(root, output)
+    original_checkpoint = checkpoint
+    checkpoint = frozen / "outputs/robust_inputs/diagnostic_candidate.pt"
+    shutil.copy2(original_checkpoint, checkpoint)
+    assert sha(checkpoint) == args.checkpoint_sha256
     plan = diagnostic_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
     manifest = {"status": "evaluating", "checkpoint": str(checkpoint),
+                "original_checkpoint": str(original_checkpoint),
+                "candidate": str(checkpoint), "candidate_sha256": args.checkpoint_sha256,
+                "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root,
+                                                         text=True).strip(),
                 "checkpoint_sha256": args.checkpoint_sha256, "cases": plan,
                 "source_hashes": hashes, "results": [], "hardware_qualified": False,
                 "scope": "Development ablation; same seed is deliberate pairing, not independence"}
