@@ -14,6 +14,26 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 
+def training_setup(profile, usd):
+    """Keep the training seed separate from evaluation case seeds."""
+    seeds = {"stage1": 91, "anchored": 92, "precision": 93}
+    if profile not in seeds:
+        raise ValueError("Unknown reviewed training profile")
+    settings = overrides(usd, 2.5, overflow_weight=200)
+    if profile == "anchored":
+        settings = [*overrides(usd, 3.5, overflow_weight=300), "env.nominal_fraction=0.25",
+                    "env.rewards.clearance.weight=-2.0"]
+    elif profile == "precision":
+        settings = overrides(usd, 4.0, overflow_weight=500)
+        replaced = {"agent.actor.distribution_cfg.std_range": "[0.03,0.12]"}
+        settings = [s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0],
+                                                          s.split("=", 1)[1]) for s in settings]
+        settings += ["env.nominal_fraction=0.25", "env.rewards.clearance.weight=-2.0",
+                     "env.rewards.support.weight=-4.0", "agent.algorithm.entropy_coef=0.005",
+                     "agent.algorithm.desired_kl=0.005"]
+    return seeds[profile], settings
+
+
 def freeze_source(root, output):
     """Snapshot committed source/assets and checked inputs for every subprocess."""
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
@@ -36,7 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--iterations", type=int, default=600)
-    parser.add_argument("--profile", choices=("stage1", "anchored"), default="stage1")
+    parser.add_argument("--profile", choices=("stage1", "anchored", "precision"), default="stage1")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
     args = parser.parse_args()
@@ -45,9 +65,8 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
-    if args.profile == "anchored" and not args.checkpoint:
-        parser.error("Anchored refinement requires the reviewed parent checkpoint")
-    training_seed = 91 if args.profile == "stage1" else 92
+    if args.profile != "stage1" and not args.checkpoint:
+        parser.error("Refinement requires the reviewed parent checkpoint")
     root = Path(__file__).resolve().parents[1]
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
         raise ValueError("Commit reviewed experiment code before freezing")
@@ -55,6 +74,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     frozen, hashes, environment = freeze_source(root, output)
     usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
+    training_seed, setup = training_setup(args.profile, usd)
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -82,10 +102,6 @@ def main():
             subprocess.run(command, cwd=frozen, env=environment, stdout=log,
                            stderr=subprocess.STDOUT, check=True)
 
-    setup = overrides(usd, 2.5, overflow_weight=200)
-    if args.profile == "anchored":
-        setup = [*overrides(usd, 3.5, overflow_weight=300), "env.nominal_fraction=0.25",
-                 "env.rewards.clearance.weight=-2.0"]
     noise = policy_noise_overrides(2)
     manifest["training_overrides"] = [*setup, *noise]
     for label, task, line, seed in (
@@ -126,7 +142,7 @@ def main():
                             ("DoubleFeet-RobustLineFollow-v3", "line")):
             run("probe_" + label, [sys.executable, "-u", "-m", "tools.probe_robustness", "--task",
                                   task, "--output", str(output / ("probe_" + label + ".json"))])
-        if args.profile == "anchored":
+        if args.profile != "stage1":
             run("probe_anchor", [sys.executable, "-u", "-m", "tools.probe_robustness",
                                  "--task", "DoubleFeet-RobustWalk-v3", "--nominal-fraction", ".25",
                                  "--output", str(output / "probe_anchor.json")])

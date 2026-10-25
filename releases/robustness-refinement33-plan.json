@@ -1,0 +1,41 @@
+{
+  "status": "planned_after_complete_round32_review_not_qualified",
+  "parent_experiment": "robust32_anchor_20261026",
+  "parent_checkpoint": 12285,
+  "parent_sha256": "807c7286b71d560b1847f69e7eab14b593b86c85886a6631a0a835e29476074c",
+  "parent_actual_training_seed": 3312,
+  "provenance_correction": "releases/robust32-provenance-correction.json",
+  "evidence": {
+    "mixed_walk_passed_attempts": [0, 16],
+    "nominal_walk_passed_attempts": [0, 16],
+    "mixed_walk_yaw_rmse": 0.072806,
+    "nominal_walk_yaw_rmse": 0.049293,
+    "nominal_walk_left_hip_pitch_clip_fraction": 0.107155,
+    "mixed_line_passed_attempts": [0, 8],
+    "nominal_line_passed_attempts": [0, 8],
+    "line_survival_and_laps": "All16 line starts survived150s and completed1lap. None passed all original gait gates.",
+    "mixed_line_yaw_rmse": 0.077133,
+    "nominal_line_yaw_rmse": 0.065389,
+    "mixed_line_cross_track_p95_m": 0.028790,
+    "nominal_line_cross_track_p95_m": 0.025818,
+    "nominal_line_sole_clear_fractions": [0.4737351537, 0.5420108438],
+    "nominal_line_contact_phase_agreement": 0.756242,
+    "mixed_line_report_sha256": "3bcf8b5cd17680dc9b8dcc14ee6b2356c651f30aede4492af43c77132e6fa0d1",
+    "nominal_line_report_sha256": "a9ce087d12681afb619bbea1a52bb003447c55b6c6f3ee07119af5a3e011fb9d"
+  },
+  "training_changes": {
+    "yaw_error_weight": -4.0,
+    "action_overflow_weight": -500,
+    "support_phase_weight": -4.0,
+    "exploration_std_range": [0.03, 0.12],
+    "entropy_coefficient": 0.005,
+    "desired_kl": 0.005,
+    "unchanged": "25percent nominal cohort, remaining75percent full stage1 disturbances, clearance weight-2 and command6mm, forward error-1, 2rad/s target slew, motor ratings and action/URDF limits",
+    "reason": "Further penalize measured yaw bursts and saturation; reinforce correct foot unloading/loading; use smaller stochastic updates while retaining exploration. Multivariable refinement, not a causal ablation.",
+    "seed": 93,
+    "updates": 1000
+  },
+  "evaluation": "Same unchanged development gates/cases, stress cohort remains100percent randomized. New diagnostic metadata records actual per-start material/mass/motor/latency samples. Heldout3500block remains unused.",
+  "accepted": false,
+  "hardware_qualified": false
+}
