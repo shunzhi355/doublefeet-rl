@@ -11,7 +11,7 @@ from tools.train_payload import sha
 from doublefeet_rl.action_memory import expand_checkpoint
 
 
-@pytest.mark.parametrize("profile", ["memory_continue", "aligned", "phase_support"])
+@pytest.mark.parametrize("profile", ["memory_continue", "aligned", "phase_support", "yaw_refine"])
 def test_continuation_requires_finished_original_reports_and_preserves_checkpoint(
     tmp_path, monkeypatch, profile
 ):

@@ -1,0 +1,23 @@
+{
+  "purpose": "development_control_repeatability_only",
+  "parent_manifest_sha256": "235b02c3ba03ae3043e05795af4c0fd2bb98554e425258aa163f70b8f9421cc9",
+  "candidate_sha256": "d7a141950512d81cb974339eb3155e93b3de9b75c7074295ee4b20c04a2d55d1",
+  "audit_manifest": "outputs/control_repeatability39_20261026/manifest.json",
+  "audit_manifest_sha256": "a3de3ccc54cca88cb33726b0bc682fde651a52188abff6727f2d9d17a9dc7f47",
+  "observed_pass_counts": [13, 14, 15],
+  "aggregate_absolute_tolerances": {
+    "mean_speed_m_s": 0.0001,
+    "yaw_rate_rmse_rad_s": 0.001,
+    "contact_phase_agreement": 0.005,
+    "raw_clip_fraction": 0.0005,
+    "contact_reference_slip_m_s": 0.0005
+  },
+  "foot_fraction_absolute_tolerance": 0.01,
+  "allowed_failure_variations": {
+    "0": ["yaw_rate_rmse_rad_s"],
+    "1": ["yaw_rate_rmse_rad_s"]
+  },
+  "evidence": "Four fixed same-source1743552 repeats retain all outcomes15,13,14,14 versus original14. Initial domains, identity and survival match exactly; all64 repeats survive. Only environments0and1 yaw gate status changes. Environment4 fails yaw in every report (0.065916to0.070931). Largest absolute aggregate yaw difference0.000561 and foot fraction difference0.002487. Low-level nondeterminism cause is not conclusively isolated.",
+  "decision": "Permit only parent39 continuation within this explicit consistency envelope. Keep all original and repeated pass counts; none are a qualified model and no best-repeat selection is allowed. Other failure changes or larger numerical regressions stop the run.",
+  "scope": "Original development acceptance gates and clocks remain unchanged. This exception only avoids treating observed control repeatability as a changed-source failure. No independent holdout, hardware qualification or parent37 exception reuse."
+}

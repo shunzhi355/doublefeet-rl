@@ -1,0 +1,39 @@
+{
+  "status": "planned_after_complete39_review_not_qualified",
+  "round39": {
+    "source_commit": "1743552307e19466dd091686f01737e387de2fe1",
+    "manifest_sha256": "235b02c3ba03ae3043e05795af4c0fd2bb98554e425258aa163f70b8f9421cc9",
+    "candidate_sha256": "d7a141950512d81cb974339eb3155e93b3de9b75c7074295ee4b20c04a2d55d1",
+    "passed_attempts": {"mixed_walk":[14,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+    "all48_survive": true,
+    "all16_line_starts_complete_one_lap": true,
+    "failures": "Only mixed-walk environment1 yawRMSE0.060170 and environment4 0.066788 exceed unchanged0.06 limit. All raw-clipping, target-slew, sole-clearance, contact-phase and stance/swing-load gates pass.",
+    "mixed_walk": {"yaw_rmse":0.047606,"phase_agreement":0.899052,"clear_right_left":[0.6492042542,0.7475132346],"report_sha256":"a4ef2d022405fd2497ee296df6befb4118a4eb3eb22169df26e7670cf94c2ee7"},
+    "nominal_walk": {"yaw_rmse":0.027795,"phase_agreement":0.825216,"clear_right_left":[0.6095822453,0.7007625699],"report_sha256":"26c50614b37a452855a4a99d98f442de29f8f57214bd7cdbf12c50e01ff317ae"},
+    "mixed_line": {"yaw_rmse":0.051175,"phase_agreement":0.904824,"clear_right_left":[0.6342927217,0.7627129555],"cross_track_p95_m":0.041388,"report_sha256":"28472cb6f62b1919f5a6ff0d926f3646a9820a9d4c102610f7f196b86b9ce3d3"},
+    "nominal_line": {"yaw_rmse":0.036770,"phase_agreement":0.818859,"clear_right_left":[0.5944759846,0.7054078579],"cross_track_p95_m":0.038304,"report_sha256":"05c80e44a9606c60fe6aee93df09bbde465523a153bcc5142e836319e529b355"},
+    "sampled_joint_speed_max_rad_s": [4.580231,3.980291,4.697847,4.350114],
+    "limits": "These are50Hz samples, not physics-step/continuous maxima. Improvement is observed but46/48 is not qualification. Point-mass payload and unmeasured actuator/contact parameters still limit real-world transfer."
+  },
+  "repeatability": {
+    "review": "releases/control-repeatability39-review.json",
+    "fixed_repeat_pass_counts": [15,13,14,14],
+    "all64_survive": true,
+    "decision": "Retain original14 and all repeats. Same frozen source, same initial domains. Only yaw statuses in environments0and1 vary; environment4 consistently fails. This motivates margin, not a weaker gate."
+  },
+  "training": {
+    "name": "robust40_yaw_refine_20261026",
+    "profile": "yaw_refine",
+    "task": "DoubleFeet-AlignedMemoryWalk-v6",
+    "seed": 100,
+    "num_envs": 512,
+    "updates": 1000,
+    "parent": "robust39_phase_support_20261026",
+    "single_change": "Increase yaw-error training weight from-4to-6. Keep support-12, all other reward/physics/domain/action/observation settings, optimizer moments, fixedstd0.04 andLR3e-5 unchanged.",
+    "rationale": "Support-weight change improved all four cases and recovered nominal gait gates. Remaining failures are only yaw, so modestly increase its cost while explicitly testing support/clearance regressions. Not a guarantee of success.",
+    "guards": "Completed four-case parent provenance and hashes, native preflight, narrow parent39 repeatability review. Stop after one bounded batch for analysis. Never change inference clock or acceptance gates."
+  },
+  "evaluation": "Original v5 four-case development evaluation, no shifted labels. Independent3500block untouched. Physics-step impact diagnostics and visual review still required before qualification. Recovery remains disabled, with user direction pending.",
+  "accepted": false,
+  "hardware_qualified": false
+}
