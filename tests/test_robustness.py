@@ -3,7 +3,18 @@ import importlib.util
 import pytest
 import torch
 
-from doublefeet_rl.robustness import StepDelay, impulse_metrics
+from doublefeet_rl.robustness import StepDelay, impulse_metrics, material_shape_groups
+
+
+def test_material_selection_handles_interleaved_static_shapes():
+    labels = ["/World/envs/env_0/Robot/base", "/World/envs/env_0/Track/BoardCollider",
+              "/World/envs/env_0/Robot/left_foot", "/World/envs/env_0/Track/CenterLine",
+              "/World/envs/env_1/Robot/base", "/World/envs/env_1/Track/BoardCollider",
+              "/World/envs/env_1/Robot/left_foot"]
+    robots, floors = material_shape_groups(labels, 2)
+    assert robots == [[0, 2], [4, 6]] and floors == [1, 5]
+    with pytest.raises(ValueError):
+        material_shape_groups(labels[:-1], 2)
 
 
 def test_delay_first_frame_repeat_duplicates_and_partial_reset():

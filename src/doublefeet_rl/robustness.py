@@ -3,6 +3,31 @@
 import torch
 
 
+def material_shape_groups(labels, num_envs):
+    """Resolve by actual Newton shape labels, never assume contiguous robot shapes.
+
+    Static arena shapes can be interleaved between robot visual/collision shapes.
+    Only this project's Robot and floor paths are in scope.
+    """
+    import re
+
+    robots = [[] for _ in range(num_envs)]
+    floors = []
+    for i, label in enumerate(labels):
+        match = re.match(r"^/World/envs/env_(\d+)/Robot/", label)
+        if match:
+            env_id = int(match[1])
+            if not 0 <= env_id < num_envs:
+                raise ValueError("Unexpected robot environment in native model")
+            robots[env_id].append(i)
+        elif (re.fullmatch(r"/World/envs/env_\d+/Track/BoardCollider", label)
+              or label.startswith("/World/ground/")):
+            floors.append(i)
+    if not floors or not all(robots) or len({len(ids) for ids in robots}) != 1:
+        raise ValueError("Missing floor/robot shapes or inconsistent environment replication")
+    return robots, floors
+
+
 class StepDelay:
     """Per-environment integer-step delay; reset repeats first data, never zero pads.
 

@@ -61,6 +61,25 @@ def main():
             assert count > 0
             friction = data.contact.friction.numpy()[:count]
             material_pass = bool(np.allclose(friction[:, :2], args.mu, atol=1e-6))
+            if not material_pass:
+                model = env.sim.physics_manager.get_model()
+                diagnostic = {
+                    "task": args.task, "mu": args.mu, "nacon": data.nacon.numpy().tolist(),
+                    "contact_fields": [x for x in dir(data.contact) if not x.startswith("_")],
+                    "friction": friction.tolist(),
+                    "geom_ids": data.contact.geom.numpy()[:count].tolist(),
+                    "geom_friction": solver.mjw_model.geom_friction.numpy().tolist(),
+                    "geom_priority": solver.mjw_model.geom_priority.numpy().tolist(),
+                    "shape_labels": list(model.shape_label),
+                    "shape_mu": model.shape_material_mu.numpy().tolist(),
+                    "arena": cfg.scene.track.spawn.usd_path if cfg.scene.terrain is None else None,
+                    "accepted_preflight": False,
+                }
+                for key in ("worldid", "dist", "dim"):
+                    if hasattr(data.contact, key):
+                        diagnostic[key] = getattr(data.contact, key).numpy()[:count].tolist()
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps(diagnostic, indent=2), encoding="utf-8")
             assert material_pass, np.unique(friction[:, :2])
             push = env.event_manager.get_term_cfg("push_robot").func
             ids = torch.arange(8, device=env.device)

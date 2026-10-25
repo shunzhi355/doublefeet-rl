@@ -6,7 +6,7 @@ from isaaclab.managers import ManagerTermBase
 from isaaclab.utils import configclass
 
 from doublefeet_rl.actuators.lx824 import LX824Actuator
-from doublefeet_rl.robustness import StepDelay
+from doublefeet_rl.robustness import StepDelay, material_shape_groups
 from doublefeet_rl.tasks.mdp.smooth_motion import (
     SmoothJointPositionAction,
     SmoothJointPositionActionCfg,
@@ -51,6 +51,48 @@ class DelayedMeasurement(ManagerTermBase):
 
     def __call__(self, env, source, asset_cfg, delay_steps):
         return self.buffer.update(self.source(env, asset_cfg=asset_cfg), env.common_step_counter)
+
+
+class RandomizeContactMaterial(ManagerTermBase):
+    """Scoped workaround for interleaved static shapes in rc1 articulation material views.
+
+    The stock material view writes a contiguous block; in the track scene that
+    block includes arena shapes and misses seven Robot shapes. Use native labels
+    to select the real Robot shapes, and notify the same solver change mechanism.
+    One coefficient per robot/environment, with a lower fixed floor coefficient.
+    """
+
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        import warp as wp
+        from isaaclab_newton.physics.newton_manager import NewtonManager
+        from newton import ModelFlags
+
+        if "newton" not in env.sim.physics_manager.__name__.lower():
+            raise ValueError("Native shape-label material override requires Newton")
+        self.manager = NewtonManager
+        self.flags = ModelFlags.SHAPE_PROPERTIES
+        model = self.manager.get_model()
+        robots, floors = material_shape_groups(model.shape_label, env.num_envs)
+        self.robots = torch.tensor(robots, device=env.device, dtype=torch.long)
+        self.floors = torch.tensor(floors, device=env.device, dtype=torch.long)
+        self.mu = wp.to_torch(model.shape_material_mu)
+        self.restitution = wp.to_torch(model.shape_material_restitution)
+        self.sampled_mu = torch.zeros(env.num_envs, device=env.device)
+
+    def __call__(self, env, env_ids, static_friction_range, dynamic_friction_range,
+                 restitution_range, num_buckets, asset_cfg, floor_mu=.2):
+        del dynamic_friction_range, num_buckets, asset_cfg
+        low, high = static_friction_range
+        if not 0 < floor_mu <= low <= high <= 2 or tuple(restitution_range) != (0., 0.):
+            raise ValueError("Expected a lower floor mu and zero restitution")
+        ids = torch.arange(env.num_envs, device=env.device) if env_ids is None else env_ids
+        self.sampled_mu[ids] = torch.empty(len(ids), device=env.device).uniform_(low, high)
+        self.mu[self.robots[ids]] = self.sampled_mu[ids, None]
+        self.restitution[self.robots[ids]] = 0
+        self.mu[self.floors] = floor_mu
+        self.restitution[self.floors] = 0
+        self.manager.add_model_change(self.flags)
 
 
 class RandomizeServos(ManagerTermBase):

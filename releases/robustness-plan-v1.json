@@ -10,7 +10,7 @@
   "stage_one": {
     "contact_mu_range": [0.65, 1.1],
     "floor_mu": 0.2,
-    "friction_semantics": "Newton one-coefficient model; equal-priority MJWarp max combination. Robot per-shape sampling at startup; verify actual contacts before use.",
+    "friction_semantics": "Newton one-coefficient model; equal-priority MJWarp max combination. One mu per robot/environment at startup, applied by actual native shape labels, not the stock contiguous articulation material view (track preflight exposed interleaved-static-shape indexing). Verify actual contacts before use.",
     "extra_base_point_mass_delta_kg": [-0.1, 0.1],
     "added_inertia": 0,
     "kp_scale": [0.9, 1.1],

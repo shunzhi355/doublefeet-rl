@@ -44,6 +44,7 @@ def configure_robust(cfg, *, line):
         **{f.name: getattr(old, f.name) for f in fields(old) if f.init}
     )
     cfg.events.push_robot = RobustEventsCfg().push_robot
+    cfg.events.physics_material.func = robust.RandomizeContactMaterial
     cfg.events.physics_material.params["static_friction_range"] = (0.65, 1.1)
     cfg.events.physics_material.params["dynamic_friction_range"] = (0.65, 1.1)
     if line:
