@@ -20,6 +20,11 @@ def main():
     p.add_argument("--num-envs", type=int, default=28)
     p.add_argument("--seconds", type=float, default=20.0)
     p.add_argument(
+        "--home-transition",
+        action="store_true",
+        help="Development-only: after 0.2s below15deg tilt, request neutral through the existing filter",
+    )
+    p.add_argument(
         "--task",
         default="DoubleFeet-SettledRecovery-v0",
         choices=("DoubleFeet-SettledRecovery-v0", "DoubleFeet-SettledRecovery-v1"),
@@ -37,6 +42,7 @@ def main():
     from rsl_rl.runners import OnPolicyRunner
 
     import doublefeet_rl.tasks  # noqa: F401
+    from doublefeet_rl.parameters import JOINT_NAMES
 
     task = args.task
     cfg, agent = resolve_task_config(
@@ -61,6 +67,7 @@ def main():
             policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
             robot = env.scene["robot"]
+            joint_ids, joint_order = robot.find_joints(list(JOINT_NAMES), preserve_order=True)
             action = env.action_manager.get_term("joint_pos")
             ready = env.reward_manager.get_term_cfg("stable")
             starts = env.event_manager.get_term_cfg("reset_base").func.template_index.cpu().tolist()
@@ -71,10 +78,41 @@ def main():
             peak_qd, peak_contact, peak_torque = dwell.clone(), dwell.clone(), dwell.clone()
             raw_clip, max_rate, trace = dwell.clone(), dwell.clone(), []
             previous = action.processed_actions.clone()
+            upright_dwell = dwell.clone()
+            home = torch.zeros_like(active)
+            switch_states = []
+
+            def snapshot(i, time_s):
+                return {
+                    "index": i,
+                    "time_s": time_s,
+                    "pose_index": starts[i],
+                    "position": (robot.data.root_link_pos_w.torch[i] - env.scene.env_origins[i])
+                    .cpu()
+                    .tolist(),
+                    "quat_xyzw": robot.data.root_link_quat_w.torch[i].cpu().tolist(),
+                    "joint_position": robot.data.joint_pos.torch[i, joint_ids].cpu().tolist(),
+                    "joint_velocity": robot.data.joint_vel.torch[i, joint_ids].cpu().tolist(),
+                    "base_velocity": robot.data.root_vel_w.torch[i].cpu().tolist(),
+                    "gravity_body": robot.data.projected_gravity_b.torch[i].cpu().tolist(),
+                }
+
             with torch.inference_mode():
                 for step in range(math.ceil(args.seconds / env.step_dt)):
                     raw = policy(obs)
                     raw_clip += (raw.abs() > 1).float().mean(-1) * active
+                    if args.home_transition:
+                        upright = -robot.data.projected_gravity_b.torch[:, 2] > math.cos(
+                            math.radians(15)
+                        )
+                        upright_dwell = torch.where(
+                            upright & active, upright_dwell + env.step_dt, 0.0
+                        )
+                        new_home = (upright_dwell >= 0.2) & ~home & active
+                        for i in new_home.nonzero().flatten().cpu().tolist():
+                            switch_states.append(snapshot(i, step * env.step_dt))
+                        home |= new_home
+                        raw = torch.where(home[:, None], torch.zeros_like(raw), raw)
                     obs, reward, dones, _ = wrapped.step(raw)
                     active &= ~dones.bool()
                     if not torch.isfinite(obs["policy"]).all() or not torch.isfinite(reward).all():
@@ -103,7 +141,7 @@ def main():
                                 "tilt_deg": torch.rad2deg(tilt).cpu().tolist(),
                                 "height_m": height.cpu().tolist(),
                                 "active": active.cpu().tolist(),
-                                "q": robot.data.joint_pos.torch.cpu().tolist(),
+                                "q": robot.data.joint_pos.torch[:, joint_ids].cpu().tolist(),
                             }
                         )
             rows = []
@@ -123,6 +161,7 @@ def main():
                         "max_target_rate_rad_s": float(max_rate[i]),
                         "raw_clip_fraction": float(raw_clip[i] / (step + 1)),
                         "standing_dwell_pass": bool(active[i] and dwell[i] >= 2.0),
+                        "home_requested": bool(home[i]),
                     }
                 )
             report = {
@@ -134,6 +173,11 @@ def main():
                 "seconds": args.seconds,
                 "starts": rows,
                 "trace": trace,
+                "joint_order": joint_order,
+                "home_transition_diagnostic": args.home_transition,
+                "home_transition_semantics": "If enabled: simulator gravity trigger only, not a deployment controller. Original rated motors, joint bounds and target slew are preserved. No root/joint reset. Raw clipping measures unmodified learned-policy proposals even after switching.",
+                "switch_states": switch_states,
+                "final_states": [snapshot(i, args.seconds) for i in range(args.num_envs)],
                 "standing_dwell_passed": sum(r["standing_dwell_pass"] for r in rows),
                 "observation_noise": True,
                 "deterministic": True,
