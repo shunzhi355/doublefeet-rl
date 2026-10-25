@@ -408,6 +408,12 @@ def main():
             )
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
+        if args.profile == "memory_continue":
+            previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
+            if manifest["results"][-1]["passed"] != previous["passed"]:
+                raise ValueError(
+                    "Paired continuation control did not reproduce the parent pass count"
+                )
         manifest["status"] = "training"
         run(
             "train",

@@ -1,0 +1,26 @@
+{
+  "status": "planned_after_complete_round36_review_not_qualified",
+  "round36": {
+    "source_commit": "49063115e4c86a0a16476ab0e86ceb62d0f47d38",
+    "candidate_sha256": "37c52139b37d4a8c3dfd0b9b1efd48c226b8e07a54696c93924957fa2194d5ca",
+    "all48_survived": true, "all16_line_starts_completed_one_lap": true,
+    "passed_attempts": {"mixed_walk":[1,16],"nominal_walk":[0,16],"mixed_line":[0,8],"nominal_line":[0,8]},
+    "mixed_walk": {"yaw_rmse":0.064270,"raw_clip_fraction":0.011931,"contact_phase_agreement":0.831573,"clear_fractions_right_left":[0.5314986706,0.7607758641],"failure_counts":{"joint_clip":9,"yaw":8,"stance_loaded":6,"contact_phase":4,"sole_clearance":3},"report_sha256":"787c0228b00f2c22fc82ed3fc154f2cb7b8f1234a5e113026e0cd5d468850120"},
+    "nominal_walk": {"yaw_rmse":0.049868,"raw_clip_fraction":0.018069,"contact_phase_agreement":0.737091,"clear_fractions_right_left":[0.4404840767,0.6240053177],"j21_clip_fraction":0.127759,"failure_counts":{"joint_clip":16,"sole_clearance":16,"contact_phase":15,"stance_loaded":15},"report_sha256":"1c6fb606f27ed996326dc86307c742abd03d16f7c8cbfb86a5c8797dad54e622"},
+    "mixed_line": {"yaw_rmse":0.065254,"raw_clip_fraction":0.017802,"contact_phase_agreement":0.836149,"clear_fractions_right_left":[0.4700567722,0.7870417833],"cross_track_p95_m":0.050372,"failure_counts":{"joint_clip":8,"yaw":6,"sole_clearance":3},"report_sha256":"b857c13192e15083c943573d5dc0647d21e88f53b6bcd68fff368a6a2d9d10d2"},
+    "nominal_line": {"yaw_rmse":0.053223,"raw_clip_fraction":0.021787,"contact_phase_agreement":0.739681,"clear_fractions_right_left":[0.3462828994,0.6337764263],"cross_track_p95_m":0.053428,"failure_counts":{"joint_clip":8,"stance_loaded":8,"sole_clearance":8,"contact_phase":5,"swing_unloaded":4},"report_sha256":"1f7858a06e42c721d1e3ea260e3b6d9f73485c2f754fba345ed360fe07ec4b91"},
+    "limits": "All target-slew checks pass. Sampled actual joint speeds can reach5.59rad/s due to backdriving;2rad/s target slew is not an actual-speed guarantee. No hardware or recovery qualification.",
+    "decision": "Reject for delivery. The right-foot clearance regression is only partly recovered, left-hip clipping persists, and nominal support timing regresses. Do not claim the memory addition alone solved robustness."
+  },
+  "continuation_reason": "Within round36, the paired14700to15282 nominal walk right/left clearance increases from0.399/0.608to0.440/0.624 and j21clipping decreases from0.164to0.128. Contact-phase agreement worsens0.788to0.737. One unchanged bounded continuation tests convergence of this new input family, not a claim of overall improvement. Stop after the next batch for full review.",
+  "training": {
+    "name":"robust37_memory_continue_20261026","profile":"memory_continue","seed":97,"num_envs":512,"updates":1000,
+    "parent_experiment":"robust36_memory_20261026","parent_sha256":"37c52139b37d4a8c3dfd0b9b1efd48c226b8e07a54696c93924957fa2194d5ca",
+    "preserve":"All learned actor270/critic47 weights and Adam state, fixedLR3e-5 andstd0.04. No zero-padding conversion, optimizer restart, reward change, physical/action-range change, or actor sensor addition.",
+    "guards":"Require completed four-case parent manifest; rehash checkpoint and each original report; recalculate pass counts; validate exact model shapes and fixed sampler/optimizer; native trained-policy causal-packing and contact/mass/push probes; paired before-walk count must reproduce parent."
+  },
+  "tests":"273native unit/config tests passed before adding the paired-control count guard; focused profile/provenance tests rerun afterward. Current originalWindows CRLFbyte-comparison caveat remains unchanged.",
+  "evaluation":"Same four development cases, original gates and1kg point payload. Reserved3500independent block remains unused. No automatic promotion or next-batch chaining.",
+  "recovery":"Disabled. Unsafe finish-search preflight preserved and not expanded; awaiting user direction on deferring recovery pending actual geometry.",
+  "accepted":false,"hardware_qualified":false
+}
