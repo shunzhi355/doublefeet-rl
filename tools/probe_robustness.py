@@ -9,7 +9,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=("DoubleFeet-RobustWalk-v3",
                                           "DoubleFeet-RobustLineFollow-v3",
-                                          "DoubleFeet-BarrierWalk-v4"), required=True)
+                                          "DoubleFeet-BarrierWalk-v4",
+                                          "DoubleFeet-MemoryBarrierWalk-v5",
+                                          "DoubleFeet-MemoryRobustWalk-v5",
+                                          "DoubleFeet-MemoryRobustLineFollow-v5"), required=True)
     parser.add_argument("--mu", type=float, default=.6)
     parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--output", type=Path, required=True)
@@ -39,7 +42,7 @@ def main():
         try:
             env = wrapped.unwrapped
             obs, _ = wrapped.reset()
-            assert obs["policy"].shape == (8, 220)
+            assert obs["policy"].shape == (8, 270 if "Memory" in args.task else 220)
             robot = env.scene["robot"]
             motor = robot.actuators["motors"]
             gains = {}
