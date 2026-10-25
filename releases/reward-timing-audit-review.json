@@ -1,0 +1,47 @@
+{
+  "status": "native_alignment_and_integration_verified_not_policy_qualified",
+  "finding": "Pinned native ManagerBasedRLEnv.step computes rewards before command_manager.compute(dt), while observations and the unchanged evaluator use the advanced gait phase. At fixed1Hz and20ms control dt this is a0.02cycle mismatch. This is a measured discrepancy, not proof it explains every failed walking gate.",
+  "original_audit": {
+    "run": "gait_timing_audit_v1_20261026",
+    "source_commit": "96e5f0b978b261dd4054a9bd37ad973c9ce1a6d7",
+    "report_sha256": "92ea39dbc77ee5c52e085d3980fe7ee9d3d2f370c5188f5cd497391ccaad790a",
+    "support_cost_mean_absolute_difference": 0.03930715098977089,
+    "contact_label_disagreement_fraction": 0.03999999910593033
+  },
+  "alignment_audit": {
+    "run": "gait_timing_alignment_audit_20261026",
+    "source_commit": "886cd290c6d23ac37a9fb7e3cea80939ab9cb86e",
+    "parent_checkpoint_sha256": "37c52139b37d4a8c3dfd0b9b1efd48c226b8e07a54696c93924957fa2194d5ca",
+    "seed": 3294,
+    "environments": 8,
+    "frames_per_environment": 300,
+    "original_report_sha256": "5937ab8c70f986fe4e8f20c281ffe1b13c722a090c89e1c17451d287f6c35b1d",
+    "aligned_report_sha256": "6a66077161ebddf5aa3f67b39b3369d548951d6b312dfb9159d8ecb7cf491f94",
+    "original_support_cost_mean_absolute_difference": 0.0393192432820797,
+    "aligned_support_cost_mean_and_max_absolute_difference": 0.0,
+    "original_contact_label_disagreement_fraction": 0.03999999910593033,
+    "aligned_contact_label_disagreement_fraction": 0.0,
+    "phase_forecast_max_error_both_runs": 0.0,
+    "all_four_new_formulas_at_zero_lead_equal_legacy_at_sampled_states": true,
+    "comparison_scope": "Each reward/evaluator comparison uses the same physical post-step state within its trial. Separate trials are not claimed to be bitwise-identical trajectories. No resets or learning in this audit."
+  },
+  "preflight": {
+    "run": "aligned_reward_preflight_20261026",
+    "source_commit": "42906b447454546fe160a451ab9a727a0aa5f5ab",
+    "native_material_mass_and_impulse_probe_passed": true,
+    "ppo_updates": 2,
+    "environments": 8,
+    "seed": 3295,
+    "actor_inputs": 270,
+    "critic_inputs": 47,
+    "std": 0.04,
+    "learning_rate": 0.00003,
+    "output_sha256": "3f1bc07addde5861c5b1e26365a0d44255494d2f2fe67e9c0ee8ed0aeb452551",
+    "scope": "Integration only; output is not selected as a candidate or parent for full training. Parent36 was used only to exercise existing270input/Adam compatibility."
+  },
+  "implementation": "Opt-in DoubleFeet-AlignedMemoryWalk-v6 changes only the phase used by support, minimum-sole clearance, placement, and core-clearance training rewards. All weights, physics, commands, observations, actions and existing task IDs remain unchanged. Formal evaluation stays onv5 with its original clock and gates. Do not re-score old reports.",
+  "tests": "275native unit/config tests passed at886cd29. Focused profile tests passed after42906b4. The original Windows CRLF asset byte-comparison caveat remains unchanged.",
+  "limitations": "Forecast is exact for the reviewed fixed1Hz continuously-moving profiles; it does not predict future random gait-frequency or standing-state resampling. A full batch and all original gates are still required. Recovery remains unqualified and disabled.",
+  "accepted": false,
+  "hardware_qualified": false
+}
