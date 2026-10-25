@@ -10,6 +10,11 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--trained-policy",
+        action="store_true",
+        help="Check causal packing for trained270input policy, without zero-column equivalence",
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Fresh output required")
@@ -45,7 +50,8 @@ def main():
     cfg.validate()
     state = torch.load(args.checkpoint, map_location="cuda", weights_only=False)["actor_state_dict"]
     assert state["mlp.0.weight"].shape == (128, 270)
-    assert not state["mlp.0.weight"][:, 220:].any()
+    if not args.trained_policy:
+        assert not state["mlp.0.weight"][:, 220:].any()
     old_state = dict(state)
     old_state["mlp.0.weight"] = state["mlp.0.weight"][:, :220].contiguous()
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
@@ -77,11 +83,12 @@ def main():
                     -1,
                 )
                 torch.testing.assert_close(host.append(frame, previous), obs["policy"])
-                old_action = mlp_output(old_state, obs["policy"][:, :220])
                 action = mlp_output(state, obs["policy"])
-                error = float((old_action - action).abs().max())
-                maximum_error = max(maximum_error, error)
-                torch.testing.assert_close(old_action, action, atol=1e-5, rtol=1e-5)
+                if not args.trained_policy:
+                    old_action = mlp_output(old_state, obs["policy"][:, :220])
+                    error = float((old_action - action).abs().max())
+                    maximum_error = max(maximum_error, error)
+                    torch.testing.assert_close(old_action, action, atol=1e-5, rtol=1e-5)
                 # Native environment returns dict; RSL wrapper supplies TensorDict.
                 mirrored, mirrored_actions = augment_memory_mirror(
                     None, TensorDict(obs, batch_size=[8]), action
@@ -104,7 +111,8 @@ def main():
                 "reset_warm_start_checked": True,
                 "host_packing_matches_native": True,
                 "previous_issued_request_verified": True,
-                "zero_column_actor_max_error": maximum_error,
+                "zero_column_equivalence_checked": not args.trained_policy,
+                "zero_column_actor_max_error": None if args.trained_policy else maximum_error,
                 "tensor_dict_symmetry_checked": True,
                 "not_behavioral_qualification": True,
                 "hardware_qualified": False,

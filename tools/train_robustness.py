@@ -16,9 +16,9 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
-    if profile == "memory":
+    if profile in ("memory", "memory_continue"):
         _, settings = training_setup("refresh", usd)
-        return 96, settings
+        return (96 if profile == "memory" else 97), settings
     seeds = {"stage1": 91, "anchored": 92, "precision": 93, "barrier": 94, "refresh": 95}
     if profile not in seeds:
         raise ValueError("Unknown reviewed training profile")
@@ -115,11 +115,24 @@ def main():
     parser.add_argument("--num-envs", type=int, choices=(256, 512), default=256)
     parser.add_argument(
         "--profile",
-        choices=("stage1", "anchored", "precision", "barrier", "refresh", "memory"),
+        choices=(
+            "stage1",
+            "anchored",
+            "precision",
+            "barrier",
+            "refresh",
+            "memory",
+            "memory_continue",
+        ),
         default="stage1",
     )
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
+    parser.add_argument(
+        "--parent-manifest",
+        type=Path,
+        help="Completed reviewed v5 run required for memory continuation",
+    )
     args = parser.parse_args()
     if (
         not args.name.replace("_", "").replace("-", "").isalnum()
@@ -130,6 +143,60 @@ def main():
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
+    if args.profile == "memory_continue":
+        if not args.parent_manifest:
+            parser.error("Memory continuation requires its completed parent manifest")
+        if sha(args.checkpoint) != args.checkpoint_sha256:
+            raise ValueError("Continuation source checkpoint checksum mismatch")
+        parent = json.loads(args.parent_manifest.read_text())
+        if (
+            parent.get("status") != "awaiting_analysis"
+            or parent.get("observation_contract") != "v5_requested_action_memory_270"
+            or parent.get("candidate_sha256") != args.checkpoint_sha256
+            or Path(parent["candidate"]).resolve() != args.checkpoint.resolve()
+            or len(parent.get("cases", [])) != 4
+            or {c["name"] for c in parent["cases"]}
+            != {"mixed_walk", "nominal_walk", "mixed_line", "nominal_line"}
+            or {r["name"] for r in parent["results"] if r["name"].startswith("after_")}
+            != {"after_mixed_walk", "after_nominal_walk", "after_mixed_line", "after_nominal_line"}
+        ):
+            raise ValueError(
+                "Require complete four-case v5 parent provenance, not an unreviewed midrun"
+            )
+        rows = {r["name"]: r for r in parent["results"]}
+        for case in parent["cases"]:
+            name = "after_" + case["name"]
+            path = args.parent_manifest.parent / (name + ".json")
+            if sha(path) != rows[name]["report_sha256"]:
+                raise ValueError("Original parent report has changed: " + name)
+            report = json.loads(path.read_text())
+            if (
+                report["checkpoint"] != parent["candidate"]
+                or report["task"] != case["task"]
+                or passed_starts(case, report) != rows[name]["passed"]
+            ):
+                raise ValueError("Parent summary contradicts its original report: " + name)
+        import torch
+
+        from doublefeet_rl.command_scaling import _validate_mlp
+
+        checked = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
+        _validate_mlp(checked["actor_state_dict"], 270, 10, True)
+        _validate_mlp(checked["critic_state_dict"], 47, 1, False)
+        if any(
+            not torch.isfinite(t).all()
+            for key in ("actor_state_dict", "critic_state_dict")
+            for t in checked[key].values()
+        ):
+            raise ValueError("Nonfinite continuation model")
+        if not torch.allclose(
+            checked["actor_state_dict"]["distribution.std_param"], torch.full((10,), 0.04)
+        ) or any(g["lr"] != 3e-5 for g in checked["optimizer_state_dict"]["param_groups"]):
+            raise ValueError(
+                "Continuation must preserve the reviewed fixed exploration and optimizer"
+            )
+    elif args.parent_manifest:
+        parser.error("Parent-manifest is currently only supported for memory continuation")
     if args.profile == "refresh":
         metadata = json.loads(args.checkpoint.with_suffix(".json").read_text())
         if (
@@ -163,10 +230,10 @@ def main():
     training_seed, setup = training_setup(args.profile, usd)
     training_task = (
         "DoubleFeet-BarrierWalk-v4"
-        if args.profile in ("barrier", "refresh", "memory")
+        if args.profile in ("barrier", "refresh", "memory", "memory_continue")
         else "DoubleFeet-RobustWalk-v3"
     )
-    memory = args.profile == "memory"
+    memory = args.profile in ("memory", "memory_continue")
     training_task = observation_task(training_task, memory=memory)
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
@@ -175,6 +242,8 @@ def main():
         assert sha(args.checkpoint) == args.checkpoint_sha256
         resume = frozen / "outputs/robust_inputs/resume.pt"
         shutil.copy2(args.checkpoint, resume)
+    if args.parent_manifest:
+        shutil.copy2(args.parent_manifest, output / "parent_manifest.json")
     arguments = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
     manifest = {
         "status": "preflight",
@@ -192,6 +261,7 @@ def main():
         "baseline_sha256": MODEL_SHA,
         "resume_sha256": sha(resume),
         "resume_checkpoint": str(resume),
+        "parent_manifest_sha256": sha(args.parent_manifest) if args.parent_manifest else None,
         "payload_sha256": PAYLOAD_SHA,
         "hardware_qualified": False,
         "accepted": False,
@@ -300,6 +370,7 @@ def main():
                     sha(resume),
                     "--output",
                     str(output / "probe_memory.json"),
+                    *(["--trained-policy"] if args.profile == "memory_continue" else []),
                 ],
             )
         for task, label in (
