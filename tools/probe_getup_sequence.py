@@ -10,16 +10,24 @@ import torch
 from tools.train_payload import sha
 
 PATTERNS = tuple(itertools.product((1.1, 1.4), (0.0, 0.2), (-1.4, 0.0, 1.4)))
+CROUCH_PATTERNS = tuple(itertools.product((1.1, 1.4), (-0.8, -1.2, -1.4), (-1.4, 0.0, 1.4)))
 
 
-def sequence_targets(time_s, pattern, sign):
+def sequence_targets(time_s, pattern, sign, profile="hip_only"):
     """All commands stay within95percentURDF and pass through the unchanged slew filter."""
     h, k, a = pattern
-    if not 0 <= time_s or pattern not in PATTERNS or sign not in (-1, 1):
+    choices = {"hip_only": PATTERNS, "crouch": CROUCH_PATTERNS}
+    if (
+        profile not in choices
+        or not 0 <= time_s
+        or pattern not in choices[profile]
+        or sign not in (-1, 1)
+    ):
         raise ValueError("Use a reviewed finite sequence and prone/supine sign")
     leg = 0.0 if time_s < 2 else (1.0 if time_s < 5 else max(0.0, (9 - time_s) / 4))
     arm = 1.0 if time_s < 5 else max(0.0, (9 - time_s) / 4)
-    h, k, a = sign * h * leg, sign * k * leg, sign * a * arm
+    knee = arm if profile == "crouch" else leg
+    h, k, a = sign * h * leg, sign * k * knee, sign * a * arm
     return [0.0, h, k, 0.0, 0.0, -h, -k, 0.0, a, -a]
 
 
@@ -28,12 +36,14 @@ def main():
     p.add_argument("--poses", type=Path, required=True)
     p.add_argument("--poses-sha256", required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--profile", choices=("hip_only", "crouch"), default="hip_only")
     args = p.parse_args()
     if args.output.exists() or sha(args.poses) != args.poses_sha256:
         p.error("Require a fresh report and exact checked settled initializations")
     data = json.loads(args.poses.read_text())
     count = len(data["states"])
-    n = count * len(PATTERNS)
+    patterns = PATTERNS if args.profile == "hip_only" else CROUCH_PATTERNS
+    n = count * len(patterns)
     if n > 128:
         raise ValueError("Keep the feasibility search bounded")
     import gymnasium as gym
@@ -46,7 +56,8 @@ def main():
     cfg, _ = resolve_task_config(
         task, "rsl_rl_cfg_entry_point", overrides=["physics=newton_mjwarp"]
     )
-    cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = n, 3440, 17.0
+    seed = 3440 if args.profile == "hip_only" else 3441
+    cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = n, seed, 17.0
     cfg.events.reset_base.params.update(
         pose_file=str(args.poses.resolve()),
         pose_sha256=args.poses_sha256,
@@ -70,7 +81,10 @@ def main():
             for step in range(800):
                 t = step * env.step_dt
                 targets = torch.tensor(
-                    [sequence_targets(t, PATTERNS[i // count], signs[i]) for i in range(n)],
+                    [
+                        sequence_targets(t, patterns[i // count], signs[i], args.profile)
+                        for i in range(n)
+                    ],
                     device=env.device,
                 )
                 obs, reward, terminated, truncated, _ = wrapped.step(
@@ -106,7 +120,7 @@ def main():
             rows = [
                 {
                     "index": i,
-                    "pattern": list(PATTERNS[i // count]),
+                    "pattern": list(patterns[i // count]),
                     "pose_index": starts[i],
                     "family": data["states"][starts[i]]["family"],
                     "survived": bool(active[i]),
@@ -120,8 +134,10 @@ def main():
             ]
             report = {
                 "task": task,
-                "seed": 3440,
-                "patterns": PATTERNS,
+                "seed": seed,
+                "profile": args.profile,
+                "source_sha256": sha(__file__),
+                "patterns": patterns,
                 "poses_sha256": args.poses_sha256,
                 "starts": rows,
                 "trace": trace,
