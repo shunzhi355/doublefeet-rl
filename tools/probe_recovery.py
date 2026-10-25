@@ -17,12 +17,15 @@ def main():
     from isaaclab_tasks.utils import resolve_task_config
 
     import doublefeet_rl.tasks  # noqa: F401
+    from doublefeet_rl.parameters import JOINT_NAMES
+    from tools.train_payload import sha
 
     task = "DoubleFeet-Recovery-v0"
     cfg, _ = resolve_task_config(task, "rsl_rl_cfg_entry_point",
                                 overrides=["physics=newton_mjwarp"])
     cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = 8, 3400, 14.
-    cfg.events.reset_base.params = {"tilt_range_deg": (90, 90), "easy_probability": 0.}
+    cfg.events.reset_base.params = {"tilt_range_deg": (90, 90), "easy_probability": 0.,
+                                    "cycle_templates": True}
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
         wrapped = gym.make(task, cfg=cfg)
         try:
@@ -30,6 +33,7 @@ def main():
             obs, _ = wrapped.reset()
             assert obs["policy"].shape == (8, 220)
             robot = env.scene["robot"]
+            joint_ids, _ = robot.find_joints(list(JOINT_NAMES), preserve_order=True)
             reset = env.event_manager.get_term_cfg("reset_base").func
             template_ids = reset.template_index.cpu().tolist()
             ready = env.reward_manager.get_term_cfg("stable")
@@ -37,6 +41,7 @@ def main():
             dwell = torch.zeros(8, device=env.device)
             max_dwell = dwell.clone()
             peak_torque, peak_speed, peak_contact = 0., 0., 0.
+            late_speed, late_contact = 0., 0.
             snapshots = []
             for step in range(600):
                 obs, reward, terminated, truncated, _ = wrapped.step(
@@ -52,6 +57,9 @@ def main():
                 peak_speed = max(peak_speed, float(robot.data.joint_vel.torch.abs().max()))
                 forces = env.scene["contact_forces"].data.net_normal_forces_w.torch
                 peak_contact = max(peak_contact, float(forces.norm(dim=-1).max()))
+                if step >= 400:
+                    late_speed = max(late_speed, float(robot.data.joint_vel.torch.abs().max()))
+                    late_contact = max(late_contact, float(forces.norm(dim=-1).max()))
                 if step in (0, 49, 149, 299, 599):
                     height = robot.data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
                     snapshots.append({"seconds": (step + 1) * env.step_dt,
@@ -61,9 +69,30 @@ def main():
                                       "base_height_m": height.cpu().tolist(),
                                       "first_episode_active": active.cpu().tolist()})
             assert peak_torque <= 1.667132, peak_torque
+            settled_states = []
+            for i in range(8):
+                q = robot.data.joint_pos.torch[i, joint_ids]
+                qd = robot.data.joint_vel.torch[i, joint_ids]
+                velocity = robot.data.root_vel_w.torch[i]
+                settled_states.append({
+                    "initial_template": template_ids[i],
+                    "position": (robot.data.root_link_pos_w.torch[i]
+                                 - env.scene.env_origins[i]).cpu().tolist(),
+                    "quat_xyzw": robot.data.root_link_quat_w.torch[i].cpu().tolist(),
+                    "joint_position": q.cpu().tolist(), "joint_velocity": qd.cpu().tolist(),
+                    "base_velocity": velocity.cpu().tolist(),
+                    "gravity_body": robot.data.projected_gravity_b.torch[i].cpu().tolist(),
+                    "stationary": bool(qd.abs().max() < .05 and velocity[:3].norm() < .01
+                                       and velocity[3:].norm() < .05 and active[i]),
+                })
             report = {"task": task, "seed": 3400, "template_ids": template_ids,
                       "snapshots": snapshots, "peak_torque_Nm": peak_torque,
                       "peak_joint_speed_rad_s": peak_speed, "peak_body_contact_N": peak_contact,
+                      "last4s_peak_joint_speed_rad_s": late_speed,
+                      "last4s_peak_body_contact_N": late_contact,
+                      "settled_states": settled_states,
+                      "joint_order": list(JOINT_NAMES),
+                      "payload_sha256": sha(cfg.scene.robot.spawn.usd_path),
                       "zero_action_max_standing_dwell_s": max_dwell.cpu().tolist(),
                       "survivors": int(active.sum()), "physics_finite": True,
                       "motor_ratings_preserved": True, "recovery_qualified": False,

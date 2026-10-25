@@ -19,7 +19,8 @@ class ResetRecovery(ManagerTermBase):
         self.start_tilt = torch.zeros(env.num_envs, device=env.device)
         self.template_index = torch.zeros(env.num_envs, device=env.device, dtype=torch.long)
 
-    def __call__(self, env, env_ids, tilt_range_deg=(0, 90), easy_probability=.5):
+    def __call__(self, env, env_ids, tilt_range_deg=(0, 90), easy_probability=.5,
+                 cycle_templates=False):
         low, high = tilt_range_deg
         if not 0 <= low <= high <= 90 or not 0 <= easy_probability <= 1:
             raise ValueError("Bounded reset tilt and easy-start probability required")
@@ -29,6 +30,10 @@ class ResetRecovery(ManagerTermBase):
             raise ValueError("No geometric reset templates in requested range")
         n = len(env_ids)
         chosen = allowed[torch.randint(len(allowed), (n,), device=env.device)]
+        if cycle_templates:
+            if easy_probability:
+                raise ValueError("A coverage probe must not mix easy starts")
+            chosen = allowed[torch.arange(n, device=env.device) % len(allowed)]
         if easy_probability:
             easier = easy[torch.randint(len(easy), (n,), device=env.device)]
             choose_easy = torch.rand(n, device=env.device) < easy_probability

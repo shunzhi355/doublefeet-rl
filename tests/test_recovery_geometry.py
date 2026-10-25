@@ -67,3 +67,5 @@ def test_recovery_reset_native_term_has_consistent_tensor_dtypes():
     term = ResetRecovery(EventTermCfg(func=ResetRecovery, mode="reset"), env)
     term(env, torch.arange(4), tilt_range_deg=(90, 90), easy_probability=0)
     assert (term.start_tilt == 90).all()
+    term(env, torch.arange(4), tilt_range_deg=(90, 90), easy_probability=0, cycle_templates=True)
+    assert term.template_index.tolist() == [18, 37, 56, 75]
