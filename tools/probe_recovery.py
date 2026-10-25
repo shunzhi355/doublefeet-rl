@@ -8,9 +8,13 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--settled-poses", type=Path)
+    parser.add_argument("--settled-poses-sha256")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Refusing to overwrite a recovery probe")
+    if bool(args.settled_poses) != bool(args.settled_poses_sha256):
+        parser.error("Both settled-poses path and SHA256 required")
     import gymnasium as gym
     import torch
     from isaaclab.app import launch_simulation
@@ -20,12 +24,16 @@ def main():
     from doublefeet_rl.parameters import JOINT_NAMES
     from tools.train_payload import sha
 
-    task = "DoubleFeet-Recovery-v0"
+    task = "DoubleFeet-SettledRecovery-v0" if args.settled_poses else "DoubleFeet-Recovery-v0"
     cfg, _ = resolve_task_config(task, "rsl_rl_cfg_entry_point",
                                 overrides=["physics=newton_mjwarp"])
     cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = 8, 3400, 14.
     cfg.events.reset_base.params = {"tilt_range_deg": (90, 90), "easy_probability": 0.,
                                     "cycle_templates": True}
+    if args.settled_poses:
+        cfg.events.reset_base.params = {"pose_file": str(args.settled_poses.resolve()),
+                                        "pose_sha256": args.settled_poses_sha256,
+                                        "standing_probability": 0., "cycle_templates": True}
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
         wrapped = gym.make(task, cfg=cfg)
         try:
@@ -98,6 +106,11 @@ def main():
                       "motor_ratings_preserved": True, "recovery_qualified": False,
                       "hardware_qualified": False, "controller": "zero_action",
                       "caveat": "Payload intrinsic inertia and physical envelope remain unmeasured"}
+            if args.settled_poses:
+                report["settled_poses_sha256"] = args.settled_poses_sha256
+                report["initialization_qualified"] = (bool(active.all()) and peak_speed < 1.
+                                                       and peak_contact < 100.
+                                                       and not bool((max_dwell >= 2).any()))
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             print(json.dumps(report, indent=2))

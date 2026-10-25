@@ -85,3 +85,15 @@ class RecoveryPPORunnerCfg(SmoothPPORunnerCfg):
         distribution_cfg=SmoothPPORunnerCfg().actor.distribution_cfg.replace(init_std=.15)
     )
     algorithm = SmoothPPORunnerCfg().algorithm.replace(entropy_coef=.003)
+
+
+@configclass
+class DoubleFeetSettledRecoveryEnvCfg(DoubleFeetRecoveryEnvCfg):
+    def __post_init__(self):
+        if self.events.reset_base.func is recovery.ResetSettledRecovery:
+            return
+        super().__post_init__()
+        self.events.reset_base = EventTermCfg(func=recovery.ResetSettledRecovery, mode="reset",
+                                             params={"pose_file": "", "pose_sha256": "",
+                                                     "standing_probability": .25})
+        self.events.reset_joints = None  # measured settled q is written by the root reset term

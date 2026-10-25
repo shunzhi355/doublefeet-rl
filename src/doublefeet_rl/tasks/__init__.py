@@ -3,6 +3,19 @@
 import gymnasium as gym
 
 gym.register(
+    id="DoubleFeet-SettledRecovery-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": (
+            "doublefeet_rl.tasks.recovery_env_cfg:DoubleFeetSettledRecoveryEnvCfg"
+        ),
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.recovery_env_cfg:RecoveryPPORunnerCfg",
+    },
+)
+
+gym.register(
     id="DoubleFeet-Recovery-v0",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,
