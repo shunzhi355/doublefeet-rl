@@ -23,12 +23,13 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parents = [json.loads(p.read_text()) for p in (args.old_manifest, args.new_manifest)]
     old, new = parents
-    if old["status"] != "awaiting_analysis" or new["status"] != "error":
-        raise ValueError("Require completed parent and preserved failed preflight")
+    if old["status"] != "awaiting_analysis" or new["status"] not in ("error", "awaiting_analysis"):
+        raise ValueError("Require completed parent and completed or failed control reference")
     checkpoint = Path(old["candidate"])
-    if sha(checkpoint) != old["candidate_sha256"] or sha(Path(new["resume_checkpoint"])) != sha(
-        checkpoint
-    ):
+    new_checkpoint = (
+        new["candidate"] if new["status"] == "awaiting_analysis" else new["resume_checkpoint"]
+    )
+    if sha(checkpoint) != old["candidate_sha256"] or sha(Path(new_checkpoint)) != sha(checkpoint):
         raise ValueError("Controls must use identical checkpoint bytes")
     for item in parents:
         if not all(
@@ -52,7 +53,8 @@ def main():
             {"path": str(p), "sha256": sha(p)} for p in (args.old_manifest, args.new_manifest)
         ],
         "design": (
-            "Two fixed repetitions on each original frozen source, old1,new1,old2,new2. "
+            "Two fixed repetitions on each frozen reference, old1,new1,old2,new2. "
+            "References may be identical for a same-source repeatability audit. "
             "Same seed3301 and original mixed-walk case. No best-repeat selection, training, "
             "gate changes or independent holdout use."
         ),

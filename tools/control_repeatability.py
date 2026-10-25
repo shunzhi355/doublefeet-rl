@@ -65,7 +65,7 @@ def load_review(root, path, parent_path, parent):
         raise ValueError("All four fixed repetitions are required")
     case = next(c for c in parent["cases"] if c["name"] == "mixed_walk")
     reference = json.loads((parent_path.parent / "after_mixed_walk.json").read_text())
-    observed = set()
+    observed = {passed_starts(case, reference)}
     for row in audit["results"]:
         report_path = audit_path.parent / (row["name"] + ".json")
         if sha(report_path) != row["report_sha256"]:
