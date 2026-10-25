@@ -14,6 +14,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("memory", 96),
         ("memory_continue", 97),
         ("aligned", 98),
+        ("phase_support", 99),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -54,3 +55,13 @@ def test_memory_profile_and_holdout_change_only_observation_task_family():
         assert b == a | {"task": observation_task(a["task"], memory=True)}
     with pytest.raises(ValueError):
         observation_task("DoubleFeet-SettledRecovery-v1", memory=True)
+
+
+def test_phase_support_changes_one_training_weight_not_clock_physics_or_gates():
+    _, old = training_setup("aligned", Path("payload.usd"))
+    _, new = training_setup("phase_support", Path("payload.usd"))
+    a, b = (dict(s.split("=", 1) for s in values) for values in (old, new))
+    assert a.keys() == b.keys()
+    assert {key for key in a if a[key] != b[key]} == {"env.rewards.support.weight"}
+    assert a["env.rewards.support.weight"] == "-4.0"
+    assert b["env.rewards.support.weight"] == "-12.0"

@@ -16,6 +16,14 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "phase_support":
+        _, settings = training_setup("aligned", usd)
+        return 99, [
+            "env.rewards.support.weight=-12.0"
+            if item.startswith("env.rewards.support.weight=")
+            else item
+            for item in settings
+        ]
     if profile in ("memory", "memory_continue", "aligned"):
         _, settings = training_setup("refresh", usd)
         return {"memory": 96, "memory_continue": 97, "aligned": 98}[profile], settings
@@ -124,6 +132,7 @@ def main():
             "memory",
             "memory_continue",
             "aligned",
+            "phase_support",
         ),
         default="stage1",
     )
@@ -145,7 +154,7 @@ def main():
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
-    if args.profile in ("memory_continue", "aligned"):
+    if args.profile in ("memory_continue", "aligned", "phase_support"):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
         if sha(args.checkpoint) != args.checkpoint_sha256:
@@ -225,7 +234,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     control_review = control_reference = None
     if args.repeatability_review:
-        if args.profile not in ("memory_continue", "aligned"):
+        if args.profile not in ("memory_continue", "aligned", "phase_support"):
             parser.error("A repeatability review requires a completed continuation parent")
         from tools.control_repeatability import load_review
 
@@ -241,12 +250,13 @@ def main():
     training_seed, setup = training_setup(args.profile, usd)
     training_task = (
         "DoubleFeet-BarrierWalk-v4"
-        if args.profile in ("barrier", "refresh", "memory", "memory_continue", "aligned")
+        if args.profile
+        in ("barrier", "refresh", "memory", "memory_continue", "aligned", "phase_support")
         else "DoubleFeet-RobustWalk-v3"
     )
-    memory = args.profile in ("memory", "memory_continue", "aligned")
+    memory = args.profile in ("memory", "memory_continue", "aligned", "phase_support")
     training_task = observation_task(training_task, memory=memory)
-    if args.profile == "aligned":
+    if args.profile in ("aligned", "phase_support"):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
@@ -397,7 +407,7 @@ def main():
                     str(output / "probe_memory.json"),
                     *(
                         ["--trained-policy"]
-                        if args.profile in ("memory_continue", "aligned")
+                        if args.profile in ("memory_continue", "aligned", "phase_support")
                         else []
                     ),
                 ],
@@ -437,7 +447,7 @@ def main():
             )
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
-        if args.profile in ("memory_continue", "aligned"):
+        if args.profile in ("memory_continue", "aligned", "phase_support"):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
                 from tools.control_repeatability import compare_control

@@ -11,8 +11,9 @@ from tools.train_payload import sha
 from doublefeet_rl.action_memory import expand_checkpoint
 
 
+@pytest.mark.parametrize("profile", ["memory_continue", "aligned", "phase_support"])
 def test_continuation_requires_finished_original_reports_and_preserves_checkpoint(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, profile
 ):
     checkpoint = tmp_path / "model.pt"
     model, _ = expand_checkpoint(refresh(checkpoint_fixture()))
@@ -63,7 +64,7 @@ def test_continuation_requires_finished_original_reports_and_preserves_checkpoin
             "--name",
             "unit_never_runs",
             "--profile",
-            "memory_continue",
+            profile,
             "--checkpoint",
             str(checkpoint),
             "--checkpoint-sha256",

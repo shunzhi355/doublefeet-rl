@@ -1,0 +1,31 @@
+{
+  "status": "planned_after_complete_38b_review_not_qualified",
+  "round38b": {
+    "source_commit":"46cd56864048b1fe28700a61f873e6e218ab0eee",
+    "candidate_sha256":"228833a820dd435f079d6669817bec57bceaaaf1d437c009a9a86dc29a61ff5d",
+    "all48_survived":true,"all16_line_starts_completed_one_lap":true,
+    "passed_attempts":{"mixed_walk":[7,16],"nominal_walk":[0,16],"mixed_line":[4,8],"nominal_line":[0,8]},
+    "mixed_walk":{"mean_speed":0.065177,"yaw_rmse":0.049685,"raw_clip_fraction":0.000780,"contact_phase_agreement":0.802220,"clear_fractions_right_left":[0.5842174888,0.6452254653],"failure_counts":{"yaw":2,"contact_phase":6,"stance_loaded":7,"sole_clearance":1},"report_sha256":"af0035752b621bff8b35e6c32e988b1379a5837359ccdf9888589b43797b0c42"},
+    "nominal_walk":{"mean_speed":0.066184,"yaw_rmse":0.027751,"raw_clip_fraction":0.000608,"contact_phase_agreement":0.710776,"clear_fractions_right_left":[0.5145888329,0.5341511965],"stance_loaded_right_left":[0.8679701686,0.7983647585],"failure_counts":{"contact_phase":16,"stance_loaded":16,"sole_clearance":5},"report_sha256":"49afecd38fe88978b73f04b27cb6edd910986560815e76ece1cde7a5dbc5d6d8"},
+    "mixed_line":{"mean_speed":0.066084,"yaw_rmse":0.053966,"raw_clip_fraction":0.001220,"contact_phase_agreement":0.808859,"clear_fractions_right_left":[0.5951213241,0.6642359495],"cross_track_mean_m":0.020192,"cross_track_p95_m":0.046468,"failure_counts":{"stance_loaded":4,"contact_phase":1,"sole_clearance":1,"yaw":1},"report_sha256":"f70a99e00c4424ee5ed13b7ee123d6dd149a1cf85a087a054e61635806f474c8"},
+    "nominal_line":{"mean_speed":0.066314,"yaw_rmse":0.037901,"raw_clip_fraction":0.002663,"contact_phase_agreement":0.714438,"clear_fractions_right_left":[0.4931595325,0.5131646991],"stance_loaded_right_left":[0.8810961843,0.7886465192],"cross_track_mean_m":0.027926,"cross_track_p95_m":0.058435,"failure_counts":{"contact_phase":8,"stance_loaded":8,"sole_clearance":5},"report_sha256":"ceef715460e2c3ccb06eda0cea833a54b88a3782bc60755f224d4dd7d9ca1dce"},
+    "limits":"No raw-clipping or target-slew gate failures in48starts. Sampled actual joint speeds up to4.898904rad/s; this is not a continuous-time speed guarantee. Gait-clock alignment alone did not solve support timing and nominal left stance loading worsened. Reject delivery."
+  },
+  "phase_diagnostic":{
+    "run":"contact_phase37_38_audit_20261026","source_commit":"7cf784f1058a93e26a8ae9490d7ba04e1ac76629",
+    "seed":3294,"environments":8,"duration_s":6,"excluded_initial_s":1,
+    "parent37_report_sha256":"2010455c587a5aa834f055535596b3524cc7cbcb5c258c0fb42bbc5015e6a48f",
+    "candidate38_report_sha256":"516885abbb6e116bf204eab0b3239afb718f5b60f7966e231941cf7f2be8770a",
+    "finding":"Normal-ground contact sequence leads the prescribed clock: offline future-label comparison peaks around+120ms for37, and+120msright/+140msleft for38. Both feet are already unloaded during raw phase0.60to0.70 despite prescribed stance ending0.70. This larger learned timing error is distinct from the audited20ms reward-compute discrepancy.",
+    "strict_scope":"Offline shifted labels are diagnostic only. Do NOT substitute their high agreement for original scores, shift the evaluator clock, insert an inference phase offset, or claim physical gait quality is qualified. Short nominal diagnostic does not establish all-domain causality."
+  },
+  "training":{
+    "name":"robust39_phase_support_20261026","profile":"phase_support","task":"DoubleFeet-AlignedMemoryWalk-v6","seed":99,"num_envs":512,"updates":1000,
+    "parent":"robust38b_aligned_20261026","parent_sha256":"228833a820dd435f079d6669817bec57bceaaaf1d437c009a9a86dc29a61ff5d",
+    "single_change":"Increase support-cost weight from-4to-12. Strengthen learning to load/unload feet at prescribed times; no artificial phase compensation. All other rewards, domain settings, motor/action limits, actor270/critic47, optimizer moments, fixedstd0.04 andLR3e-5 preserved.",
+    "rationale":"38b improves speed and yaw errors and mixed-line passes while support timing remains dominant. Final training yaw cost magnitude is much greater than support cost; a controlled3x support-weight experiment tests this tradeoff. Not a guaranteed cure. Parent38 chosen for its improved steering; parent37 and baseline remain intact.",
+    "guards":"Complete parent reports and hashes; native inputs/physics probes; original strict paired-control count check expected7/16. The parent37-only repeatability exception is NOT automatically reused for38. Stop after one batch for review."
+  },
+  "evaluation":"Unchanged four v5 development cases, original gates and clocks.3500block unused. Recovery disabled and unqualified; no hardware actions.",
+  "accepted":false,"hardware_qualified":false
+}
