@@ -1,0 +1,151 @@
+"""First-episode fallen recovery diagnostic. No reset counts as recovery or handoff."""
+
+import argparse
+import importlib.metadata
+import json
+import math
+from pathlib import Path
+
+from tools.train_payload import sha
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--checkpoint-sha256", required=True)
+    p.add_argument("--poses", type=Path, required=True)
+    p.add_argument("--poses-sha256", required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--seed", type=int, default=3421)
+    p.add_argument("--num-envs", type=int, default=28)
+    p.add_argument("--seconds", type=float, default=20.0)
+    args = p.parse_args()
+    if args.output.exists() or not 12 <= args.seconds <= 30 or not 7 <= args.num_envs <= 64:
+        p.error("Use a fresh report, 12..30 seconds and 7..64 starts")
+    if sha(args.checkpoint) != args.checkpoint_sha256 or sha(args.poses) != args.poses_sha256:
+        raise ValueError("Recovery checkpoint/initialization SHA mismatch")
+    import gymnasium as gym
+    import torch
+    from isaaclab.app import launch_simulation
+    from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, handle_deprecated_rsl_rl_cfg
+    from isaaclab_tasks.utils import resolve_task_config
+    from rsl_rl.runners import OnPolicyRunner
+
+    import doublefeet_rl.tasks  # noqa: F401
+
+    task = "DoubleFeet-SettledRecovery-v0"
+    cfg, agent = resolve_task_config(
+        task, "rsl_rl_cfg_entry_point", overrides=["physics=newton_mjwarp"]
+    )
+    agent = handle_deprecated_rsl_rl_cfg(agent, importlib.metadata.version("rsl-rl-lib"))
+    cfg.scene.num_envs, cfg.seed = args.num_envs, args.seed
+    cfg.episode_length_s = args.seconds + 1
+    cfg.observations.policy.enable_corruption = True
+    cfg.events.reset_base.params.update(
+        pose_file=str(args.poses.resolve()),
+        pose_sha256=args.poses_sha256,
+        standing_probability=0.0,
+        cycle_templates=True,
+    )
+    with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
+        wrapped = RslRlVecEnvWrapper(gym.make(task, cfg=cfg), clip_actions=agent.clip_actions)
+        try:
+            env = wrapped.unwrapped
+            runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
+            runner.load(str(args.checkpoint))
+            policy = runner.get_inference_policy(device=env.device)
+            obs, _ = wrapped.reset()
+            robot = env.scene["robot"]
+            action = env.action_manager.get_term("joint_pos")
+            ready = env.reward_manager.get_term_cfg("stable")
+            starts = env.event_manager.get_term_cfg("reset_base").func.template_index.cpu().tolist()
+            active = torch.ones(args.num_envs, dtype=torch.bool, device=env.device)
+            dwell = torch.zeros(args.num_envs, device=env.device)
+            best, max_height = dwell.clone(), dwell.clone()
+            min_tilt = torch.full_like(dwell, math.pi)
+            peak_qd, peak_contact, peak_torque = dwell.clone(), dwell.clone(), dwell.clone()
+            raw_clip, max_rate, trace = dwell.clone(), dwell.clone(), []
+            previous = action.processed_actions.clone()
+            with torch.inference_mode():
+                for step in range(math.ceil(args.seconds / env.step_dt)):
+                    raw = policy(obs)
+                    raw_clip += (raw.abs() > 1).float().mean(-1) * active
+                    obs, reward, dones, _ = wrapped.step(raw)
+                    active &= ~dones.bool()
+                    if not torch.isfinite(obs["policy"]).all() or not torch.isfinite(reward).all():
+                        raise RuntimeError("Nonfinite recovery trajectory")
+                    stable = ready.func(env, **ready.params).bool() & active
+                    dwell = torch.where(stable, dwell + env.step_dt, 0.0)
+                    best = torch.maximum(best, dwell)
+                    tilt = torch.acos((-robot.data.projected_gravity_b.torch[:, 2]).clamp(-1, 1))
+                    height = robot.data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
+                    min_tilt = torch.minimum(min_tilt, torch.where(active, tilt, math.pi))
+                    max_height = torch.maximum(max_height, height * active)
+                    speed = robot.data.joint_vel.torch.abs().amax(-1)
+                    contact = env.scene["contact_forces"].data.net_normal_forces_w.torch
+                    force = contact.norm(dim=-1).amax(-1)
+                    torque = robot.actuators["motors"].applied_effort.abs().amax(-1)
+                    rate = (action.processed_actions - previous).abs().amax(-1) / env.step_dt
+                    peak_qd = torch.maximum(peak_qd, speed * active)
+                    peak_contact = torch.maximum(peak_contact, force * active)
+                    peak_torque = torch.maximum(peak_torque, torque * active)
+                    max_rate = torch.maximum(max_rate, rate * active)
+                    previous.copy_(action.processed_actions)
+                    if step % 25 == 0:
+                        trace.append(
+                            {
+                                "t": (step + 1) * env.step_dt,
+                                "tilt_deg": torch.rad2deg(tilt).cpu().tolist(),
+                                "height_m": height.cpu().tolist(),
+                                "active": active.cpu().tolist(),
+                                "q": robot.data.joint_pos.torch.cpu().tolist(),
+                            }
+                        )
+            rows = []
+            for i in range(args.num_envs):
+                rows.append(
+                    {
+                        "index": i,
+                        "pose_index": starts[i],
+                        "first_episode_active": bool(active[i]),
+                        "max_stable_dwell_s": float(best[i]),
+                        "final_stable_dwell_s": float(dwell[i]),
+                        "minimum_tilt_deg": float(torch.rad2deg(min_tilt[i])),
+                        "max_height_m": float(max_height[i]),
+                        "peak_joint_speed_rad_s": float(peak_qd[i]),
+                        "peak_body_contact_N": float(peak_contact[i]),
+                        "peak_torque_Nm": float(peak_torque[i]),
+                        "max_target_rate_rad_s": float(max_rate[i]),
+                        "raw_clip_fraction": float(raw_clip[i] / (step + 1)),
+                        "standing_dwell_pass": bool(active[i] and dwell[i] >= 2.0),
+                    }
+                )
+            report = {
+                "task": task,
+                "checkpoint": str(args.checkpoint),
+                "checkpoint_sha256": args.checkpoint_sha256,
+                "poses_sha256": args.poses_sha256,
+                "seed": args.seed,
+                "seconds": args.seconds,
+                "starts": rows,
+                "trace": trace,
+                "standing_dwell_passed": sum(r["standing_dwell_pass"] for r in rows),
+                "observation_noise": True,
+                "deterministic": True,
+                "sampling_hz": 1 / env.step_dt,
+                "handoff_tested": False,
+                "recovery_qualified": False,
+                "hardware_qualified": False,
+                "scope": "Prone/supine settled starts only; no mid-episode resets counted. "
+                "Standing dwell alone does not qualify recovery without impact, "
+                "external-view and safe locomotion handoff review.",
+            }
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+            print(json.dumps({k: v for k, v in report.items() if k not in ("starts", "trace")}))
+        finally:
+            wrapped.close()
+
+
+if __name__ == "__main__":
+    main()
