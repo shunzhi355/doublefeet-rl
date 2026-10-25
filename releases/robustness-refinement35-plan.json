@@ -1,0 +1,48 @@
+{
+  "status": "planned_after_complete_round34_review_not_qualified",
+  "parent_experiment": "robust34_barrier_20261026",
+  "parent_checkpoint": 14283,
+  "parent_sha256": "14df65e57fdb984d0fe551082b0b9ebe9b39521ffc9b3ccd1338401b81e6e9d1",
+  "evidence": {
+    "mixed_walk_passed_attempts": [1, 16],
+    "nominal_walk_passed_attempts": [0, 16],
+    "mixed_line_passed_attempts": [1, 8],
+    "nominal_line_passed_attempts": [0, 8],
+    "survival": "All48 first episodes survive; all16 line starts complete1lap. Overall quality still fails.",
+    "mixed_walk_yaw_rmse": 0.064010,
+    "nominal_walk_yaw_rmse": 0.042915,
+    "mixed_line_yaw_rmse": 0.068555,
+    "nominal_line_yaw_rmse": 0.047752,
+    "nominal_walk_clear_fractions": [0.3902519941, 0.4217506647],
+    "nominal_line_clear_fractions": [0.3018198311, 0.4730252922],
+    "nominal_line_cross_track_p95_m": 0.028223,
+    "mixed_line_report_sha256": "9fcbc7d6f17e7083fb06921e2741b5dbf59897c26bfb9409bba6324c24ae97dc",
+    "nominal_line_report_sha256": "c5d86f3bb2b3bb96eefbcdf84a2f1bdb17a04f0f3b8f0ab7192f5c3fed1690b5",
+    "mid14000": "2/16 mixed,0/16 nominal; all nominal failures include sole clearance. Not qualified."
+  },
+  "optimizer_diagnosis": {
+    "saved_lr": 0.00001,
+    "stored_std_parameters": [0.0148927085, 0.0141134327, 0.0110955983, 0.0149905235, 0.0149417510, 0.0149184186, 0.0106217852, 0.0149699152, 0.3672562242, 0.3609769642],
+    "effective_clamp_range": [0.015, 0.08],
+    "native_source": "Installed rsl_rl.modules.distribution.GaussianDistribution.update clamps the scalar std Parameter directly. All10 saved parameters are outside the active interval; a pure Torch gradient test confirms zero local gradient there.",
+    "interpretation": "Optimization/exploration may have stalled. This is a concrete training-state issue, not proof it alone causes the gait failures. Mean-policy learning still occurs at the lower LR."
+  },
+  "training_change": {
+    "profile": "refresh",
+    "fixed_training_std": 0.04,
+    "learn_std": false,
+    "fixed_learning_rate": 0.00003,
+    "reset_adam_moments": true,
+    "reset_input_sha256": "7753a51cfff9b2abb59851933aaa9947a921092caa7a000cc52d214fc94cdc18",
+    "preservation_check": "All actor/critic MLP tensors bitwise unchanged;256 random inputs per network also produce bitwise identical deterministic outputs. This training input is not itself a new trained policy.",
+    "native_preflight": "outputs/refresh_optimizer_preflight_20261026:2native updates confirm all10 stds remain0.04 and optimizer LR stays3e-5.266native tests pass.",
+    "training_seed": 95,
+    "num_envs": 512,
+    "updates": 1000,
+    "unchanged": "Every v34 reward and physical/domain/action/observation setting, including1kg point payload, full mixed ranges,25percent nominal-domain cohort and2x actor noise,220/47 contract,2rad/s target slew, motor ratings,1Hz gait and6mm peak clearance. Nominal-domain training cohort still has2x white observation noise; nominal evaluation remains1x."
+  },
+  "evaluation": "Same unchanged four development cases; independent3500block remains unused. One batch only, then analyze all outcomes before another change. No automated promotion.",
+  "recovery": "Separate unsuccessful research remains disabled; not inferred from walking survival.",
+  "accepted": false,
+  "hardware_qualified": false
+}
