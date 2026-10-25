@@ -1,0 +1,27 @@
+{
+  "status": "reviewed_failed_not_qualified",
+  "neutral_transition": {
+    "report_sha256": "57be27ee2b34b4bba48006f8bb7577b3ee03e86f427d1e83dd75df8e45296e20",
+    "standing_dwell_passed_attempts": [0, 28],
+    "upright_triggered_neutral_request": 12,
+    "maximum_height_m": 0.14296501874923706,
+    "peak_sampled_contact_N": 231.531982421875,
+    "peak_sampled_joint_speed_rad_s": 13.274709701538086,
+    "archive_sha256": "a064287391b01eafc5cd57685c0c1413c40f42c1e5aeafa0a4903e00f3860333"
+  },
+  "cem01": {
+    "source_commit": "f186312",
+    "report_sha256": "f1a1f1f7069d398c3fe641dcce042b48e78877b640d43bcd72eb21059f592105",
+    "search_iterations": 20,
+    "development_passed_attempts": [0, 6720],
+    "peak_sampled_contact_N": 445.08917236328125,
+    "peak_sampled_joint_speed_rad_s": 14.843496322631836,
+    "peak_sampled_motor_torque_Nm": 1.667130470275879,
+    "last_best_family_scores": [0.0000039319388633884955, 0.000022141925001051277],
+    "archive_sha256": "ec20f95c460e74d6200ad1d14d8b68fd5260c6fb31c34f65d408407df54b02c9",
+    "interpretation": "The late-standing objective remained almost flat near zero. Search restricted symmetry and forced neutral endpoints; this negative finite search is NOT evidence of mechanical impossibility. Training trials are not independent evaluation and yielded no demonstration for policy training."
+  },
+  "decision": "Do not promote any recovery controller or hand it off to walking. Keep recovery disabled in any walking delivery. Further recovery work needs a better physically verified motion curriculum and assessment of the actual payload envelope; repeating these same unsuccessful batches is not justified.",
+  "recovery_qualified": false,
+  "hardware_qualified": false
+}
