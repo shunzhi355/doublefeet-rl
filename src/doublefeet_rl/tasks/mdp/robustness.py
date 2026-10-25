@@ -1,0 +1,111 @@
+"""Opt-in robustness terms. No changes to old tasks, nominal limits or real hardware."""
+
+import torch
+from isaaclab.envs import mdp
+from isaaclab.managers import ManagerTermBase
+from isaaclab.utils import configclass
+
+from doublefeet_rl.actuators.lx824 import LX824Actuator
+from doublefeet_rl.robustness import StepDelay
+from doublefeet_rl.tasks.mdp.smooth_motion import (
+    SmoothJointPositionAction,
+    SmoothJointPositionActionCfg,
+)
+
+
+class DelayedJointAction(SmoothJointPositionAction):
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        self.transport = StepDelay(env.num_envs, 10, cfg.delay_steps, env.device)
+
+    def process_actions(self, actions):
+        super().process_actions(actions)
+        delayed = self.transport.update(self.requested_targets, self._env.common_step_counter)
+        self.requested_targets.copy_(delayed)
+
+    def reset(self, env_ids=None):
+        super().reset(env_ids)
+        if hasattr(self, "transport"):
+            self.transport.reset(env_ids)
+
+
+@configclass
+class DelayedJointActionCfg(SmoothJointPositionActionCfg):
+    class_type: type = DelayedJointAction
+    delay_steps: tuple[int, int] = (0, 1)
+
+
+class DelayedMeasurement(ManagerTermBase):
+    SOURCES = {"gyro": mdp.imu_ang_vel, "gravity": mdp.pva_projected_gravity,
+               "q": mdp.joint_pos_rel, "qd": mdp.joint_vel_rel}
+
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        name = cfg.params["source"]
+        self.source = self.SOURCES[name]
+        self.buffer = StepDelay(env.num_envs, 3 if name in ("gyro", "gravity") else 10,
+                                cfg.params["delay_steps"], env.device)
+
+    def reset(self, env_ids=None):
+        self.buffer.reset(env_ids)
+
+    def __call__(self, env, source, asset_cfg, delay_steps):
+        return self.buffer.update(self.source(env, asset_cfg=asset_cfg), env.common_step_counter)
+
+
+class RandomizeServos(ManagerTermBase):
+    """Our LX824 model is NOT IdealPDActuator: upstream gain randomizer skips it."""
+
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        self.motor = env.scene["robot"].actuators["motors"]
+        if not isinstance(self.motor, LX824Actuator):
+            raise TypeError("This randomizer requires the explicit LX824 model")
+        self.defaults = {name: getattr(self.motor, name).clone() for name in (
+            "stiffness", "damping", "motor_effort_limit", "motor_velocity_limit")}
+
+    def __call__(self, env, env_ids, kp_range, kd_range, strength_range, speed_range):
+        ids = (torch.arange(env.num_envs, device=env.device) if env_ids is None else env_ids)
+        for name, bounds in zip(self.defaults, (kp_range, kd_range, strength_range, speed_range),
+                                strict=True):
+            low, high = bounds
+            if not 0 < low <= high or (name.startswith("motor_") and high > 1):
+                raise ValueError("Positive gain scales required; never increase motor ratings")
+            baseline = self.defaults[name][ids]
+            factors = torch.empty_like(baseline).uniform_(low, high)
+            getattr(self.motor, name)[ids] = baseline * factors
+
+
+class VelocityImpulse(ManagerTermBase):
+    """Add a bounded planar delta-v, not a sustained force or a root teleport.
+
+    Native root-velocity writer and its timing are shared with upstream push terms.
+    Push count and delta-v are retained for evaluation provenance.
+    """
+
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        self.count = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
+        self.last_step = torch.full_like(self.count, -1)
+        self.last_delta = torch.zeros(env.num_envs, 6, device=env.device)
+
+    def reset(self, env_ids=None):
+        ids = slice(None) if env_ids is None else env_ids
+        self.count[ids] = 0
+        self.last_step[ids] = -1
+        self.last_delta[ids] = 0
+
+    def __call__(self, env, env_ids, x, y, yaw=0.0):
+        if not 0 <= x <= 0.2 or not 0 <= y <= 0.2 or not 0 <= yaw <= 0.5:
+            raise ValueError("Impulse exceeds the bounded experimental envelope")
+        if env_ids is None:
+            env_ids = torch.arange(env.num_envs, device=env.device)
+        robot = env.scene["robot"]
+        before = robot.data.root_vel_w.torch[env_ids].clone()
+        delta = torch.zeros_like(before)
+        for index, limit in ((0, x), (1, y), (5, yaw)):
+            delta[:, index].uniform_(-limit, limit)
+        robot.write_root_velocity_to_sim_index(root_velocity=before + delta, env_ids=env_ids)
+        self.count[env_ids] += 1
+        self.last_step[env_ids] = env.common_step_counter
+        self.last_delta[env_ids] = delta

@@ -1,0 +1,34 @@
+{
+  "baseline_tag": "base1kg-10687-20261026",
+  "status": "planned_not_qualified",
+  "hardware_qualified": false,
+  "training_seed": 91,
+  "development_seed_block": 3300,
+  "reserved_frozen_holdout_block": 3500,
+  "first_batch_updates": 600,
+  "training_num_envs": 256,
+  "stage_one": {
+    "contact_mu_range": [0.65, 1.1],
+    "floor_mu": 0.2,
+    "friction_semantics": "Newton one-coefficient model; equal-priority MJWarp max combination. Robot per-shape sampling at startup; verify actual contacts before use.",
+    "extra_base_point_mass_delta_kg": [-0.1, 0.1],
+    "added_inertia": 0,
+    "kp_scale": [0.9, 1.1],
+    "kd_scale": [0.9, 1.1],
+    "motor_stall_and_no_load_speed_scale": [0.85, 1.0],
+    "action_delay_ms": [0, 20],
+    "each_actor_measurement_extra_delay_ms": [0, 20],
+    "delay_sampling": "Integer 0/1 steps, per environment and episode; no zero padding; previous-action slots retain actually filtered target.",
+    "actor_noise_scale": 2,
+    "push_delta_v_world_xy_m_s": [0.03, 0.02],
+    "push_interval_s": [5, 10],
+    "push_semantics": "Additive planar velocity impulse, no pose teleport, not a sustained-force model."
+  },
+  "acceptance_policy": {
+    "nominal": "Keep all original per-start gates; repeat full frozen delivery matrix with fresh seed block after development.",
+    "stage_one_stress": "First episode only, no fall/reset/illegal non-foot contact; retain unchanged walking and line metrics. Evaluate low/high friction endpoints, impulse, delay, weakened servos, mixed conditions separately. Record transient peaks and settling, not only averages.",
+    "comparison": "Evaluate original 10687 under identical development cases; never overwrite failed reports.",
+    "self_righting": "Separate feasibility and task. No resets during recovery, no increased motor rating, joints within URDF limits; require stable upright hold and safe walking handoff. Not inferred from robustness scores."
+  },
+  "not_yet_covered": ["real measured friction", "finite payload inertia and COM error", "mount compliance", "backlash", "continuous-duty/thermal/battery model", "camera illumination/calibration/latency", "visual AHRS errors", "get-up feasibility and training"]
+}

@@ -1,0 +1,96 @@
+"""Read native solver contacts, mass, actuator tensors and applied impulse before training."""
+
+import argparse
+import json
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", choices=("DoubleFeet-RobustWalk-v3",
+                                          "DoubleFeet-RobustLineFollow-v3"), required=True)
+    parser.add_argument("--mu", type=float, default=.6)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists() or not .3 <= args.mu <= 1.5:
+        parser.error("Use a fresh output and bounded mu")
+
+    import gymnasium as gym
+    import numpy as np
+    import torch
+    from isaaclab.app import launch_simulation
+    from isaaclab_tasks.utils import resolve_task_config
+
+    import doublefeet_rl.tasks  # noqa: F401
+
+    cfg, _ = resolve_task_config(args.task, "rsl_rl_cfg_entry_point", overrides=[
+        "physics=newton_mjwarp",
+        f"env.events.physics_material.params.static_friction_range=[{args.mu},{args.mu}]",
+    ])
+    cfg.scene.num_envs = 8
+    cfg.seed = 3290
+    cfg.episode_length_s = 20
+    cfg.validate()
+    with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
+        wrapped = gym.make(args.task, cfg=cfg)
+        try:
+            env = wrapped.unwrapped
+            obs, _ = wrapped.reset()
+            assert obs["policy"].shape == (8, 220)
+            robot = env.scene["robot"]
+            motor = robot.actuators["motors"]
+            gains = {}
+            for name, base, bounds in (
+                ("stiffness", 8, (.9, 1.1)), ("damping", .15, (.9, 1.1)),
+                ("motor_effort_limit", 1.6671305, (.85, 1)),
+                ("motor_velocity_limit", 5.23598775598, (.85, 1)),
+            ):
+                values = getattr(motor, name).detach().cpu().numpy()
+                gains[name] = {"min": float(values.min()), "max": float(values.max())}
+                assert values.min() >= base * bounds[0] - 1e-5
+                assert values.max() <= base * bounds[1] + 1e-5
+            base_id = robot.body_names.index("base_link")
+            masses = robot.data.body_mass.torch[:, base_id].cpu().tolist()
+            assert all(1.19723 <= v <= 1.39724 for v in masses), masses
+            for _ in range(25):
+                obs, _, _, _, _ = wrapped.step(torch.zeros(8, 10, device=env.device))
+                assert torch.isfinite(obs["policy"]).all()
+            solver = env.sim.physics_manager._solver
+            data = solver.mjw_data
+            count = int(data.nacon.numpy()[0])
+            assert count > 0
+            friction = data.contact.friction.numpy()[:count]
+            material_pass = bool(np.allclose(friction[:, :2], args.mu, atol=1e-6))
+            assert material_pass, np.unique(friction[:, :2])
+            push = env.event_manager.get_term_cfg("push_robot").func
+            ids = torch.arange(8, device=env.device)
+            before = robot.data.root_vel_w.torch.clone()
+            pose = robot.data.root_link_pos_w.torch.clone()
+            push(env, ids, x=.03, y=.02)
+            after = robot.data.root_vel_w.torch.clone()
+            actual_delta = after - before
+            impulse_pass = bool(torch.allclose(actual_delta, push.last_delta, atol=1e-5))
+            assert impulse_pass, (actual_delta, push.last_delta)
+            assert torch.equal(pose, robot.data.root_link_pos_w.torch)
+            action = env.action_manager.get_term("joint_pos")
+            report = {
+                "task": args.task, "mu": args.mu, "contact_count": count,
+                "contact_mu_pass": material_pass, "contact_friction": friction.tolist(),
+                "geom_priority_unique": np.unique(solver.mjw_model.geom_priority.numpy()).tolist(),
+                "contact_geom_ids": data.contact.geom.numpy()[:count].tolist(),
+                "loaded_base_masses_kg": masses, "servo_ranges": gains,
+                "action_delay_steps": action.transport.delay.cpu().tolist(),
+                "impulse_pass": impulse_pass, "actual_delta_v": actual_delta.cpu().tolist(),
+                "actor_shape": list(obs["policy"].shape),
+                "accepted_preflight": True, "hardware_qualified": False,
+            }
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+            print(json.dumps({k: report[k] for k in ("task", "mu", "contact_count",
+                                                    "accepted_preflight", "servo_ranges")}))
+        finally:
+            wrapped.close()
+
+
+if __name__ == "__main__":
+    main()

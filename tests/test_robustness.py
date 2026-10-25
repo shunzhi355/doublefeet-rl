@@ -1,0 +1,51 @@
+import importlib.util
+
+import pytest
+import torch
+
+from doublefeet_rl.robustness import StepDelay
+
+
+def test_delay_first_frame_repeat_duplicates_and_partial_reset():
+    b = StepDelay(2, 1, (1, 1), "cpu")
+    assert b.update(torch.tensor([[1.], [2.]]), 0).tolist() == [[1.], [2.]]
+    assert b.update(torch.tensor([[3.], [4.]]), 1).tolist() == [[1.], [2.]]
+    assert b.update(torch.tensor([[9.], [9.]]), 1).tolist() == [[1.], [2.]]
+    b.reset([1])
+    assert b.update(torch.tensor([[5.], [6.]]), 2).tolist() == [[3.], [6.]]
+    assert b.update(torch.tensor([[7.], [8.]]), 3).tolist() == [[5.], [6.]]
+
+
+def test_zero_delay_and_bad_ranges():
+    b = StepDelay(2, 3, (0, 0), "cpu")
+    for step in range(3):
+        value = torch.rand(2, 3)
+        assert torch.equal(b.update(value, step), value)
+    for bounds in ((-1, 1), (0, 3), (2, 1), (0, 1.0)):
+        with pytest.raises(ValueError):
+            StepDelay(2, 3, bounds, "cpu")
+
+
+@pytest.mark.skipif(importlib.util.find_spec("isaaclab") is None, reason="Needs native stack")
+def test_robust_config_copy_and_nominal_preservation():
+    from doublefeet_rl.tasks.command_env_cfg import DoubleFeetCommandWalkEnvCfg
+    from doublefeet_rl.tasks.robust_env_cfg import (
+        DoubleFeetRobustLineEnvCfg,
+        DoubleFeetRobustWalkEnvCfg,
+    )
+    for cls in (DoubleFeetRobustWalkEnvCfg, DoubleFeetRobustLineEnvCfg):
+        cfg = cls()
+        cfg.validate()
+        assert cfg.events.payload_mass.params["recompute_inertia"] is False
+        assert cfg.actions.joint_pos.max_target_rate == 2
+        assert cfg.actions.joint_pos.time_constant == .05
+        assert cfg.observations.policy.history_length == 5
+        assert cfg.observations.policy.joint_vel.scale == .05
+        cfg.events.push_robot.params["x"] = .01
+        cfg.actions.joint_pos.delay_steps = (0, 0)
+        clone = cfg.copy()
+        assert clone.events.push_robot.params["x"] == .01
+        assert clone.actions.joint_pos.delay_steps == (0, 0)
+    nominal = DoubleFeetCommandWalkEnvCfg()
+    assert nominal.events.push_robot is None
+    assert not hasattr(nominal.actions.joint_pos, "delay_steps")
