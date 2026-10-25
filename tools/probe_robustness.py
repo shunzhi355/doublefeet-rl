@@ -8,7 +8,8 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=("DoubleFeet-RobustWalk-v3",
-                                          "DoubleFeet-RobustLineFollow-v3"), required=True)
+                                          "DoubleFeet-RobustLineFollow-v3",
+                                          "DoubleFeet-BarrierWalk-v4"), required=True)
     parser.add_argument("--mu", type=float, default=.6)
     parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--output", type=Path, required=True)

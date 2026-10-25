@@ -87,3 +87,17 @@ def sole_rectangle_minimum(center_height, local_x_world_z, local_y_world_z, size
     return center_height - 0.5 * (
         local_x_world_z.abs() * size_xy[..., 0] + local_y_world_z.abs() * size_xy[..., 1]
     )
+
+
+def core_clearance_cost(phase, height, moving, clearance=.003, tolerance=.002):
+    """Physical toe-edge margin in the central60percent of swing; no idle/stance penalty."""
+    if not 0 < clearance <= .01 or not 0 < tolerance <= .01:
+        raise ValueError("Use positive millimetre-scale clearance/tolerance")
+    core = (phase >= .6) & (phase <= .9) & moving[:, None]
+    shortfall = ((clearance - height).clamp_min(0) / tolerance).square().clamp_max(9.)
+    return (shortfall * core).mean(-1)
+
+
+def raw_excess_cost(raw):
+    """Only genuinely out-of-range requested actions; does not clip or modify them."""
+    return (raw.abs() - 1.).clamp_min(0).mean(-1).clamp_max(2.)

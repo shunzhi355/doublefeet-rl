@@ -5,7 +5,7 @@ from tools.train_robustness import training_setup
 
 
 def test_reviewed_profiles_preserve_seed_and_unique_settings():
-    for profile, expected in (("stage1", 91), ("anchored", 92), ("precision", 93)):
+    for profile, expected in (("stage1", 91), ("anchored", 92), ("precision", 93), ("barrier", 94)):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
         keys = [v.split("=", 1)[0] for v in settings]

@@ -16,14 +16,14 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
-    seeds = {"stage1": 91, "anchored": 92, "precision": 93}
+    seeds = {"stage1": 91, "anchored": 92, "precision": 93, "barrier": 94}
     if profile not in seeds:
         raise ValueError("Unknown reviewed training profile")
     settings = overrides(usd, 2.5, overflow_weight=200)
     if profile == "anchored":
         settings = [*overrides(usd, 3.5, overflow_weight=300), "env.nominal_fraction=0.25",
                     "env.rewards.clearance.weight=-2.0"]
-    elif profile == "precision":
+    elif profile in ("precision", "barrier"):
         settings = overrides(usd, 4.0, overflow_weight=500)
         replaced = {"agent.actor.distribution_cfg.std_range": "[0.03,0.12]"}
         settings = [s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0],
@@ -31,6 +31,16 @@ def training_setup(profile, usd):
         settings += ["env.nominal_fraction=0.25", "env.rewards.clearance.weight=-2.0",
                      "env.rewards.support.weight=-4.0", "agent.algorithm.entropy_coef=0.005",
                      "agent.algorithm.desired_kl=0.005"]
+        if profile == "barrier":
+            replaced = {"env.rewards.forward_error.weight": "-2.0",
+                        "env.rewards.action_overflow.params.margin": "0.95",
+                        "agent.actor.distribution_cfg.std_range": "[0.015,0.08]",
+                        "agent.algorithm.entropy_coef": "0.001"}
+            settings = [s.split("=", 1)[0] + "=" + replaced.get(s.split("=", 1)[0],
+                                                              s.split("=", 1)[1]) for s in settings]
+            settings += ["env.rewards.yaw_error.params.tolerance=0.06",
+                         "env.rewards.core_clearance.weight=-4.0",
+                         "env.rewards.raw_excess.weight=-500.0"]
     return seeds[profile], settings
 
 
@@ -56,7 +66,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--iterations", type=int, default=600)
-    parser.add_argument("--profile", choices=("stage1", "anchored", "precision"), default="stage1")
+    parser.add_argument("--profile", choices=("stage1", "anchored", "precision", "barrier"),
+                        default="stage1")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--checkpoint-sha256")
     args = parser.parse_args()
@@ -75,6 +86,8 @@ def main():
     frozen, hashes, environment = freeze_source(root, output)
     usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
     training_seed, setup = training_setup(args.profile, usd)
+    training_task = ("DoubleFeet-BarrierWalk-v4" if args.profile == "barrier"
+                     else "DoubleFeet-RobustWalk-v3")
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -87,7 +100,8 @@ def main():
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
                 .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
                 "arguments": arguments,
-                "training_seed": training_seed, "baseline_sha256": MODEL_SHA,
+                "training_seed": training_seed, "training_task": training_task,
+                "baseline_sha256": MODEL_SHA,
                 "resume_sha256": sha(resume), "resume_checkpoint": str(resume),
                 "payload_sha256": PAYLOAD_SHA, "hardware_qualified": False,
                 "accepted": False, "cases": [], "results": []}
@@ -138,19 +152,19 @@ def main():
 
     save()
     try:
-        for task, label in (("DoubleFeet-RobustWalk-v3", "walk"),
+        for task, label in ((training_task, "walk"),
                             ("DoubleFeet-RobustLineFollow-v3", "line")):
             run("probe_" + label, [sys.executable, "-u", "-m", "tools.probe_robustness", "--task",
                                   task, "--output", str(output / ("probe_" + label + ".json"))])
         if args.profile != "stage1":
             run("probe_anchor", [sys.executable, "-u", "-m", "tools.probe_robustness",
-                                 "--task", "DoubleFeet-RobustWalk-v3", "--nominal-fraction", ".25",
+                                 "--task", training_task, "--nominal-fraction", ".25",
                                  "--output", str(output / "probe_anchor.json")])
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
         manifest["status"] = "training"
         run("train", [sys.executable, "-u", "-m", "tools.train_iteration",
-                      "--task", "DoubleFeet-RobustWalk-v3", "--name", args.name,
+                      "--task", training_task, "--name", args.name,
                       "--iterations", str(args.iterations), "--num-envs", "256",
                       "--seed", str(training_seed),
                       "--checkpoint", str(resume),

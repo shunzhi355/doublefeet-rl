@@ -7,7 +7,9 @@ from isaaclab.utils import configclass
 from doublefeet_rl.control import joint_targets
 from doublefeet_rl.gait_math import (
     clearance_target,
+    core_clearance_cost,
     forward_tracking_cost,
+    raw_excess_cost,
     velocity_tracking_score,
     yaw_tracking_cost,
 )
@@ -105,6 +107,16 @@ def normalized_sole_clearance(env, asset_cfg, offsets, sizes, tolerance=0.004):
     target = clearance_target(gait.foot_phase, gait.command[:, 2])
     cost = normalized_squared_error(height - target, tolerance)
     return (cost * (1 - gait.desired_contact)).sum(-1)
+
+
+def swing_core_clearance(env, asset_cfg, offsets, sizes):
+    gait = env.command_manager.get_term("gait")
+    height = sole_minimum_height(env, asset_cfg, offsets, sizes)
+    return core_clearance_cost(gait.foot_phase, height, gait.moving)
+
+
+def action_excess(env):
+    return raw_excess_cost(env.action_manager.action)
 
 
 def normalized_placement(env, asset_cfg, offsets, nominal_xy, tolerance=0.03):
