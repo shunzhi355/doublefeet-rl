@@ -11,6 +11,11 @@ def main():
     p.add_argument("--checkpoint-sha256", required=True)
     p.add_argument("--payload", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--aligned",
+        action="store_true",
+        help="Audit opt-in aligned rewards; actor and physical settings unchanged",
+    )
     args = p.parse_args()
     if args.output.exists():
         p.error("Fresh diagnostic artifact required")
@@ -21,6 +26,8 @@ def main():
 
     import doublefeet_rl.tasks  # noqa: F401
     from doublefeet_rl.command_scaling import _validate_mlp, mlp_output
+    from doublefeet_rl.reward_timing import forecast_gait
+    from doublefeet_rl.tasks.mdp import aligned_rewards, smooth_motion
     from doublefeet_rl.tasks.mdp.rewards import support_cost
     from tools.prepare_robustness import PAYLOAD_SHA
     from tools.train_payload import sha
@@ -40,14 +47,20 @@ def main():
     )
     cfg.seed, cfg.scene.num_envs, cfg.episode_length_s = 3294, 8, 7.0
     cfg.observations.policy.enable_corruption = True
+    if args.aligned:
+        aligned_rewards.configure_aligned_rewards(cfg)
+    configured_support = cfg.rewards.support.func
     captured = {}
 
     def record_unchanged_support(env, sensor_cfg):
         gait = env.command_manager.get_term("gait")
-        value = support_cost(env, sensor_cfg)
+        value = configured_support(env, sensor_cfg)
+        _, desired = forecast_gait(
+            gait.phase, gait.command, gait.moving, env.step_dt, int(args.aligned)
+        )
         captured.update(
             phase=gait.phase.clone(),
-            desired=gait.desired_contact.clone(),
+            desired=desired.clone(),
             value=value.clone(),
             advance=env.step_dt * gait.command[:, 0] * gait.moving,
         )
@@ -71,6 +84,38 @@ def main():
                         "Do not compare clocks across resets"
                     )
                     assert torch.isfinite(obs["policy"]).all() and torch.isfinite(reward).all()
+                    if step % 25 == 0:
+                        for term, old, new in (
+                            ("support", support_cost, aligned_rewards.support),
+                            (
+                                "clearance",
+                                smooth_motion.normalized_sole_clearance,
+                                aligned_rewards.clearance,
+                            ),
+                            (
+                                "placement",
+                                smooth_motion.normalized_placement,
+                                aligned_rewards.placement,
+                            ),
+                        ):
+                            params = env.reward_manager.get_term_cfg(term).params
+                            torch.testing.assert_close(
+                                old(env, **params),
+                                new(env, **params, lead_steps=0),
+                                atol=1e-7,
+                                rtol=1e-6,
+                            )
+                        params = {
+                            k: v
+                            for k, v in env.reward_manager.get_term_cfg("clearance").params.items()
+                            if k in ("asset_cfg", "offsets", "sizes")
+                        }
+                        torch.testing.assert_close(
+                            smooth_motion.swing_core_clearance(env, **params),
+                            aligned_rewards.core_clearance(env, **params, lead_steps=0),
+                            atol=1e-7,
+                            rtol=1e-6,
+                        )
                     gait = env.command_manager.get_term("gait")
                     expected = (captured["phase"] + captured["advance"]) % 1
                     phase_error.append((gait.phase - expected).abs())
@@ -99,6 +144,8 @@ def main():
                 "payload_sha256": PAYLOAD_SHA,
                 "source_sha256": sha(__file__),
                 "step_dt_s": env.step_dt,
+                "aligned_reward_config": args.aligned,
+                "four_legacy_formulas_zero_lead_equivalence_checked": True,
                 "post_step_matches_reward_phase_plus_one_step_max_error": float(
                     torch.stack(phase_error).max()
                 ),
@@ -110,8 +157,9 @@ def main():
                 "examples": examples,
                 "accepted": False,
                 "hardware_qualified": False,
-                "scope": "Native observational wrapper returns the original support reward "
-                "unchanged. Compares the same physical post-step state with reward-time versus "
+                "scope": "Native observational wrapper returns the configured support reward "
+                "unchanged. The aligned flag explicitly changes reward phase prediction only. "
+                "Compares the same physical post-step state with reward-time versus "
                 "evaluator-time gait phase. No resets occur in this audit; no training, "
                 "gate modification, or claim of a proven fix.",
             }
