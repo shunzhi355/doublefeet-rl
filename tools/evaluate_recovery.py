@@ -22,7 +22,7 @@ def main():
     p.add_argument(
         "--home-transition",
         action="store_true",
-        help="Development-only: after 0.2s below15deg tilt, request neutral through the existing filter",
+        help="Development-only: after0.2s below15deg tilt, request filtered neutral",
     )
     p.add_argument(
         "--task",
@@ -175,7 +175,12 @@ def main():
                 "trace": trace,
                 "joint_order": joint_order,
                 "home_transition_diagnostic": args.home_transition,
-                "home_transition_semantics": "If enabled: simulator gravity trigger only, not a deployment controller. Original rated motors, joint bounds and target slew are preserved. No root/joint reset. Raw clipping measures unmodified learned-policy proposals even after switching.",
+                "home_transition_semantics": (
+                    "If enabled: simulator gravity trigger only, not a deployment controller. "
+                    "Original rated motors, joint bounds and target slew are preserved. "
+                    "No root/joint reset. Raw clipping measures unmodified learned-policy "
+                    "proposals even after switching."
+                ),
                 "switch_states": switch_states,
                 "final_states": [snapshot(i, args.seconds) for i in range(args.num_envs)],
                 "standing_dwell_passed": sum(r["standing_dwell_pass"] for r in rows),

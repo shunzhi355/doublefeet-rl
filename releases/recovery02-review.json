@@ -1,0 +1,23 @@
+{
+  "experiment": "recovery02_holding_20261026",
+  "status": "reviewed_failed_not_qualified",
+  "source": "8db964532e5bfd26ad2eb540ad468622449bbb11",
+  "candidate_sha256": "13096169a9988b9f8bf94c4aebc8289625bae7d4f02ae49dffd550b38b61ab5d",
+  "standing_dwell_passed": 0,
+  "attempts": 56,
+  "fallen_3421_sha256": "2a6bfc16099ea386270f9a61a3c187a4d0102d0676e2ca8b89c640c265614c30",
+  "fallen_3422_sha256": "775293eccbd1194f4c7649be21c20022d6bc3394b2f855bdbbbfbbb51dc7c0ff",
+  "max_height_m": 0.09149526804685593,
+  "minimum_tilt_deg": 48.64685821533203,
+  "peak_sampled_contact_N": 103.90904998779297,
+  "peak_sampled_joint_speed_rad_s": 12.246850967407227,
+  "interpretation": "Lower impacts than01 but no near-upright crouch or standing from fallen starts. Training standing rewards were contaminated as a recovery indicator by50percent already-standing starts; they were never counted as recovery success.",
+  "next_diagnostic": {
+    "parent": "recovery01 model999, not02",
+    "reason": "01 reached a low near-upright crouch. Test whether a filtered neutral request after sustained15deg upright can safely finish extension, before another PPO batch.",
+    "scope": "One bounded28-start20s development probe; first episodes only; no root/joint resets, no changed gate or motor/action limits. Trigger uses simulator gravity, so this is feasibility only, not deployable IMU logic.",
+    "source_changes": "Explicit JOINT_NAMES ordering in new traces and switch/final physical-state snapshots. Old traces and frozen evaluations remain untouched."
+  },
+  "accepted": false,
+  "hardware_qualified": false
+}
