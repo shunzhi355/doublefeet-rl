@@ -90,6 +90,29 @@ def main():
             obs, _ = wrapped.reset()
             robot = env.scene["robot"]
             action = env.action_manager.get_term("joint_pos")
+            initial_domain = None
+            if hasattr(action, "transport"):
+                material = env.event_manager.get_term_cfg("physics_material").func
+                motor = robot.actuators["motors"]
+                # Pinned rc1 manager has no public per-term getter. Read only;
+                # never compute observations here (that could advance history).
+                policy_terms = dict(zip(env.observation_manager.active_terms["policy"],
+                                        env.observation_manager._group_obs_term_cfgs["policy"],
+                                        strict=True))
+                initial_domain = {
+                    "scope": "First-episode actual sampled parameters, indexed by environment",
+                    "contact_mu": material.sampled_mu.cpu().tolist(),
+                    "base_mass_kg": robot.data.body_mass.torch[
+                        :, robot.body_names.index("base_link")].cpu().tolist(),
+                    "action_delay_steps": action.transport.delay.cpu().tolist(),
+                    "measurement_delay_steps": {
+                        name: policy_terms[name].func.buffer.delay.cpu().tolist()
+                        for name in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel")
+                    },
+                    "actuator_parameters": {name: getattr(motor, name).cpu().tolist()
+                                            for name in ("stiffness", "damping", "motor_effort_limit",
+                                                         "motor_velocity_limit")},
+                }
             slide = env.reward_manager.get_term_cfg("slide").params
             sensor = env.scene.sensors[slide["sensor_cfg"].name]
             active = torch.ones(args.num_envs, device=env.device, dtype=torch.bool)
@@ -456,6 +479,8 @@ def main():
                     env.step_dt,
                 )
                 report["disturbance_scope"] = "Planar velocity impulses; not fallen get-up"
+            if initial_domain is not None:
+                report["initial_domain"] = initial_domain
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             if args.camera_trace_dir:
                 (args.camera_trace_dir / "trace.json").write_text(
