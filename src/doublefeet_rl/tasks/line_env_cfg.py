@@ -53,6 +53,9 @@ class DoubleFeetLineFollowEnvCfg(DoubleFeetTrackPreviewEnvCfg):
             update_period=0.04,
             width=160,
             height=120,
+            # Newton/Warp renders from CameraData poses. The default False keeps
+            # the initialization pose: a robot-mounted camera must follow its frame.
+            update_latest_camera_pose=True,
             data_types=["rgb"],
             offset=CameraCfg.OffsetCfg(
                 pos=(0.05, 0.0, 0.07),

@@ -1,0 +1,31 @@
+{
+  "release_tag": "base1kg-10687-20261026",
+  "status": "simulation_baseline_only",
+  "hardware_qualified": false,
+  "model_iteration": 10687,
+  "archive_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/base1kg-10687-20261026/delivery_base1kg_20261025.tar.gz",
+  "archive_sha256": "956c715bd3237d66f9ef49131f7b4b99d015a2e99422edd3058433504b41c656",
+  "archive_bytes": 68302051,
+  "archive_file_count": 1120,
+  "model_path_in_archive": "outputs/payload30_delivery_20261025/model_candidate.pt",
+  "model_sha256": "ca64d72ea995f95d5dc40f9b1bb3794f9910f31d624a033cabd7b7eecc03a8cb",
+  "payload_usd_path_in_archive": "outputs/payload30_delivery_20261025/payload.usd",
+  "payload_usd_sha256": "c2c1b5238c506c13cbf402f350f26b12bd120e5cd17beebc54e6753580a8767c",
+  "added_payload_kg": 1.0,
+  "loaded_base_mass_kg": 1.2972317934036255,
+  "loaded_total_mass_kg": 1.8626931906,
+  "payload_assumption": "Fixed point mass at original base COM; no added intrinsic inertia or collision geometry. Not a measured real payload model.",
+  "development_passed": 152,
+  "development_attempts": 152,
+  "frozen_delivery_passed": 104,
+  "frozen_delivery_attempts": 104,
+  "heldout_breakdown": {"nominal": 64, "long_600s": 8, "initial_offset": 16, "actor_noise_2x": 16},
+  "native_test_result": "235 passed; 50 upstream warnings; Ruff passed",
+  "limitations": [
+    "No validated friction, push, actuator delay, backlash, camera lighting, or full sensor-fusion stress suite.",
+    "No fall-recovery policy or hardware safety handoff qualification.",
+    "Each long episode completed five laps; stress seeds reuse nominal seeds, so not 104 independent random draws.",
+    "Replay is actor-noise-off and is not quantitative stress evidence.",
+    "Release archive retains exact source, assets, runtime inventory, checkpoints, reports, continuous replay and per-file checksums."
+  ]
+}

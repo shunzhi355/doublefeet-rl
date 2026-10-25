@@ -6,20 +6,31 @@ from isaaclab.utils import configclass
 
 from doublefeet_rl.arena import SPEC
 from doublefeet_rl.navigation import sample_centerline, track_projection
+from doublefeet_rl.parameters import model_metadata
 from doublefeet_rl.vision import LineTracker, steering_from_image
+from doublefeet_rl.visual_servo import ground_target, pursuit_yaw
 
 
 class CameraVelocityCommand(CommandTerm):
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
         self._command = torch.zeros(self.num_envs, 3, device=self.device)
-        self.tracker = LineTracker(self.num_envs, self.device)
+        self.tracker = LineTracker(
+            self.num_envs, self.device, max_frame_jump=cfg.tracker_max_jump,
+            far_consistency_gate=cfg.tracker_far_consistency_gate,
+            direction_filter=cfg.tracker_direction_filter,
+        )
         self.near = torch.zeros(self.num_envs, device=self.device)
         self.far = torch.zeros_like(self.near)
         self.confidence = torch.zeros_like(self.near)
         self.lost_time = torch.zeros_like(self.near)
         self.age = torch.zeros_like(self.near)
         self.need_image = torch.ones(self.num_envs, dtype=torch.bool, device=self.device)
+        if cfg.steering_mode not in ("image_p", "ground_pursuit"):
+            raise ValueError(f"Unknown steering mode: {cfg.steering_mode}")
+        self.ground_target_xy = torch.zeros(self.num_envs, 2, device=self.device)
+        self.ground_target_valid = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
+        self.pursuit_image_far = torch.zeros_like(self.far)
         self.metrics = {
             name: torch.zeros_like(self.near)
             for name in ("cross_track_m", "forward_speed_m_s", "camera_confidence", "lost_time_s")
@@ -44,23 +55,55 @@ class CameraVelocityCommand(CommandTerm):
         self.age[env_ids] = 0
         self.lost_time[env_ids] = 0
         self.need_image[env_ids] = True
+        self.ground_target_xy[env_ids] = 0
+        self.ground_target_valid[env_ids] = False
+        self.pursuit_image_far[env_ids] = 0
 
     def _update_command(self):
         # Camera captures at 25 Hz, policy acts at 50 Hz. No map pose is read here.
         if self._env.common_step_counter % 2 == 0 or self.need_image.any():
             image = self._env.scene["line_camera"].data.output["rgb"].torch
-            near, far, confidence, _, _ = self.tracker.detect(image)
+            near, far, confidence, centers, roi_valid = self.tracker.detect(image)
             self.near.copy_(near)
             self.far.copy_(far)
             self.confidence.copy_(confidence)
             self.need_image[:] = False
+            if self.cfg.steering_mode == "ground_pursuit":
+                camera = self._env.scene["line_camera"]
+                if camera.cfg.offset.convention != "world":
+                    raise ValueError("Ground pursuit requires world-convention camera mount")
+                gravity = self._env.scene["ahrs_reference"].data.projected_gravity_b.torch
+                target_pixel = far
+                if self.cfg.pursuit_use_raw_far:
+                    # A line fit across three rows biases the far point on a
+                    # curve. Prefer its actual observed centre when available.
+                    target_pixel = torch.where(roi_valid[:, -1], centers[:, -1], far)
+                self.pursuit_image_far.copy_(target_pixel)
+                point, valid_ray = ground_target(
+                    target_pixel,
+                    round(self.tracker.rows[-1] * (image.shape[1] - 1)),
+                    image.shape[2],
+                    camera.data.intrinsic_matrices.torch,
+                    gravity,
+                    camera.cfg.offset.pos,
+                    camera.cfg.offset.rot,
+                    self.cfg.nominal_base_height_m,
+                )
+                self.ground_target_xy.copy_(point)
+                self.ground_target_valid.copy_(valid_ray)
         dt = self._env.step_dt
         valid = self.confidence >= 2.0 / 3.0 - 1e-5
+        if self.cfg.steering_mode == "ground_pursuit":
+            valid &= self.ground_target_valid
         self.lost_time[:] = torch.where(valid, 0.0, self.lost_time + dt)
         self.age += dt
         speed = self.cfg.target_speed * (self.age / self.cfg.ramp_time_s).clamp(0, 1)
         speed = torch.where(valid, speed, 0.0)
         yaw = steering_from_image(self.near, self.far, self.cfg.yaw_limit)
+        if self.cfg.steering_mode == "ground_pursuit":
+            yaw = pursuit_yaw(
+                self.ground_target_xy, speed, self.cfg.yaw_limit, self.cfg.pursuit_yaw_gain
+            )
         yaw = torch.where(valid, yaw, 0.0)
         self._command[:, 0] += (speed - self._command[:, 0]).clamp(
             -self.cfg.linear_accel * dt, self.cfg.linear_accel * dt
@@ -88,6 +131,14 @@ class CameraVelocityCommandCfg(CommandTermCfg):
     ramp_time_s: float = 1.0
     linear_accel: float = 0.08
     yaw_accel: float = 0.5
+    # Opt-in comparison. Preserve previous experiments and their checkpoints.
+    steering_mode: str = "image_p"
+    tracker_max_jump: float | None = None
+    tracker_far_consistency_gate: float | None = None
+    tracker_direction_filter: bool = False
+    pursuit_use_raw_far: bool = False
+    pursuit_yaw_gain: float = 1.0
+    nominal_base_height_m: float = model_metadata()["nominal_root_height_m"]
     debug_vis: bool = False
 
 

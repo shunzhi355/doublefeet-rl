@@ -30,6 +30,7 @@ HISTORY_LENGTH = 5
 FRAME_DIM = 44
 ACTOR_DIM = FRAME_DIM * HISTORY_LENGTH
 CRITIC_DIM = FRAME_DIM + 3
+COMMAND_SCALE_V2 = (20.0, 20.0, 5.0)  # vx, vy, yaw command only; NOT motor scaling
 
 
 def model_metadata():

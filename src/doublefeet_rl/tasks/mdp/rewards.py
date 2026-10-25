@@ -5,7 +5,7 @@ from isaaclab.envs import mdp
 from isaaclab.managers import ManagerTermBase
 from isaaclab.utils.math import quat_apply, quat_apply_inverse, yaw_quat
 
-from doublefeet_rl.gait_math import clearance_target
+from doublefeet_rl.gait_math import clearance_target, sole_rectangle_minimum
 
 
 def sole_state(env, asset_cfg, offsets):
@@ -19,6 +19,19 @@ def sole_state(env, asset_cfg, offsets):
         robot.data.body_link_ang_vel_w.torch[:, ids], arm, dim=-1
     )
     return position, velocity
+
+
+def sole_minimum_height(env, asset_cfg, offsets, sizes):
+    position, _ = sole_state(env, asset_cfg, offsets)
+    rotation = env.scene[asset_cfg.name].data.body_link_quat_w.torch[:, asset_cfg.body_ids]
+    x_axis = position.new_tensor([1, 0, 0]).expand_as(position)
+    y_axis = position.new_tensor([0, 1, 0]).expand_as(position)
+    return sole_rectangle_minimum(
+        position[..., 2] - env.scene.env_origins[:, 2:3],
+        quat_apply(rotation, x_axis)[..., 2],
+        quat_apply(rotation, y_axis)[..., 2],
+        position.new_tensor(sizes)[..., :2],
+    )
 
 
 def support_cost(env, sensor_cfg):

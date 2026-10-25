@@ -3,6 +3,72 @@
 import gymnasium as gym
 
 for name, config in (
+    ("CommandWalk", "DoubleFeetCommandWalkEnvCfg"),
+    ("LineFollow", "DoubleFeetCommandLineEnvCfg"),
+):
+    gym.register(
+        id=f"DoubleFeet-{name}-v2",
+        entry_point="isaaclab.envs:ManagerBasedRLEnv",
+        disable_env_checker=True,
+        kwargs={
+            "default_agent": "rsl_rl",
+            "env_cfg_entry_point": f"doublefeet_rl.tasks.command_env_cfg:{config}",
+            "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:SymmetricPPORunnerCfg",
+        },
+    )
+
+gym.register(
+    id="DoubleFeet-ClearLineFollow-v1",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": (
+            "doublefeet_rl.tasks.clear_line_env_cfg:DoubleFeetClearLineFollowEnvCfg"
+        ),
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:SymmetricPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="DoubleFeet-ClearStep-v1",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:DoubleFeetClearStepEnvCfg",
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:SymmetricPPORunnerCfg",
+    },
+)
+
+gym.register(
+    id="DoubleFeet-SymmetricWalk-v1",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:DoubleFeetBalancedWalkEnvCfg",
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:SymmetricPPORunnerCfg",
+    },
+)
+
+for name, config in (
+    ("SmoothWalk", "DoubleFeetSmoothWalkEnvCfg"),
+    ("BalancedWalk", "DoubleFeetBalancedWalkEnvCfg"),
+    ("LineFollow", "DoubleFeetSmoothLineEnvCfg"),
+):
+    gym.register(
+        id=f"DoubleFeet-{name}-v1",
+        entry_point="isaaclab.envs:ManagerBasedRLEnv",
+        disable_env_checker=True,
+        kwargs={
+            "default_agent": "rsl_rl",
+            "env_cfg_entry_point": f"doublefeet_rl.tasks.smooth_env_cfg:{config}",
+            "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.smooth_env_cfg:SmoothPPORunnerCfg",
+        },
+    )
+
+for name, config in (
     ("Stand", "DoubleFeetStandEnvCfg"),
     ("Walk", "DoubleFeetWalkEnvCfg"),
 ):

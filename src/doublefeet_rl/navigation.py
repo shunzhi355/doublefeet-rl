@@ -10,8 +10,11 @@ from doublefeet_rl.arena import SPEC
 def track_projection(xy):
     """Return nearest midline point, clockwise unit tangent and signed radial error."""
     spine = torch.stack(
-        (xy[..., 0].clamp(-SPEC.straight_length / 2, SPEC.straight_length / 2),
-         torch.zeros_like(xy[..., 1])), dim=-1,
+        (
+            xy[..., 0].clamp(-SPEC.straight_length / 2, SPEC.straight_length / 2),
+            torch.zeros_like(xy[..., 1]),
+        ),
+        dim=-1,
     )
     radial = xy - spine
     radius = radial.norm(dim=-1, keepdim=True)
@@ -44,3 +47,21 @@ def sample_centerline(distance):
     y = torch.where(third, torch.full_like(s, -radius), y)
     yaw = torch.where(third, torch.full_like(s, -math.pi), yaw)
     return torch.stack((x, y), dim=-1), yaw
+
+
+def centerline_distance(xy):
+    """Clockwise arc coordinate of nearest centreline point, for evaluation only."""
+    length, radius = SPEC.straight_length, SPEC.center_radius
+    x, y = xy[..., 0], xy[..., 1]
+    upper = x + length / 2
+    lower = length + math.pi * radius + length / 2 - x
+    right = length + radius * (math.pi / 2 - torch.atan2(y, x - length / 2))
+    left = (
+        2 * length
+        + math.pi * radius
+        + radius * torch.remainder(-math.pi / 2 - torch.atan2(y, x + length / 2), 2 * math.pi)
+    )
+    result = torch.where(y >= 0, upper, lower)
+    result = torch.where(x > length / 2, right, result)
+    result = torch.where(x < -length / 2, left, result)
+    return torch.remainder(result, SPEC.centerline_length)

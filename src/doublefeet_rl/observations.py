@@ -6,7 +6,7 @@ frame, with device-specific attitude converted to projected gravity and gyro in 
 
 import torch
 
-from doublefeet_rl.parameters import HISTORY_LENGTH
+from doublefeet_rl.parameters import COMMAND_SCALE_V2, HISTORY_LENGTH
 
 TERM_DIMS = (3, 3, 3, 10, 10, 10, 3, 2)
 
@@ -14,6 +14,11 @@ TERM_DIMS = (3, 3, 3, 10, 10, 10, 3, 2)
 def pack_frame(
     omega, gravity, command, q_relative, q_velocity, previous_action, gait_parameters, gait_clock
 ):
+    """Pack one frame; previous_action must match the checkpoint's contract.
+
+    v0: previous raw network output. v1: (applied filtered target - default)/scale.
+    This layout-only helper does not convert between policy versions.
+    """
     terms = (
         omega,
         gravity,
@@ -28,6 +33,24 @@ def pack_frame(
         if value.ndim != 2 or value.shape[-1] != dim:
             raise ValueError(f"Expected batched term [N,{dim}], got {value.shape}")
     return torch.cat(terms, dim=-1)
+
+
+def pack_frame_v2(
+    omega, gravity, command, q_relative, q_velocity, previous_action, gait_parameters, gait_clock
+):
+    """v2: filtered-action history as in v1, with velocity commands scaled explicitly."""
+    frame = pack_frame(
+        omega,
+        gravity,
+        command,
+        q_relative,
+        q_velocity,
+        previous_action,
+        gait_parameters,
+        gait_clock,
+    )
+    frame[:, 6:9] *= frame.new_tensor(COMMAND_SCALE_V2)
+    return frame
 
 
 class ObservationHistory:

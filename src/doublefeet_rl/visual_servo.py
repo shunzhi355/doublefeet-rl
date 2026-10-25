@@ -1,0 +1,83 @@
+"""Calibrated image-to-ground steering; no world pose or map input.
+
+The ground is locally flat and base height is a nominal calibration constant,
+not an online simulator measurement. Gravity is a fused IMU/AHRS estimate.
+Camera mount convention: +X optical forward, +Y image-left, +Z image-up.
+"""
+
+import torch
+
+
+def ground_target(
+    image_left,
+    pixel_row,
+    image_width,
+    intrinsic,
+    gravity_body,
+    camera_position,
+    camera_quaternion_xyzw,
+    nominal_base_height,
+):
+    """Back-project an image point to gravity-level forward/left metres.
+
+    Returns [N,2] points and [N] validity. Invalid/upward rays yield zero,
+    never a fabricated straight-ahead valid target. Intrinsics may be shared.
+    """
+    if image_width < 2 or nominal_base_height <= 0:
+        raise ValueError("Need positive nominal height and image width >= 2")
+    device, dtype = image_left.device, image_left.dtype
+    k = torch.as_tensor(intrinsic, device=device, dtype=dtype)
+    row = torch.as_tensor(pixel_row, device=device, dtype=dtype)
+    origin = torch.as_tensor(camera_position, device=device, dtype=dtype)
+    quat = torch.as_tensor(camera_quaternion_xyzw, device=device, dtype=dtype)
+    normal_length = gravity_body.norm(dim=-1, keepdim=True)
+    normal = -gravity_body / normal_length.clamp_min(1e-6)
+    u = (1 - image_left) * (image_width - 1) / 2
+    fx, fy = k[..., 0, 0], k[..., 1, 1]
+    ray = torch.stack(
+        (
+            torch.ones_like(image_left),
+            -(u - k[..., 0, 2]) / fx.clamp_min(1e-6),
+            (-(row - k[..., 1, 2]) / fy.clamp_min(1e-6)).expand_as(image_left),
+        ),
+        -1,
+    )
+    quat_norm = quat.norm(dim=-1, keepdim=True)
+    quat = quat / quat_norm.clamp_min(1e-6)
+    qv = quat[..., :3].expand_as(ray)
+    ray = ray + 2 * torch.linalg.cross(qv, torch.linalg.cross(qv, ray) + quat[..., 3:] * ray)
+    incidence = (normal * ray).sum(-1)
+    height = nominal_base_height + (normal * origin).sum(-1)
+    distance = -height / incidence.clamp_max(-1e-6)
+    point = origin + distance[:, None] * ray
+    forward = torch.zeros_like(normal)
+    forward[:, 0] = 1
+    forward = forward - normal * normal[:, :1]
+    forward_norm = forward.norm(dim=-1, keepdim=True)
+    forward = forward / forward_norm.clamp_min(1e-6)
+    left = torch.linalg.cross(normal, forward)
+    xy = torch.stack(((point * forward).sum(-1), (point * left).sum(-1)), -1)
+    valid = (
+        torch.isfinite(xy).all(-1)
+        & torch.isfinite(image_left)
+        & (image_left.abs() <= 1)
+        & (fx > 0)
+        & (fy > 0)
+        & (quat_norm.squeeze(-1) > 1e-6)
+        & (normal_length.squeeze(-1) > 1e-6)
+        & (normal[:, 2] > 0.5)
+        & (forward_norm.squeeze(-1) > 1e-6)
+        & (height > 0)
+        & (incidence < -1e-4)
+        & (xy[:, 0] > 0.05)
+        & (xy.norm(dim=-1) < 2.0)
+    )
+    return torch.where(valid[:, None], xy, 0.0), valid
+
+
+def pursuit_yaw(target_xy, forward_speed, yaw_limit, gain=1.0):
+    """Curvature of the circle through the origin and visible target, times vx."""
+    if yaw_limit <= 0 or gain <= 0:
+        raise ValueError("Yaw limit and gain must be positive")
+    curvature = 2 * target_xy[:, 1] / target_xy.square().sum(-1).clamp_min(1e-6)
+    return (gain * forward_speed * curvature).clamp(-yaw_limit, yaw_limit)
