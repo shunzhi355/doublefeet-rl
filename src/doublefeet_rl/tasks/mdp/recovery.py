@@ -1,0 +1,87 @@
+"""Separate recovery research: allowed body-ground contacts, no mid-episode reset tricks."""
+
+import math
+
+import torch
+from isaaclab.managers import ManagerTermBase
+
+
+class ResetRecovery(ManagerTermBase):
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        from tools.recovery_geometry import templates
+
+        rows = templates()["templates"]
+        self.angles = torch.tensor([r["tilt_deg"] for r in rows], device=env.device)
+        self.poses = torch.tensor([[r["root_z_m"], *r["quat_xyzw"]] for r in rows],
+                                  device=env.device)
+        self.start_tilt = torch.zeros(env.num_envs, device=env.device)
+        self.template_index = torch.zeros(env.num_envs, device=env.device, dtype=torch.long)
+
+    def __call__(self, env, env_ids, tilt_range_deg=(0, 90), easy_probability=.5):
+        low, high = tilt_range_deg
+        if not 0 <= low <= high <= 90 or not 0 <= easy_probability <= 1:
+            raise ValueError("Bounded reset tilt and easy-start probability required")
+        allowed = ((self.angles >= low) & (self.angles <= high)).nonzero().flatten()
+        easy = ((self.angles >= low) & (self.angles <= min(20, high))).nonzero().flatten()
+        if not len(allowed) or (easy_probability > 0 and not len(easy)):
+            raise ValueError("No geometric reset templates in requested range")
+        n = len(env_ids)
+        chosen = allowed[torch.randint(len(allowed), (n,), device=env.device)]
+        if easy_probability:
+            easier = easy[torch.randint(len(easy), (n,), device=env.device)]
+            choose_easy = torch.rand(n, device=env.device) < easy_probability
+            chosen = torch.where(choose_easy, easier, chosen)
+        robot = env.scene["robot"]
+        root = robot.data.default_root_state.torch[env_ids].clone()
+        root[:, :3] = env.scene.env_origins[env_ids]
+        root[:, 2] += self.poses[chosen, 0]
+        # Random heading around world Z preserves geometric ground clearance.
+        yaw = torch.empty(n, device=env.device).uniform_(-math.pi, math.pi) / 2
+        s, c = yaw.sin(), yaw.cos()
+        x, y, z, w = self.poses[chosen, 1:].unbind(-1)
+        root[:, 3:7] = torch.stack((c*x-s*y, c*y+s*x, c*z+s*w, c*w-s*z), -1)
+        root[:, 7:] = 0
+        robot.write_root_pose_to_sim_index(root_pose=root[:, :7], env_ids=env_ids)
+        robot.write_root_velocity_to_sim_index(root_velocity=root[:, 7:13], env_ids=env_ids)
+        self.start_tilt[env_ids] = self.angles[chosen]
+        self.template_index[env_ids] = chosen
+
+
+def upright_score(env):
+    vertical = -env.scene["robot"].data.projected_gravity_b.torch[:, 2]
+    return ((vertical + 1) / 2).clamp(0, 1).square()
+
+
+def height_score(env, target=.18127281022505706):
+    height = env.scene["robot"].data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
+    return (height / target).clamp(0, 1) * upright_score(env)
+
+
+def neutral_cost(env):
+    q = env.scene["robot"].data.joint_pos.torch
+    return q.square().mean(-1) * upright_score(env).square()
+
+
+def stable_standing(env, foot_sensor_cfg, nonfoot_sensor_cfg):
+    """Instantaneous gate. Acceptance must additionally require continuous 2s dwell."""
+    robot = env.scene["robot"]
+    forces = env.scene["contact_forces"].data.net_normal_forces_w.torch.norm(dim=-1)
+    feet = forces[:, foot_sensor_cfg.body_ids]
+    others = forces[:, nonfoot_sensor_cfg.body_ids]
+    z = robot.data.root_link_pos_w.torch[:, 2] - env.scene.env_origins[:, 2]
+    return ((-robot.data.projected_gravity_b.torch[:, 2] > math.cos(math.radians(10)))
+            & (z > .16) & (z < .22) & (feet > .5).all(-1) & (others < 1).all(-1)
+            & (robot.data.root_link_lin_vel_b.torch.norm(dim=-1) < .03)
+            & (robot.data.root_link_ang_vel_b.torch.norm(dim=-1) < .15)
+            & (robot.data.joint_pos.torch.abs().amax(-1) < .20)).float()
+
+
+def impact_cost(env, threshold=40.):
+    force = env.scene["contact_forces"].data.net_normal_forces_w.torch.norm(dim=-1)
+    return ((force - threshold).clamp_min(0) / threshold).square().sum(-1).clamp_max(20)
+
+
+def escaped_recovery_area(env):
+    xyz = env.scene["robot"].data.root_link_pos_w.torch - env.scene.env_origins
+    return (xyz[:, :2].norm(dim=-1) > .7) | (xyz[:, 2] > .35)
