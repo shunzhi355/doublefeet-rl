@@ -1,0 +1,27 @@
+{
+  "status":"complete_development_diagnostic_not_qualified",
+  "run":"diag18279_factors_20261026",
+  "source_commit":"6ba2c240b5e107853875cf0f09a37fc6dcd0c1b7",
+  "candidate_sha256":"d7a141950512d81cb974339eb3155e93b3de9b75c7074295ee4b20c04a2d55d1",
+  "manifest_sha256":"54b71ea59c1db4d73a038cdc834f248e3b1d9118a7856e9556a53e8c4076b757",
+  "archive_sha256":"5927e8cbdfbdf8f3237b29a5cd4984ac84cfbd154739f511271e13f398cc78a2",
+  "design":"Same existing11factor development plan, seed3331,16starts each30s, actor noise ON. Same seed is a paired diagnostic, not176independent random experiments. Memory-v5 actor270; no3500holdout use.",
+  "passes":{
+    "nominalized":[16,16],"friction_low":[16,16],"friction_high":[16,16],
+    "mass_low":[16,16],"mass_high":[16,16],"servo_gains":[15,16],
+    "servo_strength_speed":[16,16],"action_lag_20ms":[16,16],
+    "sensor_lag_20ms":[16,16],"push_xy":[16,16],"actor_noise2x":[16,16]
+  },
+  "all176_survive":true,
+  "only_failure":{
+    "case":"servo_gains","environment":13,"gate":"swing_clear_fraction",
+    "right_fraction":0.48010608553886414,"required_minimum":0.5,
+    "right_minimum_corner_clearance_mean_m":0.0018877312541007996,
+    "left_fraction":0.6816976070404053,"yaw_rmse":0.039089,
+    "report_sha256":"d0e05893c7105c8190907b68fa8f1066bd5529b190c8d600d949535d66e3fc96",
+    "kp":[7.4052963257,8.6915578842,8.6959915161,7.3428034782,7.6298351288,8.5544195175,8.7810268402,7.4453787804,7.5455751419,8.2576589584],
+    "kd":[0.1500416100,0.1552811712,0.1488982290,0.1575689912,0.1560203433,0.1641071141,0.1419017762,0.1393804848,0.1572399139,0.1523833573]
+  },
+  "decision":"Keep39 as useful research parent, not a delivery candidate. Its four-case46/48 result and this175/176 matrix both remain failed. Preserve all reports; future candidates must recheck gain-dependent sole clearance as well as mixed-condition yaw and all original gates. These tests cover bounded uniform friction, point-payload delta, modeled servo parameters, fixed0/20ms latency and small planar velocity impulses only, not general real-world disturbances.",
+  "accepted":false,"hardware_qualified":false,"recovery_enabled":false
+}
