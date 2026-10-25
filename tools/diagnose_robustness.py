@@ -54,6 +54,39 @@ def diagnostic_plan(usd):
     return result
 
 
+def turning_plan(usd):
+    """Additional development commands, never part of the reserved holdout block."""
+    return [
+        {"name": name, "task": "DoubleFeet-CommandWalk-v2", "seed": seed,
+         "seconds": 30, "num_envs": 16,
+         "overrides": overrides(usd, 2.5, yaw=yaw, overflow_weight=200)}
+        for name, seed, yaw in (("yaw_positive", 3349, 0.08),
+                                ("yaw_negative", 3350, -0.08))
+    ]
+
+
+def evaluation_command(python, case, checkpoint, report):
+    """Use recorded case fields, not hard-coded defaults for a different plan."""
+    command = [python, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
+               "--checkpoint", str(checkpoint), "--seconds", str(case["seconds"]),
+               "--num-envs", str(case["num_envs"]), "--seed", str(case["seed"]),
+               "--observation-noise", "--output", str(report)]
+    for item in case["overrides"]:
+        command += ["--override", item]
+    return command
+
+
+def validate_report(case, report, checkpoint):
+    expected = {
+        "task": case["task"], "checkpoint": str(checkpoint), "seed": case["seed"],
+        "requested_seconds": case["seconds"], "num_envs": case["num_envs"],
+        "overrides": case["overrides"], "observations_corruption": True,
+        "policy_deterministic": True,
+    }
+    if any(report.get(key) != value for key, value in expected.items()):
+        raise ValueError("Diagnostic report does not match its recorded case")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
@@ -61,6 +94,8 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--memory", action="store_true",
                         help="Explicit270-input v5 family; physical factor plan is unchanged")
+    parser.add_argument("--turning-checks", action="store_true",
+                        help="Append two fixed nominal +/-0.08rad/s development checks")
     args = parser.parse_args()
     if not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Unique safe experiment name required")
@@ -76,6 +111,8 @@ def main():
     shutil.copy2(original_checkpoint, checkpoint)
     assert sha(checkpoint) == args.checkpoint_sha256
     plan = diagnostic_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    if args.turning_checks:
+        plan += turning_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
     for case in plan:
         case["task"] = observation_task(case["task"], memory=args.memory)
     manifest = {"status": "evaluating", "checkpoint": str(checkpoint),
@@ -87,7 +124,10 @@ def main():
                 "observation_contract": "v5_requested_action_memory_270"
                 if args.memory else "v2_scaled_220",
                 "source_hashes": hashes, "results": [], "hardware_qualified": False,
-                "scope": "Development ablation; same seed is deliberate pairing, not independence"}
+                "turning_checks": args.turning_checks,
+                "scope": "Development ablation; factor seed3331 is deliberate pairing, "
+                         "not independence. Optional turning seeds3349/3350 are development "
+                         "checks, not reserved3500-block qualification."}
 
     def save():
         (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -98,18 +138,14 @@ def main():
             manifest["current_job"] = case["name"]
             save()
             report = output / (case["name"] + ".json")
-            command = [sys.executable, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
-                       "--checkpoint", str(checkpoint), "--seconds", "30", "--num-envs", "16",
-                       "--seed", "3331", "--observation-noise", "--output", str(report)]
-            for item in case["overrides"]:
-                command += ["--override", item]
+            command = evaluation_command(sys.executable, case, checkpoint, report)
             with report.with_suffix(".log").open("x", encoding="utf-8") as log:
                 subprocess.run(command, cwd=frozen, env=environment, stdout=log,
                                stderr=subprocess.STDOUT, check=True)
             data = json.loads(report.read_text())
-            assert data["overrides"] == case["overrides"] and data["observations_corruption"]
+            validate_report(case, data, checkpoint)
             manifest["results"].append({"name": case["name"], "passed": passed_starts(case, data),
-                                        "attempts": 16, "report_sha256": sha(report)})
+                                        "attempts": case["num_envs"], "report_sha256": sha(report)})
             save()
         assert all(sha(frozen / name) == digest for name, digest in hashes.items())
         manifest["status"] = "awaiting_analysis"
