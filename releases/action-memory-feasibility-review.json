@@ -1,0 +1,52 @@
+{
+  "status": "interface_verified_training_not_yet_selected",
+  "not_qualified": true,
+  "evidence": {
+    "experiment": "diag14283_factors_20261026",
+    "source_commit": "91cf028",
+    "checkpoint_sha256": "14df65e57fdb984d0fe551082b0b9ebe9b39521ffc9b3ccd1338401b81e6e9d1",
+    "archive_sha256": "a8f84545a57a7c577761f6337d56bac8629272cf3e62cb405311bbb8c42e67e2",
+    "paired_seed": 3331,
+    "attempts_per_case": 16,
+    "passed_by_case": {
+      "nominalized": 0, "friction_low": 0, "friction_high": 0,
+      "mass_low": 1, "mass_high": 0, "servo_gains": 1, "servo_strength_speed": 0,
+      "action_lag_20ms": 16, "sensor_lag_20ms": 15, "push_xy": 0, "actor_noise2x": 0
+    },
+    "all176_survived": true,
+    "nominalized_yaw_rmse": 0.042085,
+    "nominalized_clear_fractions": [0.3925729394, 0.4200928211],
+    "action_lag_clear_fractions": [0.5737732053, 0.6505305171],
+    "sensor_lag_clear_fractions": [0.5245357752, 0.6374336481],
+    "baseline_comparison": "10687 on the same3331 development factor plan passed nominal16/16, action-lag0/16 and sensor-lag0/16. The trained14283 reverses this tradeoff; nominal fails primarily sole clearance. These are reused development seeds, not independent acceptance.",
+    "inference": "Timing sensitivity is a concrete regression. It motivates available-command history, but does not prove memory alone will fix it. No physical or acceptance limits are relaxed."
+  },
+  "opt_in_contract": {
+    "actor_dimension": 270,
+    "critic_dimension": 47,
+    "layout": "Original220 unchanged, followed by5x10 previous issued requests, clipped[-1,1], oldest-to-newest. At reset command is zero. Host calls once per policy tick.",
+    "not_privileged": "The host already knows its previously issued commands. No simulator delay labels, future requests, contact ground truth, or extra sensors are supplied.",
+    "compatibility": "New v5 task IDs and host packer only. Existing220 tasks/checkpoints are unchanged. F407 ten-joint output protocol is unchanged, but old220 observation packing cannot run270-input policies."
+  },
+  "preflight": {
+    "native_full_tests": 270,
+    "windows_tests": "240passed29skipped; one known pre-existing CRLF versus LF URDF byte-comparison failure, not hidden",
+    "failed_probe_preserved": "action_memory_preflight_v1 passed native270/47 construction but probe passed plain dict to the RSL TensorDict symmetry API; corrected in c681d02, without changing policy/dynamics",
+    "successful_probe": "outputs/action_memory_preflight_v2, frozen c681d02",
+    "converted_parent_sha256": "da171d4c805e868915c460a98d11a323bb584cd3497817fa1b9f1769c2ca11ca",
+    "zero_new_columns": true,
+    "actor_random_input_float32_max_error": 0.0,
+    "double_precision_equivalence_checked": true,
+    "native_frames_checked": 51,
+    "native_actor_max_error": 0.0,
+    "host_packing_reset_and_previous_request_checked": true,
+    "native_symmetry_and_two_ppo_updates_passed": true,
+    "new_columns_receive_nonzero_gradient": true,
+    "fixed_std": 0.04,
+    "fixed_lr": 0.00003,
+    "warning": "This proves integration, not walking quality or robustness. Short PPO probe is never a selected model."
+  },
+  "next_selection": "Wait for complete round35 regression results before selecting a parent or starting another full batch. Prepared memory profile reuses every refresh reward, domain, actuator and physical setting; seed96 and observation family are explicit. Reserved3500holdout remains unused.",
+  "accepted": false,
+  "hardware_qualified": false
+}

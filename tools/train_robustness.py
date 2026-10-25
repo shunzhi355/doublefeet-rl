@@ -16,6 +16,9 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "memory":
+        _, settings = training_setup("refresh", usd)
+        return 96, settings
     seeds = {"stage1": 91, "anchored": 92, "precision": 93, "barrier": 94, "refresh": 95}
     if profile not in seeds:
         raise ValueError("Unknown reviewed training profile")
@@ -71,6 +74,22 @@ def training_setup(profile, usd):
     return seeds[profile], settings
 
 
+def observation_task(task, *, memory=False):
+    """Change only the observation family; never silently load270 columns into220."""
+    if not memory:
+        return task
+    mapping = {
+        "DoubleFeet-CommandWalk-v2": "DoubleFeet-MemoryCommandWalk-v5",
+        "DoubleFeet-LineFollow-v2": "DoubleFeet-MemoryLineFollow-v5",
+        "DoubleFeet-RobustWalk-v3": "DoubleFeet-MemoryRobustWalk-v5",
+        "DoubleFeet-RobustLineFollow-v3": "DoubleFeet-MemoryRobustLineFollow-v5",
+        "DoubleFeet-BarrierWalk-v4": "DoubleFeet-MemoryBarrierWalk-v5",
+    }
+    if task not in mapping:
+        raise ValueError("No reviewed memory task mapping: " + task)
+    return mapping[task]
+
+
 def freeze_source(root, output):
     """Snapshot committed source/assets and checked inputs for every subprocess."""
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
@@ -96,7 +115,7 @@ def main():
     parser.add_argument("--num-envs", type=int, choices=(256, 512), default=256)
     parser.add_argument(
         "--profile",
-        choices=("stage1", "anchored", "precision", "barrier", "refresh"),
+        choices=("stage1", "anchored", "precision", "barrier", "refresh", "memory"),
         default="stage1",
     )
     parser.add_argument("--checkpoint", type=Path)
@@ -121,6 +140,19 @@ def main():
             or metadata.get("training_lr") != 3e-5
         ):
             raise ValueError("Refresh profile requires the explicitly verified training-only input")
+    if args.profile == "memory":
+        metadata = json.loads(args.checkpoint.with_suffix(".json").read_text())
+        if (
+            metadata.get("output_sha256") != args.checkpoint_sha256
+            or metadata.get("observation_contract") != "v5_requested_action_memory_270"
+            or not metadata.get("old_input_columns_and_other_mlp_weights_preserved")
+            or not metadata.get("new_input_columns_zero")
+            or not metadata.get("double_precision_equivalence_checked")
+            or not metadata.get("optimizer_moments_reset")
+            or metadata.get("training_std") != 0.04
+            or metadata.get("training_lr") != 3e-5
+        ):
+            raise ValueError("Memory profile requires a verified zero-column conversion")
     root = Path(__file__).resolve().parents[1]
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
         raise ValueError("Commit reviewed experiment code before freezing")
@@ -131,9 +163,11 @@ def main():
     training_seed, setup = training_setup(args.profile, usd)
     training_task = (
         "DoubleFeet-BarrierWalk-v4"
-        if args.profile in ("barrier", "refresh")
+        if args.profile in ("barrier", "refresh", "memory")
         else "DoubleFeet-RobustWalk-v3"
     )
+    memory = args.profile == "memory"
+    training_task = observation_task(training_task, memory=memory)
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -154,6 +188,7 @@ def main():
         "training_seed": training_seed,
         "training_task": training_task,
         "training_num_envs": args.num_envs,
+        "observation_contract": "v5_requested_action_memory_270" if memory else "v2_scaled_220",
         "baseline_sha256": MODEL_SHA,
         "resume_sha256": sha(resume),
         "resume_checkpoint": str(resume),
@@ -191,7 +226,7 @@ def main():
         manifest["cases"].append(
             {
                 "name": label,
-                "task": task,
+                "task": observation_task(task, memory=memory),
                 "seed": seed,
                 "num_envs": 8 if line else 16,
                 "seconds": 150 if line else 30,
@@ -251,7 +286,26 @@ def main():
 
     save()
     try:
-        for task, label in ((training_task, "walk"), ("DoubleFeet-RobustLineFollow-v3", "line")):
+        if memory:
+            run(
+                "probe_memory",
+                [
+                    sys.executable,
+                    "-u",
+                    "-m",
+                    "tools.probe_action_memory",
+                    "--checkpoint",
+                    str(resume),
+                    "--checkpoint-sha256",
+                    sha(resume),
+                    "--output",
+                    str(output / "probe_memory.json"),
+                ],
+            )
+        for task, label in (
+            (training_task, "walk"),
+            (observation_task("DoubleFeet-RobustLineFollow-v3", memory=memory), "line"),
+        ):
             run(
                 "probe_" + label,
                 [

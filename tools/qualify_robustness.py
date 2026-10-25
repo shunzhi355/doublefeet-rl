@@ -16,10 +16,10 @@ from pathlib import Path
 from tools.diagnose_robustness import diagnostic_plan
 from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
-from tools.train_robustness import freeze_source
+from tools.train_robustness import freeze_source, observation_task
 
 
-def holdout_plan(usd):
+def holdout_plan(usd, *, memory=False):
     result = []
 
     def add(name, task, seed, seconds, count, extra=(), *, yaw=0.0):
@@ -80,6 +80,8 @@ def holdout_plan(usd):
         ]
         add(name + "_line", "DoubleFeet-RobustLineFollow-v3", 3581 + i, 150, 8, domain)
     add("mixed_long", "DoubleFeet-RobustLineFollow-v3", 3591, 600, 8, policy_noise_overrides(2))
+    for case in result:
+        case["task"] = observation_task(case["task"], memory=memory)
     return result
 
 
@@ -175,7 +177,8 @@ def main():
     model = frozen / "outputs/robust_inputs/selected_candidate.pt"
     shutil.copy2(args.checkpoint, model)
     shutil.copy2(args.development_manifest, output / "development_manifest.json")
-    cases = holdout_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    memory = development.get("observation_contract") == "v5_requested_action_memory_270"
+    cases = holdout_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd", memory=memory)
     claim = claim_holdout(root, args.name, sha(model))
     manifest = {
         "status": "evaluating",
@@ -185,6 +188,7 @@ def main():
             ["git", "rev-parse", "HEAD"], cwd=root, text=True
         ).strip(),
         "source_hashes": hashes,
+        "observation_contract": development.get("observation_contract", "v2_scaled_220"),
         "cases": cases,
         "results": [],
         "development_manifest_sha256": sha(args.development_manifest),
