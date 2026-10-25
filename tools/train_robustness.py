@@ -1,0 +1,128 @@
+"""One immutable, bounded robustness experiment; analysis is required before another run."""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+from tools.prepare_robustness import MODEL_SHA, PAYLOAD_SHA
+from tools.refine_payload import overrides, policy_noise_overrides
+from tools.train_payload import passed_starts, sha
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--iterations", type=int, default=600)
+    parser.add_argument("--seed", type=int, default=91)
+    args = parser.parse_args()
+    if (not args.name.replace("_", "").replace("-", "").isalnum()
+            or not 1 <= args.iterations <= 1000 or args.seed != 91):
+        parser.error("First experiment uses seed91 and at most1000 updates; unique safe name")
+    root = Path(__file__).resolve().parents[1]
+    if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
+        raise ValueError("Commit reviewed experiment code before freezing")
+    output = root / "outputs" / args.name
+    output.mkdir(parents=True, exist_ok=False)
+    frozen = output / "frozen"
+    frozen.mkdir()
+    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    hashes = {}
+    for name in filter(None, names):
+        target = frozen / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / name, target)
+        hashes[name] = sha(target)
+    shutil.copytree(root / "outputs/robust_inputs", frozen / "outputs/robust_inputs")
+    usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
+    baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
+    assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
+    environment = dict(os.environ, PYTHONPATH=str(frozen / "src") + os.pathsep + str(frozen))
+    manifest = {"status": "preflight", "started_utc": datetime.now(UTC).isoformat(),
+                "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
+                .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
+                "arguments": vars(args), "baseline_sha256": MODEL_SHA,
+                "payload_sha256": PAYLOAD_SHA, "hardware_qualified": False,
+                "accepted": False, "cases": [], "results": []}
+
+    def save():
+        (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+    def run(name, command):
+        manifest["current_job"] = name
+        save()
+        with (output / f"{name}.log").open("x", encoding="utf-8") as log:
+            subprocess.run(command, cwd=frozen, env=environment, stdout=log,
+                           stderr=subprocess.STDOUT, check=True)
+
+    setup = overrides(usd, 2.5, overflow_weight=200)
+    noise = policy_noise_overrides(2)
+    for label, task, line, seed in (
+        ("mixed_walk", "DoubleFeet-RobustWalk-v3", False, 3301),
+        ("nominal_walk", "DoubleFeet-CommandWalk-v2", False, 3302),
+        ("mixed_line", "DoubleFeet-RobustLineFollow-v3", True, 3311),
+        ("nominal_line", "DoubleFeet-LineFollow-v2", True, 3312),
+    ):
+        manifest["cases"].append({
+            "name": label, "task": task, "seed": seed, "num_envs": 8 if line else 16,
+            "seconds": 150 if line else 30,
+            "overrides": [*overrides(usd, 2.5, line=line, yaw=0.0, overflow_weight=200,
+                                     far_consistency_gate=.35, direction_filter=True),
+                          *(noise if label.startswith("mixed") else [])],
+        })
+
+    def evaluate(phase, checkpoint, selected):
+        for case in selected:
+            name = phase + "_" + case["name"]
+            path = output / (name + ".json")
+            command = [sys.executable, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
+                       "--checkpoint", str(checkpoint), "--seconds", str(case["seconds"]),
+                       "--num-envs", str(case["num_envs"]), "--seed", str(case["seed"]),
+                       "--observation-noise", "--output", str(path)]
+            for item in case["overrides"]:
+                command += ["--override", item]
+            run(name, command)
+            report = json.loads(path.read_text())
+            assert report["checkpoint"] == str(checkpoint)
+            assert report["overrides"] == case["overrides"] and report["observations_corruption"]
+            manifest["results"].append({"name": name, "passed": passed_starts(case, report),
+                                        "attempts": case["num_envs"], "report_sha256": sha(path)})
+            save()
+
+    save()
+    try:
+        for task, label in (("DoubleFeet-RobustWalk-v3", "walk"),
+                            ("DoubleFeet-RobustLineFollow-v3", "line")):
+            run("probe_" + label, [sys.executable, "-u", "-m", "tools.probe_robustness", "--task",
+                                  task, "--output", str(output / ("probe_" + label + ".json"))])
+        manifest["status"] = "baseline_evaluation"
+        evaluate("before", baseline, manifest["cases"][:1])
+        manifest["status"] = "training"
+        run("train", [sys.executable, "-u", "-m", "tools.train_iteration",
+                      "--task", "DoubleFeet-RobustWalk-v3", "--name", args.name,
+                      "--iterations", str(args.iterations), "--num-envs", "256", "--seed", "91",
+                      "--checkpoint", str(baseline),
+                      *[arg for item in [*setup, *noise] for arg in ("--override", item)]])
+        inner_path = frozen / "outputs/iterations" / args.name / "manifest.json"
+        inner = json.loads(inner_path.read_text())
+        checkpoint = Path(inner["checkpoint"])
+        manifest.update(status="evaluating", candidate=str(checkpoint),
+                        candidate_sha256=sha(checkpoint))
+        # Same mixed control before/after; nominal checks and fresh line starts are not training.
+        evaluate("after", checkpoint, manifest["cases"])
+        # Freeze code inventory through all subprocesses, including evaluation.
+        assert all(sha(frozen / name) == digest for name, digest in hashes.items())
+        manifest["status"] = "awaiting_analysis"
+        save()
+    except Exception as exc:
+        manifest.update(status="error", error=str(exc))
+        save()
+        raise
+
+
+if __name__ == "__main__":
+    main()

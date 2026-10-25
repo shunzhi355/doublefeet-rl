@@ -3,7 +3,7 @@ import importlib.util
 import pytest
 import torch
 
-from doublefeet_rl.robustness import StepDelay
+from doublefeet_rl.robustness import StepDelay, impulse_metrics
 
 
 def test_delay_first_frame_repeat_duplicates_and_partial_reset():
@@ -24,6 +24,18 @@ def test_zero_delay_and_bad_ranges():
     for bounds in ((-1, 1), (0, 3), (2, 1), (0, 1.0)):
         with pytest.raises(ValueError):
             StepDelay(2, 3, bounds, "cpu")
+
+
+def test_impulse_metrics_does_not_hide_failure_or_censoring():
+    count = torch.ones(200, 2)
+    zeros = torch.zeros(200, 2)
+    active = torch.ones(200, 2, dtype=torch.bool)
+    active[10:, 1] = False
+    result = impulse_metrics(count, torch.zeros(200, 2, 6), zeros, zeros, zeros, active, .02)
+    assert result[0]["impulses"][0]["settling_completion_s"] == .5
+    assert result[0]["impulses"][0]["full_window_observed"]
+    assert result[1]["impulses"][0]["settling_completion_s"] is None
+    assert result[1]["impulses"][0]["failed_or_censored"]
 
 
 @pytest.mark.skipif(importlib.util.find_spec("isaaclab") is None, reason="Needs native stack")

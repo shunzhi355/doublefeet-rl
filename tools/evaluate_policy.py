@@ -99,6 +99,11 @@ def main():
             arc_previous = centerline_distance(xy)
             progress = torch.zeros_like(end_time)
             previous_target = action.processed_actions.clone()
+            push_term = None
+            if cfg.events.push_robot is not None:
+                candidate = env.event_manager.get_term_cfg("push_robot").func
+                if hasattr(candidate, "last_delta"):
+                    push_term = candidate
             names = (
                 "speed",
                 "speed_error",
@@ -120,6 +125,11 @@ def main():
                 "confidence",
                 "desired_contact",
                 "mask",
+                "first_active",
+                "tilt",
+                "base_height",
+                "push_count",
+                "push_delta",
             )
             history = {name: [] for name in names}
             camera_trace, next_trace_time = [], 0.0
@@ -203,6 +213,14 @@ def main():
                         "desired_contact": env.command_manager.get_term("gait").desired_contact,
                         "confidence": confidence,
                         "mask": active & alive_before & ((step + 1) * env.step_dt > 1.0),
+                        "first_active": active & alive_before,
+                        "tilt": torch.acos((-robot.data.projected_gravity_b.torch[:, 2])
+                                           .clamp(-1, 1)),
+                        "base_height": robot.data.root_link_pos_w.torch[:, 2]
+                        - env.scene.env_origins[:, 2],
+                        "push_count": push_term.count if push_term else torch.zeros_like(speed),
+                        "push_delta": push_term.last_delta if push_term else
+                        torch.zeros(args.num_envs, 6, device=env.device),
                     }
                     for name, value in values.items():
                         history[name].append(value.clone())
@@ -429,6 +447,15 @@ def main():
                     "caveat": "Foot reference speed includes rolling; visual review needed",
                 }
             )
+            if push_term:
+                from doublefeet_rl.robustness import impulse_metrics
+
+                report["impulse_transients"] = impulse_metrics(
+                    *[h[name].cpu() for name in ("push_count", "push_delta", "tilt",
+                                                "speed_error", "yaw_error", "first_active")],
+                    env.step_dt,
+                )
+                report["disturbance_scope"] = "Planar velocity impulses; not fallen get-up"
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             if args.camera_trace_dir:
                 (args.camera_trace_dir / "trace.json").write_text(
