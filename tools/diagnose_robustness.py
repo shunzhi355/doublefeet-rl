@@ -9,7 +9,7 @@ from pathlib import Path
 
 from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
-from tools.train_robustness import freeze_source
+from tools.train_robustness import freeze_source, observation_task
 
 
 def diagnostic_plan(usd):
@@ -59,6 +59,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--memory", action="store_true",
+                        help="Explicit270-input v5 family; physical factor plan is unchanged")
     args = parser.parse_args()
     if not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Unique safe experiment name required")
@@ -74,12 +76,16 @@ def main():
     shutil.copy2(original_checkpoint, checkpoint)
     assert sha(checkpoint) == args.checkpoint_sha256
     plan = diagnostic_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    for case in plan:
+        case["task"] = observation_task(case["task"], memory=args.memory)
     manifest = {"status": "evaluating", "checkpoint": str(checkpoint),
                 "original_checkpoint": str(original_checkpoint),
                 "candidate": str(checkpoint), "candidate_sha256": args.checkpoint_sha256,
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root,
                                                          text=True).strip(),
                 "checkpoint_sha256": args.checkpoint_sha256, "cases": plan,
+                "observation_contract": "v5_requested_action_memory_270"
+                if args.memory else "v2_scaled_220",
                 "source_hashes": hashes, "results": [], "hardware_qualified": False,
                 "scope": "Development ablation; same seed is deliberate pairing, not independence"}
 
