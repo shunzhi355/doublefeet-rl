@@ -1,0 +1,28 @@
+{
+  "status": "planned_after_complete_round37_review_not_qualified",
+  "round37": {
+    "source_commit": "d46073531df0b4aed35025e30a6ec6e47a9338dd",
+    "candidate_sha256": "5b04d905342e42f5a85b070b532f62cc17f6dca00bd15860b5cd275ca86ddde4",
+    "all48_survived": true,
+    "all16_line_starts_completed_one_lap": true,
+    "passed_attempts": {"mixed_walk":[8,16],"nominal_walk":[0,16],"mixed_line":[2,8],"nominal_line":[0,8]},
+    "mixed_walk": {"mean_speed":0.066668,"yaw_rmse":0.053613,"raw_clip_fraction":0.002026,"contact_phase_agreement":0.827953,"clear_fractions_right_left":[0.6054376364,0.6390914917],"failure_counts":{"yaw":2,"contact_phase":5,"stance_loaded":7,"sole_clearance":3},"report_sha256":"a0ddbd39d1f0548253cfc297f3e6e660a630a38d9d28df85e90a9c0b71b37912"},
+    "nominal_walk": {"mean_speed":0.067828,"yaw_rmse":0.033992,"raw_clip_fraction":0.000871,"contact_phase_agreement":0.729030,"clear_fractions_right_left":[0.5301724076,0.5306697488],"stance_loaded_right_left":[0.8681834936,0.8225382566],"failure_counts":{"contact_phase":14,"stance_loaded":16,"sole_clearance":2},"report_sha256":"15f472c2514957dc2588b858378b8df4b98391ff6d13692ca3c8dfcae00b9c60"},
+    "mixed_line": {"mean_speed":0.068399,"yaw_rmse":0.060533,"raw_clip_fraction":0.001960,"contact_phase_agreement":0.833565,"clear_fractions_right_left":[0.6017681956,0.6620417833],"cross_track_mean_m":0.019022,"cross_track_p95_m":0.041465,"failure_counts":{"yaw":3,"line_speed_target":1,"stance_loaded":3,"sole_clearance":1},"report_sha256":"c78e5351789aa6e7ad8cefaaf482dc913bd36e61f5b724f475e9c3f6f03fc703"},
+    "nominal_line": {"mean_speed":0.068623,"yaw_rmse":0.043467,"raw_clip_fraction":0.000727,"contact_phase_agreement":0.736326,"clear_fractions_right_left":[0.4972250760,0.5434950590],"stance_loaded_right_left":[0.8834452033,0.8249440789],"cross_track_mean_m":0.021090,"cross_track_p95_m":0.046503,"failure_counts":{"contact_phase":5,"stance_loaded":8,"sole_clearance":5},"report_sha256":"f24291fc86a9861e81991c5dc3e8cd679e3720e8069c3b6f41dd593c2742dd63"},
+    "limits": "No clipping or target-slew gate failures in these48starts. Maximum sampled actual joint speed5.296802rad/s is not bounded by the2rad/s target slew. Passing survival and laps does not qualify gait quality, recovery or hardware.",
+    "decision": "Reject delivery. Retain as research parent: mixed pass counts and clipping/yaw improve substantially over36, but nominal contact phase and left stance loading still fail. Some clearance remains marginal and one mixed line start is too fast."
+  },
+  "hypothesis": "Native audit found a20ms reward/evaluator gait-phase discrepancy; see reward-timing-audit-review.json for measured4percent contact-label disagreement, zero-lead formula equivalence, and successful aligned preflight. Test alignment as one controlled change, not as a proven cure or retrospective gate redefinition.",
+  "training": {
+    "name":"robust38_aligned_20261026","profile":"aligned","task":"DoubleFeet-AlignedMemoryWalk-v6","seed":98,"num_envs":512,"updates":1000,
+    "parent_experiment":"robust37_memory_continue_20261026","parent_sha256":"5b04d905342e42f5a85b070b532f62cc17f6dca00bd15860b5cd275ca86ddde4",
+    "change":"Only support, sole clearance, placement and core clearance reward phase is forecast one control step. Retain their weights and formulas; no extra deployment-side phase compensation.",
+    "preserve":"Actor270/critic47 learned weights, Adam moments, fixedLR3e-5/std0.04,1kg point payload, motor/action/smoothing settings, effective friction0.65to1.1, modest impulses, domain variation,0or20ms delays,2xactor noise and25percent nominal domain cohort.",
+    "guards":"Completed four-case parent and every original hash required; native causal packing/material/mass/push preflights; before-mixed pass count must reproduce8/16; freeze source for all child jobs. Stop after one batch for analysis."
+  },
+  "evaluation":"Exactly the original four development cases onv5 with unchanged gates and clocks. No re-scoring old reports. Reserved3500..3599independent block remains unused until development gates and visual review pass.",
+  "recovery":"Disabled, unsuccessful and unsafe search archived; no extended unrestricted search pending user direction and actual geometry.",
+  "accepted":false,
+  "hardware_qualified":false
+}
