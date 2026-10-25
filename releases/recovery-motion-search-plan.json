@@ -1,0 +1,25 @@
+{
+  "status": "bounded_simulation_only_feasibility_plan",
+  "evidence": {
+    "recovery01_fallen_success": [0, 56],
+    "recovery02_fallen_success": [0, 56],
+    "neutral_transition_success": [0, 28],
+    "neutral_transition_switches": 12,
+    "neutral_transition_max_height_m": 0.14296501874923706,
+    "neutral_transition_peak_sampled_contact_N": 231.531982421875,
+    "interpretation": "Near-upright torso with strongly bent/asymmetric joints is not balanced standing. Neutral extension alone collapses. Do not declare mechanical impossibility from these finite unsuccessful trials."
+  },
+  "new_method": "Bounded cross-entropy trajectory search, not another unchanged PPO batch",
+  "iterations": 20,
+  "candidates_per_family": 48,
+  "states_per_candidate": 7,
+  "parallel_envs": 336,
+  "seed": 3450,
+  "duration_s": 16,
+  "degrees_of_search": "Four time knots of symmetric hip-pitch, knee-pitch and arm angles. Prone and supine have independent search distributions. Other joints remain neutral. Fixed zero-target endpoint from12s to16s.",
+  "physical_limits": "Same checked+1kg point-payload asset, full95percentURDF recovery action range, LX824 torque-speed curve,2rad/s filtered target slew, actual measured settled starts. No inside-trial reset/teleport. Search does not increase motor rating or alter acceptance.",
+  "objective": "Late upright height and strict standing; penalize contact peaks above80N and externally driven joint speed above rated no-load speed. These are search costs, NOT safety qualification thresholds.",
+  "output_use": "Only a possible demonstration or curriculum start for later feedback-policy training. All search trials are development evidence, not independent validation. Even a successful sequence needs fresh evaluation, video, impacts and safe walking handoff before qualification.",
+  "recovery_qualified": false,
+  "hardware_qualified": false
+}
