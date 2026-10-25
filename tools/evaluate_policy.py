@@ -109,9 +109,11 @@ def main():
                         name: policy_terms[name].func.buffer.delay.cpu().tolist()
                         for name in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel")
                     },
-                    "actuator_parameters": {name: getattr(motor, name).cpu().tolist()
-                                            for name in ("stiffness", "damping", "motor_effort_limit",
-                                                         "motor_velocity_limit")},
+                    "actuator_parameters": {
+                        name: getattr(motor, name).cpu().tolist()
+                        for name in ("stiffness", "damping", "motor_effort_limit",
+                                     "motor_velocity_limit")
+                    },
                 }
             slide = env.reward_manager.get_term_cfg("slide").params
             sensor = env.scene.sensors[slide["sensor_cfg"].name]
