@@ -1,0 +1,109 @@
+"""Single-factor development diagnostics, not held-out delivery or automatic promotion."""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from tools.refine_payload import overrides, policy_noise_overrides
+from tools.train_payload import passed_starts, sha
+from tools.train_robustness import freeze_source
+
+
+def diagnostic_plan(usd):
+    neutral = [
+        "env.events.physics_material.params.static_friction_range=[1.0,1.0]",
+        "env.events.payload_mass.params.mass_distribution_params=[0.0,0.0]",
+        *[f"env.events.servo_variation.params.{name}=[1.0,1.0]"
+          for name in ("kp_range", "kd_range", "strength_range", "speed_range")],
+        "env.events.push_robot.params.x=0.0", "env.events.push_robot.params.y=0.0",
+        "env.actions.joint_pos.delay_steps=[0,0]",
+        *[f"env.observations.policy.{name}.params.delay_steps=[0,0]"
+          for name in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel")],
+    ]
+    variations = {
+        "nominalized": [],
+        "friction_low": ["env.events.physics_material.params.static_friction_range=[0.65,0.65]"],
+        "friction_high": ["env.events.physics_material.params.static_friction_range=[1.1,1.1]"],
+        "mass_low": ["env.events.payload_mass.params.mass_distribution_params=[-0.1,-0.1]"],
+        "mass_high": ["env.events.payload_mass.params.mass_distribution_params=[0.1,0.1]"],
+        "servo_gains": [f"env.events.servo_variation.params.{name}=[0.9,1.1]"
+                        for name in ("kp_range", "kd_range")],
+        "servo_strength_speed": [f"env.events.servo_variation.params.{name}=[0.85,0.85]"
+                                 for name in ("strength_range", "speed_range")],
+        "action_lag_20ms": ["env.actions.joint_pos.delay_steps=[1,1]"],
+        "sensor_lag_20ms": [
+            f"env.observations.policy.{name}.params.delay_steps=[1,1]"
+            for name in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel")
+        ],
+        "push_xy": ["env.events.push_robot.params.x=0.03", "env.events.push_robot.params.y=0.02"],
+        "actor_noise2x": policy_noise_overrides(2),
+    }
+    result = []
+    for name, extra in variations.items():
+        # Resolve duplicate assignments explicitly, retaining exact effective provenance.
+        settings = {}
+        for item in [*overrides(usd, 2.5, yaw=0., overflow_weight=200), *neutral, *extra]:
+            key, value = item.split("=", 1)
+            settings[key] = value
+        result.append({"name": name, "task": "DoubleFeet-RobustWalk-v3", "seed": 3331,
+                       "seconds": 30, "num_envs": 16,
+                       "overrides": [k + "=" + v for k, v in settings.items()]})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--checkpoint-sha256", required=True)
+    parser.add_argument("--name", required=True)
+    args = parser.parse_args()
+    if not args.name.replace("_", "").replace("-", "").isalnum():
+        parser.error("Unique safe experiment name required")
+    checkpoint = args.checkpoint.resolve()
+    if sha(checkpoint) != args.checkpoint_sha256:
+        raise ValueError("Checkpoint hash mismatch")
+    root = Path(__file__).resolve().parents[1]
+    output = root / "outputs" / args.name
+    output.mkdir(parents=True, exist_ok=False)
+    frozen, hashes, environment = freeze_source(root, output)
+    plan = diagnostic_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    manifest = {"status": "evaluating", "checkpoint": str(checkpoint),
+                "checkpoint_sha256": args.checkpoint_sha256, "cases": plan,
+                "source_hashes": hashes, "results": [], "hardware_qualified": False,
+                "scope": "Development ablation; same seed is deliberate pairing, not independence"}
+
+    def save():
+        (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+    save()
+    try:
+        for case in plan:
+            manifest["current_job"] = case["name"]
+            save()
+            report = output / (case["name"] + ".json")
+            command = [sys.executable, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
+                       "--checkpoint", str(checkpoint), "--seconds", "30", "--num-envs", "16",
+                       "--seed", "3331", "--observation-noise", "--output", str(report)]
+            for item in case["overrides"]:
+                command += ["--override", item]
+            with report.with_suffix(".log").open("x", encoding="utf-8") as log:
+                subprocess.run(command, cwd=frozen, env=environment, stdout=log,
+                               stderr=subprocess.STDOUT, check=True)
+            data = json.loads(report.read_text())
+            assert data["overrides"] == case["overrides"] and data["observations_corruption"]
+            manifest["results"].append({"name": case["name"], "passed": passed_starts(case, data),
+                                        "attempts": 16, "report_sha256": sha(report)})
+            save()
+        assert all(sha(frozen / name) == digest for name, digest in hashes.items())
+        manifest["status"] = "awaiting_analysis"
+        save()
+    except Exception as exc:
+        manifest.update(status="error", error=str(exc))
+        save()
+        raise
+
+
+if __name__ == "__main__":
+    main()

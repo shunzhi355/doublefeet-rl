@@ -14,6 +14,24 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 
+def freeze_source(root, output):
+    """Snapshot committed source/assets and checked inputs for every subprocess."""
+    if subprocess.check_output(["git", "status", "--porcelain"], cwd=root).strip():
+        raise ValueError("Commit reviewed experiment code before freezing")
+    frozen = output / "frozen"
+    frozen.mkdir()
+    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    hashes = {}
+    for name in filter(None, names):
+        target = frozen / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / name, target)
+        hashes[name] = sha(target)
+    shutil.copytree(root / "outputs/robust_inputs", frozen / "outputs/robust_inputs")
+    environment = dict(os.environ, PYTHONPATH=str(frozen / "src") + os.pathsep + str(frozen))
+    return frozen, hashes, environment
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
@@ -28,20 +46,10 @@ def main():
         raise ValueError("Commit reviewed experiment code before freezing")
     output = root / "outputs" / args.name
     output.mkdir(parents=True, exist_ok=False)
-    frozen = output / "frozen"
-    frozen.mkdir()
-    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
-    hashes = {}
-    for name in filter(None, names):
-        target = frozen / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(root / name, target)
-        hashes[name] = sha(target)
-    shutil.copytree(root / "outputs/robust_inputs", frozen / "outputs/robust_inputs")
+    frozen, hashes, environment = freeze_source(root, output)
     usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
-    environment = dict(os.environ, PYTHONPATH=str(frozen / "src") + os.pathsep + str(frozen))
     manifest = {"status": "preflight", "started_utc": datetime.now(UTC).isoformat(),
                 "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root)
                 .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
