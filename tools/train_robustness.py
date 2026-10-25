@@ -66,6 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--iterations", type=int, default=600)
+    parser.add_argument("--num-envs", type=int, choices=(256, 512), default=256)
     parser.add_argument("--profile", choices=("stage1", "anchored", "precision", "barrier"),
                         default="stage1")
     parser.add_argument("--checkpoint", type=Path)
@@ -101,6 +102,7 @@ def main():
                 .decode().strip(), "source_hashes": hashes, "frozen_root": str(frozen),
                 "arguments": arguments,
                 "training_seed": training_seed, "training_task": training_task,
+                "training_num_envs": args.num_envs,
                 "baseline_sha256": MODEL_SHA,
                 "resume_sha256": sha(resume), "resume_checkpoint": str(resume),
                 "payload_sha256": PAYLOAD_SHA, "hardware_qualified": False,
@@ -165,7 +167,7 @@ def main():
         manifest["status"] = "training"
         run("train", [sys.executable, "-u", "-m", "tools.train_iteration",
                       "--task", training_task, "--name", args.name,
-                      "--iterations", str(args.iterations), "--num-envs", "256",
+                      "--iterations", str(args.iterations), "--num-envs", str(args.num_envs),
                       "--seed", str(training_seed),
                       "--checkpoint", str(resume),
                       *[arg for item in [*setup, *noise] for arg in ("--override", item)]])
