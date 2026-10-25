@@ -1,0 +1,53 @@
+{
+  "status": "complete_development_rejected_pending_diagnostics",
+  "run": "robust41_margin_refine_20261026",
+  "source_commit": "ada76f6b4b1cf12f2e4609e0ea85bc89fb2b31b5",
+  "candidate_sha256": "d81d70bf18fd626752fd611b55c952fa5a17628058c1f6b5c73931c91559821a",
+  "manifest_sha256": "dcfda7c85423f117b9a9d00695b4d617c6305124a18d153acaf8c55b1dc267a9",
+  "passed_attempts": {"mixed_walk": [15,16], "nominal_walk": [16,16], "mixed_line": [7,8], "nominal_line": [8,8]},
+  "all48_first_episodes_survive": true,
+  "all16_line_starts_complete_one_lap": true,
+  "mixed_walk": {
+    "mean_speed_m_s": 0.062415, "yaw_rmse_rad_s": 0.045162,
+    "raw_clip_fraction": 0.000198, "contact_phase_agreement": 0.894009,
+    "clear_right_left": [0.6341180205,0.7679045200],
+    "stance_loaded_right_left": [0.9797076583,0.9576415420],
+    "only_failure": {"index":4,"yaw_rmse_rad_s":0.062537,"old_limit":0.06},
+    "report_sha256": "576794925b002e93eb64d49294d38048b963cb46edf9d1d042b7928c8691d73c"
+  },
+  "nominal_walk": {
+    "mean_speed_m_s":0.063091,"yaw_rmse_rad_s":0.02811,
+    "raw_clip_fraction":0.000103,"contact_phase_agreement":0.820410,
+    "clear_right_left":[0.6011273265,0.7005968094],
+    "stance_loaded_right_left":[0.9645218849,0.9072165489],
+    "report_sha256":"ac3793545dcc02b6bd72d716d0a4b500d3fb7132a51c48c4c28054d7f4441b75"
+  },
+  "mixed_line": {
+    "mean_speed_m_s":0.064371,"yaw_rmse_rad_s":0.051464,
+    "raw_clip_fraction":0.000039,"contact_phase_agreement":0.902575,
+    "clear_right_left":[0.6381646991,0.7784589529],
+    "stance_loaded_right_left":[0.9899746180,0.9624049664],
+    "cross_track_mean_m":0.022275,"cross_track_p95_m":0.051821,
+    "only_failure":{"index":1,"yaw_rmse_rad_s":0.061718,"old_limit":0.06},
+    "report_sha256":"47da3af95a7f8a9765fd178dcc1c72aa76f4962ebbd44d9fbd5d1f4daf104e99"
+  },
+  "nominal_line": {
+    "mean_speed_m_s":0.064247,"yaw_rmse_rad_s":0.039573,
+    "raw_clip_fraction":0.000007,"contact_phase_agreement":0.818985,
+    "clear_right_left":[0.6158363223,0.7059886456],
+    "stance_loaded_right_left":[0.9742169976,0.9042785168],
+    "cross_track_mean_m":0.017474,"cross_track_p95_m":0.038810,
+    "report_sha256":"03f734922f0275bdbcac5ba52a75636843f0609cb1ae015caada404d6a59a166"
+  },
+  "max50Hz_joint_speed_rad_s_by_case":[4.121164,3.80882,4.39942,4.07439],
+  "interpretation":"46/48 passes, not qualified. The difficult mixed-walk yaw case improved versus39 but still fails; mixed-line now loses one yaw case. Saturation regression from40 did not recur and all foot-quality gates pass. The coupled reward experiment does not isolate causality. No failed result is waived, rerun for best score, or replaced by an aggregate.",
+  "next_diagnostic_plan": {
+    "run":"diag18878_factors_turns_20261026",
+    "candidate":"41model18878 only, exact SHA above",
+    "cases":"Unchanged11 single-factor cases,16starts,30seconds,pairedseed3331; append nominal yaw+0.08seed3349 and yaw-0.08seed3350,16starts30seconds each. All actor noise enabled, deterministic mean, original first-episode metrics/gates. 208 starts total.",
+    "purpose":"Check whether the coupled update preserved gain-dependent sole clearance and turning response before selecting another training change. Existing39factor results retained for comparison; this is development, not independent qualification.",
+    "invariance":"No physical, command-interface, observation, reward, action or acceptance change in the existing11-factor plan. CLI now uses recorded per-case seed/duration/count and verifies full report provenance; optionalturns do not alter the reserved416-start qualification plan. No3500-block seeds used.",
+    "next_training":"None launched by this review; inspect all13 diagnostic cases before choosing bounded42. Preserve39 and41 weights and all failures."
+  },
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}
