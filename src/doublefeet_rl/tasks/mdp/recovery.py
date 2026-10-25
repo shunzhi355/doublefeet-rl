@@ -12,9 +12,10 @@ class ResetRecovery(ManagerTermBase):
         from tools.recovery_geometry import templates
 
         rows = templates()["templates"]
-        self.angles = torch.tensor([r["tilt_deg"] for r in rows], device=env.device)
+        self.angles = torch.tensor([r["tilt_deg"] for r in rows], device=env.device,
+                                   dtype=torch.float32)
         self.poses = torch.tensor([[r["root_z_m"], *r["quat_xyzw"]] for r in rows],
-                                  device=env.device)
+                                  device=env.device, dtype=torch.float32)
         self.start_tilt = torch.zeros(env.num_envs, device=env.device)
         self.template_index = torch.zeros(env.num_envs, device=env.device, dtype=torch.long)
 

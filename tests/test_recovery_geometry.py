@@ -37,3 +37,33 @@ def test_recovery_config_preserves_physical_limits_and_uses_distinct_action_cont
     assert cfg.rewards.stable.weight == 5
     cfg.events.reset_base.params["easy_probability"] = 0
     assert cfg.copy().events.reset_base.params["easy_probability"] == 0
+
+
+@pytest.mark.skipif(importlib.util.find_spec("isaaclab") is None, reason="Needs native stack")
+def test_recovery_reset_native_term_has_consistent_tensor_dtypes():
+    from types import SimpleNamespace
+
+    import torch
+    from isaaclab.managers import EventTermCfg
+
+    from doublefeet_rl.tasks.mdp.recovery import ResetRecovery
+
+    class Scene(dict):
+        pass
+
+    class Robot:
+        data = SimpleNamespace(default_root_state=SimpleNamespace(torch=torch.zeros(4, 13)))
+
+        def write_root_pose_to_sim_index(self, root_pose, env_ids):
+            assert root_pose.dtype == torch.float32
+            assert torch.allclose(root_pose[:, 3:7].norm(dim=-1), torch.ones(4))
+
+        def write_root_velocity_to_sim_index(self, root_velocity, env_ids):
+            assert not root_velocity.any()
+
+    scene = Scene(robot=Robot())
+    scene.env_origins = torch.zeros(4, 3)
+    env = SimpleNamespace(num_envs=4, device="cpu", scene=scene)
+    term = ResetRecovery(EventTermCfg(func=ResetRecovery, mode="reset"), env)
+    term(env, torch.arange(4), tilt_range_deg=(90, 90), easy_probability=0)
+    assert (term.start_tilt == 90).all()
