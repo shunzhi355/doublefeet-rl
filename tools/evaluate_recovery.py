@@ -9,6 +9,12 @@ from pathlib import Path
 from tools.train_payload import sha
 
 
+def valid_recovery_window(seconds, num_envs, home_transition, contact_audit):
+    if contact_audit:
+        return home_transition and num_envs == 28 and 1 <= seconds <= 3
+    return 12 <= seconds <= 30 and 7 <= num_envs <= 64
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--checkpoint", type=Path, required=True)
@@ -20,6 +26,11 @@ def main():
     p.add_argument("--num-envs", type=int, default=28)
     p.add_argument("--seconds", type=float, default=20.0)
     p.add_argument(
+        "--contact-audit",
+        action="store_true",
+        help="Short1..3s28-start observer replay; record existing contact buffers at transitions",
+    )
+    p.add_argument(
         "--home-transition",
         action="store_true",
         help="Development-only: after0.2s below15deg tilt, request filtered neutral",
@@ -30,8 +41,12 @@ def main():
         choices=("DoubleFeet-SettledRecovery-v0", "DoubleFeet-SettledRecovery-v1"),
     )
     args = p.parse_args()
-    if args.output.exists() or not 12 <= args.seconds <= 30 or not 7 <= args.num_envs <= 64:
-        p.error("Use a fresh report, 12..30 seconds and 7..64 starts")
+    if args.output.exists() or not valid_recovery_window(
+        args.seconds, args.num_envs, args.home_transition, args.contact_audit
+    ):
+        p.error(
+            "Fresh12..30s7..64-start report; contact audit requires home-transition,28starts,1..3s"
+        )
     if sha(args.checkpoint) != args.checkpoint_sha256 or sha(args.poses) != args.poses_sha256:
         raise ValueError("Recovery checkpoint/initialization SHA mismatch")
     import gymnasium as gym
@@ -83,7 +98,7 @@ def main():
             switch_states = []
 
             def snapshot(i, time_s):
-                return {
+                result = {
                     "index": i,
                     "time_s": time_s,
                     "pose_index": starts[i],
@@ -96,6 +111,36 @@ def main():
                     "base_velocity": robot.data.root_vel_w.torch[i].cpu().tolist(),
                     "gravity_body": robot.data.projected_gravity_b.torch[i].cpu().tolist(),
                 }
+                if args.contact_audit:
+                    import warp as wp
+
+                    sensor = env.scene["contact_forces"]
+                    history = wp.to_torch(sensor._data._net_normal_forces_w_history)
+                    old_history = history.clone()
+                    # Owned buffers already refreshed by ordinary rewards/terminations;
+                    # deliberately avoid Sensor.data, which can advance contact history.
+                    normal = wp.to_torch(sensor._data._net_normal_forces_w)
+                    result.update(
+                        contact_sensor_names=sensor.sensor_names,
+                        normal_forces_w=normal[i].cpu().tolist(),
+                        applied_joint_targets=action.processed_actions[i].cpu().tolist(),
+                        body_names=robot.body_names,
+                        body_link_position=(
+                            robot.data.body_link_pos_w.torch[i] - env.scene.env_origins[i]
+                        )
+                        .cpu()
+                        .tolist(),
+                        body_link_quat_xyzw=robot.data.body_link_quat_w.torch[i].cpu().tolist(),
+                        body_com_position=(
+                            robot.data.body_com_pos_w.torch[i] - env.scene.env_origins[i]
+                        )
+                        .cpu()
+                        .tolist(),
+                        body_masses_kg=robot.data.body_mass.torch[i].cpu().tolist(),
+                    )
+                    torch.testing.assert_close(history, old_history, atol=0, rtol=0)
+                    result["contact_history_unchanged"] = True
+                return result
 
             with torch.inference_mode():
                 for step in range(math.ceil(args.seconds / env.step_dt)):
@@ -175,6 +220,7 @@ def main():
                 "trace": trace,
                 "joint_order": joint_order,
                 "home_transition_diagnostic": args.home_transition,
+                "short_contact_audit": args.contact_audit,
                 "home_transition_semantics": (
                     "If enabled: simulator gravity trigger only, not a deployment controller. "
                     "Original rated motors, joint bounds and target slew are preserved. "
