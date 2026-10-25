@@ -1,0 +1,32 @@
+{
+  "status": "planned_after_complete_round35_review_not_qualified",
+  "round35": {
+    "source_commit": "8d2b8796d0b6564e0a135116940e5406f724419c",
+    "candidate_sha256": "cbdec56dfc2eec373cb2286d374c0d6048ea5daae34358381d4ed5675214abbe",
+    "all48_survived": true,
+    "all16_line_starts_completed_one_lap": true,
+    "passed_attempts": {"mixed_walk": [1,16], "nominal_walk": [0,16], "mixed_line": [0,8], "nominal_line": [0,8]},
+    "mixed_walk": {"yaw_rmse": 0.067685, "raw_clip_fraction": 0.012017, "clear_fractions": [0.4772877991,0.5818965435], "report_sha256": "652202a4385c28aa6ead2334b502250fd0ebf5e0e8afbe3ba1843c1bb377da10"},
+    "nominal_walk": {"yaw_rmse": 0.045818, "raw_clip_fraction": 0.009237, "clear_fractions": [0.3809681535,0.4998342097], "report_sha256": "d51d909a80cda44a366c504466a0a0b2620119ede30a893ab1d1ba4af4c78edf"},
+    "mixed_line": {"yaw_rmse": 0.071041, "raw_clip_fraction": 0.017674, "cross_track_p95_m": 0.040266, "clear_fractions": [0.4461151063,0.6166107059], "failures": {"yaw_rmse": 7,"individual_joint_saturation": 7,"sole_clearance": 6,"contact_phase": 4,"stance_loaded": 2,"swing_unloaded": 1}, "report_sha256": "6dfdfeb9ce39a571b78370c6c2cda93edc046c3b819973e3fd6d5c35f9602be8"},
+    "nominal_line": {"yaw_rmse": 0.052812, "raw_clip_fraction": 0.015067, "cross_track_p95_m": 0.046669, "clear_fractions": [0.3231801689,0.4923205972], "failures": "All8 fail contact-phase, individual-joint saturation, swing unloading, stance loading and sole clearance", "report_sha256": "3b4277b1c4debf43e9244e671a0c4620a56d9bc75ce995c8090e1c831150bd2e"},
+    "decision": "Optimizer/exploration refresh alone did not solve the quality tradeoff. Do not select15282. Preserve full evidence."
+  },
+  "parent_selection": {
+    "checkpoint": 14283,
+    "sha256": "14df65e57fdb984d0fe551082b0b9ebe9b39521ffc9b3ccd1338401b81e6e9d1",
+    "reason": "Round34 has lower mixed yaw error/clipping and better nominal contact-phase behavior than35; it also has the completed paired timing ablation. It remains unqualified, not a deployment fallback.",
+    "converted_input_sha256": "da171d4c805e868915c460a98d11a323bb584cd3497817fa1b9f1769c2ca11ca",
+    "conversion": "Old220 input columns and all other actor/critic MLP weights retained; append50 zero columns for previous issued command history. Native51frame host-packing/causality/equivalence and2update PPO preflight passed; max actor difference0 in those checks. Reset Adam moments, fixed std0.04 andLR3e-5 as round35."
+  },
+  "training": {
+    "name": "robust36_memory_20261026", "profile": "memory", "seed": 96,
+    "task": "DoubleFeet-MemoryBarrierWalk-v5", "num_envs": 512, "updates": 1000,
+    "actor_dimension": 270, "critic_dimension": 47,
+    "controlled_change": "Relative to round35's start, append5x10 previous issued requests to the actor. Physical settings, rewards, optimizer and exploration configuration are unchanged. Training seed is explicitly96 rather than95. No sensor or simulator-only domain labels are added.",
+    "unchanged": "1kg central point payload; mu0.65..1.1 with actual native contact verification; mass plus/minus0.1kg; gains0.9..1.1; strength/speed0.85..1;0/20ms action and sensor delays; small planar velocity impulses;25percent nominal-domain cohort,2x white actor noise;2rad/s target slew, original motor ratings and action scales,1Hz6mm gait."
+  },
+  "validation": "272native unit/config tests pass. Every new run repeats native input and material/mass/impulse probes, paired before-mixed walk and all four unchanged formal development cases.3500independent block remains unused. No automatic promotion or chained training.",
+  "recovery": "Still separate and disabled; awaiting user direction about deferring unsafe/unqualified get-up. No walking survival is counted as recovery.",
+  "accepted": false, "hardware_qualified": false
+}

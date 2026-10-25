@@ -1,0 +1,15 @@
+{
+  "status": "failed_feasibility_and_impact_screen_not_qualified",
+  "experiment": "recovery_finish_preflight_20261026",
+  "source_commit": "fc14b13",
+  "scope": "One native search iteration only, not the possible20iteration full search. Seven actual settled fallen poses, fixedmu0.95,1kg point payload, original motors/full95percentjoint bounds/2rad/s target slew. Recovery01 feedback until0.2s below15deg tilt, then bounded joint-target interpolation. No mid-trial resets or pose edits. Gravity trigger is privileged diagnostic truth, not deployed sensing.",
+  "learned_policy_control": {"attempts":7,"stood":0,"peak_contact_N":91.466095,"peak_joint_speed_rad_s":12.608908},
+  "neutral_transition_control": {"attempts":7,"triggered":3,"stood":0,"peak_contact_N":325.215302,"peak_joint_speed_rad_s":12.493494},
+  "sampled_transitions": {"attempts":224,"triggered":96,"stood":0,"peak_contact_N":635.954407,"peak_joint_speed_rad_s":21.972460},
+  "max_height_m": 0.159670666,
+  "maximum_strict_standing_dwell_s": 0.0,
+  "peak_motor_torque_Nm": 1.66713047,
+  "sampling_limit": "Reported extrema sampled50Hz and censored after first failure; not guaranteed physical-step maxima. Motor target slew does not bound externally backdriven joint speed.",
+  "decision": "Do not launch the longer unrestricted search from this preflight or enable recovery. Full-joint transitions increased impacts and still did not stand. This finite failed experiment is not proof of mechanical impossibility. Additional real geometry/load dimensions and a safer physically verified curriculum are needed before claiming recovery progress.",
+  "accepted": false, "recovery_qualified": false, "hardware_qualified": false
+}
