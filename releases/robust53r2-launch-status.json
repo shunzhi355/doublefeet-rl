@@ -1,0 +1,48 @@
+{
+  "status": "background_launch_verified_native_tests_passed_network_prevents_fresh_manifest_review",
+  "utc": "2026-10-26 12:43:48 UTC",
+  "run": "robust53r2_three_quarter_gyro_small_step_20261026",
+  "source_commit": "57e93c2c4e2e4efef60b12c39e89e935f0892b1a",
+  "source_synced_and_clean_at_launch": true,
+  "launch_utc": "2026-10-26 12:40 UTC",
+  "tmux_session": "doublefeet-robust53r2",
+  "launch_script_sha256": "655b8e3555ef724eb54e39ed9dbc0ece0c0cb9ddb7e42b307f13783967585b66",
+  "native_tests": "425passed50warnings18.00s",
+  "archived53_semantic_comparison_on_workstation": {
+    "accepted_preflight": true,
+    "all_historical_nonvolatile_fields_equal": true,
+    "contact_record_multiset_exact": true,
+    "contact_order_equal": false,
+    "actual_delta_v_equal": false,
+    "impulse_absolute_tolerance": 0.00001,
+    "reference_max_impulse_residual": 1.862645149230957e-9,
+    "replay_max_impulse_residual": 1.862645149230957e-9,
+    "max_impulse_replay_difference": 3.725290298461914e-9,
+    "note": "This is a read-only comparison of archived52/53 probes, NOT confirmation that fresh53r2 preflight or PPO completed."
+  },
+  "fresh_manifest_retrieved": false,
+  "fresh_preflight_passed": null,
+  "ppo_started": null,
+  "candidate": null,
+  "network": {
+    "last_observed_online_flag": true,
+    "warning": "Tailscale online flag did not establish actual reachability.",
+    "ipv4_ssh": "repeated connection timeout",
+    "ipv6_ssh": "connection timeout using existing host alias",
+    "lan_ssh": "connection closed by192.168.31.84:22",
+    "peer_ping": "no reply",
+    "fresh_resume_blocked_audit_turns": 1,
+    "old_three_turn_audit_not_carried_forward": true
+  },
+  "user_question": "Requested local tmux ls and tail -n5 /tmp/doublefeet_round53r2_tmux.log; do not restart training.",
+  "required_next": [
+    "Restore read-only status access; first inspect manifest, actual processes and logs. Do not restart because polling failed.",
+    "Run TEMP/doublefeet_preflight53r2_review.py to verify frozen source, fresh96/48/72 probes, historical replay, exact51 optimizer/LR and strict16parent control.",
+    "If already training or evaluating, monitor the existing run to its terminal state; retain any failure unchanged.",
+    "Full original goal remains unfinished: no new qualified simulation delivery, no independent3600 use, no successful recovery or hardware deployment claim."
+  ],
+  "original53_error_archive_three_copies_verified": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
