@@ -5750,10 +5750,18 @@
       "bytes": 28186240,
       "files": 288,
       "copies": [
-        "remote"
+        "remote",
+        "local",
+        "github"
       ]
     }
   ],
+  "archive_sidecar": {
+    "name": "diagnostics51-research.sha256",
+    "sha256": "5ee86ffd9fabe8c4456ce4ca3b4e89bea181116e171c5f95045ac1b06650ae1e",
+    "bytes": 419,
+    "copies_verified": ["remote", "local", "github"]
+  },
   "interpretation": [
     "Original400 is399/400; exposed64 is62/64 versus50's59/64. Four of five old mixed-line failures now pass, one persists; one new all-zero-delay line failure and one new low-friction all-lag feedback failure. Net improvement is not a pass.",
     "Old worst line7/env3 yaw.074856->.059337. Line4/env3 .061186->.059892 is now narrowly passing, not a generous safety margin. Full ranges/gates remain unchanged.",

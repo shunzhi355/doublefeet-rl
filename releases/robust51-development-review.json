@@ -1,5 +1,6 @@
 {
-  "status": "original48_pass_pending_fixed400_exposed64_and_new_independent_qualification",
+  "status": "original48_pass_but_later_development_rejected_see_full_diagnostic_review",
+  "follow_up_review": "releases/robust51-diagnostic-review.json",
   "run": "robust51_upper_gyro_small_step_20261026",
   "manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
   "candidate": "/home/up70/dog/doublefeet-rl-robust/outputs/robust51_upper_gyro_small_step_20261026/frozen/logs/rsl_rl/doublefeet_smooth/2026-10-26_17-19-33_robust51_upper_gyro_small_step_20261026_20261026_171929/model_22771.pt",

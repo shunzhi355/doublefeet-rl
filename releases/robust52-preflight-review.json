@@ -1,0 +1,128 @@
+{
+  "status": "native_preflight_passed_training_started_no_candidate_selected",
+  "source_commit": "a24f3fb6df4c3b76e8bf791bccbda40be314fb3e",
+  "run": "robust52_half_gyro_small_step_20261026",
+  "native_tests": "386passed50warnings12.44s",
+  "local_tests": "51passed18native-onlyskipped2.74s;Ruffclean",
+  "launcher_sha256": "688dc1c299928e88bb64f3343233982ef283b75fa7686bf194ff8a0842690fad",
+  "verification": {
+    "status": "training",
+    "current_job": "train",
+    "source_files_verified": 262,
+    "native_learning_rate_probe_sha256": "5d3696cdf142764d782dd8efb9b58145eb386571972b77cd1a34a3c9c40e40b5",
+    "learning_rate_probe": {
+      "accepted_preflight": true,
+      "source_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+      "unchanged_checkpoint": true,
+      "checkpoint_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+      "checkpoint_comparison": {
+        "groups": 1,
+        "before": 0.000015,
+        "after": 0.000015,
+        "all_checkpoint_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true
+      },
+      "native_optimizer_comparison": {
+        "groups": 1,
+        "before": 0.000015,
+        "after": 0.000015,
+        "all_checkpoint_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true
+      },
+      "configured_lr": 0.000015,
+      "loaded_group_lrs": [
+        0.000015
+      ],
+      "schedule": "fixed",
+      "actor_shape": [
+        512,
+        270
+      ],
+      "critic_shape": [
+        512,
+        47
+      ],
+      "same_observation_actor_outputs_exact": true,
+      "native_actor_and_critic_weights_exact": true,
+      "load_and_inference_rng_unchanged": true,
+      "no_environment_step_or_optimizer_update": true,
+      "hardware_qualified": false
+    },
+    "full_gyro_probe_comparison": {
+      "accepted_preflight": true,
+      "extra_gyro_focus_envs": 96,
+      "domain_and_rng_equal": true,
+      "original_delay_draws_equal": true,
+      "action_gravity_q_qd_preserved": true,
+      "old_upper96_and_low_endpoint32_focus_preserved": true,
+      "nonselected_gyro_samples_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "99b6bfcfa63f48f863d50b84b6d4b96e7f5c80202d0113680fe042171c23ffc9",
+      "on_sha256": "3c2fd224aa749c5818f45aa1946af4dcb96ec8fdfe49db8210425680d9e1c8dc"
+    },
+    "half_gyro_probe_comparison": {
+      "accepted_preflight": true,
+      "extra_gyro_focus_envs": 48,
+      "domain_and_rng_equal": true,
+      "original_delay_draws_equal": true,
+      "action_gravity_q_qd_preserved": true,
+      "old_upper96_and_low_endpoint32_focus_preserved": true,
+      "nonselected_gyro_samples_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "99b6bfcfa63f48f863d50b84b6d4b96e7f5c80202d0113680fe042171c23ffc9",
+      "on_sha256": "edf05517eb6ee2ab37f45c4c766653636adc48d7b8a74c8d6378983d5f5a469f"
+    },
+    "actual_full_to_half_changed_indices": {
+      "action": [],
+      "gyro": [
+        323,
+        327,
+        331,
+        335,
+        343,
+        351,
+        359,
+        363,
+        375,
+        379,
+        395,
+        403,
+        407,
+        411,
+        415,
+        419,
+        427,
+        431,
+        435,
+        439,
+        443,
+        451,
+        467,
+        475,
+        479,
+        483,
+        487,
+        507,
+        511
+      ],
+      "gravity": [],
+      "q": [],
+      "qd": []
+    },
+    "upper_actual_gyro0_count": 29,
+    "selected_extra_gyro_envs": 48,
+    "released_to_original_draws": 48,
+    "before_control": {
+      "name": "before_mixed_walk",
+      "passed": 16,
+      "attempts": 16,
+      "report_sha256": "2dbea74086265782e178f5b6c7f9aa2750d8f04b90e01246bcb1876d2c06a98e",
+      "strict_comparison_recomputed": true
+    },
+    "error": null
+  },
+  "interpretation": "262frozen files verified. Both96/48gyro native probe comparisons against same endpoint control preserve actual contacts/domain/originaldraws/RNG/action/gravity/q/qd. The48released IDs retain original samples; in preflightseed3290 actual29flip1->0,19already1. This is probe batch, not a claim of identical trainingseed112 batch. Strict16/16 parent control reproduced. Native fixedLR/checkpoint/optimizer/inference/RNG verified without resets. PPO now running; original48 and464 development pending, no3600use.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
