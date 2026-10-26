@@ -14,16 +14,20 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
-UNCHANGED_SMALL_STEP_PROFILES = ("upper_gyro_small_step", *FRACTIONAL_GYRO_PROFILES)
+FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step")
+UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
 
 
 def auxiliary_evaluation_size(profile):
-    """Keep exact512-cohort fractional-focus semantics in the auxiliary smoke only."""
-    return 512 if profile in FRACTIONAL_GYRO_PROFILES else 16
+    """Match512 training cohorts for fractional focus and the new full-gyro rehearsal."""
+    return 512 if profile in (*FRACTIONAL_GYRO_PROFILES, "upper_gyro_rehearsal_small_step") else 16
 
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "upper_gyro_rehearsal_small_step":
+        _, settings = training_setup("upper_gyro_small_step", usd)
+        return 113, settings
     if profile == "three_quarter_gyro_small_step":
         _, settings = training_setup("upper_gyro_small_step", usd)
         return 112, [*settings, "env.upper_gyro_lag_three_quarter_focus=True"]
@@ -225,7 +229,7 @@ def main():
             "imu_action_lag_focus",
             "mu_endpoint",
             "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-            "upper_gyro_small_step", "half_gyro_small_step", "three_quarter_gyro_small_step",
+            *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
         ),
         default="stage1",
     )
@@ -245,13 +249,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
-    if args.profile == "three_quarter_gyro_small_step" and (
+    if args.profile in ("three_quarter_gyro_small_step", "upper_gyro_rehearsal_small_step") and (
             args.checkpoint_sha256 != (
                 "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799")
             or not args.parent_manifest
             or sha(args.parent_manifest) != (
                 "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef")):
-        parser.error("Three-quarter comparison requires the exact round51 parent used by52")
+        parser.error("This bounded comparison requires the exact reviewed round51 parent")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
     if (args.profile in UNCHANGED_SMALL_STEP_PROFILES
@@ -270,7 +274,7 @@ def main():
         "imu_action_lag_focus",
         "mu_endpoint",
         "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-        "upper_gyro_small_step", "half_gyro_small_step", "three_quarter_gyro_small_step",
+        *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -354,7 +358,7 @@ def main():
     if args.repeatability_review:
         if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
                             "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step", "upper_gyro_small_step",
+                            "endpoint_lag_small_step", *FULL_GYRO_PROFILES,
                             "half_gyro_small_step", "three_quarter_gyro_small_step"):
             parser.error("This profile requires strict parent control, no repeatability exception")
         if args.profile not in (
@@ -399,7 +403,7 @@ def main():
             "imu_action_lag_focus",
             "mu_endpoint",
             "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-            "upper_gyro_small_step", "half_gyro_small_step", "three_quarter_gyro_small_step",
+            *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -417,14 +421,14 @@ def main():
         "imu_action_lag_focus",
         "mu_endpoint",
         "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-        "upper_gyro_small_step", "half_gyro_small_step", "three_quarter_gyro_small_step",
+        *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
     )
     training_task = observation_task(training_task, memory=memory)
     if args.profile in (
         "aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw", "low_mu_focus",
         "full_mu_rehearsal", "balanced_mu", "imu_action_lag_focus", "mu_endpoint",
         "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-        "upper_gyro_small_step", "half_gyro_small_step", "three_quarter_gyro_small_step",
+        *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
@@ -625,7 +629,7 @@ def main():
                             "imu_action_lag_focus",
                             "mu_endpoint",
                             "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step", "upper_gyro_small_step",
+                            "endpoint_lag_small_step", *FULL_GYRO_PROFILES,
                             "half_gyro_small_step", "three_quarter_gyro_small_step",
                         )
                         else []
@@ -668,7 +672,7 @@ def main():
         if args.profile in ("low_mu_focus", "full_mu_rehearsal", "balanced_mu",
                             "imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
                             "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-                            "upper_gyro_small_step", *FRACTIONAL_GYRO_PROFILES):
+                            *FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES):
             run(
                 "probe_friction_curriculum",
                 [
@@ -679,7 +683,7 @@ def main():
                     *(["--mu-split", "0.8", "--num-envs", "512"]
                       if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
                                           "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                                          "endpoint_lag_small_step", "upper_gyro_small_step",
+                                          "endpoint_lag_small_step", *FULL_GYRO_PROFILES,
                                           "half_gyro_small_step", "three_quarter_gyro_small_step")
                       else []),
                     "--output", str(output / "probe_friction_curriculum.json"),
@@ -702,7 +706,7 @@ def main():
             }
             save()
         if args.profile in ("mu_endpoint", "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step", "upper_gyro_small_step",
+                            "endpoint_lag_small_step", *FULL_GYRO_PROFILES,
                             "half_gyro_small_step", "three_quarter_gyro_small_step"):
             from tools.endpoint_checks import compare_endpoint_probes
 
@@ -720,7 +724,7 @@ def main():
             }
             save()
         if args.profile in ("upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step", "upper_gyro_small_step",
+                            "endpoint_lag_small_step", *FULL_GYRO_PROFILES,
                             "half_gyro_small_step", "three_quarter_gyro_small_step"):
             from tools.lag_focus_checks import compare_upper_lag_probes
 
@@ -739,7 +743,7 @@ def main():
             }
             save()
         if args.profile in ("endpoint_lag_rehearsal", "endpoint_lag_small_step",
-                            "upper_gyro_small_step", *FRACTIONAL_GYRO_PROFILES):
+                            *FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES):
             from tools.lag_focus_checks import compare_endpoint_lag_probes
 
             run("probe_endpoint_lag_rehearsal", [
@@ -843,7 +847,7 @@ def main():
             "imu_action_lag_focus",
             "mu_endpoint",
             "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-            "upper_gyro_small_step", "half_gyro_small_step", "three_quarter_gyro_small_step",
+            *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
@@ -863,7 +867,7 @@ def main():
                 )
             if args.profile in ("imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
                                 "endpoint_lag_rehearsal", "endpoint_lag_small_step",
-                                "upper_gyro_small_step", *FRACTIONAL_GYRO_PROFILES):
+                                *FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES):
                 from tools.lag_focus_checks import compare_strict_control
 
                 compare_strict_control(

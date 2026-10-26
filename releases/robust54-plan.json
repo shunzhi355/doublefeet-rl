@@ -1,0 +1,60 @@
+{
+  "status": "preregistered_not_launched",
+  "date_asia_shanghai": "2026-10-27",
+  "name": "robust54_upper_gyro_rehearsal_small_step_20261027",
+  "profile": "upper_gyro_rehearsal_small_step",
+  "parent_round": 51,
+  "parent_checkpoint_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "parent_manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
+  "rationale": [
+    "53r2 complete fixed development508/512,4yaw failures;51 remains509/512 with3yaw failures. Neither is qualified.",
+    "Half/three-quarter gyro-density adjustments did not jointly resolve the known cases. Stop further density interpolation for this trial.",
+    "Test one bounded continuation of51's full-gyro training curriculum on preregistered training seed113. Friction/mass startup samples and reset draws change with the seed; no claim that this guarantees improved coverage or that training seed alone causes any gain.",
+    "Select51 for fewer exposed quality failures and better retained delayed upper-band line performance, not an unreviewed intermediate. Include its feedback failure and zero-delay line failure in full retesting.",
+    "Additional600 updates and different training draws are confounded; this is development, not independent evidence or a causal seed ablation."
+  ],
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 113,
+    "auxiliary_seed": 213,
+    "auxiliary_envs": 512,
+    "endpoint_only": true
+  },
+  "unchanged_from51": {
+    "training_setup_list_exact": true,
+    "actor_contract": 270,
+    "critic_contract": 47,
+    "learning_rate": 0.000015,
+    "exploration_std": 0.04,
+    "parent_weights_and_Adam_state_exact": true,
+    "rewards": true,
+    "physics": true,
+    "full_gyro_curriculum": true,
+    "payload_point_mass_kg": 1,
+    "formal_eval_gates": true,
+    "formal_eval_seeds": true,
+    "formal_noise": true
+  },
+  "preflight": [
+    "Full local/native regression tests.",
+    "Native unchanged-checkpoint/LR/memory probes.",
+    "Native material/96triple-lag/32endpoint-lag/extra96gyro probes.",
+    "Strict parent mixed16 control count, each-start failure signature and actual recorded domain, no repeatability exception."
+  ],
+  "evaluation": [
+    "All four original48 starts and33fixed464 cases unchanged; all failures retained.",
+    "Auxiliary512 is training-domain/noise-off diagnostic only, not formal acceptance. Any failures require analysis and same-domain parent control before promotion.",
+    "If full development passes, inspect fresh500Hz startup/contact/overspeed, full video and export/interface evidence; only then consider unused3600 independent block.",
+    "No automatic next run; final endpoint only, no intermediate or seed scan."
+  ],
+  "limits": [
+    "Full-gyro curriculum still lacks upper-band zero-gyro-delay training exposure; existing zero-delay mixed_line_0/env1 must not be waived.",
+    "Payload is point mass at old COM; actual extent/inertia and motor/camera/latency calibration still unknown.",
+    "No real hardware actions; no automatic get-up."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}
