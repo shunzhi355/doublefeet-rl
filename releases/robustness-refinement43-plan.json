@@ -1,0 +1,47 @@
+{
+  "status":"planned_after_complete42_and_paired_interaction_review_not_qualified",
+  "prior_reviews":["releases/robust41-development-review.json","releases/robust42-development-review.json"],
+  "interaction_review":{
+    "source_commit":"2ea4065d96d0c511e3d40d09db5c82e7095b8499",
+    "runs":["diag41_interactions_20261026","diag42_interactions_20261026"],
+    "manifest_sha256_41":"84c4f9d35048fbfd54793e616a7825b76ef55bce149fcf9f2fafe632fa4a716a",
+    "manifest_sha256_42":"169ef6d1e8fd7c9c696fa02cf5ad093fc27dabda8baffeda233842f9ee666aac",
+    "passed_attempts_41":[125,128],"passed_attempts_42":[118,128],"all256_survive":true,
+    "pairing_checks":"All16report hashes checked. Frozen source commits/inventories identical; all8corresponding initial_domain dictionaries exactly equal. Actual per-environment friction, nominal1.2972317934kgbase, action/allfourmeasurement delays and all10motors' kp/kd/strength/speed tensors verified against each recorded contrast's bounds.",
+    "cases":[
+      {"name":"mu1p0_lag0_servo0","pass41":16,"pass42":16,"sha41":"fef1ca0d3357269b1c34b118adbe94165d452815613ab3cd05b01059aa026404","sha42":"e002e2cbd457754a4d97c6367f31c31d3c16afe5b24dd819a4da919c4a3312f5"},
+      {"name":"mu1p0_lag0_servo1","pass41":15,"pass42":16,"sha41":"d555bd0a14340b70e2d01cc86896f51884820220c77e987a28509595ed587a04","sha42":"b5d4482b9edd0459ebd629ffbe23f15747d634d572c98d2ab37a00ef9041e53b"},
+      {"name":"mu1p0_lag1_servo0","pass41":16,"pass42":16,"sha41":"02cfc111db6fe51bc8716ee3e69b42093681c4e30606eb3cb79b95375804472c","sha42":"7dc99951036f4cc1ec638b53817ab28b23fc004e03bfc31c7ba4db69a3db0b7d"},
+      {"name":"mu1p0_lag1_servo1","pass41":16,"pass42":16,"sha41":"e18ac734b7be34b8ceefa498831e8badb4d613d5754842e7abe92a36d4db8b5b","sha42":"01d1c5444121bde67b317dd97aa2f0bf8f2cc80ec8484ed839e1d554139b5d04"},
+      {"name":"mu0p65_lag0_servo0","pass41":16,"pass42":16,"sha41":"0528249eaa5e340b8125ae622a238aedf7f5d6c285f5e5d79a76f9437fae4b28","sha42":"96128d3cf14eddc8f9e703c4eb7f8ad8a534a1ffb83ecb903c206db75dd44a9a"},
+      {"name":"mu0p65_lag0_servo1","pass41":16,"pass42":14,"sha41":"7ab64b3b643eca6679a652261fac8b089ee3ebb76cd19b64792ea1156e85c92f","sha42":"b482d76e6ff74866ba9acafb430b1fb8b7aeb23f617be27a3a68847cd8d3d5d0"},
+      {"name":"mu0p65_lag1_servo0","pass41":16,"pass42":13,"sha41":"e32c401d93750cdc518c5abd1089df69b89795a85d3bcfc32393d28daa7a049e","sha42":"ff666420ee71ced3d2ff0a1a7fe578776d6b826b3341ceef7ec02cfb3c1fb0de"},
+      {"name":"mu0p65_lag1_servo1","pass41":14,"pass42":11,"sha41":"7da753c9810f0f19527e0a33f6c6ddcadcec5b6d3f649cbe06d10f2fe58d0270","sha42":"2d159d8935c4b679ff298b9254ac1c162d8cb80e9c24daf0f1a26fbfb3665a55"}
+    ],
+    "failures41":"mu1lag0servo1 env10rightclear0.4854111373; mu.65lag1servo1 env2yaw0.065926,env10yaw0.068098. All other gates pass.",
+    "failures42":"mu.65lag0servo1 env4/9stance-loaded failures(min0.8448275924); mu.65lag1servo0 env3/5/11yaw0.060743/0.064522/0.060635; mu.65lag1servo1 env2/8/10/13/14yaw0.064062/0.061012/0.068931/0.067705/0.062684.",
+    "interpretation":"42improved one nominal-friction clearance case but worsened several low-friction combinations. Preserve42as failed evidence; choose41as parent for the next bounded curriculum, not42's higher four-case total alone. Joint contrasts support low-friction adaptation as a hypothesis, not proof that it alone explains originalenv4. Coupled sensor delays and no mass/push changes mean these are not exact replays of the original mixed failure."
+  },
+  "original_mixed_env4_impulse_review":{
+    "domain":"mu0.6550414562,base1.3016629219kg,action20ms,gyro/gravity/q20ms,qd0ms; identical41/42.",
+    "first_impulse_s":6.42,
+    "pre_first_impulse3s_yaw_rmse_41":0.06042403355240822,
+    "pre_first_impulse3s_yaw_rmse_42":0.06341885775327682,
+    "after_first_impulse1s_yaw_rmse_41":0.052820250391960144,
+    "after_first_impulse1s_yaw_rmse_42":0.05677613615989685,
+    "scope":"Existing report windows only, no rescoring or no-push counterfactual. Substantial yaw fluctuation already exists before the first impulse; it cannot be attributed solely to impulse onset. Other gait motion, actuator variation, unequal sensor delays and low friction remain confounded. Original impulse settling/null metrics and all peaks retained."
+  },
+  "training":{
+    "name":"robust43_low_mu_focus_20261026","profile":"low_mu_focus",
+    "task":"DoubleFeet-AlignedMemoryWalk-v6","seed":103,"num_envs":512,"updates":600,
+    "parent":"robust41_margin_refine_20261026 model18878",
+    "parent_sha256":"d81d70bf18fd626752fd611b55c952fa5a17628058c1f6b5c73931c91559821a",
+    "only_effective_change_from41":"Training mixed-cohort material distribution uniform[.65,1.1] to uniform[.65,.8]. Both configured friction fields are set consistently; the pinnedNewton randomizer uses its single sampled coefficient fromstatic_friction_range. Floor coefficient remains.2.",
+    "mixture":"25percent exact nominal physical cohort retained atmu1.0; remaining75percent concentrate on low friction with all original independent delays, servo/mass variation and small pushes. Friction sampled at startup per environment, other reset/interval semantics unchanged.",
+    "unchanged":"All41rewards(yaw-5,rawexcess-1500,core-clearance-6,support-12), actor270/critic47, Adam moments, std0.04,LR3e-5, action bounds/filter/rate, torque-speed, physical magnitude bounds except narrower TRAINING friction sampling. No hidden policy or hardware-state inputs.",
+    "risk":"This bounded curriculum does not sample(.8,1.1] in the mixed training cohort; nominalmu1anchor does not prove preservation at other friction/servo combinations. Forgetting and narrow-margin foot clearance must be checked. This is not a narrowed deliverable or a changed evaluation distribution.",
+    "preflight":"Native contact-friction audit for actual sampled[.65,.8] plus25percent nominalmu1cohort, mass/servo/impulse probes, full native tests, action-memory interface probe, strict beforemixed15/16matching41. No39-specific repeatability exception reused. Abort beforePPO if the control mismatches."
+  },
+  "evaluation":"Original four formal development cases unchanged: mixedmu[.65,1.1], noise2x and original gates. If eligible, recheck full single-factor/turn and interaction diagnostics includingmu1.1 and servo-dependent clearance; then candidate impact/video review and untouched416-start3500block. Do not replace full-range acceptance with the training curriculum range.",
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}

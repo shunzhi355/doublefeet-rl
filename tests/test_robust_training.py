@@ -18,6 +18,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("yaw_refine", 100),
         ("margin_refine", 101),
         ("margin_yaw", 102),
+        ("low_mu_focus", 103),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -68,3 +69,29 @@ def test_phase_support_changes_one_training_weight_not_clock_physics_or_gates():
     assert {key for key in a if a[key] != b[key]} == {"env.rewards.support.weight"}
     assert a["env.rewards.support.weight"] == "-4.0"
     assert b["env.rewards.support.weight"] == "-12.0"
+
+
+def test_low_mu_curriculum_changes_only_training_material_range_not41_rewards_or_gates():
+    _, before = training_setup("margin_refine", Path("payload.usd"))
+    seed, after = training_setup("low_mu_focus", Path("payload.usd"))
+    assert seed == 103
+    old = dict(item.split("=", 1) for item in before)
+    new = dict(item.split("=", 1) for item in after)
+    assert all(new[key] == value for key, value in old.items())
+    assert {key: value for key, value in new.items() if key not in old} == {
+        "env.events.physics_material.params.static_friction_range": "[0.65,0.8]",
+        "env.events.physics_material.params.dynamic_friction_range": "[0.65,0.8]",
+    }
+    assert new["env.nominal_fraction"] == "0.25"
+    assert new["env.rewards.yaw_error.weight"] == "-5.0"
+
+
+def test_native_material_probe_accepts_only_bounded_finite_intervals():
+    from tools.probe_robustness import friction_probe_range
+
+    assert friction_probe_range(.6) == (.6, .6)
+    assert friction_probe_range(.6, [.65, .8]) == (.65, .8)
+    for bad in ([], [.8], [.8, .65], [.1, .8], [.65, 2], [True, 1],
+                [.65, float("nan")], [.65, float("inf")], [.65, "0.8"]):
+        with pytest.raises(ValueError):
+            friction_probe_range(.6, bad)

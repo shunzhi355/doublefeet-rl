@@ -2,7 +2,18 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
+
+
+def friction_probe_range(mu, interval=None):
+    values = (mu, mu) if interval is None else tuple(interval)
+    if (len(values) != 2
+            or any(isinstance(v, bool) or not isinstance(v, (float, int))
+                   or not math.isfinite(v) for v in values)
+            or not .3 <= values[0] <= values[1] <= 1.5):
+        raise ValueError("Use finite ordered probe friction bounds in[.3,1.5]")
+    return values
 
 
 def main():
@@ -14,12 +25,20 @@ def main():
                                           "DoubleFeet-AlignedMemoryWalk-v6",
                                           "DoubleFeet-MemoryRobustWalk-v5",
                                           "DoubleFeet-MemoryRobustLineFollow-v5"), required=True)
-    parser.add_argument("--mu", type=float, default=.6)
+    material = parser.add_mutually_exclusive_group()
+    material.add_argument("--mu", type=float, default=.6)
+    material.add_argument("--mu-range", type=float, nargs=2,
+                          help="Audit sampled material range as well as native contact values")
     parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.output.exists() or not .3 <= args.mu <= 1.5:
-        parser.error("Use a fresh output and bounded mu")
+    if args.output.exists():
+        parser.error("Use a fresh output")
+    try:
+        low_mu, high_mu = friction_probe_range(args.mu, args.mu_range)
+    except ValueError as exc:
+        parser.error(str(exc))
+    requested_mu = args.mu if args.mu_range is None else None
 
     import gymnasium as gym
     import numpy as np
@@ -31,7 +50,7 @@ def main():
 
     cfg, _ = resolve_task_config(args.task, "rsl_rl_cfg_entry_point", overrides=[
         "physics=newton_mjwarp",
-        f"env.events.physics_material.params.static_friction_range=[{args.mu},{args.mu}]",
+        f"env.events.physics_material.params.static_friction_range=[{low_mu},{high_mu}]",
     ])
     cfg.scene.num_envs = 8
     cfg.nominal_fraction = args.nominal_fraction
@@ -75,12 +94,19 @@ def main():
             friction = data.contact.friction.numpy()[:count]
             cohort = env._robust_nominal_cohort.cpu().numpy()
             world_ids = data.contact.worldid.numpy()[:count]
-            expected_mu = np.where(cohort[world_ids], 1., args.mu)
+            sampled_mu = env.event_manager.get_term_cfg(
+                "physics_material").func.sampled_mu.detach().cpu().numpy()
+            assert np.isfinite(sampled_mu).all() and sampled_mu.shape == (8,)
+            assert np.all(sampled_mu[~cohort] >= low_mu - 1e-6)
+            assert np.all(sampled_mu[~cohort] <= high_mu + 1e-6)
+            assert np.allclose(sampled_mu[cohort], 1., atol=1e-6)
+            expected_mu = sampled_mu[world_ids]
             material_pass = bool(np.allclose(friction[:, :2], expected_mu[:, None], atol=1e-6))
             if not material_pass:
                 model = env.sim.physics_manager.get_model()
                 diagnostic = {
-                    "task": args.task, "mu": args.mu, "nacon": data.nacon.numpy().tolist(),
+                    "task": args.task, "mu": requested_mu, "mu_range": [low_mu, high_mu],
+                    "sampled_mu": sampled_mu.tolist(), "nacon": data.nacon.numpy().tolist(),
                     "contact_fields": [x for x in dir(data.contact) if not x.startswith("_")],
                     "friction": friction.tolist(),
                     "geom_ids": data.contact.geom.numpy()[:count].tolist(),
@@ -115,7 +141,8 @@ def main():
                 nominal_kp = motor.stiffness[env._robust_nominal_cohort]
                 assert torch.allclose(nominal_kp, torch.full_like(nominal_kp, 8.))
             report = {
-                "task": args.task, "mu": args.mu, "contact_count": count,
+                "task": args.task, "mu": requested_mu, "mu_range": [low_mu, high_mu],
+                "sampled_mu": sampled_mu.tolist(), "contact_count": count,
                 "contact_mu_pass": material_pass, "contact_friction": friction.tolist(),
                 "geom_priority_unique": np.unique(solver.mjw_model.geom_priority.numpy()).tolist(),
                 "contact_geom_ids": data.contact.geom.numpy()[:count].tolist(),

@@ -16,6 +16,13 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "low_mu_focus":
+        _, settings = training_setup("margin_refine", usd)
+        return 103, [
+            *settings,
+            "env.events.physics_material.params.static_friction_range=[0.65,0.8]",
+            "env.events.physics_material.params.dynamic_friction_range=[0.65,0.8]",
+        ]
     if profile == "margin_yaw":
         _, settings = training_setup("margin_refine", usd)
         return 102, [
@@ -165,6 +172,7 @@ def main():
             "yaw_refine",
             "margin_refine",
             "margin_yaw",
+            "low_mu_focus",
         ),
         default="stage1",
     )
@@ -193,6 +201,7 @@ def main():
         "yaw_refine",
         "margin_refine",
         "margin_yaw",
+        "low_mu_focus",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -280,6 +289,7 @@ def main():
             "yaw_refine",
             "margin_refine",
             "margin_yaw",
+            "low_mu_focus",
         ):
             parser.error("A repeatability review requires a completed continuation parent")
         from tools.control_repeatability import load_review
@@ -307,6 +317,7 @@ def main():
             "yaw_refine",
             "margin_refine",
             "margin_yaw",
+            "low_mu_focus",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -318,9 +329,12 @@ def main():
         "yaw_refine",
         "margin_refine",
         "margin_yaw",
+        "low_mu_focus",
     )
     training_task = observation_task(training_task, memory=memory)
-    if args.profile in ("aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw"):
+    if args.profile in (
+        "aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw", "low_mu_focus"
+    ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
@@ -479,6 +493,7 @@ def main():
                             "yaw_refine",
                             "margin_refine",
                             "margin_yaw",
+                            "low_mu_focus",
                         )
                         else []
                     ),
@@ -517,6 +532,16 @@ def main():
                     str(output / "probe_anchor.json"),
                 ],
             )
+        if args.profile == "low_mu_focus":
+            run(
+                "probe_friction_curriculum",
+                [
+                    sys.executable, "-u", "-m", "tools.probe_robustness",
+                    "--task", training_task, "--mu-range", "0.65", "0.8",
+                    "--nominal-fraction", "0.25",
+                    "--output", str(output / "probe_friction_curriculum.json"),
+                ],
+            )
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, manifest["cases"][:1])
         if args.profile in (
@@ -526,6 +551,7 @@ def main():
             "yaw_refine",
             "margin_refine",
             "margin_yaw",
+            "low_mu_focus",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
