@@ -1,0 +1,51 @@
+{
+  "status": "planned_not_implemented_or_started",
+  "previous_formal_review": "releases/robust46-development-review.json",
+  "completed_diagnostics": {
+    "source_commit": "b6ffa3aaebe744f391a98851f425fbb022478a89",
+    "provenance": "All three completed manifests, candidate hashes, 222 frozen source hashes per run and every report hash were verified; passed_starts recomputed. All first episodes survived30s. No new seeds after inspecting results, no exclusions, no holdout use.",
+    "interaction46": {
+      "run": "diag46_interactions_20261026",
+      "manifest_sha256": "b01c114f98f59bd09342120ba48d1d1ec2a84080eedfdb012f9ef496815ae822",
+      "passed": 113, "attempts": 128,
+      "case_pass_counts": [16,16,16,16,16,13,11,9],
+      "comparison": "Same ordered cases and exactly equal recorded initial domains as41/42/44/45. 45 scored123,44 scored120,42 scored118,41 scored125. All15 failures are yaw RMSE, all atmu.65; no foot clearance or stance failures. Formal46 remains rejected47/48.",
+      "archive_sha256": "4c069903831e467d6411779c3c20cd0ad2cd7aaebd5d7def1e8fdc7d02c8a24c",
+      "archive_bytes": 27825173
+    },
+    "feedback": {
+      "fixed_plan": "seed3371,16starts x30s x4cases per model; mu.65, action/gyro/gravity20ms, nominal+1kg mass, varied servos, noise2x, no pushes; q/qd independently set0or20ms. Orderedq0qd0,q0qd1,q1qd0,q1qd1.",
+      "domains": "Within-model all recorded initial-domain fields other than q/qd delays equal. For all4 cross-model pairs the complete actual initial domains exactly equal.",
+      "model45": {
+        "run": "diag45_feedback_delays_20261026", "passed": 57, "attempts": 64,
+        "case_pass_counts": [16,13,16,12],
+        "max_yaw_rmse_per_case": [0.057737,0.062689,0.056966,0.064162],
+        "manifest_sha256": "6abe1dfe141a834c1af179132af3103ffe2c5350084530e9095927d7da3ae7fe",
+        "archive_sha256": "d3bb0961fa68386ac58aaa40c06f6cacfd157138dac59f3c3df1bf36b12c1119",
+        "archive_bytes": 27691098
+      },
+      "model46": {
+        "run": "diag46_feedback_delays_20261026", "passed": 42, "attempts": 64,
+        "case_pass_counts": [12,13,11,6],
+        "max_yaw_rmse_per_case": [0.062338,0.063394,0.064591,0.068145],
+        "manifest_sha256": "6c508aa256c68423da75f1c5f7a2d8584f9d9bbbc881f194e762807791cca6ae",
+        "archive_sha256": "06093b2f827d473f692aca9734f653d0071dd00b5094689fb24838ef8a85bd57",
+        "archive_bytes": 27690857
+      },
+      "interpretation": "All failures are yaw RMSE. The46 joint-lag curriculum is not retained: both fixed suites regress. In45, q-only delay passes16/16 but qd delay cases lose7starts, whereas46 regresses even q0qd0. This is evidence against a simple q/qd mismatch explanation, NOT proof of a unique causal channel. This proxy differs from the original mixed seed3301 in exact mass, mu, servo draws and pushes, so it is not an exact counterfactual for env4. All original failures remain."
+    }
+  },
+  "training": {
+    "name": "robust47_mu_endpoint_20261026", "profile": "mu_endpoint",
+    "task": "DoubleFeet-AlignedMemoryWalk-v6", "seed": 107, "num_envs": 512, "updates": 600,
+    "parent": "robust45_balanced_mu_20261026 model20375",
+    "parent_sha256": "568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e",
+    "selection": "Return to45, not46. 45 scores123/128 and57/64 on the two fixed diagnostic suites versus46's113/128 and42/64. Preserve41 as125/128 comparison and all formal failures;45 is not claimed globally best or qualified.",
+    "only_change": "Opt-in training friction endpoint rehearsal. Keep128nominalmu1,192uppermixed uniform[.8,1.1]. Of the192lower mixed IDs, deterministic interleaved half96 uses exactmu.65; other96 retains the existing uniform[.65,.8] draw. Consume original draws, no extra RNG. All other domains, independent0/1 delays, rewards, actor270/critic47, Adamstate,std.04,LR3e-5, startup and control limits unchanged from45. Joint-lag focusOFF.",
+    "hypothesis": "Remaining45 interaction failures are all at the lowfriction endpoint; continuous uniform samples rarely rehearse that exact boundary. Test whether retaining a modest boundary cohort improves its tail without dropping fullrange training. This density is not a measured hardware probability, nor a claim that friction alone causes the failures.",
+    "preflight": "Default identity/RNG, deterministic96IDs, nominal exclusion, partial-ID mapping and unchanged remaining288mixed samples. Native512env OFF/ON probes must verify unchanged mass/motor/delays/CPU+CUDA random stream and actual solver contacts following endpointmu, plus exact premapping draws. Fullnative suite and oldmemory/walk/line/anchorprobes. Strict45beforemixed14/16 with same failed IDs/reasons and actual domains. No repeatability exceptions.",
+    "evaluation": "All4original formal cases, fulluniformmu.65..1.1, no endpoint or lag focus, original gates/seeds/noise. Completeall4 before next decision. If allpass, repeat factor/turn/interaction and pairedfeedback coverage, 500Hz impact/startup, video/export checks before reserved416start3500qualification. No automatic promotion or bestrepeat selection."
+  },
+  "limits": "Research only. Added1kg remains a pointmass atbasecenter, no verified payload envelope/inertia. Startupcontact peaks, realservo/material/camera/IMU timing and hardware calibration unresolved. Recovery remains unsuccessful and disabled; user walking-first scope question unanswered. No hardware operations. Failed results and rollbackbaseline preserved.",
+  "accepted": false, "hardware_qualified": false
+}
