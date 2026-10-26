@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-10-26T09:19:10.797074+00:00",
+  "roots": [
+    {
+      "root": "/home/up70/dog/doublefeet-rl-robust/outputs",
+      "json_files_checked": 989,
+      "errors": [],
+      "seed_hits": [],
+      "claims": [
+        {
+          "path": "/home/up70/dog/doublefeet-rl-robust/outputs/robust_holdout_3500_claim.json",
+          "sha256": "84f1647172ca5b4f63c81170d8b5d57c309454107c615f67a593f42b4ee7bc20",
+          "data": {
+            "experiment": "qualify50_holdout3500_20261026",
+            "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+            "reserved_block": [
+              3500,
+              3599
+            ],
+            "semantics": "Single selection only; even an interrupted audit retains this claim. A later selected model requires a newly reviewed seed block."
+          }
+        }
+      ]
+    },
+    {
+      "root": "/home/up70/dog/doublefeet-rl/outputs",
+      "json_files_checked": 418,
+      "errors": [],
+      "seed_hits": [],
+      "claims": []
+    }
+  ],
+  "scope": "Existing runtime output JSON in both project roots; frozen source/assets, archives/caches excluded, frozen runtime outputs included. Read-only; repeat immediately before any3600claim, after candidate review. Not evidence of policy quality."
+}
