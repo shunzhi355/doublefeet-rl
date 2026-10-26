@@ -1,0 +1,61 @@
+{
+  "status":"all_fixed_diagnostics_complete_research_not_qualified",
+  "source_commit":"820078c81575416d8f06487fd52e811dea021597",
+  "candidate_sha256":"9c92c3c568075dd80ffdff200f4cde758eb4848bd36d362523f977ce3d4429b9",
+  "original_development_review":"releases/robust44-development-review.json",
+  "factors_and_turns":{
+    "run":"diag19776_factors_turns_20261026",
+    "manifest_sha256":"187fafd75db58a1baea561993daa0b410ebb1ab8f1264ab5ec5672ad8cee212e",
+    "passed":208,"attempts":208,"survivors":208,
+    "verification":"All13report hashes and pass counts independently recomputed; all211frozen source hashes and candidate bytes verified. All src/ files match41factor/turn audit; normalized case definitions match. All11factor reports' actual initial_domain dictionaries equal41. The two nominal turns do not contain initial_domain; only their declared fixed settings and seed are paired, not an assertion based on two missing dictionaries.",
+    "minimum_individual_clearance_fraction_by_case":{
+      "nominalized":0.6153845787,"friction_low":0.6153845787,"friction_high":0.6127321124,
+      "mass_low":0.6153845787,"mass_high":0.6100795865,"servo_gains":0.5437665582,
+      "servo_strength_speed":0.6153845787,"action_lag_20ms":0.6153845787,
+      "sensor_lag_20ms":0.6153845787,"push_xy":0.6153845787,"actor_noise2x":0.6047745347,
+      "yaw_positive":0.5755968094,"yaw_negative":0.6100795865
+    },
+    "servo_gain_comparison":{"minimum_clear_fraction41":0.5066313148,"minimum_clear_fraction44":0.5437665582},
+    "turn_max_individual_yaw_rmse":{"positive":0.034092,"negative":0.033160},
+    "archive":{"name":"diag19776_factors_turns_20261026.tar.gz","sha256":"341b5a851b945cf2609f5992c29d1c26024cbd9f6906d7f7ce6031620600c673","bytes":27866335,"files":248}
+  },
+  "interactions":{
+    "run":"diag44_interactions_20261026",
+    "manifest_sha256":"28685388e01ebe2cfe426aa8ccd60f3d47a49ba848e7732cdde479110d8709e0",
+    "passed":120,"attempts":128,"survivors":128,
+    "verification":"All8report hashes and pass counts independently recomputed; all211frozen source hashes and candidate verified. All src/ files match41interaction audit. Each actual initial_domain dictionary exactly matches the corresponding41case, whose sampled parameters were previously checked against the declared domains.",
+    "cases":[
+      {"name":"mu1p0_lag0_servo0","passed":16,"sha256":"7492b5ac6d1d48d113c9540cd337b68e762d8f93fa4527407f46d3134af6d45c"},
+      {"name":"mu1p0_lag0_servo1","passed":16,"sha256":"a4b4eef9ee5adb0ec302bb573ae69d3de274b4873d9d54fb445e2cde5aa200c5"},
+      {"name":"mu1p0_lag1_servo0","passed":16,"sha256":"29e9e96b0b80ae9ef04fda621b6850c1bd9d67a3386ea8cdeb3ab12ee973d27e"},
+      {"name":"mu1p0_lag1_servo1","passed":15,"sha256":"ec0d265f2481093b9551b1eed8e7b859d9f66a46aeff64abac59182422d51a09"},
+      {"name":"mu0p65_lag0_servo0","passed":16,"sha256":"d11d7a14d6048c6e4a2c39bc11081f99872d10ae31e196bfd04a397bb4fa509a"},
+      {"name":"mu0p65_lag0_servo1","passed":16,"sha256":"ebb7d50fd26d70d340146cdd485842bfa5982d1c53e5465fa7c042acb3d3ae1f"},
+      {"name":"mu0p65_lag1_servo0","passed":13,"sha256":"4fa970a06ae35585e553690e562366adc5b5b6a34c95eb1f5522c4752b22138a"},
+      {"name":"mu0p65_lag1_servo1","passed":12,"sha256":"9c98550b48bbdcdbf029c657556ade4f1fd0dee21b202586319c45235bd44f3c"}
+    ],
+    "failures":"All8are yawRMSE failures: mu1lag1servo1 env15=0.060725; mu.65lag1servo0 env3=0.063022,env5=0.063455,env14=0.062658; mu.65lag1servo1 env3=0.061155,env10=0.064630,env13=0.068153,env14=0.067274. Original0.06gate retained. No foot-clearance or stance-loaded failures in this suite.",
+    "interpretation":"44improves nominal-servo clearance over41but total120/128is below41's125/128. Seven failures involve lowmuandcoupled20mslags, one involvesmu1pluslagsandservo variation. This is not an exact replay of the formal independently delayed failure, not an independent holdout and not a causal proof that only one factor needs changing.",
+    "archive":{"name":"diag44_interactions_20261026.tar.gz","sha256":"cd6c1f1946ce06ac49c0b33ae0d4a2bc10b40ae165e28e9c1b399ac0f135dbc4","bytes":27794616,"files":238}
+  },
+  "physics_impacts":{
+    "run":"physics_impacts44_v1_20261026",
+    "manifest_sha256":"e9a442be25aed72cbf393ce644d0e76a70779ac6059f65dd2fca0719e197662c",
+    "analysis":"outputs/physics_impacts44_analysis_v1.json",
+    "analysis_sha256":"95a49ec18db89e844655ddb06aea6ddf7a7e54034f08275ad6b005024b670171",
+    "analysis_bytes":39563,
+    "verification":"All4reports and raw trace hashes checked; analysis reproduced each original full summary exactly. All211frozen source hashes checked.32/32first episodes survive10s,5000samples per environment. Each case500sensor-history/timestamp/action read-only checks pass; raw versus ordinary50Hzforce-buffer max error0. No non-foot net normal force. All src/, observer, audit wrapper, offline analysis and summary helper hashes match39audit; declared task/seed/duration/count/normalized overrides match. This checks method consistency, not all unrecorded random states.",
+    "cases":[
+      {"name":"baseline_nominal","report_sha256":"a441c3790507f47954eebc9e5cc600965c8d840c76807d9b32edc90aae8e832d","trace_sha256":"97222541c66ec691c65f6a759e7a0f2fd44b45727af6caf3239c86e49b305b11","full_force_N":87.30754852,"after1s_force_N":52.90902710,"full_speed_rad_s":5.18159199,"after1s_speed_rad_s":4.79621220,"full_effort_Nm":1.05457592,"after1s_effort_Nm":0.81683612,"largest_force_time_s":0.024},
+      {"name":"current_nominal","report_sha256":"c5b04452e45b08f2e625fce41066489d261cd1a8a4ad9e6372079c4a97445fbf","trace_sha256":"3650a680f1792e92ec8774687da983fb2c74496a95c2105cc33141cd891e9c56","full_force_N":108.25595093,"after1s_force_N":22.08287048,"full_speed_rad_s":5.64329815,"after1s_speed_rad_s":4.40857458,"full_effort_Nm":0.82120854,"after1s_effort_Nm":0.70964408,"largest_force_time_s":0.022},
+      {"name":"baseline_mixed","report_sha256":"f972de006b4a183ab5c314ce712c0d36691ea7e61f44ddd1b4150ac945d82d3c","trace_sha256":"3bbd4da55d81a2e1f872f49b60c7402af87d553b485ff04bcd71a949c3766729","full_force_N":143.18527222,"after1s_force_N":70.82237244,"full_speed_rad_s":5.46385574,"after1s_speed_rad_s":5.06369209,"full_effort_Nm":1.10434973,"after1s_effort_Nm":0.93527925,"largest_force_time_s":0.022},
+      {"name":"current_mixed","report_sha256":"b94c2dd0073bc177d183fce3d298358ad366116550bcb91b9ece30aa3af02986","trace_sha256":"03a700495c017cc41d18fd86273ccc07c8445f2e3ed98bb4dc8a9067e6598d43","full_force_N":150.46209717,"after1s_force_N":28.66011810,"full_speed_rad_s":4.24948692,"after1s_speed_rad_s":4.24948692,"full_effort_Nm":0.75051463,"after1s_effort_Nm":0.75051463,"largest_force_time_s":0.022}
+    ],
+    "startup_speed_warning":{"case":"current_nominal","environment":0,"joint":"j2111","time_s":0.022,"speed_signed_rad_s":-5.64329815,"simultaneous_largest_body_normal_force_N":24.70831299,"note":"Exceeds modeled nominal no-load speed5.23599; that parameter is not an absolute external/backdriven mechanical-speed limiter.50Hzformal report peak4.326251didnotcapture this physics-step transient. Applied motor effort is a discrete preceding-step command, so do not infer a continuous instantaneous torque-speed violation from poststepvelocity alone."},
+    "pairing_limit":"The existing observer records seed/config but not initial_domain after reset. Baseline220andcandidate270runner construction occurs before wrapped.reset; inspected pinnedRSLload/PPOload do not restore RNG state. This does NOT prove domains differ(CPU/CUDA stream effects also matter), but same seed is insufficient to assert their actual reset parameters are identical. Mixed baseline/candidate comparisons are descriptive, not established parameter-paired causal effects. Future read-only initial-domain logging can close this gap; current traces and scores must stay immutable.",
+    "interpretation":"Post1s sampled forces remain lower than the baseline in these runs, but full startup forces remain higher; current nominal startup joint-speed peak is also larger than39's4.252022. Preserve all peaks, RMS values and old repetitions. Net body normal force is not individual contact-point force, continuous-time maximum or calibrated real contact force. No servo thermal/load safety or hardware qualification follows. Investigate startup transients before delivery; do not delete first22ms, change gates, or replace original results with a more convenient initialization.",
+    "archive":{"name":"physics_impacts44_v1_20261026.tar.gz","sha256":"64712f0d4c4aebc218d1249c34438c9f0731a494f5e1dd1b11fccd54b718c517","bytes":40513049,"files":234}
+  },
+  "overall":"All368development first episodes survived their planned durations, but only328/336gait-quality starts passed; the remaining32are short impact diagnostics, not gait-quality qualification. Original44four-case47/48failure remains. No45profile/training selected yet; retaining low/highfriction performance simultaneously, startup transient diagnosis and observed-domain provenance remain the next issues to resolve.3500holdout remains untouched. Recovery remains unsuccessful and disabled; missing physical envelope and measured actuator/contact dynamics are not fabricated.",
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}
