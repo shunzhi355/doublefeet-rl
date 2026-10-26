@@ -1,0 +1,462 @@
+{
+  "status": "all_four_original_cases_pass_pending_fixed400_and_independent_validation",
+  "run": "robust50_endpoint_lag_small_step_20261026",
+  "source_commit": "ffe718f4a5a04a18b12a300c88f5c178c5b93d74",
+  "candidate": "model_22172.pt",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "manifest_sha256": "6bfdf6d1830adbd7902c95dd1aad7742d58ced269ededa822f7fbcd9b0a8d217",
+  "training": {
+    "profile": "endpoint_lag_small_step",
+    "seed": 110,
+    "num_envs": 512,
+    "updates": 600,
+    "parent": "robust48_upper_mu_lag_20261026 model21573",
+    "parent_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+    "plan": "releases/robustness-refinement50-plan.json",
+    "change": "49curriculum withupper96+endpoint32lagfocus, butactualfixedoptimizerLRhalved3e-5to1.5e-5. From48not49. Seed110differsfrom49seed109. Not a same-seed causalcomparison, not modelaveraging or an intermediate selection. Allotherphysics/rewards/control/std andstartingoptimizer moments/steps unchanged."
+  },
+  "preflight": {
+    "native_tests": "360passed50warnings10.91s",
+    "local_tests": "46passed12native-onlyskipped2.55s;Ruffclean",
+    "source_hashes_verified": 241,
+    "strict_before": {
+      "name": "before_mixed_walk",
+      "passed": 16,
+      "attempts": 16,
+      "report_sha256": "7c1ad246dc0a10956accf404fc2dbf0733980c1123738efa651e339637f8932c"
+    },
+    "before_actual_domain_equals_parent": true,
+    "same_failure_signatures_and_survival": true,
+    "repeatability_exception": false,
+    "endpoint_probe_comparison": {
+      "accepted_preflight": true,
+      "endpoint_envs": 96,
+      "mixed_envs": 384,
+      "other_domain_delays_and_rng_equal": true,
+      "original_friction_draws_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "442a5b314d73afb0c19d5be64126198876c712e231474b888fc317d282ac5650",
+      "on_sha256": "731607ea2a6dd14e0676d6ef86c691fbd558b3fd880b54976df8f01a275a8aa7"
+    },
+    "upper_lag_probe_comparison": {
+      "accepted_preflight": true,
+      "mixed_envs": 384,
+      "focus_envs": 96,
+      "domain_and_rng_equal": true,
+      "q_qd_samples_preserved": true,
+      "hardware_qualified": false,
+      "upper_only": true,
+      "lower_and_endpoint_delay_samples_preserved": true,
+      "off_sha256": "731607ea2a6dd14e0676d6ef86c691fbd558b3fd880b54976df8f01a275a8aa7",
+      "on_sha256": "2cc34e5b11140d973c75bb137e6cf7ff14ec39f273690c33d92a96e36cfd5414"
+    },
+    "endpoint_lag_probe_comparison": {
+      "accepted_preflight": true,
+      "upper_focus_envs": 96,
+      "endpoint_focus_envs": 32,
+      "combined_focus_envs": 128,
+      "domain_and_rng_equal": true,
+      "original_delay_draws_equal": true,
+      "q_qd_samples_preserved": true,
+      "nonselected_delay_samples_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "2cc34e5b11140d973c75bb137e6cf7ff14ec39f273690c33d92a96e36cfd5414",
+      "on_sha256": "ec3d846ef7e423eb19ed0019f42967bf73d00ac93539bc46274f9be191716231"
+    },
+    "learning_rate": {
+      "probe": {
+        "accepted_preflight": true,
+        "source_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+        "checkpoint_sha256": "2f2ce39cbd429343b141b7d85366b04fbb50f988540d05cafc1a4d2f0401ea5e",
+        "checkpoint_comparison": {
+          "groups": 1,
+          "before": 0.00003,
+          "after": 0.000015,
+          "all_non_lr_fields_equal": true,
+          "optimizer_moments_and_steps_preserved": true
+        },
+        "native_optimizer_comparison": {
+          "groups": 1,
+          "before": 0.00003,
+          "after": 0.000015,
+          "all_non_lr_fields_equal": true,
+          "optimizer_moments_and_steps_preserved": true
+        },
+        "configured_lr": 0.000015,
+        "loaded_group_lrs": [
+          0.000015
+        ],
+        "schedule": "fixed",
+        "actor_shape": [
+          512,
+          270
+        ],
+        "critic_shape": [
+          512,
+          47
+        ],
+        "same_observation_actor_outputs_exact": true,
+        "native_actor_and_critic_weights_exact": true,
+        "load_and_inference_rng_unchanged": true,
+        "no_environment_step_or_optimizer_update": true,
+        "hardware_qualified": false
+      },
+      "probe_sha256": "1939a19f19d5907033247d138b33512f516f8a91c67e3fb35c3b759e4841a448",
+      "derivation": {
+        "groups": 1,
+        "before": 0.00003,
+        "after": 0.000015,
+        "all_non_lr_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true,
+        "source_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+        "checkpoint_sha256": "2f2ce39cbd429343b141b7d85366b04fbb50f988540d05cafc1a4d2f0401ea5e"
+      },
+      "training_resume": "/home/up70/dog/doublefeet-rl-robust/outputs/robust50_endpoint_lag_small_step_20261026/frozen/outputs/robust_inputs/training_resume.pt"
+    },
+    "post_training_lr_validation": {
+      "learning_rate_derivation": {
+        "groups": 1,
+        "before": 0.00003,
+        "after": 0.000015,
+        "all_non_lr_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true,
+        "source_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+        "checkpoint_sha256": "2f2ce39cbd429343b141b7d85366b04fbb50f988540d05cafc1a4d2f0401ea5e"
+      },
+      "native_lr_probe_sha256": "1939a19f19d5907033247d138b33512f516f8a91c67e3fb35c3b759e4841a448",
+      "candidate_optimizer_lr": 0.000015,
+      "actual_training_resume_and_configuration_verified": true
+    },
+    "runtime_lr_audit": {
+      "checkpoint": "/home/up70/dog/doublefeet-rl-robust/outputs/robust50_endpoint_lag_small_step_20261026/frozen/logs/rsl_rl/doublefeet_smooth/2026-10-26_14-00-32_robust50_endpoint_lag_small_step_20261026_20261026_140029/model_21650.pt",
+      "iter": 21650,
+      "actual_optimizer_lrs": [
+        0.000015
+      ],
+      "std04_unchanged": true,
+      "sha256": "693320227c734e1c41dff780f1e26f0a4f4ef9c2d827f1b5fc8a813992b82132",
+      "scope": "read-only runtimeLRaudit only; not selecting/evaluating intermediate model"
+    }
+  },
+  "provenance": "Candidate,before/fourafter report hashes andall241frozen source hashes checked. Originalpassed_starts recomputed. Bothmixedactualdomains equal48. Nominaldomainnotrecorded:notpairingproof. NativeLRprobeandbothresumefilehashes checked; recursiveexactLR-onlystatecomparison repeated; actualtrainingcommand usesderivedresume and1.5e-5config; finaloptimizerLRverified. Alloriginalgates,seeds,durations,noise,2mmstartup retained. No3500use.",
+  "passed_attempts": {
+    "mixed_walk": [
+      16,
+      16
+    ],
+    "nominal_walk": [
+      16,
+      16
+    ],
+    "mixed_line": [
+      8,
+      8
+    ],
+    "nominal_line": [
+      8,
+      8
+    ]
+  },
+  "all48_first_episodes_survive": true,
+  "all16_line_starts_complete_one_lap": true,
+  "reports": [
+    {
+      "mean_speed_m_s": 0.060561,
+      "speed_rmse_m_s": 0.009377,
+      "yaw_rate_rmse_rad_s": 0.045838,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.904569,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "mixed_walk",
+      "report_sha256": "b13750df9bcbc43abe7197304f7d5ee3010c6c4652c1adb1a584c5db9025bd5d",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.6860079169273376,
+        0.8453249335289001
+      ],
+      "stance_right_left": [
+        0.9877252578735352,
+        0.9678586721420288
+      ],
+      "minimum_individual_clear": 0.6286472082138062,
+      "minimum_individual_stance": 0.9103448390960693,
+      "max50Hz_joint_speed": 4.907866,
+      "actual_domain_equals_parent": true,
+      "yaw_by_env": [
+        0.051581,
+        0.05472,
+        0.033965,
+        0.049004,
+        0.058153,
+        0.042078,
+        0.042771,
+        0.048579,
+        0.04738,
+        0.043572,
+        0.041391,
+        0.043692,
+        0.039387,
+        0.043795,
+        0.044136,
+        0.043408
+      ]
+    },
+    {
+      "mean_speed_m_s": 0.061985,
+      "speed_rmse_m_s": 0.007072,
+      "yaw_rate_rmse_rad_s": 0.02857,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.844612,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "nominal_walk",
+      "report_sha256": "5978377fc675af803d748d77e89485f3e0ea17ee0d3a757d0601187ae11595ae",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.6490384340286255,
+        0.7670755982398987
+      ],
+      "stance_right_left": [
+        0.978314995765686,
+        0.9340917468070984
+      ],
+      "minimum_individual_clear": 0.6127321124076843,
+      "minimum_individual_stance": 0.9110121726989746,
+      "max50Hz_joint_speed": 4.770371,
+      "actual_domain_equals_parent": null
+    },
+    {
+      "mean_speed_m_s": 0.061686,
+      "speed_rmse_m_s": 0.010943,
+      "yaw_rate_rmse_rad_s": 0.046236,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.915923,
+      "cross_track_mean_m": 0.020988,
+      "cross_track_p95_m": 0.046911,
+      "name": "mixed_line",
+      "report_sha256": "c15d3235fc46143f56659cf1265b828afef76d30975632f02fa72f93daf32954",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.6871450543403625,
+        0.8650619387626648
+      ],
+      "stance_right_left": [
+        0.9927037358283997,
+        0.9765518307685852
+      ],
+      "minimum_individual_clear": 0.6055756211280823,
+      "minimum_individual_stance": 0.9612975716590881,
+      "max50Hz_joint_speed": 4.984719,
+      "actual_domain_equals_parent": true
+    },
+    {
+      "mean_speed_m_s": 0.062627,
+      "speed_rmse_m_s": 0.00888,
+      "yaw_rate_rmse_rad_s": 0.032176,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.849086,
+      "cross_track_mean_m": 0.023457,
+      "cross_track_p95_m": 0.050192,
+      "name": "nominal_line",
+      "report_sha256": "cd0cd8779dac78c58fbb6d7c617108d2184ed7b261e9afc62e0c0856d3afe92f",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.6794010996818542,
+        0.766133189201355
+      ],
+      "stance_right_left": [
+        0.9825223684310913,
+        0.943568229675293
+      ],
+      "minimum_individual_clear": 0.6510066986083984,
+      "minimum_individual_stance": 0.9371364712715149,
+      "max50Hz_joint_speed": 5.107992,
+      "actual_domain_equals_parent": null
+    }
+  ],
+  "comparison": {
+    "mixed_walk_env1_yaw": {
+      "round48": 0.056068,
+      "round49": 0.058627,
+      "round50": 0.05472
+    },
+    "mixed_walk_env4_yaw": {
+      "round48": 0.0519,
+      "round49": 0.047176,
+      "round50": 0.058153,
+      "limit": 0.06
+    },
+    "mixed_line_env6_yaw": {
+      "round48": 0.049327,
+      "round49": 0.060189,
+      "round50": 0.055765,
+      "limit": 0.06
+    },
+    "tradeoffs": "50restoresoriginal48/48 versus49 47/48. Mixedwalklowmuenv4haslessyawmarginthan48or49. Allfourminimumfootclearanceandstancevaluesimproveover48, butbothlinecross-trackmean/p95worsen: mixed48 .018692/.040812to50 .020988/.046911; nominal48 .019530/.040792to50 .023457/.050192. Allfour50Hzjoint-speedpeaksremainabove48 althoughbelow49:50 [4.907866,4.770371,4.984719,5.107992]. No500Hzorhardware safety conclusion; nooverallimprovementclaim."
+  },
+  "archive": {
+    "name": "robust50_endpoint_lag_small_step_20261026.tar.gz",
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/robust50_endpoint_lag_small_step_20261026.tar.gz",
+    "sha256": "e6e5695b7a0a2d14c8e628c5eb498dc0ebbc4a6fb6d9fae69f2368a0f88968bc",
+    "files": 292,
+    "bytes": 32060650,
+    "accepted": false,
+    "verification": "Remote readback verified; local/GitHubreplication checked separately."
+  },
+  "next_fixed_plan": {
+    "runs": [
+      "diag50_factors_turns_20261026",
+      "diag50_interactions_20261026",
+      "diag50_feedback_delays_20261026"
+    ],
+    "design": "Freeze50candidate unchanged. Existing208factor/turn+128interaction+64feedback starts,originalseeds3331/3349/3350/3361/3371,30s,allnoise/config/gates unchanged,allfocusOFF. Compare all25plans andactualdomains to49 (alreadypairedto48), retainallfailures. Complete400beforefurthertrainingorqualification; noPPO betweensuites.",
+    "qualification": "Development diagnostics, notheldoutacceptance. Latest500Hzimpact/startup,visualreplay,checkedexport andreservedindependent416startvalidation remainrequired. Noautomaticpromotion."
+  },
+  "limitations": "Physicalpayloadenvelope/inertia,realsolefriction,servodynamics/limits,sensortimingandrealvisionstillunmeasured. Pointloadmodelunchanged. Auto-recoveryunsuccessfulanddisabled. NoOrangePi/F407/IMU/camerahardware qualification orphysicaloperation.",
+  "accepted": false,
+  "recovery_enabled": false,
+  "hardware_qualified": false
+}
