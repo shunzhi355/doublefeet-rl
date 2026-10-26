@@ -1,0 +1,508 @@
+{
+  "status": "complete_diagnostic_only_no_default_initialization_change",
+  "run": "startup48_clearance0mm_20261026",
+  "source_commit": "1c8989430a0868d1f49fc197d3dcbedbfa2ad4a9",
+  "native_tests": "347passed50upstreamwarnings11.24s",
+  "local_tests": "8passed1.71s,Ruffclean",
+  "candidate_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+  "manifest_sha256": "5dc3315382343d19b5c61d2e39598d94df47f378f570e6ebaadae9f92fa21558",
+  "source_hashes_verified": 232,
+  "survivors": 64,
+  "starts": 64,
+  "holdout_reserved": true,
+  "cases": [
+    {
+      "name": "baseline_nominal_clearance2mm",
+      "report_sha256": "d03474068e06aae850bf49e3cc3e5f0e3e7fffbfb808c2d034c77c1b0fb4defe",
+      "survivors": 8,
+      "trace_sha256": "7db5256b48bb25187d2bb22a38e4d1e5c08caa2bcc6b48bc3894f1df9c92f738",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        0.0019999889191240072,
+        0.0020000531803816557
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 87.30754852294922,
+          "joint_velocity": 5.181591987609863,
+          "motor_effort": 1.0545759201049805
+        },
+        "first100ms": {
+          "normal_force": 87.30754852294922,
+          "joint_velocity": 5.181591987609863,
+          "motor_effort": 1.0545759201049805
+        },
+        "after100ms": {
+          "normal_force": 50.80516815185547,
+          "joint_velocity": 4.626542091369629,
+          "motor_effort": 0.8168368935585022
+        },
+        "after1s": {
+          "normal_force": 50.80516815185547,
+          "joint_velocity": 4.498475551605225,
+          "motor_effort": 0.8168368935585022
+        }
+      }
+    },
+    {
+      "name": "baseline_nominal_clearance0mm",
+      "report_sha256": "cc72f9d677f9d178bba8c2c6b5eb4723d43090b71abb831bfe41b934a0624ed4",
+      "survivors": 8,
+      "trace_sha256": "cd5b956b6c97f5d84b279b4c3abb3fc8f7ecd38e9293f0ca68669516ed9b0ef3",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        -1.8058534223541756e-8,
+        4.544243381587876e-8
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 58.87506866455078,
+          "joint_velocity": 4.573694229125977,
+          "motor_effort": 0.7883766889572144
+        },
+        "first100ms": {
+          "normal_force": 22.347549438476562,
+          "joint_velocity": 2.1977012157440186,
+          "motor_effort": 0.688186526298523
+        },
+        "after100ms": {
+          "normal_force": 58.87506866455078,
+          "joint_velocity": 4.573694229125977,
+          "motor_effort": 0.7883766889572144
+        },
+        "after1s": {
+          "normal_force": 50.618499755859375,
+          "joint_velocity": 4.532279014587402,
+          "motor_effort": 0.7883766889572144
+        }
+      }
+    },
+    {
+      "name": "current_nominal_clearance2mm",
+      "report_sha256": "0695768d526bace09802481cbc872c4de1af28bc6b2a609b8845e70f7ff38600",
+      "survivors": 8,
+      "trace_sha256": "7a60d6a999edafbe26f19e09c492d44803d5c5582359753007fce0a5f5956cbd",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        0.0019999889191240072,
+        0.0020000531803816557
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 117.72103881835938,
+          "joint_velocity": 4.4776291847229,
+          "motor_effort": 0.7031921148300171
+        },
+        "first100ms": {
+          "normal_force": 117.72103881835938,
+          "joint_velocity": 3.3436520099639893,
+          "motor_effort": 0.6306210160255432
+        },
+        "after100ms": {
+          "normal_force": 25.815134048461914,
+          "joint_velocity": 4.4776291847229,
+          "motor_effort": 0.7031921148300171
+        },
+        "after1s": {
+          "normal_force": 21.983577728271484,
+          "joint_velocity": 4.4776291847229,
+          "motor_effort": 0.7031921148300171
+        }
+      }
+    },
+    {
+      "name": "current_nominal_clearance0mm",
+      "report_sha256": "1276026afb61d478a16c5193d6d99361a6d508bf032cb2b219604d63c999545a",
+      "survivors": 8,
+      "trace_sha256": "eaba95d30410cdeeb1aafb367b1d1162f35a93905709875a70626a7299c1829a",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        -1.8058534223541756e-8,
+        4.544243381587876e-8
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 28.57404327392578,
+          "joint_velocity": 4.475639820098877,
+          "motor_effort": 0.6968430876731873
+        },
+        "first100ms": {
+          "normal_force": 17.536954879760742,
+          "joint_velocity": 2.1219608783721924,
+          "motor_effort": 0.4427109956741333
+        },
+        "after100ms": {
+          "normal_force": 28.57404327392578,
+          "joint_velocity": 4.475639820098877,
+          "motor_effort": 0.6968430876731873
+        },
+        "after1s": {
+          "normal_force": 21.681346893310547,
+          "joint_velocity": 4.475639820098877,
+          "motor_effort": 0.6968430876731873
+        }
+      }
+    },
+    {
+      "name": "baseline_mixed_clearance2mm",
+      "report_sha256": "fdd7414715a00358a9e8a56f2646fa95dd8151fc497a0ad141fb5e04f2d634d3",
+      "survivors": 8,
+      "trace_sha256": "f17895573f6cce49e85734a54e242a63b742d8d5bcd63f1245c0e35afffe9e3c",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        0.0019999267533421516,
+        0.002000013832002878
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 143.18527221679688,
+          "joint_velocity": 5.463855743408203,
+          "motor_effort": 1.1043497323989868
+        },
+        "first100ms": {
+          "normal_force": 143.18527221679688,
+          "joint_velocity": 5.463855743408203,
+          "motor_effort": 1.1043497323989868
+        },
+        "after100ms": {
+          "normal_force": 87.01588439941406,
+          "joint_velocity": 5.3192362785339355,
+          "motor_effort": 0.8871170878410339
+        },
+        "after1s": {
+          "normal_force": 65.65464782714844,
+          "joint_velocity": 4.456361770629883,
+          "motor_effort": 0.8871170878410339
+        }
+      }
+    },
+    {
+      "name": "baseline_mixed_clearance0mm",
+      "report_sha256": "7691c83a6588be0e91575fd23a3cccf6ed7da6c366a180d7feb7b56bdabd5df7",
+      "survivors": 8,
+      "trace_sha256": "7ce432ca4cc50ecc12166723d559f4a7e8812b4f35d67e60d67bbd15a08069f3",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        -7.351653863452157e-8,
+        9.729543393177664e-9
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 81.40620422363281,
+          "joint_velocity": 4.924246311187744,
+          "motor_effort": 0.8421754240989685
+        },
+        "first100ms": {
+          "normal_force": 24.99765396118164,
+          "joint_velocity": 2.096722364425659,
+          "motor_effort": 0.7102252840995789
+        },
+        "after100ms": {
+          "normal_force": 81.40620422363281,
+          "joint_velocity": 4.924246311187744,
+          "motor_effort": 0.8421754240989685
+        },
+        "after1s": {
+          "normal_force": 66.66252899169922,
+          "joint_velocity": 4.740355491638184,
+          "motor_effort": 0.8421754240989685
+        }
+      }
+    },
+    {
+      "name": "current_mixed_clearance2mm",
+      "report_sha256": "796f3a31f62236d63e394e5014558af3f73be8ab4f303f780c3f8def6c4c0988",
+      "survivors": 8,
+      "trace_sha256": "f8463e2bf8e20e8070f836fd09a2f7a7653bc6d4fffea578da94edfcbd30f6d7",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        0.0019999267533421516,
+        0.002000013832002878
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 113.39447021484375,
+          "joint_velocity": 5.774321556091309,
+          "motor_effort": 0.8597680330276489
+        },
+        "first100ms": {
+          "normal_force": 113.39447021484375,
+          "joint_velocity": 5.774321556091309,
+          "motor_effort": 0.8597680330276489
+        },
+        "after100ms": {
+          "normal_force": 30.011959075927734,
+          "joint_velocity": 4.722959995269775,
+          "motor_effort": 0.7257542014122009
+        },
+        "after1s": {
+          "normal_force": 22.412296295166016,
+          "joint_velocity": 4.722959995269775,
+          "motor_effort": 0.7257542014122009
+        }
+      }
+    },
+    {
+      "name": "current_mixed_clearance0mm",
+      "report_sha256": "6c687bb589f77bb836b3fb893a11ad220d4269854ce610edaeb5a71fee781d07",
+      "survivors": 8,
+      "trace_sha256": "39830685df28cf39088bea46d817e455c16ee52994e51195c64720a39b1b1ed6",
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "samples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "actual_sole_height_minmax": [
+        -7.351653863452157e-8,
+        9.729543393177664e-9
+      ],
+      "nonfoot_force": 0,
+      "windows": {
+        "full2s": {
+          "normal_force": 35.54298782348633,
+          "joint_velocity": 4.820514678955078,
+          "motor_effort": 0.8269140720367432
+        },
+        "first100ms": {
+          "normal_force": 26.295265197753906,
+          "joint_velocity": 2.1055901050567627,
+          "motor_effort": 0.44904467463493347
+        },
+        "after100ms": {
+          "normal_force": 35.54298782348633,
+          "joint_velocity": 4.820514678955078,
+          "motor_effort": 0.8269140720367432
+        },
+        "after1s": {
+          "normal_force": 23.38473892211914,
+          "joint_velocity": 4.820514678955078,
+          "motor_effort": 0.8269140720367432
+        }
+      }
+    }
+  ],
+  "intervention_pairs": [
+    {
+      "pair": "baseline_nominal",
+      "domain_equal": true,
+      "other_actual_state_equal": true,
+      "root_and_both_soles_lowered_2mm": true,
+      "common_observation_prefix_equal": true
+    },
+    {
+      "pair": "current_nominal",
+      "domain_equal": true,
+      "other_actual_state_equal": true,
+      "root_and_both_soles_lowered_2mm": true,
+      "common_observation_prefix_equal": true
+    },
+    {
+      "pair": "baseline_mixed",
+      "domain_equal": true,
+      "other_actual_state_equal": true,
+      "root_and_both_soles_lowered_2mm": true,
+      "common_observation_prefix_equal": true
+    },
+    {
+      "pair": "current_mixed",
+      "domain_equal": true,
+      "other_actual_state_equal": true,
+      "root_and_both_soles_lowered_2mm": true,
+      "common_observation_prefix_equal": true
+    }
+  ],
+  "cross_model_pairs": [
+    {
+      "cross_model": "nominal_clearance2mm",
+      "domain_equal": true,
+      "state_equal": true,
+      "common_observation_prefix_equal": true
+    },
+    {
+      "cross_model": "mixed_clearance2mm",
+      "domain_equal": true,
+      "state_equal": true,
+      "common_observation_prefix_equal": true
+    },
+    {
+      "cross_model": "nominal_clearance0mm",
+      "domain_equal": true,
+      "state_equal": true,
+      "common_observation_prefix_equal": true
+    },
+    {
+      "cross_model": "mixed_clearance0mm",
+      "domain_equal": true,
+      "state_equal": true,
+      "common_observation_prefix_equal": true
+    }
+  ],
+  "verification": "All232frozen source hashes,candidate,8report andtrace hashes checked. Full2s summary recomputed from everyrawtrace. Actualsoleminima arewithin~74nmofzeroor2mm; fourpairednativechecks show onlyroot/soleheightshift, otheractualdomain/state/common220initialobservationsunchanged. Fourcrossmodelpairs also match actualdomain/state/common220. Eachcase100history/timestamp/action read-only checks pass; forcebufferboundaryerror0. All64firstepisodes survive2s with1000physics samples each andno nonfoot normalforce. This is not gait qualification.",
+  "interpretation": "Changing onlyinitialsoleheight materially reduces early100mspeaks in allfourpairs. Candidate nominal earlyforce117.721to17.537N; mixed earlyforce113.394to26.295N andearlyqd5.774to2.106rad/s. Candidatefull2snominalforce117.721to28.574N, mixed113.394to35.543N; mixedfullqd5.774to4.821. Full2snotinterchangeablewithoriginal10s. Laterpeaksremain andrealcontactstiffness/servodynamical limitsareunmeasured. Thesecontrolledshortcontrasts supportinitialclearanceasacontributor, notproofthatanyrealstartupissafe. Allold2mm10sreports andfailuretracesremain. Two post1s feedbackyawfailuresareseparate andnotwaived.",
+  "decision": "Retainoriginal2mmtraining/formalstartupandalloldgates. Noautomaticsettling,neutralprefix,clockfreezing or resetrecovery. A realground-contact startuprequiresitsownvalidation; diagnostic0mmdoesnotreplacequalification. Next49rehearseslowmu+action/IMUlag without changingstartupgeometry orhardware.",
+  "archive": {
+    "name": "startup48_clearance0mm_20261026.tar.gz",
+    "sha256": "f129d1e3011f50a3a6a31ac39a90049cd1e34ea183c34aefb038694d1d8cbca9",
+    "bytes": 33094129,
+    "files": 267,
+    "verification": "Workstation readbackverified; local/GitHub verificationrecordedseparately."
+  },
+  "accepted": false,
+  "recovery_enabled": false,
+  "hardware_qualified": false
+}

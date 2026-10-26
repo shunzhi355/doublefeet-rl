@@ -1,0 +1,18 @@
+{
+  "status": "planned_not_implemented_or_started",
+  "evidence": ["releases/robust48-development-review.json", "releases/robust48-diagnostic-review.json", "releases/startup48-clearance-review.json"],
+  "selection": "48asparent: original48/48 and400additional398/400, allfirstepisodes survive. Compared47, originalupper-mufailureandfootmargins improve while128interactioncasesstillpass; lowmu feedbackq0env5regresses from.057552/.058095to.060067/.061616 with original0.06gate. Both actualdomain pairs verified. This is not a claim of overall superiority or independent qualification. Neither47nor48 qualifies.",
+  "training": {
+    "name": "robust49_endpoint_lag_rehearsal_20261026", "profile": "endpoint_lag_rehearsal",
+    "task": "DoubleFeet-AlignedMemoryWalk-v6", "seed":109, "num_envs":512, "updates":600,
+    "parent": "robust48_upper_mu_lag_20261026 model21573",
+    "parent_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+    "only_change": "Retain48frictiondensity and96uppermixedjointlagfocus. Add32interleaved environments from the96lowendpointIDs (everythirdendpointID:128,134,...,314) to action/gyro/gravity20msrehearsal, after the originalrandomdraws. Keep all q/qd originalindependent0/1samples and allotherdelays unchanged. Retain64endpointIDs with independent action/IMUlags. Existing upper96cohort remains separately identifiable; newendpoint32is a separate opt-in mask, union128used only for thethreechosenchannels. No new RNGdraws,hiddenactorfields,maximumlatency orfrictionrange expansion.",
+    "hypothesis": "Upper-only48curriculum improved originalformalcasebut leftlowmu+jointaction/IMUlag with timelyq insufficientlyrobust. Modestly rehearse this physicalcombinationwithout forcing q0 or abandoning q1coverage. 32/512newfocusedenvs limit distributionchange; this is a bounded curriculumhypothesis, not a measured real latency/friction correlation orguaranteed benefit. Do not silentlyreuse46globalmask,which wouldforceall96endpointIDs.",
+    "unchanged": "All48rewards,mass/servo/push/noise ranges,2mmstartup,gaitclock,motor/filter/targetlimits,270actor/47critic contract,optimizerstate,std.04andLR3e-5. No0mmformalinitializationorstartupcontrollerchange. AllnewflagsdefaultOFF; legacy46and48behaviorstaysunchanged.",
+    "preflight": "Puredefaultidentity/noRNG/32exactendpointmask/disjointupper96/partialreset/qfeedbacktests plusfullnative suite. Retain48three512nativeprobes; add48upperONendpointrehearsalOFF versusON pair. Exactactualmu/mass/fullmotorarrays/CPU+CUDA RNG/sampledimpulses/preoverrideall5delaydrawsequal. Only32endpoint action/gyro/gravitydelays maychange; q/qdandallotherIDs stayexact, upper96retained. Check actualcontactfrictioninall512envs. Strictbefore48mixedwalk16/16, same perstartfailure-signature/survivalandactualdomain. No repeatabilityexception orbestrepeat.",
+    "evaluation": "Allfouroriginalcaseswith fulluniformmu.65..1.1, independentlags, allfocusOFF, originalgates,seeds,durations,noise and2mmstartup. Reviewallfour beforefurthertraining. Retestfixed400diagnostics before qualification, especially bothq0cases anduppermu lag+servo thinmargin. Latestimpact/video/exportchecksremainrequired. Noautomaticpromotion."
+  },
+  "limits": "Startup0mm64shortcontrasts reduced earlyimpactbut do not replace original2mm10sresults or qualify realstartup. Realpayloadextent/inertia,contact/servo dynamics andsensor alignmentremainunmeasured. Auto-recoveryunsuccessfulanddisabled. Reserved3500blockunused. No49implementation/results yet; nohardwareoperation.",
+  "accepted": false, "hardware_qualified": false
+}
