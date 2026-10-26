@@ -1,0 +1,22 @@
+{
+  "status": "planned_not_consumed_pending_native_tests_and_prior_use_inventory",
+  "block": [3600, 3699],
+  "candidate_sha256": null,
+  "scope": "One frozen selected candidate only; never an automatic promotion or training suite.",
+  "plan": "Exactly the original38cases/416starts with seeds increased by100; same task families, count, times30/150/600s, noise, physical ranges, independent delays,2mm startup and original gates. Long cases still require4laps.",
+  "required_before_use": [
+    "Verify no previous3600..3699 evaluation reports or seed claim exist on the workstation; local tracked reviews/tools have no previous use found",
+    "Finish and review candidate's original48 development starts",
+    "Finish and review same candidate's original400 diagnostic starts",
+    "Finish and review all8 EXPOSED3500 mixed150s development cases,64starts",
+    "All development gates must pass without dropping starts, changing gates or selecting a different midpoint between suites",
+    "Review candidate startup physics, videos and deployment contract with explicit limitations",
+    "Freeze source, original reports, candidate bytes and new single-use claim before running3600 suite"
+  ],
+  "3500_policy": "Permanently exposed; later models may use all8 mixed-line cases only as explicitly labeled development. Existing3500 claim must remain byte-for-byte intact.",
+  "claim_policy": "Atomic exclusive creation of outputs/robust_holdout_3600_claim.json. Any interruption or failure still consumes the block for that selection. No deletion, overwrite or later-candidate reuse.",
+  "interpretation": "Numbers are necessary, not sufficient. No real-robot acceptance, self-righting success, or physically calibrated1kg payload inference.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

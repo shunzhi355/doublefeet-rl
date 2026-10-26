@@ -4,6 +4,7 @@ import pytest
 from tools.diagnose_robustness import (
     diagnostic_plan,
     evaluation_command,
+    exposed_mixed_line_plan,
     feedback_delay_plan,
     interaction_plan,
     turning_plan,
@@ -138,3 +139,16 @@ def test_feedback_contrast_changes_only_q_qd_delays_from_lowmu_lagged_servo_case
         assert "env.imu_action_lag_focus" not in values
         command = evaluation_command("python", c, Path("candidate.pt"), Path("report.json"))
         assert command[command.index("--seed") + 1] == "3371"
+
+
+def test_exposed_regression_keeps_all_original8_cases150seconds_and64starts():
+    from tools.qualify_robustness import holdout_plan
+
+    usd = Path("payload.usd")
+    original = holdout_plan(usd)
+    plan = exposed_mixed_line_plan(usd)
+    assert plan == [c for c in original if c["name"].startswith("mixed_line_")]
+    assert [c["seed"] for c in plan] == list(range(3571, 3579))
+    assert len(plan) == 8 and sum(c["num_envs"] for c in plan) == 64
+    assert all(c["seconds"] == 150 and c["minimum_laps"] == 1 for c in plan)
+    assert holdout_plan(usd) == original

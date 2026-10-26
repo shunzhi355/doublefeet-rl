@@ -129,6 +129,13 @@ def evaluation_command(python, case, checkpoint, report):
     return command
 
 
+def exposed_mixed_line_plan(usd):
+    """All8 previously exposed3500-block mixed150s cases, now development only."""
+    from tools.qualify_robustness import holdout_plan
+
+    return [case for case in holdout_plan(usd) if case["name"].startswith("mixed_line_")]
+
+
 def validate_report(case, report, checkpoint):
     expected = {
         "task": case["task"], "checkpoint": str(checkpoint), "seed": case["seed"],
@@ -153,8 +160,11 @@ def main():
                         help="Use fixed8-case friction/delay/servo contrasts, all noise2x")
     parser.add_argument("--feedback-delays-only", action="store_true",
                         help="Four q/qd delay contrasts at lowmu with action/IMUlag1, seed3371")
+    parser.add_argument("--exposed-mixed-lines-only", action="store_true",
+                        help="All8 EXPOSED3500 mixed150s cases; development, never independent")
     args = parser.parse_args()
-    if sum((args.turning_checks, args.interactions_only, args.feedback_delays_only)) > 1:
+    if sum((args.turning_checks, args.interactions_only, args.feedback_delays_only,
+            args.exposed_mixed_lines_only)) > 1:
         parser.error("Factor/turn, interaction and feedback-delay suites are separate runs")
     if not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Unique safe experiment name required")
@@ -162,6 +172,11 @@ def main():
     if sha(checkpoint) != args.checkpoint_sha256:
         raise ValueError("Checkpoint hash mismatch")
     root = Path(__file__).resolve().parents[1]
+    exposed_claim_sha = None
+    if args.exposed_mixed_lines_only:
+        exposed_claim_sha = sha(root / "outputs/robust_holdout_3500_claim.json")
+        if exposed_claim_sha != "84f1647172ca5b4f63c81170d8b5d57c309454107c615f67a593f42b4ee7bc20":
+            raise ValueError("Require the actual permanently exposed round50 seed claim")
     output = root / "outputs" / args.name
     output.mkdir(parents=True, exist_ok=False)
     frozen, hashes, environment = freeze_source(root, output)
@@ -169,7 +184,8 @@ def main():
     checkpoint = frozen / "outputs/robust_inputs/diagnostic_candidate.pt"
     shutil.copy2(original_checkpoint, checkpoint)
     assert sha(checkpoint) == args.checkpoint_sha256
-    make_plan = (feedback_delay_plan if args.feedback_delays_only else
+    make_plan = (exposed_mixed_line_plan if args.exposed_mixed_lines_only else
+                 feedback_delay_plan if args.feedback_delays_only else
                  interaction_plan if args.interactions_only else diagnostic_plan)
     plan = make_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
     if args.turning_checks:
@@ -188,7 +204,14 @@ def main():
                 "turning_checks": args.turning_checks,
                 "interactions_only": args.interactions_only,
                 "feedback_delays_only": args.feedback_delays_only,
+                "exposed_mixed_lines_only": args.exposed_mixed_lines_only,
+                "exposed_block_claim_sha256": exposed_claim_sha,
                 "scope": (
+                    "All8 EXPOSED3500-block mixed-line150s cases,64starts. Original noise2x, "
+                    "physics, delays,2mm startup and full-lap gates unchanged. Development "
+                    "regression only: permanently NOT independent for this or later candidates. "
+                    "No new seed claim or training between cases."
+                    if args.exposed_mixed_lines_only else
                     "Four fixed q/qd0/20ms feedback contrasts, seed3371, all actornoise2x. "
                     "Action/gyro/gravitylag1, mu.65, servoranges unchanged, nominalmass and "
                     "zeroimpulses. FocusOFF. Compare actualdomain within/across selected models; "

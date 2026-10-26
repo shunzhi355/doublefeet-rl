@@ -56,6 +56,32 @@ def test_holdout_seed_block_cannot_be_silently_reused(tmp_path):
     assert claim.read_bytes() == before
 
 
+def test_reviewed3600_plan_changes_only_seeds_and_has_a_separate_single_use_claim(tmp_path):
+    import json
+
+    usd = Path("payload.usd")
+    old = holdout_plan(usd, memory=True)
+    new = holdout_plan(usd, memory=True, seed_block=3600)
+    assert len(new) == len(old) == 38
+    assert sum(c["num_envs"] for c in new) == 416
+    assert all(3600 <= c["seed"] <= 3699 for c in new)
+    for before, after in zip(old, new, strict=True):
+        assert after == before | {"seed": before["seed"] + 100}
+    (tmp_path / "outputs").mkdir()
+    first = claim_holdout(tmp_path, "round50", "old")
+    saved = first.read_bytes()
+    second = claim_holdout(tmp_path, "future_selection", "new", 3600)
+    assert first.read_bytes() == saved
+    assert json.loads(second.read_text())["reserved_block"] == [3600, 3699]
+    with pytest.raises(FileExistsError):
+        claim_holdout(tmp_path, "later_selection", "different", 3600)
+    for bad in (True, 3600., 3650, 3700):
+        with pytest.raises(ValueError):
+            holdout_plan(usd, seed_block=bad)
+        with pytest.raises(ValueError):
+            claim_holdout(tmp_path, "wrong", "hash", bad)
+
+
 def test_long_run_does_not_count_only_one_lap():
     case = next(c for c in holdout_plan(Path("payload.usd")) if c["name"] == "mixed_long")
     report = {

@@ -1,6 +1,8 @@
 """Frozen, serial, first-episode holdout audit. Never trains or promotes a model.
 
-The reserved3500 seed block is used only after all four development cases pass.
+The explicitly reviewed3500/3600 blocks each permit only one selected candidate.
+3500 is permanently exposed by round50;3600 is a separate planned block whose
+prior-use/claim inventory must be checked before first use.
 Numeric success is necessary, not sufficient: external replay/impact review and
 deployment interface checks remain separate. Recovery is not qualified here.
 """
@@ -19,7 +21,9 @@ from tools.train_payload import passed_starts, sha
 from tools.train_robustness import freeze_source, observation_task
 
 
-def holdout_plan(usd, *, memory=False):
+def holdout_plan(usd, *, memory=False, seed_block=3500):
+    if type(seed_block) is not int or seed_block not in (3500, 3600):
+        raise ValueError("Only explicitly reviewed3500 or3600 seed blocks are supported")
     result = []
 
     def add(name, task, seed, seconds, count, extra=(), *, yaw=0.0):
@@ -82,6 +86,7 @@ def holdout_plan(usd, *, memory=False):
     add("mixed_long", "DoubleFeet-RobustLineFollow-v3", 3591, 600, 8, policy_noise_overrides(2))
     for case in result:
         case["task"] = observation_task(case["task"], memory=memory)
+        case["seed"] += seed_block - 3500
     return result
 
 
@@ -97,15 +102,17 @@ def validate_selection(manifest, checkpoint):
             raise ValueError("Do not consume holdout seeds before all development gates pass")
 
 
-def claim_holdout(root, name, checksum):
+def claim_holdout(root, name, checksum, seed_block=3500):
     """Never silently reuse the frozen block for a later selection after seeing its results."""
-    claim = root / "outputs/robust_holdout_3500_claim.json"
+    if type(seed_block) is not int or seed_block not in (3500, 3600):
+        raise ValueError("Only explicitly reviewed3500 or3600 seed blocks are supported")
+    claim = root / f"outputs/robust_holdout_{seed_block}_claim.json"
     with claim.open("x", encoding="utf-8") as stream:
         json.dump(
             {
                 "experiment": name,
                 "candidate_sha256": checksum,
-                "reserved_block": [3500, 3599],
+                "reserved_block": [seed_block, seed_block + 99],
                 "semantics": "Single selection only; even an interrupted audit retains this claim. "
                 "A later selected model requires a newly reviewed seed block.",
             },
@@ -150,6 +157,8 @@ def main():
     p.add_argument("--development-manifest", type=Path, required=True)
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--name", required=True)
+    p.add_argument("--seed-block", type=int, choices=(3500, 3600), default=3500,
+                   help="Single-use reviewed block;3500 already exposed,3600 requires new review")
     args = p.parse_args()
     if not args.name.replace("_", "").replace("-", "").isalnum():
         p.error("Unique safe output name required")
@@ -178,8 +187,9 @@ def main():
     shutil.copy2(args.checkpoint, model)
     shutil.copy2(args.development_manifest, output / "development_manifest.json")
     memory = development.get("observation_contract") == "v5_requested_action_memory_270"
-    cases = holdout_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd", memory=memory)
-    claim = claim_holdout(root, args.name, sha(model))
+    cases = holdout_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd", memory=memory,
+                        seed_block=args.seed_block)
+    claim = claim_holdout(root, args.name, sha(model), args.seed_block)
     manifest = {
         "status": "evaluating",
         "candidate": str(model),
@@ -194,6 +204,7 @@ def main():
         "development_manifest_sha256": sha(args.development_manifest),
         "holdout_claim": str(claim),
         "holdout_claim_sha256": sha(claim),
+        "seed_block": args.seed_block,
         "accepted": False,
         "recovery_qualified": False,
         "hardware_qualified": False,
