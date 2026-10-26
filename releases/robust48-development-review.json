@@ -1,0 +1,48 @@
+{
+  "status": "all_four_development_cases_pass_pending_fixed400_diagnostics_and_independent_validation",
+  "run": "robust48_upper_mu_lag_20261026",
+  "source_commit": "e9073180c6f10dd28d073ce3b595d85aca4006e5",
+  "candidate_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+  "candidate": "model_21573.pt",
+  "manifest_sha256": "ed003fdd25cc83e44ecf344fc678462fd56ed84deeb822a0fc82e7d2a4d8e3c3",
+  "training": {
+    "profile": "upper_mu_lag_focus", "seed": 108, "num_envs": 512, "updates": 600,
+    "parent": "robust47_mu_endpoint_20261026 model20974",
+    "parent_sha256": "44bf1ad5f72c8c2cb86744e55442cccc3b2babeb65a912cf09e8416088f4d502",
+    "only_change": "Keep47frictiondensity and all other physical/reward/control/optimizer settings. In96interleaved upper-band mixed environments only, force action/gyro/gravity transport delay1 after the original draws. All lower-band/endpoint delays and all q/qd samples remain unchanged. Fulluniform friction and independent delays, all focusOFF in formal evaluation.",
+    "plan": "releases/robustness-refinement48-plan.json"
+  },
+  "preflight": {
+    "native_tests": "344passed50upstreamwarnings11.62s",
+    "local_tests": "47passed8native-onlyskipped; Ruffclean",
+    "probes": "Memory,walk,line,anchor andthree512native probes passed. EndpointOFF/ON changes exactly96friction endpoints; endpointON upperlagOFF/ON changes only96uppermixed action/gyro/gravity delays. Actual contact friction checked in all512environments. Complete motor/mass arrays, CPU/CUDA RNG, sampled impulses and original draw provenance verified. Lower/endpoint delay draws and all q/qd samples preserved. No overlap between endpoint96 and upperlag96.",
+    "balanced_probe_sha256": "2a67062a8ca8ca77201e9db0cfb442baab12686e9e922ded6cefe10c977e2a3b",
+    "endpoint_probe_sha256": "9d24af2025a04954155bf7a358a6fa4bea588365c3c6b861665ec9dc78cc2bf4",
+    "upper_lag_probe_sha256": "6ea0cd67e3dcdf2c8f857f374410841462ca51adb3fc0502eb3b084c4e2638fa",
+    "strict_before": {"passed":15,"attempts":16,"failed_indices":[1],"sha256":"2419e04a0de369130964992f7d0e9f5b219145b441fa9ddd5f615e320ed79905","actual_domain_equals47":true,"same_failure_signatures_and_survival":true,"repeatability_exception":false}
+  },
+  "provenance": "All228frozen source hashes,candidate,before andfourafter report hashes checked. Original passed_starts recomputed. Both mixed actualinitial_domains exactly equal47. Nominalreports do not recordinitial_domain; missing dictionaries are not evidence of pairing. Original gates,seeds,durations,noise and immediate startup retained. Auxiliary noiseOFF evaluation is not formal evidence. Reserved3500block untouched.",
+  "passed_attempts": {"mixed_walk":[16,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+  "all48_first_episodes_survive": true,
+  "all16_line_starts_complete_one_lap": true,
+  "reports": [
+    {"name":"mixed_walk","sha256":"31ef77abc8c29b26831b72fb7350979f89ba46c7f842e6d0f3d7ea2958e6d847","mean_speed":0.059620,"speed_rmse":0.009474,"yaw_rmse":0.044769,"raw_clip":0,"phase":0.896703,"clear_right_left":[0.6538461447,0.8373673558],"stance_right_left":[0.9879381061,0.9634596109],"minimum_individual_clear":0.6074270606,"minimum_individual_stance":0.9034482837,"max50Hz_joint_speed":4.569797},
+    {"name":"nominal_walk","sha256":"77d1b5d28c3d94ec060b3ebf58da3d82479d5bb6dc42172704412414d9eecd2b","mean_speed":0.060870,"speed_rmse":0.006221,"yaw_rmse":0.025770,"raw_clip":0,"phase":0.832716,"clear_right_left":[0.6193633676,0.7292771935],"stance_right_left":[0.9735513926,0.9252044559],"minimum_individual_clear":0.5862069130,"minimum_individual_stance":0.9087874889,"max50Hz_joint_speed":4.701385},
+    {"name":"mixed_line","sha256":"7c2d0f9a590236f84f05baaf966fd68870bfab55fcaca93f0ece06309848d348","mean_speed":0.060835,"speed_rmse":0.011255,"yaw_rmse":0.046386,"raw_clip":0.000002,"phase":0.905050,"clear_right_left":[0.6701729298,0.8471218348],"stance_right_left":[0.9922024608,0.9691998959],"cross_mean":0.018692,"cross_p95":0.040812,"minimum_individual_clear":0.5875064731,"minimum_individual_stance":0.9413870573,"max50Hz_joint_speed":4.843961},
+    {"name":"nominal_line","sha256":"9aa781a6c1e08107c85048f02e1d324aa15de9897e6aa35191aecd4f997969f8","mean_speed":0.061602,"speed_rmse":0.009418,"yaw_rmse":0.036883,"raw_clip":0,"phase":0.840873,"clear_right_left":[0.6206117868,0.7249612808],"stance_right_left":[0.9802293181,0.9309284091],"cross_mean":0.019530,"cross_p95":0.040792,"minimum_individual_clear":0.6117707491,"minimum_individual_stance":0.9221476912,"max50Hz_joint_speed":4.518839}
+  ],
+  "comparison": {
+    "mixed_walk_env1_yaw_rmse": {"round47":0.062366,"round48":0.056068,"original_limit":0.06},
+    "mixed_walk_env4_yaw_rmse": {"round47":0.050896,"round48":0.051900},
+    "mixed_walk_minimum_clear": {"round47":0.5649867058,"round48":0.6074270606},
+    "tradeoffs": "48/48 is an improvement over47/48 but only on reused development cases. Mixedline cross-track mean/p95 slightly worsen versus47(.018270/.039822), minimum stance falls .948546 to.941387 and50Hzjoint-speed peak rises4.592020to4.843961. Nominal-line yawRMSE worsens .034122to.036883 despite improved cross-track. Nominalwalk50Hzjoint-speed peak rises4.270438to4.701385. Small mixedline raw clipping is nonzero. No claim of improvement in every metric or of500Hz/hardware safety."
+  },
+  "archive": {"name":"robust48_upper_mu_lag_20261026.tar.gz","sha256":"6c37743870e8299e63420485a061203006855a446745af62f1c1fe8aef2c77c9","bytes":30595192,"files":274,"verification":"Workstation archive readback verified. Local/GitHub copies checked separately before claiming replication."},
+  "next_fixed_plan": {
+    "runs": ["diag48_factors_turns_20261026","diag48_interactions_20261026","diag48_feedback_delays_20261026"],
+    "design": "Freeze21573unchanged. Serial208existingfactor/turn starts(seed3331,3349,3350),128existinginteractionstarts(seed3361),64existingfeedbackstarts(seed3371). All30s,original noise/config/gates,all focusOFF. Recompute all report hashes/gates, compare actual domains to44factor/turn and47interaction/feedback, preserve every failure. Complete all400before choosing further training or qualification. No PPO between suites and no newseed selection.",
+    "qualification": "These400are development diagnostics, not independent holdout. Latest500Hzimpact/startup review, visual replay and checkedexport still required. Reserved416start3500block not consumed yet. Never promote on counters alone."
+  },
+  "limitations": "No actual payload envelope/inertia, sole friction, servo response/limits or sensor timing measurements supplied. Existing pointload simplification remains. Auto-recovery unsuccessful and disabled; walking-first scope question pending. No OrangePi runtime or real camera/IMU/F407 drivers qualified. No physical operation.",
+  "accepted": false, "recovery_enabled": false, "hardware_qualified": false
+}
