@@ -55,6 +55,12 @@
     "export": "CPU export50 already verified copiedMLP/TorchScript/ONNXReference over513 synthetic inputs; not OrangePi benchmark or behavioral acceptance.",
     "holdout": "After impact/visual review, use existing single-use416-start3500..3599 plan unchanged. No training, tuning or repeated qualification on those same seeds after seeing results. Keep every failure. No automatic promotion."
   },
+  "archives": [
+    {"name": "diag50_factors_turns_20261026.tar.gz", "bytes": 27946705, "sha256": "4e0369465a93b45526d11ff495177bc174becbf72a9a58b1774ad520dd09124d", "copies_verified": ["remote", "local", "github"]},
+    {"name": "diag50_interactions_20261026.tar.gz", "bytes": 27874174, "sha256": "a21fd47714c7a1ef04c6789eaa2bd54bcab2043a0f9f8ae4037377bf42c50000", "copies_verified": ["remote", "local", "github"]},
+    {"name": "diag50_feedback_delays_20261026.tar.gz", "bytes": 27741914, "sha256": "1ee9ccda19c08d2cd1d2015110e2d22c72b5474607506e340a6a3d8ed18acdee", "copies_verified": ["remote", "local", "github"]}
+  ],
+  "archive_sidecar": {"name": "diagnostics50-research.sha256", "sha256": "869e06b23fcbf372b51472adab639857ff516e8cae9b898583d1717eee710957"},
   "limitations": "No hardware qualification: physical payload envelope/inertia, actual sole friction, servodynamics, mechanical stops, sensor timestamps and real camera behavior are not calibrated. Auto-recovery remains unsuccessful and disabled. No physical robot action authorized or performed.",
   "accepted": false,
   "recovery_enabled": false,

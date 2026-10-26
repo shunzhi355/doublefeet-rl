@@ -1,0 +1,289 @@
+{
+  "status": "observational_audit_complete_not_hardware_safety_qualification",
+  "run": "physics_impacts50_v1_20261026",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "manifest_sha256": "98a4d34768cb5b23a4f235d5f94eb401b380bfba3f55e14474d357a69e1878c8",
+  "analysis_sha256": "5a0fd6b438673827da7ddb41e868841d7388d2d0633c4ab25eb1adcda98ed16c",
+  "analysis_bytes": 39569,
+  "source_hashes_verified": 243,
+  "source_commit": "d78d4e5657538826c9a65529e4981c296952f924",
+  "design": "Unchanged four baseline/current nominal/mixed cases, each8 first episodes x10s, seed3347. Policy deterministic, observation corruption ON. Default2mm initial sole clearance; zero startup neutral hold. All32 survive. No non-foot normal contact observed. No3500use.",
+  "observer_validation": "5000 native500Hz samples per environment. At all500 policy boundaries per case native ordinary50Hz force buffer equals observer force exactly. History/timestamps/actions unchanged across500 read checks per case. Raw trace, report, analysis and all243 frozen source hashes verified. No reset/reward/action/clock/observation modifications.",
+  "cases": [
+    {
+      "name": "baseline_nominal",
+      "report_sha256": "5edaf7bd16e0dffcad8a6c74595c6525f03db25236e1cdb4e26da8000a15f99b",
+      "trace_sha256": "98d6873ed9f512e022106ac024f8902e2136eb683e3b94b87b76fe4157dc8407",
+      "windows": {
+        "all_first_episode_samples": {
+          "normal_force": 87.30754852294922,
+          "joint_velocity": 5.181591987609863,
+          "motor_effort": 1.0545759201049805,
+          "nonfoot_force": 0
+        },
+        "startup_first1s": {
+          "normal_force": 87.30754852294922,
+          "joint_velocity": 5.181591987609863,
+          "motor_effort": 1.0545759201049805,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.08995789289474487,
+            0.13235002756118774,
+            0.21805132925510406,
+            0.36026039719581604,
+            0.06047351658344269,
+            0.1410328894853592,
+            0.21810951828956604,
+            0.33981525897979736,
+            0.003310680389404297,
+            0.003521058475598693
+          ]
+        },
+        "after_first1s": {
+          "normal_force": 52.48362350463867,
+          "joint_velocity": 5.045277118682861,
+          "motor_effort": 0.8168314695358276,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.09014659374952316,
+            0.10274811089038849,
+            0.22899633646011353,
+            0.3588593602180481,
+            0.04141540825366974,
+            0.1279124915599823,
+            0.1891077607870102,
+            0.3487721383571625,
+            0.0021977811120450497,
+            0.0025132696609944105
+          ]
+        }
+      },
+      "max_force_location": {
+        "time_s": 0.024,
+        "environment": 2,
+        "sensor_index": 4
+      },
+      "max_speed_location": {
+        "time_s": 0.02,
+        "environment": 2,
+        "joint": "j2111",
+        "signed_speed": -5.181591987609863
+      }
+    },
+    {
+      "name": "current_nominal",
+      "report_sha256": "8ef0c867746b2aba008656a8e2a0887c94af4d2602987c061d95d0004f4b4095",
+      "trace_sha256": "6497b0bca070c4ced2972e8cf741faa61ddb281da9c9c238c22a9bedd1410ce0",
+      "windows": {
+        "all_first_episode_samples": {
+          "normal_force": 107.97134399414062,
+          "joint_velocity": 4.83370304107666,
+          "motor_effort": 0.715182900428772,
+          "nonfoot_force": 0
+        },
+        "startup_first1s": {
+          "normal_force": 107.97134399414062,
+          "joint_velocity": 3.5719423294067383,
+          "motor_effort": 0.6695694327354431,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.1371900588274002,
+            0.2097368836402893,
+            0.279819518327713,
+            0.2839958965778351,
+            0.14728637039661407,
+            0.17673340439796448,
+            0.22861658036708832,
+            0.28537634015083313,
+            0.0044267079792916775,
+            0.004345705732703209
+          ]
+        },
+        "after_first1s": {
+          "normal_force": 22.965675354003906,
+          "joint_velocity": 4.83370304107666,
+          "motor_effort": 0.715182900428772,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.12452314049005508,
+            0.20517514646053314,
+            0.2807370126247406,
+            0.2604124844074249,
+            0.12893861532211304,
+            0.17748330533504486,
+            0.222246453166008,
+            0.21232008934020996,
+            0.0032178261317312717,
+            0.0032799411565065384
+          ]
+        }
+      },
+      "max_force_location": {
+        "time_s": 0.022,
+        "environment": 3,
+        "sensor_index": 4
+      },
+      "max_speed_location": {
+        "time_s": 3.342,
+        "environment": 6,
+        "joint": "j1111",
+        "signed_speed": -4.83370304107666
+      }
+    },
+    {
+      "name": "baseline_mixed",
+      "report_sha256": "ca483bd4114f60a0cd950b0f568a614073dafdb5d85972b7a0f7c870e711f1f6",
+      "trace_sha256": "346b86c61c3987ec68d8b2af2f2fe4ce2590a989834f6948ff1b4eadfdcd21c1",
+      "windows": {
+        "all_first_episode_samples": {
+          "normal_force": 143.18527221679688,
+          "joint_velocity": 5.632751941680908,
+          "motor_effort": 1.1043497323989868,
+          "nonfoot_force": 0
+        },
+        "startup_first1s": {
+          "normal_force": 143.18527221679688,
+          "joint_velocity": 5.463855743408203,
+          "motor_effort": 1.1043497323989868,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.09092236310243607,
+            0.15191248059272766,
+            0.24056698381900787,
+            0.35350915789604187,
+            0.07831494510173798,
+            0.15004877746105194,
+            0.2129427045583725,
+            0.34857168793678284,
+            0.004101746249943972,
+            0.004442397505044937
+          ]
+        },
+        "after_first1s": {
+          "normal_force": 68.95222473144531,
+          "joint_velocity": 5.632751941680908,
+          "motor_effort": 1.0839412212371826,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.09216656535863876,
+            0.12925593554973602,
+            0.24872227013111115,
+            0.3619137406349182,
+            0.0641493946313858,
+            0.13870854675769806,
+            0.20536105334758759,
+            0.36044299602508545,
+            0.0033881410490721464,
+            0.0032392607536166906
+          ]
+        }
+      },
+      "max_force_location": {
+        "time_s": 0.022,
+        "environment": 4,
+        "sensor_index": 8
+      },
+      "max_speed_location": {
+        "time_s": 8.072000000000001,
+        "environment": 7,
+        "joint": "j1111",
+        "signed_speed": -5.632751941680908
+      }
+    },
+    {
+      "name": "current_mixed",
+      "report_sha256": "655c58ea9dd58661346836746e29e7f789a0e98560cb4af9dbaf1ba1e13bcc26",
+      "trace_sha256": "a06a542910804273bff9af85c7e13dfe02352cb2a6320026082538feb960c167",
+      "windows": {
+        "all_first_episode_samples": {
+          "normal_force": 133.81381225585938,
+          "joint_velocity": 6.19274377822876,
+          "motor_effort": 0.9226953387260437,
+          "nonfoot_force": 0
+        },
+        "startup_first1s": {
+          "normal_force": 133.81381225585938,
+          "joint_velocity": 6.19274377822876,
+          "motor_effort": 0.9226953387260437,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.12939009070396423,
+            0.20150014758110046,
+            0.27086135745048523,
+            0.3038320541381836,
+            0.14010637998580933,
+            0.1778716892004013,
+            0.2380208671092987,
+            0.28886741399765015,
+            0.004459292162209749,
+            0.004630169365555048
+          ]
+        },
+        "after_first1s": {
+          "normal_force": 24.66570472717285,
+          "joint_velocity": 5.154203414916992,
+          "motor_effort": 0.7719219923019409,
+          "nonfoot_force": 0,
+          "motor_rms_per_joint": [
+            0.12433808296918869,
+            0.2055487334728241,
+            0.2792530357837677,
+            0.2582760453224182,
+            0.12900178134441376,
+            0.17805267870426178,
+            0.22668151557445526,
+            0.21134798228740692,
+            0.0032920066732913256,
+            0.0033328889403492212
+          ]
+        }
+      },
+      "max_force_location": {
+        "time_s": 0.022,
+        "environment": 4,
+        "sensor_index": 8
+      },
+      "max_speed_location": {
+        "time_s": 0.022,
+        "environment": 0,
+        "joint": "j2111",
+        "signed_speed": -6.19274377822876
+      }
+    }
+  ],
+  "pairing": [
+    {
+      "pair": "nominal",
+      "actual_domain_equal": true,
+      "actual_state_equal": true,
+      "common220_observation_equal": true
+    },
+    {
+      "pair": "mixed",
+      "actual_domain_equal": true,
+      "actual_state_equal": true,
+      "common220_observation_equal": true
+    }
+  ],
+  "interpretation": [
+    "Current nominal full-run force107.971N exceeds baseline87.308N, even though after1s22.966N is below52.484N. Current mixed full-run force133.814N is below baseline143.185N; after1s24.666N below68.952N. Full startup is retained, not waived as harmless.",
+    "Current mixed full-run joint speed6.192744rad/s occurs at22ms onj2111, above baseline5.632752 and previous48 current5.774322. After1s current5.154203 below baseline5.632752. Current nominal speed4.833703 below baseline5.181592. No overall peak reduction claim.",
+    "Force is sampled net normal force per sensing body, not a continuous-time or individual-contact maximum. No-load servo speed is not a hard external-backdrive cap. Motor effort and poststep velocity must not be assumed simultaneous continuous torque-speed samples. RMS per channel is retained but cannot establish thermal safety without measured continuous-duty limits.",
+    "The previous48 zero-clearance diagnostic supports startup-state/contact mismatch as a contributor, not a tested fix for50. Current50 still uses original2mm clearance. Hardware stance initialization, mechanical/servo calibration and protected commissioning remain necessary.",
+    "Proceed only with illustrative replay and unchanged reserved independent simulation validation; numerical walking acceptance would not resolve this physical startup-risk or qualify autonomous get-up."
+  ],
+  "archive": {
+    "name": "physics_impacts50_v1_20261026.tar.gz",
+    "sha256": "bffcfb0aa34dd72e108b4dce5a6423fd8800089f820b79c1bf2f704cfebb5ba3",
+    "bytes": 40724409,
+    "files": 266,
+    "copies_verified": [
+      "remote",
+      "local",
+      "github"
+    ]
+  },
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

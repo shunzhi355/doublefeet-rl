@@ -1,0 +1,188 @@
+{
+  "status": "illustrative_replay_complete_pending_independent_numeric_validation",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "source_commit": "d78d4e5657538826c9a65529e4981c296952f924",
+  "feet": {
+    "run": "visual50_v1_20261026",
+    "manifest_sha256": "197a21b44046afba024a01c6631e9ead6b5c00db88a5f229b15875916f7e8bf5",
+    "source_files_verified": 243,
+    "report_sha256": "295cd86cd2f2fd107b6374b1b433c6a7049c3c4f89b1cc5887b4d246667e30e3",
+    "video_sha256": "8a2e247cbc225fcd3328dd824b109e7193db72338e5462051b1b37ac10eb1777",
+    "frames": 250,
+    "full_ffmpeg_decode_passed": true,
+    "all_sources_candidate_orchestrator_and_actual_command_verified": true,
+    "no_trace_failure": true,
+    "seconds": 10,
+    "inspected_frames": [
+      41,
+      51,
+      61,
+      71
+    ],
+    "finding": "Alternating leg configurations and body/sole roll are visible in selected frames; no obvious immobilized leg. Sparse stills do not establish temporal smoothness, exact millimeter clearance or impact safety.",
+    "orchestration_error": "Foot replay completed250frames and ffmpeg decode before wrapper erroneously looked for replay['overrides']; actual schema is replay['override']. Original error manifest/log/orchestrator preserved unchanged. Separate read-only check verified actual override list against command, candidate/source hashes and no trace failures. Did not retrain or rerender the foot policy to erase error."
+  },
+  "line": {
+    "run": "visual50_line_v1_20261026",
+    "manifest_sha256": "0357459699d60ed8c0f782bc177f9db8e7be22aa80ed464399e6a4dbd739388a",
+    "source_files_verified": 243,
+    "source_commit": "d78d4e5657538826c9a65529e4981c296952f924",
+    "result": {
+      "name": "line",
+      "report_sha256": "9ddccaedb4ff0b50ad8edcaca02d778e9ce0801ef03e81876346a7081003803f",
+      "video_sha256": "d62b35536271753bd170c1936fd933524c552f89affa94e9ace95a1178f3d91d",
+      "frames": 3750,
+      "requested_seconds": 150,
+      "full_requested_replay": true,
+      "video_probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 640,
+            "height": 480,
+            "r_frame_rate": "25/1",
+            "duration": "150.000000",
+            "nb_frames": "3750"
+          }
+        ]
+      },
+      "full_ffmpeg_decode_passed": true
+    },
+    "trace_samples": 375,
+    "first_trace": {
+      "time_s": 0.04,
+      "root_xyz": [
+        -0.45988908410072327,
+        0.7699761390686035,
+        0.18105094134807587
+      ],
+      "joint_q": [
+        0.00407268013805151,
+        0.05340303108096123,
+        -0.027458203956484795,
+        -0.00018681350047700107,
+        0.001756021985784173,
+        -0.051062263548374176,
+        0.02472524531185627,
+        -0.0004959700745530427,
+        0.038806427270174026,
+        -0.036116182804107666
+      ],
+      "velocity_command": [
+        0.0023999998811632395,
+        0,
+        0.00006238154310267419
+      ],
+      "image_near": 5.960464477539063e-8,
+      "image_far": 5.960464477539063e-8,
+      "pursuit_image_far": 5.960464477539063e-8,
+      "image_confidence": 1,
+      "line_lost_time_s": 0,
+      "ground_target_xy": [
+        0.4294501543045044,
+        0.0020842645317316055
+      ],
+      "ground_target_valid": true,
+      "camera_position_world": [
+        -0.4094197750091553,
+        0.7700015306472778,
+        0.2507440745830536
+      ],
+      "root_quat_xyzw": [
+        -0.00004752449240186252,
+        0.013120098039507866,
+        -0.00037276188959367573,
+        0.9999138712882996
+      ],
+      "body_velocity": [
+        0.013844246044754982,
+        0.0014689909294247627,
+        -0.0037229121662676334
+      ],
+      "body_angular_velocity": [
+        -0.014449771493673325,
+        0.8102964758872986,
+        -0.057351525872945786
+      ]
+    },
+    "last_trace": {
+      "time_s": 149.64000000000001,
+      "root_xyz": [
+        1.3584765195846558,
+        -0.01420100498944521,
+        0.17884594202041626
+      ],
+      "joint_q": [
+        0.04410078004002571,
+        -0.23149266839027405,
+        0.2921319901943207,
+        -0.009232737123966217,
+        0.04233661666512489,
+        -0.37366876006126404,
+        0.27985087037086487,
+        0.001828402979299426,
+        0.0977160856127739,
+        -0.1649530977010727
+      ],
+      "velocity_command": [
+        0.05999999865889549,
+        0,
+        -0.0765516459941864
+      ],
+      "image_near": -0.027253642678260803,
+      "image_far": -0.2914046049118042,
+      "pursuit_image_far": -0.30188679695129395,
+      "image_confidence": 1,
+      "line_lost_time_s": 0,
+      "ground_target_xy": [
+        0.39411500096321106,
+        -0.09072950482368469
+      ],
+      "ground_target_valid": true,
+      "camera_position_world": [
+        1.3485972881317139,
+        -0.06804464012384415,
+        0.24626250565052032
+      ],
+      "root_quat_xyzw": [
+        -0.026886986568570137,
+        -0.02326243743300438,
+        0.7029446959495544,
+        -0.7103554606437683
+      ],
+      "body_velocity": [
+        0.05312473699450493,
+        0.14763478934764862,
+        -0.0004900842905044556
+      ],
+      "body_angular_velocity": [
+        -0.8510099649429321,
+        -0.36561504006385803,
+        0.020849179476499557
+      ]
+    },
+    "sparse_projected_progress_m": 9.572062564182144,
+    "sparse_cross_track_mean_m": 0.02312585395520358,
+    "sparse_cross_track_p95_m": 0.050124466393227145,
+    "sparse_max_line_lost_time_s": 0,
+    "sparse_invalid_ground_targets": 0,
+    "scope": "0.4s sparse illustrative trace, single centered environment; not50Hz numeric gate or hidden camera-dropout proof. NoiseOFF. No independent qualification.",
+    "holdout_reserved": true,
+    "inspected_observer_frames": [
+      751,
+      1871,
+      2751,
+      3741
+    ],
+    "inspected_policy_camera_frames": [
+      751,
+      1871
+    ],
+    "finding": "Selected observer frames cover curved track, return section, start/finish marking and further curve. Robot remains upright in these frames with leg/body motion. Camera samples show visible dark track lines on bright background. All3750frames decode; sparse trace travels9.572m, longer than7.278m centerline lap. No claim of continuous visual inspection or real-lighting robustness."
+  },
+  "limitations": "Both nominal play-mode replays explicitly disable observation corruption. All formal noisy gates remain authoritative. No new startup configuration or policy weights. The1kg object remains a point-mass simulation simplification without visible extra collision geometry. Recorded camera images/trace every0.4s are not complete25Hz camera telemetry. Physical startup-impact and get-up limitations unresolved.",
+  "next": "Freeze exact candidate and use existing qualify_robustness416-start seed3500..3599 plan unchanged, including nominal/mixed600s4-lap cases. Single-use claim; no training/tuning or retry for another candidate on exposed seeds. Every report and failure retained. No automatic or hardware promotion.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
