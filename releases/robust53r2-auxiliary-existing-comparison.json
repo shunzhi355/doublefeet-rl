@@ -1,0 +1,323 @@
+{
+  "status": "existing_archived_auxiliary_pair_review_not_fresh_evaluation",
+  "candidate_run": "robust53r2_three_quarter_gyro_small_step_20261026",
+  "comparison_run": "robust52_evaluation_repair_20261026",
+  "source_reports": {
+    "round52_sha256": "2fba2235fea7437e579304ee7e5d72ada17ea1b3fbeae4db20148d51503bfcbb",
+    "round53r2_sha256": "2dc0073e449c6269004e7fc996a2c9de7161d79dcb9cc8e4fbfd542a938749fd"
+  },
+  "recorded_domain_equal_count": 497,
+  "different_domain_ids": [
+    323,
+    339,
+    355,
+    371,
+    379,
+    403,
+    411,
+    419,
+    451,
+    459,
+    467,
+    475,
+    483,
+    491,
+    499
+  ],
+  "all512_domains_equal": false,
+  "lower320_domains_equal": true,
+  "failed_pairs": [
+    {
+      "env": 202,
+      "recorded_domain_equal": true,
+      "domain_before": {
+        "scope": "First-episode actual sampled parameters, indexed by environment",
+        "contact_mu": 0.6499999761581421,
+        "base_mass_kg": 1.3834525346755981,
+        "action_delay_steps": 1,
+        "measurement_delay_steps": {
+          "base_ang_vel": 1,
+          "projected_gravity": 0,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "actuator_parameters": {
+          "stiffness": [
+            8.216358184814453,
+            7.240382194519043,
+            7.458895206451416,
+            7.839787006378174,
+            7.717686653137207,
+            7.457326889038086,
+            7.839310169219971,
+            8.530678749084473,
+            7.882883548736572,
+            7.908050537109375
+          ],
+          "damping": [
+            0.14659671485424042,
+            0.14808587729930878,
+            0.13693208992481232,
+            0.13545416295528412,
+            0.16041387617588043,
+            0.15108256042003632,
+            0.16078197956085205,
+            0.15685924887657166,
+            0.1474989950656891,
+            0.13849642872810364
+          ],
+          "motor_effort_limit": [
+            1.4673033952713013,
+            1.5796947479248047,
+            1.5210624933242798,
+            1.5566558837890625,
+            1.4316399097442627,
+            1.4733422994613647,
+            1.5104011297225952,
+            1.5911039113998413,
+            1.4825292825698853,
+            1.4767032861709595
+          ],
+          "motor_velocity_limit": [
+            4.696593761444092,
+            5.225929260253906,
+            5.088499069213867,
+            4.895011901855469,
+            4.490313529968262,
+            4.787355899810791,
+            5.2318010330200195,
+            5.027858734130859,
+            4.690077304840088,
+            5.038507461547852
+          ]
+        },
+        "lower_mu_cohort": true,
+        "nominal_cohort": false,
+        "friction_split": 0.8,
+        "imu_action_lag_focus_cohort": false
+      },
+      "domain_after": {
+        "scope": "First-episode actual sampled parameters, indexed by environment",
+        "contact_mu": 0.6499999761581421,
+        "base_mass_kg": 1.3834525346755981,
+        "action_delay_steps": 1,
+        "measurement_delay_steps": {
+          "base_ang_vel": 1,
+          "projected_gravity": 0,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "actuator_parameters": {
+          "stiffness": [
+            8.216358184814453,
+            7.240382194519043,
+            7.458895206451416,
+            7.839787006378174,
+            7.717686653137207,
+            7.457326889038086,
+            7.839310169219971,
+            8.530678749084473,
+            7.882883548736572,
+            7.908050537109375
+          ],
+          "damping": [
+            0.14659671485424042,
+            0.14808587729930878,
+            0.13693208992481232,
+            0.13545416295528412,
+            0.16041387617588043,
+            0.15108256042003632,
+            0.16078197956085205,
+            0.15685924887657166,
+            0.1474989950656891,
+            0.13849642872810364
+          ],
+          "motor_effort_limit": [
+            1.4673033952713013,
+            1.5796947479248047,
+            1.5210624933242798,
+            1.5566558837890625,
+            1.4316399097442627,
+            1.4733422994613647,
+            1.5104011297225952,
+            1.5911039113998413,
+            1.4825292825698853,
+            1.4767032861709595
+          ],
+          "motor_velocity_limit": [
+            4.696593761444092,
+            5.225929260253906,
+            5.088499069213867,
+            4.895011901855469,
+            4.490313529968262,
+            4.787355899810791,
+            5.2318010330200195,
+            5.027858734130859,
+            4.690077304840088,
+            5.038507461547852
+          ]
+        },
+        "lower_mu_cohort": true,
+        "nominal_cohort": false,
+        "friction_split": 0.8,
+        "imu_action_lag_focus_cohort": false
+      },
+      "failures52": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "failures53r2": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "yaw_rmse52": 0.0677,
+      "yaw_rmse53r2": 0.068768
+    },
+    {
+      "env": 245,
+      "recorded_domain_equal": true,
+      "domain_before": {
+        "scope": "First-episode actual sampled parameters, indexed by environment",
+        "contact_mu": 0.7417067289352417,
+        "base_mass_kg": 1.3909603357315063,
+        "action_delay_steps": 0,
+        "measurement_delay_steps": {
+          "base_ang_vel": 0,
+          "projected_gravity": 0,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "actuator_parameters": {
+          "stiffness": [
+            8.556049346923828,
+            7.7550272941589355,
+            7.236840724945068,
+            8.079068183898926,
+            8.35097599029541,
+            7.376974582672119,
+            7.926262378692627,
+            8.039328575134277,
+            8.087297439575195,
+            7.844363212585449
+          ],
+          "damping": [
+            0.16078802943229675,
+            0.15742667019367218,
+            0.1492011398077011,
+            0.144727885723114,
+            0.1493494212627411,
+            0.16121475398540497,
+            0.1483282446861267,
+            0.15825340151786804,
+            0.14046098291873932,
+            0.1501934975385666
+          ],
+          "motor_effort_limit": [
+            1.6666820049285889,
+            1.4257134199142456,
+            1.5870977640151978,
+            1.6406230926513672,
+            1.4460920095443726,
+            1.6356545686721802,
+            1.4344054460525513,
+            1.554335355758667,
+            1.5669010877609253,
+            1.65045964717865
+          ],
+          "motor_velocity_limit": [
+            4.795716285705566,
+            5.147135257720947,
+            5.1128010749816895,
+            4.844491481781006,
+            5.114209175109863,
+            4.819029331207275,
+            4.782945156097412,
+            4.847137451171875,
+            4.8170695304870605,
+            4.553089141845703
+          ]
+        },
+        "lower_mu_cohort": true,
+        "nominal_cohort": false,
+        "friction_split": 0.8,
+        "imu_action_lag_focus_cohort": false
+      },
+      "domain_after": {
+        "scope": "First-episode actual sampled parameters, indexed by environment",
+        "contact_mu": 0.7417067289352417,
+        "base_mass_kg": 1.3909603357315063,
+        "action_delay_steps": 0,
+        "measurement_delay_steps": {
+          "base_ang_vel": 0,
+          "projected_gravity": 0,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "actuator_parameters": {
+          "stiffness": [
+            8.556049346923828,
+            7.7550272941589355,
+            7.236840724945068,
+            8.079068183898926,
+            8.35097599029541,
+            7.376974582672119,
+            7.926262378692627,
+            8.039328575134277,
+            8.087297439575195,
+            7.844363212585449
+          ],
+          "damping": [
+            0.16078802943229675,
+            0.15742667019367218,
+            0.1492011398077011,
+            0.144727885723114,
+            0.1493494212627411,
+            0.16121475398540497,
+            0.1483282446861267,
+            0.15825340151786804,
+            0.14046098291873932,
+            0.1501934975385666
+          ],
+          "motor_effort_limit": [
+            1.6666820049285889,
+            1.4257134199142456,
+            1.5870977640151978,
+            1.6406230926513672,
+            1.4460920095443726,
+            1.6356545686721802,
+            1.4344054460525513,
+            1.554335355758667,
+            1.5669010877609253,
+            1.65045964717865
+          ],
+          "motor_velocity_limit": [
+            4.795716285705566,
+            5.147135257720947,
+            5.1128010749816895,
+            4.844491481781006,
+            5.114209175109863,
+            4.819029331207275,
+            4.782945156097412,
+            4.847137451171875,
+            4.8170695304870605,
+            4.553089141845703
+          ]
+        },
+        "lower_mu_cohort": true,
+        "nominal_cohort": false,
+        "friction_split": 0.8,
+        "imu_action_lag_focus_cohort": false
+      },
+      "failures52": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "failures53r2": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "yaw_rmse52": 0.060221,
+      "yaw_rmse53r2": 0.060289
+    }
+  ],
+  "note": "Existing recorded-domain pairing only; not exact full-state/RNG pairing or a fresh parent-control experiment.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "conclusion": "Both retained lower-band failures have identical recorded domains and remain yaw-RMSE failures, with slightly worse measured values in53r2. This72-vs48 high-band gyro curriculum trial did not resolve them. Do not infer full-state/RNG identity or a causal hardware effect. All512survive in both reports; this does not override the2 quality failures."
+}
