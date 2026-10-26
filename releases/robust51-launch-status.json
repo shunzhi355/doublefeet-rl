@@ -1,5 +1,5 @@
 {
-  "status": "launch_state_unknown_connection_unavailable_not_delivery",
+  "status": "training_in_progress_after_connection_recovered",
   "checked_utc": "2026-10-26 09:13:46 UTC",
   "training_source": "52dde673d0fa130f56663d079b68180bf96f81a6",
   "run": "robust51_upper_gyro_small_step_20261026",
@@ -14,5 +14,14 @@
   "next": "First read tmux/process/run directory/native-test and orchestrator logs. If no task was created, launch exact52 helper once; if running, monitor; if failed, preserve evidence and diagnose. Do not sync future evaluation code before preserving round51 freeze.3600 block has not been consumed by this agent and still requires remote prior-use inventory.",
   "accepted": false,
   "hardware_qualified": false,
-  "recovery_enabled": false
+  "recovery_enabled": false,
+  "latest_verified": {
+    "utc": "2026-10-26 09:23:38 UTC",
+    "prior_failed_launch_confirmed_absent": true,
+    "actual_launch_utc": "2026-10-26 09:16:57 UTC approx",
+    "native_tests": "373passed50warnings11.89s",
+    "preflight_review": "releases/robust51-preflight-review.json",
+    "training_iteration": "22338/22772",
+    "note": "Earlier09:06 timeout and09:13 uncertainty retained as history below; actual task now confirmed by advancing training log."
+  }
 }
