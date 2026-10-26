@@ -1,0 +1,18 @@
+{
+  "status": "launch_state_unknown_connection_unavailable_not_delivery",
+  "checked_utc": "2026-10-26 09:13:46 UTC",
+  "training_source": "52dde673d0fa130f56663d079b68180bf96f81a6",
+  "run": "robust51_upper_gyro_small_step_20261026",
+  "tmux": "doublefeet-robust51",
+  "launcher_sha256": "c3e6e797f2797a40fde01c5ddb3d524072db1e74618da5b8f7f9268921e92c5b",
+  "verified_before_launch": "Workstation cleanHEAD52dde67, launcher local/remote hash equal, all uploads exit0.",
+  "launch_request": "SSH attempt around09:06UTC timed out connectingport22. No successful launch response; no native-tests/PPO state confirmed. Do not assume started or stopped.",
+  "read_only_rechecks": "TailscaleIPv4/IPv6 SSH timed out, peer ping no response. LAN22 previously closes connection. Local UDP/DERP network check reachable. No reboot, service/network changes or duplicate launch.",
+  "local_tests": "34passed18native-onlyskipped for training changes;13passed2native-onlyskipped for future eval tools. Ruffclean.",
+  "future_eval_source": "7b07cd94af8a4e140a75398dede5e644cc4c545b",
+  "future_eval_source_synced_to_workstation": false,
+  "next": "First read tmux/process/run directory/native-test and orchestrator logs. If no task was created, launch exact52 helper once; if running, monitor; if failed, preserve evidence and diagnose. Do not sync future evaluation code before preserving round51 freeze.3600 block has not been consumed by this agent and still requires remote prior-use inventory.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
