@@ -1,0 +1,42 @@
+{
+  "status": "blocked_pending_workstation_network_restore",
+  "utc": "2026-10-26 12:08 UTC",
+  "same_blocker": "Authoritative workstation unavailable; cannot retrieve53 native preflight field differences, preserve the full failed run remotely, or safely revise/restart training.",
+  "consecutive_goal_turns": 3,
+  "previous_turn_classification": "progress: completed52formal48/fixed464/auxiliary512 control, archived evidence, implemented53 and obtained native409/preflight rejection; ended with workstation unreachable again.",
+  "turns": [
+    {
+      "ordinal": 1,
+      "evidence": "52 partial40/48, workstation offline at2026-10-26 10:55UTC; historical47ad663 and robust52-evaluation-partial-review.json."
+    },
+    {
+      "ordinal": 2,
+      "evidence": "Connection temporarily recovered; completed substantial work.53historical preflight rejected beforePPO; workstation unreachable again at12:02-12:06UTC, documentedbc4b334."
+    },
+    {
+      "ordinal": 3,
+      "evidence": "Current12:07-12:08UTC:Online=false, IPv4andIPv6 SSHconnecttimeouts, LANSSHclosed, peerping no reply."
+    }
+  ],
+  "audit_note": "Temporary successful work in the middle turn is retained as progress. The reachability blocker recurred in all three consecutive goal turns; changing52pending-evaluation to53field-diagnosis does not reset this equivalent-blocker audit.",
+  "safe_alternatives_exhausted": [
+    "Known TailscaleIPv4 and IPv6 with existing SSH identity/host alias.",
+    "Known LAN SSH without changing host-key policy.",
+    "Tailscale status and bounded peer ping.",
+    "Local clean worktree/source/record inspection; missing new native report is not available locally."
+  ],
+  "required_external_change": "Workstation awake and network/Tailscale/SSH reachable. User has already been asked to restore connectivity, without restarting training.",
+  "on_resume": [
+    "Read authoritative manifest/process/logs first; do not relaunch solely because past polling failed.",
+    "Run readonly doublefeet_preflight53_difference.py; preserve/hash/archive failed run before code revisions.",
+    "Diagnose actual differing fields without assuming tolerable floating-point noise; keep all formal acceptance gates.",
+    "Resume full goal only after evidence and reviewed safe correction; use a fresh run name if retry becomes justified."
+  ],
+  "local_source_head_before_audit": "bc4b334d65a03ee9eaf04a971ab60d2fae3d6855",
+  "remote_source_last_verified": "5a4ed7cc88271cdd3c7a5b83ef843c6f5846bbbb",
+  "training53_started": false,
+  "goal_complete": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
