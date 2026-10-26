@@ -1,0 +1,20 @@
+{
+  "status":"planned_not_implemented_no45_training_started",
+  "evidence":["releases/robustness-refinement44-plan.json","releases/robust44-development-review.json","releases/robust44-diagnostic-review.json","releases/startup44-diagnostic-review.json"],
+  "reason":"43low-mu-onlytraining improved originalenv4butlosthigher-muperformance.44full-uniformrehearsal improvedfootclearanceandhigher-mudevelopment cases, yet lowmu+delay combinations regressed:44interaction120/128versus41's125/128, with7of8failuresin lowmu+20mslags. A bounded simultaneous stratified curriculum is the next hypothesis, not an assumption of success. Do not keep alternating ranges that omit highermu in mixed training.",
+  "training":{
+    "name":"robust45_balanced_mu_20261026","profile":"balanced_mu",
+    "task":"DoubleFeet-AlignedMemoryWalk-v6","seed":105,"num_envs":512,"updates":600,
+    "parent":"robust44_full_mu_rehearsal_20261026 model19776",
+    "parent_sha256":"9c92c3c568075dd80ffdff200f4cde758eb4848bd36d362523f977ce3d4429b9",
+    "parent_selection":"44retains stronger footclearance margins and negligible rawclipping, and its fourcase result is47/48. Its worseinteractionyawresults are explicitly retained;41remains an untouched comparison, not declared inferior on everymetric.",
+    "only_training_change":"Retain25percent exact nominal physical cohort (128envs,mu1). Split remaining384mixed environments into192uniform[.65,.8]and192uniform[.8,1.1]simultaneously. Fulloriginalfrictionenvelope retained; low-band share risesfromone-thirdtoone-half within mixed cohort. All other physical variations and noise remain independent underexistingsemantics.",
+    "implementation_required":"Opt-in material stratification with defaultNone preserving the original uniform sampler. Use a deterministic half-split of nonnominal environment IDs, independent of failed evaluation IDs; map the existing singleuniformdraw into the selectedband without extraRNGdraws. Nominalmu1override unchanged. Record low-band mask and actual sampledmu; nativecontactprobe must confirm effective solverfriction. No cohortlabels or frictionvalues are actorinputs.",
+    "unchanged":"All41/43/44rewards(yaw-5,rawexcess-1500,coreclear-6,support-12), actor270/critic47, Adam moments, std0.04,LR3e-5, target/filter/rate/motorlimits, independent delays, mass/servo/pushranges, allnoise2x. Material still sampledstartup; no new floor/terraingeometry. Original2mmstartup clearance and immediatepolicy path retained; startup-neutral diagnostic is NOT enabled.",
+    "risks":"Sampling density changes are not measured realground probabilities and do not guarantee improved tails. Upperband ornominalbehavior may regress, lowerbandgain may notgeneralize, and startupissue remains open. Keepall four original developmenttasksandfullmu[.65,1.1]uniformevaluations; never narrow qualification to the new trainingmixture.",
+    "preflight":"Implement/test default no-op/RNG-equivalence, split bounds/finitevalidation, exact cohorts/nominalexclusion andpartialIDmapping. Fullnativetests plusmemory/walk/line/anchorprobes; newnative sampledfriction-band andactualcontactcheck; STRICT44beforemixed15/16control beforePPO. Stop onmismatch; no37/39-specific repeatabilityreview reuse.",
+    "evaluation":"Samefourformalreportswithunchangedgatesandfirstepisodecensoring. Reviewallbeforeanotherround. Ifeligible, repeatfullfactor/turn/interactioncoverage, candidate500Hzstartup/impact/video/exportchecks, thenreserved416-start3500qualification. Noautomatictrainingchainorpromotion."
+  },
+  "remaining_scope":"Startup mitigation needs longer and candidate-specific validation; short64-startdiagnosticdidnotqualifyit. Realpayloadenvelope/inertia, sole/contact andservodynamicmeasurements remainunknown. Recoveryunsuccessful/disabled; userwalking-firstquestionstillunanswered. Noactualhardwareactions.",
+  "accepted":false,"hardware_qualified":false
+}
