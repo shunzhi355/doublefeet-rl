@@ -1,0 +1,428 @@
+{
+  "status": "rejected_original_mixed_line_yaw_gate_47_of48_pending_fixed400_diagnostics",
+  "run": "robust49_endpoint_lag_rehearsal_20261026",
+  "source_commit": "0f4479ff24650513e894050d128fa5e9f0002a84",
+  "candidate": "model_22172.pt",
+  "candidate_sha256": "c0d3a289b854d5f1d1b5df8329ca50f5a3f8d2d128af62c494af512e2f837818",
+  "manifest_sha256": "4db468742cfa671d9b38795db6b4dfc078b9e03328b3dde34b0ce551326b8360",
+  "training": {
+    "profile": "endpoint_lag_rehearsal",
+    "seed": 109,
+    "num_envs": 512,
+    "updates": 600,
+    "parent": "robust48_upper_mu_lag_20261026 model21573",
+    "parent_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+    "plan": "releases/robustness-refinement49-plan.json",
+    "change": "Keep48settings andupper96lagfocus; add32lowendpoint action/gyro/gravity20msfocus, preservingindependent q/qd andoriginaldraws. Trainingseed changes108to109 too, so this is not a same-seed causal ablation. Formal fulluniform friction, independentlags andallfocusOFF unchanged."
+  },
+  "preflight": {
+    "native_tests": "356passed50warnings10.48s",
+    "local_tests": "313passed42skipped1CRLFfailure_unchangedURDFtest;focused42passed12skipped;Ruffclean",
+    "source_hashes_verified": 235,
+    "strict_before": {
+      "name": "before_mixed_walk",
+      "passed": 16,
+      "attempts": 16,
+      "report_sha256": "8e01183a3a3facb31cb53a55398d73b0521dbbb0609d43a0fe2fd2870754c703"
+    },
+    "before_actual_domain_equals_parent": true,
+    "same_failure_signatures_and_survival": true,
+    "repeatability_exception": false,
+    "endpoint_probe_comparison": {
+      "accepted_preflight": true,
+      "endpoint_envs": 96,
+      "mixed_envs": 384,
+      "other_domain_delays_and_rng_equal": true,
+      "original_friction_draws_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "1ee024618edb7cfff4bc6164c872b1a8bbd8031ada7220de687c8c887170e385",
+      "on_sha256": "ab78c840c541fd94c054b86e5f25b196116f6ca8b7fe2f2b7d1cc228dc70a7ad"
+    },
+    "upper_lag_probe_comparison": {
+      "accepted_preflight": true,
+      "mixed_envs": 384,
+      "focus_envs": 96,
+      "domain_and_rng_equal": true,
+      "q_qd_samples_preserved": true,
+      "hardware_qualified": false,
+      "upper_only": true,
+      "lower_and_endpoint_delay_samples_preserved": true,
+      "off_sha256": "ab78c840c541fd94c054b86e5f25b196116f6ca8b7fe2f2b7d1cc228dc70a7ad",
+      "on_sha256": "00558624a0bfa2d2a14e275c27bf3b34bb0a7cdac0ac36d2d02d297660bf3adb"
+    },
+    "endpoint_lag_probe_comparison": {
+      "accepted_preflight": true,
+      "upper_focus_envs": 96,
+      "endpoint_focus_envs": 32,
+      "combined_focus_envs": 128,
+      "domain_and_rng_equal": true,
+      "original_delay_draws_equal": true,
+      "q_qd_samples_preserved": true,
+      "nonselected_delay_samples_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "00558624a0bfa2d2a14e275c27bf3b34bb0a7cdac0ac36d2d02d297660bf3adb",
+      "on_sha256": "054211eb0f8be39d248d618453294aaa04a31c1188dddbab908c1b63eb93566b"
+    }
+  },
+  "provenance": "Candidate,before/fourafter report hashes andall235frozen source hashes verified; originalpassed_starts recomputed. Both mixed actualinitial_domains equal48. Nominal reports lack initial_domain and do not prove pairing. Originalseeds,durations,noise,gates,2mmstartup andfirstepisodes retained. AuxiliarynoiseOFF checks notformal. Reserved3500blockunused.",
+  "passed_attempts": {
+    "mixed_walk": [
+      16,
+      16
+    ],
+    "nominal_walk": [
+      16,
+      16
+    ],
+    "mixed_line": [
+      7,
+      8
+    ],
+    "nominal_line": [
+      8,
+      8
+    ]
+  },
+  "all48_first_episodes_survive": true,
+  "all16_line_starts_complete_one_lap": true,
+  "reports": [
+    {
+      "mean_speed_m_s": 0.060369,
+      "speed_rmse_m_s": 0.009406,
+      "yaw_rate_rmse_rad_s": 0.046006,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.899978,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "mixed_walk",
+      "report_sha256": "e52d4045005df746f25d3fa66212e78b600cc8552d6c5d9966ad59fb88c5473d",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.6689323782920837,
+        0.8468169569969177
+      ],
+      "stance_right_left": [
+        0.9877252578735352,
+        0.9663686752319336
+      ],
+      "minimum_individual_clear": 0.6206896305084229,
+      "minimum_individual_stance": 0.9126436710357666,
+      "max50Hz_joint_speed": 5.015181,
+      "actual_domain_equals_parent": true,
+      "yaw_by_env": [
+        0.047858,
+        0.058627,
+        0.034477,
+        0.04406,
+        0.047176,
+        0.050722,
+        0.040404,
+        0.049501,
+        0.04972,
+        0.046977,
+        0.042701,
+        0.044217,
+        0.042884,
+        0.04088,
+        0.047721,
+        0.043377
+      ]
+    },
+    {
+      "mean_speed_m_s": 0.061824,
+      "speed_rmse_m_s": 0.006287,
+      "yaw_rate_rmse_rad_s": 0.027634,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.837435,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "nominal_walk",
+      "report_sha256": "04c57a876990ac60f90e4d37ee0bc6a127f873d6027bd19e7d586a4f5a1815c0",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.6274867057800293,
+        0.7571286559104919
+      ],
+      "stance_right_left": [
+        0.9786705374717712,
+        0.9271241426467896
+      ],
+      "minimum_individual_clear": 0.6100795865058899,
+      "minimum_individual_stance": 0.9110121726989746,
+      "max50Hz_joint_speed": 4.815272,
+      "actual_domain_equals_parent": null
+    },
+    {
+      "mean_speed_m_s": 0.061434,
+      "speed_rmse_m_s": 0.010603,
+      "yaw_rate_rmse_rad_s": 0.049852,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.908758,
+      "cross_track_mean_m": 0.02029,
+      "cross_track_p95_m": 0.044774,
+      "name": "mixed_line",
+      "report_sha256": "7ef735e2977edb31cbf3ae0d1e42029a55331b5ef0e0963da98d64fa0c68b2a2",
+      "passed": 7,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [
+        {
+          "index": 6,
+          "yaw_rate_rmse_rad_s": 0.060189,
+          "raw_clip_fraction": 0,
+          "feet_phase": [
+            {
+              "swing_samples": 1937,
+              "stance_samples": 4470,
+              "swing_unloaded_fraction": 0.8151780962944031,
+              "stance_loaded_fraction": 0.9912751913070679,
+              "swing_reference_height_mean_m": 0.010074997320771217,
+              "swing_reference_height_p95_m": 0.01681159809231758,
+              "swing_minimum_clearance_mean_m": 0.0023916640784591436,
+              "swing_clear_fraction": 0.6742385029792786
+            },
+            {
+              "swing_samples": 1937,
+              "stance_samples": 4470,
+              "swing_unloaded_fraction": 0.8590604066848755,
+              "stance_loaded_fraction": 0.9523490071296692,
+              "swing_reference_height_mean_m": 0.010682600550353527,
+              "swing_reference_height_p95_m": 0.017075495794415474,
+              "swing_minimum_clearance_mean_m": 0.0026429437566548586,
+              "swing_clear_fraction": 0.8420237302780151
+            }
+          ],
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "clear_right_left": [
+        0.673335075378418,
+        0.862157940864563
+      ],
+      "stance_right_left": [
+        0.9941518902778625,
+        0.970759391784668
+      ],
+      "minimum_individual_clear": 0.5771812200546265,
+      "minimum_individual_stance": 0.9498881697654724,
+      "max50Hz_joint_speed": 5.049981,
+      "actual_domain_equals_parent": true
+    },
+    {
+      "mean_speed_m_s": 0.06251,
+      "speed_rmse_m_s": 0.007471,
+      "yaw_rate_rmse_rad_s": 0.031489,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.845982,
+      "cross_track_mean_m": 0.021227,
+      "cross_track_p95_m": 0.045353,
+      "name": "nominal_line",
+      "report_sha256": "c035ae0752977776b8a5802679982a583a8a761171660d0c9b1c91d074468fdb",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.6513293385505676,
+        0.7575502991676331
+      ],
+      "stance_right_left": [
+        0.9848434329032898,
+        0.9386745095252991
+      ],
+      "minimum_individual_clear": 0.615384578704834,
+      "minimum_individual_stance": 0.9255033731460571,
+      "max50Hz_joint_speed": 5.171289,
+      "actual_domain_equals_parent": null
+    }
+  ],
+  "comparison": {
+    "mixed_walk_env1_yaw": {
+      "round48": 0.056068,
+      "round49": 0.058627,
+      "limit": 0.06
+    },
+    "mixed_walk_env4_yaw": {
+      "round48": 0.0519,
+      "round49": 0.047176
+    },
+    "mixed_line_env6": {
+      "round48_yaw": 0.049327,
+      "round49_yaw": 0.060189,
+      "limit": 0.06,
+      "actual_mu": 0.8253285884857178,
+      "base_mass": 1.3214086294174194,
+      "action_delay": 0,
+      "measurement_delays": {
+        "gyro": 1,
+        "gravity": 1,
+        "q": 1,
+        "qd": 1
+      },
+      "round49_mean_actual_yaw": -0.043166,
+      "round49_mean_command_yaw": -0.044347,
+      "note": "Same initial physical parameters but closed-loop camera commands differ with trajectory; not an identical-command replay. Fails RMSE, not mean-yaw error; survives150s andcompletes1lap."
+    },
+    "tradeoffs": "Mixedwalk minclear.607427to.620690,minstance.903448to.912644 improve; higher-muenv1yawmargin shrinks. Mixedline minclear.587506to.577181 worsens,stance.941387to.949888 improves; crossmean/p95 .018692/.040812to.020290/.044774 worsen. Nomline crossmean/p95 .019530/.040792to.021227/.045353 worsen althoughyawRMSE .036883to.031489 improves. Allfour50Hzjointspeedpeaks rise:4.569797to5.015181,4.701385to4.815272,4.843961to5.049981,4.518839to5.171289. No500Hz orhardware safety conclusion. No globally superior orqualified candidate."
+  },
+  "archive": {
+    "name": "robust49_endpoint_lag_rehearsal_20261026.tar.gz",
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/robust49_endpoint_lag_rehearsal_20261026.tar.gz",
+    "sha256": "51c8c47806f3c6ccd45b0364b77f17260e12aa44867610dbccd1d2be23dd897b",
+    "files": 283,
+    "bytes": 30840195,
+    "accepted": false,
+    "verification": "Remote readback verified; local/GitHub replication checked separately."
+  },
+  "next_fixed_plan": {
+    "runs": [
+      "diag49_factors_turns_20261026",
+      "diag49_interactions_20261026",
+      "diag49_feedback_delays_20261026"
+    ],
+    "design": "Freeze22172 unchanged. Serial existing208factor/turn+128interaction+64feedback starts; originalseeds3331/3349/3350/3361/3371,30s,noise/config/gates,allfocusOFF. Compare all25plans and actualdomains to48. Retainallfailures. Complete400beforeselectingfurthertraining; this diagnostic is not a waiver of originalmixedlinefailure. No PPO between suites.",
+    "qualification": "Not independentholdout. No3500block use on rejectedcandidate. Latestimpact,visual/export andindependentvalidation still needed for a futureselectedversion."
+  },
+  "limitations": "Actualpayloadenvelope/inertia,solefriction,servo response/limits andsensor timing unmeasured. Pointloadapproximation unchanged. Autorecoveryunsuccessfulanddisabled. NoOrangePi runtime orrealcamera/IMU/F407 drivers qualified. No hardware operation.",
+  "accepted": false,
+  "recovery_enabled": false,
+  "hardware_qualified": false
+}
