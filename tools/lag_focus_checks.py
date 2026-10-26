@@ -1,6 +1,7 @@
 """Fail-closed preflight comparisons for the opt-in joint-lag curriculum."""
 
 import math
+from collections import Counter
 
 from tools.train_payload import passed_starts
 
@@ -231,16 +232,80 @@ def compare_upper_gyro_probes(off, on):
 
 
 def compare_half_gyro_replay(reference, replay):
-    """Replay immutable52 native half-mode evidence before a same-parent53 trial."""
+    """Check native meaning, retaining contact multiplicity but not GPU row order.
+
+    Only contact-array order and measured impulse subtraction are non-bitwise.
+    Sampled impulses, domains, delay draws and CPU/CUDA RNG remain exactly equal.
+    The impulse bound is the existing native probe's absolute1e-5 check (without
+    its additional relative tolerance), not a walking/qualification relaxation.
+    """
     if any(r.get("upper_gyro_lag_half_focus") is not True
            or r.get("upper_gyro_lag_three_quarter_focus", False) is not False
            or r.get("accepted_preflight") is not True or r.get("num_envs") != 512
            for r in (reference, replay)):
         raise ValueError("Require valid512-env half-mode native reports")
+    nonbitwise = {"contact_world_ids", "contact_geom_ids", "contact_friction", "actual_delta_v"}
+    required = nonbitwise | {"contact_count", "sampled_mu", "sampled_delta_v",
+                             "nominal_cohort", "contact_mu_pass", "solver_mass_pass",
+                             "impulse_pass", "rng_sha256", "loaded_base_masses_kg",
+                             "solver_body_masses_kg", "actuator_parameters", "delay_steps",
+                             "pre_focus_delay_steps", "actor_shape", "critic_shape"}
     if (set(replay) - set(reference) - {"upper_gyro_lag_three_quarter_focus"}
-            or any(k not in replay or replay[k] != v for k, v in reference.items())):
+            or any(not required <= set(r) for r in (reference, replay))
+            or any(k not in replay or (k not in nonbitwise and replay[k] != v)
+                   for k, v in reference.items())):
         raise ValueError("Historical half-mode native evidence changed")
-    return {"accepted_preflight": True, "all_historical_fields_equal": True,
+    contacts, residuals = [], []
+    for r in (reference, replay):
+        if (any(r[k] is not True for k in ("contact_mu_pass", "solver_mass_pass", "impulse_pass"))
+                or r["nominal_cohort"] != [i < 128 for i in range(512)]
+                or len(r["sampled_mu"]) != 512
+                or any(not math.isfinite(v) for v in r["sampled_mu"])):
+            raise ValueError("Historical native physics evidence is incomplete")
+        count = r["contact_count"]
+        if (type(count) is not int or count <= 0
+                or any(len(r[k]) != count for k in nonbitwise - {"actual_delta_v"})
+                or any(type(i) is not int or not 0 <= i < 512 for i in r["contact_world_ids"])
+                or set(r["contact_world_ids"]) != set(range(512))):
+            raise ValueError("Historical native contact identities/count are incomplete")
+        records = []
+        for world, geom, friction in zip(r["contact_world_ids"], r["contact_geom_ids"],
+                                         r["contact_friction"], strict=True):
+            if (len(geom) != 2 or any(type(g) is not int or g < 0 for g in geom)
+                    or len(friction) != 5
+                    or any(not math.isfinite(v) or v < 0 for v in friction)
+                    or any(abs(v - r["sampled_mu"][world]) > 1e-6 for v in friction[:2])):
+                raise ValueError("Historical native contact geometry/material is invalid")
+            records.append((world, tuple(geom), tuple(friction)))
+        contacts.append(Counter(records))
+        if any(len(r[k]) != 512 or any(len(row) != 6 for row in r[k])
+               for k in ("sampled_delta_v", "actual_delta_v")):
+            raise ValueError("Historical impulse requires complete512x6 evidence")
+        errors = []
+        for i, (sample, actual) in enumerate(zip(r["sampled_delta_v"], r["actual_delta_v"],
+                                                strict=True)):
+            for expected, measured in zip(sample, actual, strict=True):
+                if (not math.isfinite(expected) or not math.isfinite(measured)
+                        or abs(expected - measured) > 1e-5
+                        or (expected == 0 and measured != 0)
+                        or (r["nominal_cohort"][i] and (expected != 0 or measured != 0))):
+                    raise ValueError("Historical native impulse does not match its exact draw")
+                errors.append(abs(expected - measured))
+        residuals.append(max(errors))
+    if contacts[0] != contacts[1]:
+        raise ValueError("Historical native contact multiset changed")
+    delta_difference = max(abs(a - b)
+                           for x, y in zip(reference["actual_delta_v"], replay["actual_delta_v"],
+                                           strict=True) for a, b in zip(x, y, strict=True))
+    return {"accepted_preflight": True, "all_historical_nonvolatile_fields_equal": True,
+            "contact_record_multiset_exact": True,
+            "contact_order_equal": all(reference[k] == replay[k]
+                                       for k in nonbitwise - {"actual_delta_v"}),
+            "actual_delta_v_equal": reference["actual_delta_v"] == replay["actual_delta_v"],
+            "impulse_absolute_tolerance": 1e-5,
+            "reference_max_impulse_residual": residuals[0],
+            "replay_max_impulse_residual": residuals[1],
+            "max_impulse_replay_difference": delta_difference,
             "new_field_only_false_three_quarter_flag": True, "hardware_qualified": False}
 
 

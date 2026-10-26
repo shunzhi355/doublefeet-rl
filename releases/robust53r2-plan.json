@@ -1,0 +1,34 @@
+{
+  "status": "planned_pending_native_tests_and_fresh_preflight",
+  "run": "robust53r2_three_quarter_gyro_small_step_20261026",
+  "profile": "three_quarter_gyro_small_step",
+  "seed": 112,
+  "num_envs": 512,
+  "iterations": 600,
+  "parent_run": "robust51_upper_gyro_small_step_20261026",
+  "parent_candidate_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "parent_manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
+  "training_design": "Exactly original53's reviewed plan in releases/robust53-plan.json; no new reward, physics, curriculum, update count, seed, parent or qualification settings. Original53 stopped before PPO.",
+  "only_revision": "Historical native probe comparator: match complete contact tuples with multiplicity independent of row order, and compare measured impulses against exact sampled draws at the original native absolute1e-5 bound. All nonvolatile historical fields still exact. No formal gate changes.",
+  "required_evidence": "releases/robust53-preflight-diagnosis.json",
+  "original_failed_run_preserved": true,
+  "original_failed_archive_sha256": "75c3ebe2643a6664763a274a87c5817a6197620c9d317015dc194e1ef7e370d5",
+  "native_preflight": [
+    "Full native test suite; compare immutable52 and53 raw probes using corrected comparator.",
+    "Fresh original native material/mass/impulse/memory/learning-rate checks.",
+    "Fresh same-base96/48/72 comparisons, exact domain/RNG and nonselected channels.",
+    "Historical52 half-probe replay using complete recorded evidence, preserving all hashes.",
+    "Strict parent51 16-start mixed-walk domain and per-start survival/failure signature."
+  ],
+  "required_after_training": [
+    "Final600-update endpoint only, auxiliary512 with every failed start retained.",
+    "Original48 formal starts, fixed400 and exposed64line starts under unchanged gates.",
+    "If development passes, resolve auxiliary risk and review fresh500Hz startup/contact/overspeed, video, export and270-dimensional sensor/action interface before unused independent3600block.",
+    "Never treat nominal camera rendering, CPU export, or simulation survival as real hardware qualification.",
+    "No hardware motion; recovery remains disabled and unsuccessfully demonstrated, not claimed mechanically impossible."
+  ],
+  "local_tests": "51passed25native-onlyskipped3.73s;Ruffclean",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

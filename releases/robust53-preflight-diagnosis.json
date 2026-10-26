@@ -1,0 +1,67 @@
+{
+  "status": "diagnosed_archived_original_error_unchanged",
+  "utc": "2026-10-26 12:37 UTC",
+  "run": "robust53_three_quarter_gyro_small_step_20261026",
+  "source_commit": "5a4ed7cc88271cdd3c7a5b83ef843c6f5846bbbb",
+  "manifest_sha256": "3714f87a7dceae0dade12a3186c682dd313b03b5af162259232379017fb96e0d",
+  "original_status": "error",
+  "original_error": "Historical half-mode native evidence changed",
+  "training_started": false,
+  "live_task_processes": [],
+  "historical52_half_probe_sha256": "edf05517eb6ee2ab37f45c4c766653636adc48d7b8a74c8d6378983d5f5a469f",
+  "new53_half_probe_sha256": "79245634fffa4bb711608d6b6690b8a88259571de0e6f39490a08019b3debe35",
+  "changed_historical_fields": [
+    "contact_world_ids", "contact_geom_ids", "contact_friction", "actual_delta_v"
+  ],
+  "contact_diagnosis": {
+    "contact_rows_each": 11298,
+    "worlds_each": 512,
+    "distinct_world_geometry_full_friction_records_each": 3072,
+    "joint_record_multiset_exactly_equal": true,
+    "multiplicity_preserved": true,
+    "geometry_pair_order_preserved": true,
+    "all_five_friction_coefficients_exact": true,
+    "missing_or_extra_records": 0,
+    "max_contact_mu_error_each": 0,
+    "interpretation": "The raw rows are permuted across the GPU contact buffer. Matching world ID, ordered geometry pair and all5 friction coefficients with multiplicity gives exact equality. No contact/material difference is evidenced by these recorded fields; this is not a proof that all unrecorded physics state is bitwise equal."
+  },
+  "impulse_diagnosis": {
+    "sampled_delta_v_exact_equal": true,
+    "actual_delta_v_changed_components": 74,
+    "max_between_probe_difference": 3.725290298461914e-9,
+    "reference_max_actual_minus_sampled": 1.862645149230957e-9,
+    "replay_max_actual_minus_sampled": 1.862645149230957e-9,
+    "nominal_impulses_exact_zero": true,
+    "interpretation": "Measured after-minus-before root velocity is not bitwise replay evidence. Both reports satisfy the original native impulse check; report the observed residuals, retain exact random impulse draws and zero components. No force/trajectory/hardware equivalence is inferred."
+  },
+  "all_other_historical_fields_exact_equal": true,
+  "only_added_field": {"upper_gyro_lag_three_quarter_focus": false},
+  "scoped_correction": {
+    "file": "tools/lag_focus_checks.py",
+    "unchanged": "Every other historical field, sampled domains/impulses/delays and CPU/CUDA RNG hashes require exact equality. All original native physics checks and formal walking/line acceptance gates remain unchanged.",
+    "contacts": "Validate complete512-world identity/count,2geometry IDs,5finite friction coefficients and actual per-world material; compare full contact tuple Counters exactly, including multiplicity, ignoring only row order.",
+    "measured_impulse": "Require complete512x6 finite arrays, exact zero components/nominal impulses and actual-minus-identical-sampled impulse <=1e-5 absolute. This uses the existing native probe absolute bound without its additional relative tolerance. Report both residual maxima and measured cross-probe difference; do not label the raw arrays equal.",
+    "regression_tests": "Reject missing/extra/misassociated contact rows, changed multiplicity/geometry/material, malformed/NaN impulses, nonzero nominal or uncommanded components, changed domains/draws/RNG and missing fields. Accept only joint contact-row permutation and bounded measured impulse subtraction differences."
+  },
+  "archive": {
+    "name": "robust53_three_quarter_gyro_small_step_20261026.tar.gz",
+    "sha256": "75c3ebe2643a6664763a274a87c5817a6197620c9d317015dc194e1ef7e370d5",
+    "bytes": 29468687,
+    "files_verified": 319,
+    "source_files_verified": 279,
+    "original_error_and_all_raw_probes_logs_preserved": true,
+    "remote_local_github_digests_match": true,
+    "github_release": "robust-research-20261026"
+  },
+  "recomputed_old53_probes_with_corrected_comparator": {
+    "half_historical_replay": true,
+    "same_base_extra96_48_72": true,
+    "domain_rng_and_other_channels_preserved": true,
+    "note": "Read-only review of the archived old run. Its original error status was NOT changed or promoted."
+  },
+  "local_tests": "51passed25native-onlyskipped3.73s;Ruffclean",
+  "next": "Fresh robust53r2 run, same selected parent/seed600updates/512envs/72focus and all training settings as original53; full native tests, replay and strict16parent control before PPO.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

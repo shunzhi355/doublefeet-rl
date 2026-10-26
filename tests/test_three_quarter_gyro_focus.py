@@ -106,10 +106,14 @@ def test_three_quarter_rejects_unspecified_parent_before_any_filesystem_work(mon
 
 
 def test_historical_half_replay_allows_only_new_disabled_flag_not_changed_evidence():
-    previous = dict(upper_gyro_lag_half_focus=True, accepted_preflight=True, num_envs=512,
-                    rng_sha256={"cpu": "fixed", "cuda": "fixed"}, sampled_mu=[.65, 1.1])
+    previous, _ = three_quarter_pair()
+    previous.update(upper_gyro_lag_half_focus=True, contact_count=512,
+                    contact_geom_ids=[[0, 5] for _ in range(512)])
+    previous["contact_friction"] = [[v, v, .005, .0001, .0001]
+                                    for v in previous["sampled_mu"]]
+    previous.pop("upper_gyro_lag_three_quarter_focus")
     replay = previous | {"upper_gyro_lag_three_quarter_focus": False}
-    assert compare_half_gyro_replay(previous, replay)["all_historical_fields_equal"]
+    assert compare_half_gyro_replay(previous, replay)["all_historical_nonvolatile_fields_equal"]
     for key, value in (("num_envs", 16), ("sampled_mu", [.65, 1.0]),
                        ("upper_gyro_lag_three_quarter_focus", True), ("unexpected", 1)):
         with pytest.raises(ValueError):
