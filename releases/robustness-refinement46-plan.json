@@ -1,0 +1,39 @@
+{
+  "status":"planned_not_implemented_no46_training_started",
+  "evidence":["releases/robust45-development-review.json","releases/robust44-diagnostic-review.json","releases/robustness-refinement43-plan.json"],
+  "completed45_interaction_diagnostic":{
+    "run":"diag45_interactions_20261026","source_commit":"668942e977afcf3b6353a9ebf431d1b642610944",
+    "manifest_sha256":"2ba1684792eff001f93f03eb748ca2f7700b258467b19449e78486a70ea09a57",
+    "candidate_sha256":"568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e",
+    "native_tests":"315passed50upstreamwarnings10.46s",
+    "provenance":"All218frozen source hashes,candidate and all8report hashes checked; all8passed_starts recomputed. Every actualinitial_domain exactly equals the corresponding41/42/44case. No newseeds, exclusions, gatechanges, bestrepeat selection orholdoutuse.",
+    "passed":123,"attempts":128,"all128_first_episodes_survive_30s":true,
+    "cases":[
+      {"name":"mu1p0_lag0_servo0","passed":16,"attempts":16,"sha256":"2be2b96213f2ac96e67814c1d667d733412a0996f0bba580d58627258b32f233","minimum_clear":0.5941644311,"minimum_stance":0.9065628052,"maximum_yaw_rmse":0.035233},
+      {"name":"mu1p0_lag0_servo1","passed":16,"attempts":16,"sha256":"abd34d1119feca5d37e5bced6847bed647856ba9ddc856c75c9a0749c66b6c15","minimum_clear":0.5517241359,"minimum_stance":0.8998887539,"maximum_yaw_rmse":0.040193},
+      {"name":"mu1p0_lag1_servo0","passed":16,"attempts":16,"sha256":"398e07a77210654bccb515cb6d14fd884e14bdf40c501988e078e632f58260dc","minimum_clear":0.6100795865,"minimum_stance":0.9922135472,"maximum_yaw_rmse":0.045793},
+      {"name":"mu1p0_lag1_servo1","passed":16,"attempts":16,"sha256":"11b1e72206d88beaf3d93352381abdb639452f75498d0fc586ef3e77d2d8082b","minimum_clear":0.5464190841,"minimum_stance":0.9931034446,"maximum_yaw_rmse":0.054629},
+      {"name":"mu0p65_lag0_servo0","passed":16,"attempts":16,"sha256":"c8701406fdd4146a64543e869877ce137dc30ea2196d14fded5640b179d8cdb6","minimum_clear":0.5862069130,"minimum_stance":0.8987763524,"maximum_yaw_rmse":0.049217},
+      {"name":"mu0p65_lag0_servo1","passed":16,"attempts":16,"sha256":"9f254215cc50ad612caadc6de8a144002bf5bc6f5f72e99b43d142acc5a63d8d","minimum_clear":0.5490716100,"minimum_stance":0.8908045888,"maximum_yaw_rmse":0.056355},
+      {"name":"mu0p65_lag1_servo0","passed":15,"attempts":16,"sha256":"90eb64099b9b6e9ca631fb5996a0b29ba63b0bab1c3854f95d050e9d8a5e7faf","minimum_clear":0.6153845787,"minimum_stance":0.9888764620,"maximum_yaw_rmse":0.060753,"failures":[{"index":11,"metric":"yaw_rate_rmse_rad_s","value":0.060753}]},
+      {"name":"mu0p65_lag1_servo1","passed":12,"attempts":16,"sha256":"3e85138d8afadedc467ef5710b425afe7f9caae1caf26bbfcb0be18f97dcbcf0","minimum_clear":0.5490716100,"minimum_stance":0.9911012053,"maximum_yaw_rmse":0.066900,"failures":[{"index":2,"metric":"yaw_rate_rmse_rad_s","value":0.062605},{"index":10,"metric":"yaw_rate_rmse_rad_s","value":0.066900},{"index":13,"metric":"yaw_rate_rmse_rad_s","value":0.061198},{"index":14,"metric":"yaw_rate_rmse_rad_s","value":0.062639}]}
+    ],
+    "comparison":"45:123/128 versus44:120/128,42:118/128,41:125/128. All5remaining45failures are lowmu+20mslagyaw; no footclearance/stance failures. Thisfixeddevelopmentcontrast is not independentstatistical qualification. Formal45fourcase45/48rejection remains, including newmean-yawlinefailure.",
+    "archive":{"name":"diag45_interactions_20261026.tar.gz","sha256":"d383ade41b2351b43428641b209a31da2af38d3bb1471c6355ac1d540216e636","bytes":27812514,"files":245,"verification":"Workstation archive read-back verified; other copies verified separately before release upload is claimed."}
+  },
+  "training":{
+    "name":"robust46_imu_action_lag_focus_20261026","profile":"imu_action_lag_focus",
+    "task":"DoubleFeet-AlignedMemoryWalk-v6","seed":106,"num_envs":512,"updates":600,
+    "parent":"robust45_balanced_mu_20261026 model20375",
+    "parent_sha256":"568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e",
+    "parent_selection":"45retains fullfrictioncoverage, improves supportmargins and this128caseinteraction count over44, withnofootgatefailures. It is NOTgloballybetter: formal45/48isbelow44's47/48and41remains125/128interactionreference. Preserveallcomparisons. The next hypothesis specifically targets jointaction/IMUlatency, notanotherfriction-range switch.",
+    "only_training_change":"Retain45's128nominal/192lower-mu/192upper-mu trainingbands. Within384mixedenvs, choose192interleavedglobalIDs (everyother nonnominalID) as a joint-lag cohort, crossing eachfrictionband96/96. After the existing random draws, force actiontransport,gyro andgravity delays to1policytick(20ms) inthiscohort. The other192mixedenvs keep the original independent0/1step delays; q/qd delays remain independent0/1 inALLmixedenvs. All128nominalphysicalenvs retainzerodelays. Delays remain per-episode, notper-sample jitter. This preserves alloriginaldelaycombinations andupperbounds while changing onlytrainingdensity.",
+    "sampling_rationale":"Both45mixedwalkfailureshaveaction+gyro+gravitylag1butdifferentq/qdlagpatterns; all5fixedinteractionfailuresalsoinvolvelag1atlowmu. Underindependentdraws,theaction/gyro/gravityjoint1case has probability1/8withinthe mixedcohort; theproposedmixture raisesitto9/16withoutremovingtheindependenthalf. Thisis a curriculumhypothesis, not a measuredrealworldprobability orproofthatlatencyalonecausesthefailures.",
+    "unchanged":"All45friction/mass/servo/push/noiseranges,rewards(yaw-5,rawexcess-1500,coreclear-6,support-12), actor270/critic47 and observationpacking, Adamstate,std.04,LR3e-5,motor/filter/targetrate limits, gaitclock, immediatepolicy startup and2mmclearance. No newly exposedhiddencontext/cohortlabels, no extraactorinputs, no realhardware operation. No implicitAHRS/camera/orange-pi-driver implementation.",
+    "implementation_required":"Default opt-out must preserve exactoriginaldelaydraws andbuffers. ConsumeexistingRNGdraws then override onlyselected globalIDs and namedaction/IMUchannels; noadditionalRNGdraws. Q/qd remain untouched by the focusmechanism. Partialresetmustnotmodifyunresetnonfocusedstates. Cache/recordfullfocusmask,actualdelaysandnominal/materialmasks for audit; default reports shouldnotgainfakefocusdata. Enforce current0/1stepbounds andexclude nominalcohort. Interleaving preventsdeterministicalignment of newfocuswith onlyonefrictionband. No implementation exists yet.",
+    "preflight":"Unitdefaultidentity/RNGequivalence,globalcohort192and96/96frictioncrossing,nominalexclusion,partialresetmapping,q/qdunchanged,invalidbounds tests. Fullnative suite plusoldmemory/walk/line/anchorprobes. New512envnativeprobe verifiesactualaction/gyro/gravity1in192focusenvs,nominalzero,otherdelayswithinoriginalranges,material/mass/motor/contactvaluesandobservation270/47unchanged. STRICTparent45beforemixed14/16control withsamefailedIDs/reasons andidenticalactualinitial_domain beforePPO. Stoponmismatch, no37/39repeatabilityexception orbestrepeat selection.",
+    "evaluation":"Allfouroriginalformalreports, fulluniformmu[.65,1.1], originalindependent0/1delays, focusOFF, originalgates/noise/seeds/durations. Reviewall4beforeanotherround. Ifallpass, repeatfactor/turn/interactioncoverage,candidate500Hzstartup/impact,video/exportchecks beforethe reserved416start3500qualification. Do notconsume3500early. Noautomaticpromotion."
+  },
+  "risks":"Oversamplingjointlags canforget zero/asymmetricdelaybehavior orhurtturning, footclearance orrawactionmargins. No guarantee of improved tails. Startupimpact/realcontactgeometryandpayloadinertia remainunresolved. Recoveryremainsunsuccessful/disabled; userwalking-firstquestionunanswered. Alloldfailuredataandrollbackbaseline preserved.",
+  "accepted":false,"hardware_qualified":false
+}
