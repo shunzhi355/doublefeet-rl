@@ -2097,7 +2097,7 @@
         "max50Hz_joint_speed": 4.935107
       }
     ],
-    "note": "All24 reports' recorded domains match52 in paired review; their reported yaw failure union and scores are retained. Full remaining64-case outcome is unknown, not assumed failed, passed, completed or stopped."
+    "note": "All24 starts across3 reports have recorded domains matching52 in paired review; their reported yaw failure union and scores are retained. Full remaining64-case outcome is unknown, not assumed failed, passed, completed or stopped."
   },
   "partial_comparison_to52": [
     {
