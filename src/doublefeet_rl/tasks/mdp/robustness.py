@@ -9,6 +9,7 @@ from doublefeet_rl.actuators.lx824 import LX824Actuator
 from doublefeet_rl.robustness import (
     StepDelay,
     focused_delay_samples,
+    friction_endpoint_samples,
     imu_action_lag_cohort,
     material_shape_groups,
     nominal_cohort,
@@ -119,18 +120,31 @@ class RandomizeContactMaterial(ManagerTermBase):
         self.restitution = wp.to_torch(model.shape_material_restitution)
         self.sampled_mu = torch.zeros(env.num_envs, device=env.device)
         self.lower_mu_cohort = None
+        self.endpoint_mu_cohort = None
+        self.pre_endpoint_mu = None
 
     def __call__(self, env, env_ids, static_friction_range, dynamic_friction_range,
-                 restitution_range, num_buckets, asset_cfg, floor_mu=.2, stratify_at=None):
+                 restitution_range, num_buckets, asset_cfg, floor_mu=.2, stratify_at=None,
+                 endpoint_focus=False):
         del dynamic_friction_range, num_buckets, asset_cfg
         low, high = static_friction_range
         if not 0 < floor_mu <= low <= high <= 2 or tuple(restitution_range) != (0., 0.):
             raise ValueError("Expected a lower floor mu and zero restitution")
         ids = torch.arange(env.num_envs, device=env.device) if env_ids is None else env_ids
         samples = torch.empty(len(ids), device=env.device).uniform_(low, high)
-        self.sampled_mu[ids], self.lower_mu_cohort = stratify_friction(
+        mapped, self.lower_mu_cohort = stratify_friction(
             samples, ids, _nominal(env), (low, high), stratify_at
         )
+        pre_endpoint = mapped
+        mapped, self.endpoint_mu_cohort = friction_endpoint_samples(
+            mapped, ids, _nominal(env), self.lower_mu_cohort, (low, high), endpoint_focus
+        )
+        if endpoint_focus:
+            if self.pre_endpoint_mu is None:
+                self.pre_endpoint_mu = torch.zeros_like(self.sampled_mu)
+            self.pre_endpoint_mu[ids] = pre_endpoint
+            self.pre_endpoint_mu[_nominal(env)] = 1.
+        self.sampled_mu[ids] = mapped
         self.sampled_mu[_nominal(env)] = 1.
         self.mu[self.robots[ids]] = self.sampled_mu[ids, None]
         self.restitution[self.robots[ids]] = 0

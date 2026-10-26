@@ -47,6 +47,7 @@ def configure_robust(cfg, *, line):
     cfg.events.physics_material.params["static_friction_range"] = (0.65, 1.1)
     cfg.events.physics_material.params["dynamic_friction_range"] = (0.65, 1.1)
     cfg.events.physics_material.params["stratify_at"] = None
+    cfg.events.physics_material.params["endpoint_focus"] = False
     if line:
         cfg.scene.track.spawn.usd_path = str(ROOT / "outputs/robust_inputs/arena_floor_mu0p2.usda")
     else:

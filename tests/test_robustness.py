@@ -165,6 +165,7 @@ def test_robust_config_copy_and_nominal_preservation():
         assert cfg.nominal_fraction == 0
         assert cfg.imu_action_lag_focus is False
         assert cfg.events.physics_material.params["stratify_at"] is None
+        assert cfg.events.physics_material.params["endpoint_focus"] is False
         cfg.nominal_fraction = 0.25
         cfg.events.push_robot.params["x"] = 0.01
         cfg.actions.joint_pos.delay_steps = (0, 0)

@@ -35,6 +35,7 @@ def main():
     parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--num-envs", type=int, choices=(8, 512), default=8)
     parser.add_argument("--imu-action-lag-focus", action="store_true")
+    parser.add_argument("--mu-endpoint-focus", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -47,6 +48,8 @@ def main():
     if args.mu_split is not None and (args.mu_range is None
             or not math.isfinite(args.mu_split) or not low_mu < args.mu_split < high_mu):
         parser.error("Use --mu-range with a finite strictly interior --mu-split")
+    if args.mu_endpoint_focus and (args.mu_split is None or args.imu_action_lag_focus):
+        parser.error("Endpoint focus requires split bands and independent delays")
 
     import gymnasium as gym
     import numpy as np
@@ -65,6 +68,7 @@ def main():
     cfg.nominal_fraction = args.nominal_fraction
     cfg.imu_action_lag_focus = args.imu_action_lag_focus
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
+    cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
     cfg.episode_length_s = 20
     cfg.validate()
@@ -125,6 +129,19 @@ def main():
                 assert set(world_ids.tolist()) == set(range(count_envs))
             else:
                 assert material_term.lower_mu_cohort is None
+            endpoint = None
+            if args.mu_endpoint_focus:
+                endpoint = material_term.endpoint_mu_cohort.cpu().numpy()
+                low_ids = np.flatnonzero(lower)
+                expected_endpoint = np.zeros(count_envs, dtype=bool)
+                expected_endpoint[low_ids[::2][:len(low_ids) // 2]] = True
+                assert np.array_equal(endpoint, expected_endpoint)
+                assert np.allclose(sampled_mu[endpoint], low_mu, atol=1e-7)
+                if count_envs == 512 and args.nominal_fraction == .25:
+                    assert endpoint.sum() == 96
+            else:
+                assert material_term.endpoint_mu_cohort is None
+                assert material_term.pre_endpoint_mu is None
             expected_mu = sampled_mu[world_ids]
             material_pass = bool(np.allclose(friction[:, :2], expected_mu[:, None], atol=1e-6))
             if not material_pass:
@@ -201,6 +218,10 @@ def main():
                 "sampled_mu": sampled_mu.tolist(), "contact_count": count,
                 "mu_split": args.mu_split,
                 "lower_mu_cohort": None if lower is None else lower.tolist(),
+                "mu_endpoint_focus": args.mu_endpoint_focus,
+                "endpoint_mu_cohort": None if endpoint is None else endpoint.tolist(),
+                "pre_endpoint_mu": None if endpoint is None else
+                    material_term.pre_endpoint_mu.cpu().tolist(),
                 "contact_world_ids": world_ids.tolist(),
                 "contact_mu_pass": material_pass, "contact_friction": friction.tolist(),
                 "geom_priority_unique": np.unique(solver.mjw_model.geom_priority.numpy()).tolist(),

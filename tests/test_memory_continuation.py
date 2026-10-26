@@ -14,7 +14,7 @@ from doublefeet_rl.action_memory import expand_checkpoint
 @pytest.mark.parametrize(
     "profile", ["memory_continue", "aligned", "phase_support", "yaw_refine", "margin_refine",
                 "margin_yaw", "low_mu_focus", "full_mu_rehearsal", "balanced_mu",
-                "imu_action_lag_focus"]
+                "imu_action_lag_focus", "mu_endpoint"]
 )
 def test_continuation_requires_finished_original_reports_and_preserves_checkpoint(
     tmp_path, monkeypatch, profile

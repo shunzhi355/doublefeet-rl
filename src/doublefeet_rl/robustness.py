@@ -80,6 +80,44 @@ def stratify_friction(samples, env_ids, nominal, bounds, split=None):
     return torch.where(nominal[env_ids], samples, mapped), lower
 
 
+def friction_endpoint_samples(samples, env_ids, nominal, lower, bounds, enabled=False):
+    """Replace half the existing lower-band draws by the low endpoint, without RNG.
+
+    Default is an exact identity. Global interleaved lower-band IDs make partial
+    calls stable. Nominal overrides remain the caller's responsibility.
+    """
+    if type(enabled) is not bool:
+        raise ValueError("Endpoint focus must be an explicit boolean")
+    if not enabled:
+        return samples, None
+    import math
+
+    if (len(bounds) != 2 or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                               or not math.isfinite(v) for v in bounds)
+            or not 0 < bounds[0] < bounds[1] <= 2):
+        raise ValueError("Endpoint focus needs finite positive ordered friction bounds")
+    if (lower is None or nominal.ndim != 1 or nominal.dtype != torch.bool
+            or lower.shape != nominal.shape or lower.dtype != torch.bool
+            or env_ids.ndim != 1 or env_ids.dtype != torch.long
+            or samples.ndim != 1 or samples.shape != env_ids.shape
+            or not samples.is_floating_point()
+            or any(t.device != samples.device for t in (nominal, lower, env_ids))
+            or bool((lower & nominal).any())
+            or bool(((env_ids < 0) | (env_ids >= len(nominal))).any())
+            or not bool(torch.isfinite(samples).all())
+            or bool(((samples < bounds[0]) | (samples > bounds[1])).any())):
+        raise ValueError("Endpoint focus needs valid samples, global IDs and disjoint bands")
+    mixed = (~nominal).nonzero().flatten()
+    expected_lower = torch.zeros_like(nominal)
+    expected_lower[mixed[:len(mixed) // 2]] = True
+    low_ids = lower.nonzero().flatten()
+    if not torch.equal(lower, expected_lower) or len(low_ids) < 2:
+        raise ValueError("Endpoint focus requires the original balanced lower cohort")
+    endpoint = torch.zeros_like(nominal)
+    endpoint[low_ids[::2][:len(low_ids) // 2]] = True
+    return torch.where(endpoint[env_ids], torch.full_like(samples, bounds[0]), samples), endpoint
+
+
 def nominal_cohort(count, fraction, device):
     """Training-only exact nominal environments; evaluation must use fraction zero."""
     import math
