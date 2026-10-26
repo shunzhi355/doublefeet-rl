@@ -113,6 +113,7 @@ def probe_pair():
                delay_steps={k: [0] * 512 for k in ("action", "gyro", "gravity", "q", "qd")},
                imu_action_lag_focus=False, imu_action_lag_focus_cohort=None,
                actual_delta_v=[[0.] * 6] * 512, mu_endpoint_focus=False,
+               sampled_delta_v=[[0.] * 6] * 512,
                endpoint_mu_cohort=None, pre_endpoint_mu=None, sampled_mu=samples.tolist(),
                contact_world_ids=list(range(512)), contact_friction=[[v, v] for v in samples],
                accepted_preflight=True, contact_mu_pass=True, solver_mass_pass=True,

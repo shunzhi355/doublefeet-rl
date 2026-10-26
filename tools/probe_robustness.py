@@ -231,6 +231,7 @@ def main():
                 "solver_mass_pass": mass_solver_pass,
                 "action_delay_steps": action.transport.delay.cpu().tolist(),
                 "impulse_pass": impulse_pass, "actual_delta_v": actual_delta.cpu().tolist(),
+                "sampled_delta_v": push.last_delta.cpu().tolist(),
                 "actor_shape": list(obs["policy"].shape),
                 "critic_shape": list(obs["critic"].shape),
                 "actuator_parameters": {name: getattr(motor, name).cpu().tolist()

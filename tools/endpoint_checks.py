@@ -8,7 +8,7 @@ def compare_endpoint_probes(off, on):
         "task", "num_envs", "mu_range", "mu_split", "lower_mu_cohort", "nominal_fraction",
         "nominal_cohort", "loaded_base_masses_kg", "solver_body_masses_kg",
         "actuator_parameters", "actor_shape", "critic_shape", "rng_sha256", "delay_steps",
-        "imu_action_lag_focus", "imu_action_lag_focus_cohort", "actual_delta_v",
+        "imu_action_lag_focus", "imu_action_lag_focus_cohort", "sampled_delta_v",
     )
     if any(k not in off or k not in on or off[k] != on[k] for k in unchanged):
         raise ValueError("Endpoint changed another domain, shape or random stream")
