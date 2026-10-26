@@ -1,0 +1,1197 @@
+{
+  "status": "partial_holdout_review_connection_unavailable_not_qualified",
+  "run": "qualify50_holdout3500_20261026",
+  "source_commit": "ad5db9dff0e882751fc5bdd75e47329fd72e8c22",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "last_confirmed_utc": "2026-10-26 08:10:30 UTC",
+  "last_confirmed_job": "friction_high_line",
+  "completed_cases": 36,
+  "planned_cases": 38,
+  "completed_attempts": 400,
+  "passed": 395,
+  "planned_attempts": 416,
+  "all400_completed_first_episodes_survive": true,
+  "nominal_long": {
+    "report_sha256": "e926a427eac83a49ae5eb8f02bdddd729129e48adaa4d520e3016a3cba9edc63",
+    "full_laps": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "first_episode_seconds": [
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600,
+      600
+    ],
+    "first_episode_failures": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "max_individual_yaw_rmse": 0.037709,
+    "min_clear": 0.6228328943252563,
+    "min_stance": 0.9214282035827637,
+    "aggregate": {
+      "mean_speed_m_s": 0.062631,
+      "speed_rmse_m_s": 0.009004,
+      "yaw_rate_rmse_rad_s": 0.033631,
+      "cross_track_mean_m": 0.02347,
+      "cross_track_p95_m": 0.050211
+    }
+  },
+  "failures": [
+    {
+      "case": "mixed_line_1",
+      "report_sha256": "eaaedd92720f73e073e06291b40c83651b290d9ad8a9b0787eca7b8672fec973",
+      "environments": [
+        {
+          "index": 1,
+          "yaw_rmse": 0.066676
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.062002
+        }
+      ]
+    },
+    {
+      "case": "mixed_line_2",
+      "report_sha256": "d6200ab07808fc726c3057f3ba228ef138765a07983e249afe2197701d432d0f",
+      "environments": [
+        {
+          "index": 1,
+          "yaw_rmse": 0.069896
+        }
+      ]
+    },
+    {
+      "case": "mixed_line_4",
+      "report_sha256": "5bff39d7f1d7d618e427872af5659a7af052156b27512e22a2aef785b6f64e6e",
+      "environments": [
+        {
+          "index": 3,
+          "yaw_rmse": 0.061186
+        }
+      ]
+    },
+    {
+      "case": "mixed_line_7",
+      "report_sha256": "e5bdfa0ae12033b40069d4eb2896b84d1367bbb273737bdc2e47dd64b0a8236a",
+      "environments": [
+        {
+          "index": 3,
+          "yaw_rmse": 0.074856
+        }
+      ]
+    }
+  ],
+  "interpretation": "All five known failures are originalyawRMSEgate(<.06) only. All64mixedshortstarts survive150s andcompleteatleast1lap;59/64qualitypass. Every other completed casepasses. Original48+fixed400development allpassed, but independentholdoutrejectscandidate. Do not relax gates, hide failures or claim unchanged seeds as independent for a later model.",
+  "partial_analysis": {
+    "status": "evaluating",
+    "completed_cases": 34,
+    "failures": [
+      {
+        "case": "mixed_line_1",
+        "report_sha256": "eaaedd92720f73e073e06291b40c83651b290d9ad8a9b0787eca7b8672fec973",
+        "env": 1,
+        "yaw_rmse": 0.066676,
+        "mean_yaw": -0.043071,
+        "mean_command_yaw": -0.051978,
+        "mu": 1.0425682067871094,
+        "mass": 1.2197093963623047,
+        "action_delay": 1,
+        "measurement_delays": {
+          "base_ang_vel": 1,
+          "projected_gravity": 1,
+          "joint_pos": 0,
+          "joint_vel": 1
+        },
+        "failure_gates": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "impulse_count": 19,
+        "first_impulse_time_s": 9.1,
+        "first_pre3s": {
+          "samples": 150,
+          "tilt_p95_deg": 14.511097184170808,
+          "tilt_max_deg": 14.748654578598437,
+          "speed_error_rmse_m_s": 0.010570726357400417,
+          "yaw_error_rmse_rad_s": 0.0700693130493164
+        },
+        "all_pre3s_without_another_impulse": true,
+        "windows": {
+          "pre3s_summary": {
+            "count": 19,
+            "minimum": 0.059038128703832626,
+            "median": 0.06523828953504562,
+            "maximum": 0.07249968498945236,
+            "above_point06": 18
+          },
+          "post_first1s_summary": {
+            "count": 19,
+            "minimum": 0.051719825714826584,
+            "median": 0.07004290074110031,
+            "maximum": 0.07758443802595139,
+            "above_point06": 17
+          },
+          "post_last1s_summary": {
+            "count": 18,
+            "minimum": 0.05846145376563072,
+            "median": 0.06714441999793053,
+            "maximum": 0.07593727856874466,
+            "above_point06": 17
+          }
+        },
+        "pre_yaw_by_time": [
+          [
+            9.1,
+            0.0700693130493164
+          ],
+          [
+            15.06,
+            0.07237308472394943
+          ],
+          [
+            21.5,
+            0.06368791311979294
+          ],
+          [
+            30.7,
+            0.06450165808200836
+          ],
+          [
+            38.06,
+            0.0650046244263649
+          ],
+          [
+            46.04,
+            0.06523828953504562
+          ],
+          [
+            53.86,
+            0.0625680536031723
+          ],
+          [
+            63.120000000000005,
+            0.06345425546169281
+          ],
+          [
+            70.22,
+            0.07249968498945236
+          ],
+          [
+            79.8,
+            0.06280910223722458
+          ],
+          [
+            86.38,
+            0.0629289448261261
+          ],
+          [
+            93.96000000000001,
+            0.059038128703832626
+          ],
+          [
+            99.2,
+            0.07112576067447662
+          ],
+          [
+            108.60000000000001,
+            0.0632861852645874
+          ],
+          [
+            117.46000000000001,
+            0.0655183270573616
+          ],
+          [
+            127,
+            0.06899479031562805
+          ],
+          [
+            135.32,
+            0.06527197360992432
+          ],
+          [
+            141.64000000000001,
+            0.06620567291975021
+          ],
+          [
+            148.54,
+            0.06880149990320206
+          ]
+        ]
+      },
+      {
+        "case": "mixed_line_1",
+        "report_sha256": "eaaedd92720f73e073e06291b40c83651b290d9ad8a9b0787eca7b8672fec973",
+        "env": 6,
+        "yaw_rmse": 0.062002,
+        "mean_yaw": -0.042994,
+        "mean_command_yaw": -0.04342,
+        "mu": 1.09873366355896,
+        "mass": 1.3924691677093506,
+        "action_delay": 0,
+        "measurement_delays": {
+          "base_ang_vel": 1,
+          "projected_gravity": 1,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "failure_gates": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "impulse_count": 19,
+        "first_impulse_time_s": 8,
+        "first_pre3s": {
+          "samples": 150,
+          "tilt_p95_deg": 15.75652583026198,
+          "tilt_max_deg": 15.94338102293331,
+          "speed_error_rmse_m_s": 0.00997519213706255,
+          "yaw_error_rmse_rad_s": 0.05505020543932915
+        },
+        "all_pre3s_without_another_impulse": true,
+        "windows": {
+          "pre3s_summary": {
+            "count": 19,
+            "minimum": 0.051184095442295074,
+            "median": 0.06056804209947586,
+            "maximum": 0.07259228080511093,
+            "above_point06": 10
+          },
+          "post_first1s_summary": {
+            "count": 19,
+            "minimum": 0.05121346935629845,
+            "median": 0.06038357689976692,
+            "maximum": 0.09308100491762161,
+            "above_point06": 10
+          },
+          "post_last1s_summary": {
+            "count": 19,
+            "minimum": 0.039308421313762665,
+            "median": 0.06001180782914162,
+            "maximum": 0.07499312609434128,
+            "above_point06": 10
+          }
+        },
+        "pre_yaw_by_time": [
+          [
+            8,
+            0.05505020543932915
+          ],
+          [
+            18,
+            0.057514019310474396
+          ],
+          [
+            26.46,
+            0.05321619659662247
+          ],
+          [
+            33.160000000000004,
+            0.06466617435216904
+          ],
+          [
+            41.86,
+            0.055266667157411575
+          ],
+          [
+            50.800000000000004,
+            0.05929269641637802
+          ],
+          [
+            55.86,
+            0.051184095442295074
+          ],
+          [
+            61.34,
+            0.07259228080511093
+          ],
+          [
+            71,
+            0.0592535026371479
+          ],
+          [
+            79.78,
+            0.061551302671432495
+          ],
+          [
+            84.84,
+            0.057303134351968765
+          ],
+          [
+            92.36,
+            0.06741385906934738
+          ],
+          [
+            100.94,
+            0.05810889974236488
+          ],
+          [
+            106.5,
+            0.06859983503818512
+          ],
+          [
+            112.76,
+            0.06056804209947586
+          ],
+          [
+            121.3,
+            0.06539309024810791
+          ],
+          [
+            128.2,
+            0.0654304251074791
+          ],
+          [
+            138.04,
+            0.06141424551606178
+          ],
+          [
+            145.58,
+            0.06773523986339569
+          ]
+        ]
+      },
+      {
+        "case": "mixed_line_2",
+        "report_sha256": "d6200ab07808fc726c3057f3ba228ef138765a07983e249afe2197701d432d0f",
+        "env": 1,
+        "yaw_rmse": 0.069896,
+        "mean_yaw": -0.044005,
+        "mean_command_yaw": -0.051679,
+        "mu": 0.9983670711517334,
+        "mass": 1.3499764204025269,
+        "action_delay": 1,
+        "measurement_delays": {
+          "base_ang_vel": 1,
+          "projected_gravity": 1,
+          "joint_pos": 0,
+          "joint_vel": 1
+        },
+        "failure_gates": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "impulse_count": 19,
+        "first_impulse_time_s": 9.8,
+        "first_pre3s": {
+          "samples": 150,
+          "tilt_p95_deg": 14.614738474636582,
+          "tilt_max_deg": 14.920309185271904,
+          "speed_error_rmse_m_s": 0.012454637326300144,
+          "yaw_error_rmse_rad_s": 0.07095764577388763
+        },
+        "all_pre3s_without_another_impulse": true,
+        "windows": {
+          "pre3s_summary": {
+            "count": 19,
+            "minimum": 0.04970095679163933,
+            "median": 0.06943447887897491,
+            "maximum": 0.07999520003795624,
+            "above_point06": 17
+          },
+          "post_first1s_summary": {
+            "count": 19,
+            "minimum": 0.04528381675481796,
+            "median": 0.06918811798095703,
+            "maximum": 0.0958818793296814,
+            "above_point06": 14
+          },
+          "post_last1s_summary": {
+            "count": 18,
+            "minimum": 0.04046500101685524,
+            "median": 0.07072073966264725,
+            "maximum": 0.10716088116168976,
+            "above_point06": 13
+          }
+        },
+        "pre_yaw_by_time": [
+          [
+            9.8,
+            0.07095764577388763
+          ],
+          [
+            18.56,
+            0.07742340862751007
+          ],
+          [
+            27.7,
+            0.04970095679163933
+          ],
+          [
+            36.34,
+            0.0697847232222557
+          ],
+          [
+            43.5,
+            0.06508290022611618
+          ],
+          [
+            50,
+            0.06943447887897491
+          ],
+          [
+            55.4,
+            0.0737459808588028
+          ],
+          [
+            64.58,
+            0.06725411117076874
+          ],
+          [
+            73.7,
+            0.07457958161830902
+          ],
+          [
+            79.62,
+            0.061683326959609985
+          ],
+          [
+            84.78,
+            0.07132717221975327
+          ],
+          [
+            90.88,
+            0.06576072424650192
+          ],
+          [
+            99.18,
+            0.07151535153388977
+          ],
+          [
+            109.04,
+            0.07999520003795624
+          ],
+          [
+            117.9,
+            0.06581227481365204
+          ],
+          [
+            127.14,
+            0.07275653630495071
+          ],
+          [
+            132.22,
+            0.05944078043103218
+          ],
+          [
+            141.70000000000002,
+            0.06479739397764206
+          ],
+          [
+            149.1,
+            0.06421975046396255
+          ]
+        ]
+      },
+      {
+        "case": "mixed_line_4",
+        "report_sha256": "5bff39d7f1d7d618e427872af5659a7af052156b27512e22a2aef785b6f64e6e",
+        "env": 3,
+        "yaw_rmse": 0.061186,
+        "mean_yaw": -0.048238,
+        "mean_command_yaw": -0.059451,
+        "mu": 0.9134659171104431,
+        "mass": 1.2212085723876953,
+        "action_delay": 1,
+        "measurement_delays": {
+          "base_ang_vel": 1,
+          "projected_gravity": 1,
+          "joint_pos": 1,
+          "joint_vel": 1
+        },
+        "failure_gates": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "impulse_count": 19,
+        "first_impulse_time_s": 9.4,
+        "first_pre3s": {
+          "samples": 150,
+          "tilt_p95_deg": 13.150117105248652,
+          "tilt_max_deg": 13.471050618874626,
+          "speed_error_rmse_m_s": 0.008957330137491226,
+          "yaw_error_rmse_rad_s": 0.06502097100019455
+        },
+        "all_pre3s_without_another_impulse": true,
+        "windows": {
+          "pre3s_summary": {
+            "count": 19,
+            "minimum": 0.05276153236627579,
+            "median": 0.06257598102092743,
+            "maximum": 0.06755631417036057,
+            "above_point06": 11
+          },
+          "post_first1s_summary": {
+            "count": 19,
+            "minimum": 0.049671366810798645,
+            "median": 0.06132183596491814,
+            "maximum": 0.07541408389806747,
+            "above_point06": 10
+          },
+          "post_last1s_summary": {
+            "count": 18,
+            "minimum": 0.04874206334352493,
+            "median": 0.06284090131521225,
+            "maximum": 0.07159456610679626,
+            "above_point06": 12
+          }
+        },
+        "pre_yaw_by_time": [
+          [
+            9.4,
+            0.06502097100019455
+          ],
+          [
+            15.620000000000001,
+            0.05514245480298996
+          ],
+          [
+            23.78,
+            0.05846819281578064
+          ],
+          [
+            29.22,
+            0.05722980946302414
+          ],
+          [
+            35.800000000000004,
+            0.0631476640701294
+          ],
+          [
+            44.22,
+            0.06675245612859726
+          ],
+          [
+            53.22,
+            0.06564757972955704
+          ],
+          [
+            62.28,
+            0.06271681934595108
+          ],
+          [
+            70.42,
+            0.0629684180021286
+          ],
+          [
+            77.16,
+            0.06257598102092743
+          ],
+          [
+            86.46000000000001,
+            0.061951298266649246
+          ],
+          [
+            91.58,
+            0.05993150547146797
+          ],
+          [
+            101.58,
+            0.06423750519752502
+          ],
+          [
+            111.18,
+            0.05741788446903229
+          ],
+          [
+            117.10000000000001,
+            0.05967382341623306
+          ],
+          [
+            123,
+            0.05276153236627579
+          ],
+          [
+            131.2,
+            0.06283972412347794
+          ],
+          [
+            140.38,
+            0.053802281618118286
+          ],
+          [
+            149.02,
+            0.06755631417036057
+          ]
+        ]
+      }
+    ],
+    "group_key_order": [
+      "mu_band",
+      "gyro_delay",
+      "gravity_delay",
+      "action_delay",
+      "q_delay",
+      "qd_delay"
+    ],
+    "groups": [
+      {
+        "key": [
+          "mu<.8",
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.047697
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.044245
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.046158
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.046929
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.051137
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.043065
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.045156
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.048078
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.051033
+      },
+      {
+        "key": [
+          "mu<.8",
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.052202
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.045652
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.053877
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.053188
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.050671
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.037679
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.057972
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.047187
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.05115
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.055905
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.052938
+      },
+      {
+        "key": [
+          "mu<.8",
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.050917
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.058608
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.048053
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.039645
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.045008
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.046163
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.046122
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.049002
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "count": 3,
+        "failures": 0,
+        "max_yaw": 0.0524
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "count": 3,
+        "failures": 0,
+        "max_yaw": 0.048241
+      },
+      {
+        "key": [
+          "mu>=.8",
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.047329
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.043234
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.042474
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "count": 2,
+        "failures": 0,
+        "max_yaw": 0.045368
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.040391
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.050162
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.045495
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "count": 2,
+        "failures": 1,
+        "max_yaw": 0.062002
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.044167
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "count": 3,
+        "failures": 2,
+        "max_yaw": 0.069896
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "count": 1,
+        "failures": 0,
+        "max_yaw": 0.055782
+      },
+      {
+        "key": [
+          "mu>=.8",
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "count": 1,
+        "failures": 1,
+        "max_yaw": 0.061186
+      }
+    ],
+    "scope": "Descriptive association across currently completed mixed-line/long starts. Not controlled ablation or no-push counterfactual; prewindows may contain residual earlier pushes and ordinary gait/turning. Exposed3500block is not reusable for independent acceptance of another candidate."
+  },
+  "analysis_caveats": "Partialanalysiscoversfirst4failuresonly, beforemixed_line_7 finished. Three ofthosefouralready exceed.06inpre3s beforefirstimpulse, so not exclusivelypostpush. Allfourhavehighermu+bothIMUdelays1,but differingaction/q/qd delays andservo/mass: associationnotcausation. Reward/evaluation bothusebody-frame root_link_ang_vel_b[:,2], not a frame mismatch.",
+  "connection": "Since08:12UTC, IPv4/IPv6SSH timeout and LANSSHcloses. Tailscalestatusstillonline butpeerpingfails; localnetcheckcanreachDERP. This doesnotprove workstationjobstopped. No restart, duplicatejob, service/network change or incomplete-runarchive. Useraskedtoverifyawake/network; remaining16reports unread.",
+  "next": "Recoverconnection, inspectexistingtmux/process/manifest beforeanyaction, readremainingreports, completeall416reviewandarchive. Onlythen chooseboundednexttraining.3500..3599 permanentlyexposed; anyfuture independentqualificationrequiresa newlyreviewedunusedblock. No51selectedorimplemented.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

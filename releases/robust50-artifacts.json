@@ -1,5 +1,5 @@
 {
-  "status": "candidate_under_reserved_holdout_not_delivery",
+  "status": "independent_holdout_failed_remaining_results_unread_not_delivery",
   "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
   "training_run": "robust50_endpoint_lag_small_step_20261026",
   "training_source": "ffe718f4a5a04a18b12a300c88f5c178c5b93d74",
