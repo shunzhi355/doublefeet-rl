@@ -1,0 +1,39 @@
+{
+  "status":"complete_development_rejected_pending_broader_diagnostics",
+  "run":"robust44_full_mu_rehearsal_20261026",
+  "source_commit":"278f54bd0db224b8f740fe1bc789b83a551a8c6c",
+  "candidate_sha256":"9c92c3c568075dd80ffdff200f4cde758eb4848bd36d362523f977ce3d4429b9",
+  "manifest_sha256":"c2ed9d68798b84f8055a43b3e4772ebaec948fdb2c6ebf8990707c94414cd946",
+  "before_control":{"passed":14,"attempts":16,"sha256":"1301f056fcdeb5280c9f155a5bfa231e2b7420b95ea8f8df41f755141164b082","strict_parent_count_matched":true},
+  "passed_attempts":{"mixed_walk":[15,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+  "all48_first_episodes_survive":true,"all16_line_starts_complete_one_lap":true,
+  "provenance":"All210frozen source hashes, candidate bytes and all four formal report hashes checked. Mixed-walk initial_domain exactly equals43. Native306tests passed before training. No waived failure, best-repeat selection, old-report rewrite or3500block use.",
+  "reports":[
+    {"name":"mixed_walk","sha256":"963a37b966a4cd4a7a2e078f41b583607bf3f35aa9497796b096d545e919bab4","mean_speed":0.059280,"speed_rmse":0.010837,"yaw_rmse":0.046672,"raw_clip":0.000013,"phase":0.888578,"clear_right_left":[0.6448938847,0.7824933529],"stance_right_left":[0.9812685847,0.9543777108],"minimum_individual_clear_fraction":0.5862069130,"minimum_individual_stance_fraction":0.8843158484,"max50Hz_joint_speed_rad_s":4.255483},
+    {"name":"nominal_walk","sha256":"e4253b05885fe6ef58665c2f1060eceb0dcd71e3f875509b39d53a99de9b4fca","mean_speed":0.060230,"speed_rmse":0.007757,"yaw_rmse":0.027590,"raw_clip":0,"phase":0.819138,"clear_right_left":[0.6269893646,0.6989389658],"stance_right_left":[0.9714895487,0.9033061266],"minimum_individual_clear_fraction":0.6127321124,"minimum_individual_stance_fraction":0.8865405321,"max50Hz_joint_speed_rad_s":4.326251},
+    {"name":"mixed_line","sha256":"a933163ceaa5740c02dadf7d4112e99eca825b8dd10f9628c0e337b3dc183c9d","mean_speed":0.060986,"speed_rmse":0.012542,"yaw_rmse":0.048746,"raw_clip":0.000008,"phase":0.897685,"clear_right_left":[0.6482318044,0.8025296926],"stance_right_left":[0.9901974201,0.9595366120],"cross_mean":0.017689,"cross_p95":0.038059,"minimum_individual_clear_fraction":0.5720185637,"minimum_individual_stance_fraction":0.9304250479,"max50Hz_joint_speed_rad_s":4.669936},
+    {"name":"nominal_line","sha256":"82f97120fafbd799dc1307c8785527abebcc0f8f17e3877f29c3c8f606aac021","mean_speed":0.061225,"speed_rmse":0.011308,"yaw_rmse":0.039055,"raw_clip":0,"phase":0.815025,"clear_right_left":[0.6353897452,0.7125709653],"stance_right_left":[0.9746644497,0.8966722488],"cross_mean":0.017978,"cross_p95":0.036914,"minimum_individual_clear_fraction":0.6153845787,"minimum_individual_stance_fraction":0.8876957893,"max50Hz_joint_speed_rad_s":4.494817}
+  ],
+  "remaining_failure":{"case":"mixed_walk","index":1,"metric":"yaw_rate_rmse_rad_s","value":0.061044,"limit":0.06,"parent43":0.067500,"actual_mu":0.8860275149},
+  "other_previous_difficult_starts":{
+    "env0":{"yaw43":0.060122,"yaw44":0.051020},
+    "env4":{"actual_mu":0.6550414562,"yaw41":0.062537,"yaw43":0.050728,"yaw44":0.059800,"note":"Passes but very little margin; do not describe low-mu behavior as securely qualified."}
+  },
+  "impulse_window_review":{
+    "env":1,"first_impulse_time_s":8.04,"first_delta_v_xy":[-0.0069899261,0.0019371986],
+    "pre_first3s_yaw_rmse43":0.0641896576,"pre_first3s_yaw_rmse44":0.0654155090,
+    "post_first1s_yaw_rmse43":0.0638249815,"post_first1s_yaw_rmse44":0.0629652739,
+    "scope":"Descriptive existing windows only, not a no-push counterfactual or rescoring. Initial domain and all three impulse times/deltas match43. Large fluctuation is present before first push. Original settling_completion_s remainsnull for all3impulses; do not replace this with an invented recovery time."
+  },
+  "interpretation":"Full-range rehearsal improved two higher-mu starts and foot-clearance margins but reduced the low-muenv4yaw margin.47/48is still not qualified. Before more PPO, inspect broader existing factor/turn/interaction cases and500Hz forces. Training duration, stochastic optimization and combined physical factors prevent a universal single-factor causal conclusion.",
+  "archive":{"name":"robust44_full_mu_rehearsal_20261026.tar.gz","sha256":"1b1c155c549a754d25cd58e9b8022099a198e128e1cbfc7c583954e41b33c177","bytes":29617712,"files":252},
+  "next_fixed_diagnostic_plan":{
+    "order":["diag19776_factors_turns_20261026","diag44_interactions_20261026","physics_impacts44_v1_20261026"],
+    "candidate_sha256":"9c92c3c568075dd80ffdff200f4cde758eb4848bd36d362523f977ce3d4429b9",
+    "factors_turns":"Unmodified11factor cases,16starts30s each seed3331; plus nominalyaw+/-0.08rad/s16starts30s seeds3349/3350.208starts total. Same design as41, original gates and observation noiseON. Includesmu1.1 and servo-dependent foot clearance.",
+    "interactions":"Unmodified2x2x2(mu1/.65,action+all4sensorlags0/20ms,servonominal/random),16starts30s each seed3361;128starts. Allnoise2x, nominal mass, zero impulses. Same recorded contrasts as41/42; compare actual initial_domain dictionaries before asserting pairing. Not exact mixed-env1or4replay because measurement lags are coupled.",
+    "impacts":"Unmodified four paired10s8env cases, baseline10687/current44 nominal/mixed, seed3347;32starts. Read-only500Hz raw net-normal-force/joint-speed/motor-effort observer, preserving contact history and first-episode censoring. Keep startup peaks and full10s trace; segmented analysis only supplemental, never a waiver. Compare with39only with source/method/provenance checks.",
+    "scope":"Fixed368development starts, no training between tests and no automatic promotion. Factor/interaction/impact tools and runtime code unchanged. All four original44reports remain immutable, including the failure. No45training/profile selected yet; all diagnostics must complete and be reviewed first.3500independent block remains reserved."
+  },
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}
