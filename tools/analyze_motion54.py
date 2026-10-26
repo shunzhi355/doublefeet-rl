@@ -100,7 +100,12 @@ def main():
         parser.error("Fresh analysis output must be a direct child of the completed run")
     mp = args.run / "manifest.json"
     m = json.loads(mp.read_text())
-    assert m["status"] == "awaiting_analysis" and len(m["results"]) == 8
+    observational = m.get("design") == "same_run_nonmutation_after_repeatability54"
+    assert m["status"] == "awaiting_analysis"
+    assert len(m["results"]) == (6 if observational else 8)
+    if observational:
+        assert m["repeatability_manifest_sha256"] == (
+            "7303312ae383db0131f83aa5dddebf0595382feb820e13528b1655adf5099ba9")
     records = []
     for row in m["results"]:
         if row["trace"] is None:
@@ -133,8 +138,11 @@ def main():
                             trace_sha256=row["trace"]["sha256"], per_environment=summaries))
     result = dict(run=str(args.run), manifest_sha256=sha(mp),
                   analysis_source_sha256=sha(__file__), records=records,
-                  scope="All64 traced start/model instances, not independent or causal. "
-                        "All8 replay reports and2 on/off pairs previously exact; no gate change.",
+                  scope="All64 traced start/model instances, not independent or causal. " + (
+                      "Six same-run-integrity traces after fixed repeatability audit; "
+                      "historical scores retained, no exact historical trajectory claim."
+                      if observational else
+                      "All8 replay reports and2 on/off pairs previously exact; no gate change."),
                   accepted=False, hardware_qualified=False, no_training=True)
     assert len(records) == 6 and sum(len(r["per_environment"]) for r in records) == 64
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")

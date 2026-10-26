@@ -1,0 +1,16 @@
+{
+  "status":"preregistered_not_launched",
+  "run":"motion54_observational_20261027",
+  "prerequisite":"Complete fixed four-source controls at manifest7303312a, preserving15/15/15/16 and same-source differences. Original exact-replay eight-job run remains error, not resumed or called passed.",
+  "jobs":[["54","feedback_q1_qd1"],["51","feedback_q1_qd1"],["54","mixed_line_1"],["51","mixed_line_1"],["54","mixed_line_7"],["51","mixed_line_7"]],
+  "settings":"All original16env30s feedback and8env150s line cases with exposed seeds/noise/physics/actions/measurements/gates. Retain all64 start/model instances. Do not filter failures or repeat for a better score.",
+  "logging_guard":"Export only existing50Hz buffers after all metrics. Assert exact protected history/mask and CPU/policy-CUDA RNG before/after serialization plus identical original report JSON inside the SAME evaluation. Deliberate mutation/RNG-draw tests must fail. No sensor/physics/policy updates added.",
+  "pairing":"All six use existing read-only initial snapshot. For each scenario, compare54then51 actual domain, recorded physical state, full actor input and initial Torch RNG; abort if these differ. No claim of full solver-state or future trajectory identity.",
+  "historical_results":"Retain old and new per-start quality failures, actual domain checks and differing report fields. Historical bitwise equality is descriptive, not an acceptance exemption. This suite never changes54 original509/512 or auxiliary508/512 status.",
+  "analysis":"Existing offline analyzer summarizes full traces, support/turn/push windows and spectra/correlations without changing gates. Distinguish mean drift from waveform variation; no causal attribution solely from correlations.",
+  "ppo_updates":0,
+  "independent3600_used":false,
+  "accepted":false,
+  "hardware_qualified":false,
+  "recovery_enabled":false
+}

@@ -1,0 +1,352 @@
+{
+  "status": "fixed_four_controls_complete_no_acceptance_exception",
+  "run": "repeatability54_motion_control_20261027",
+  "manifest_sha256": "7303312ae383db0131f83aa5dddebf0595382feb820e13528b1655adf5099ba9",
+  "source_files_verified": 310,
+  "original_passed": 15,
+  "all_counts": [
+    15,
+    15,
+    15,
+    16
+  ],
+  "accepted": false,
+  "review": {
+    "status": "awaiting_analysis",
+    "current_job": "new_2",
+    "error": null,
+    "results": [
+      {
+        "name": "old_1",
+        "report_sha256": "2089b5eeacf93ff3b8fc7a4ff69fefe51dc41d2b78da8f9c5da7b358f984fc4d",
+        "source_commit": "0dce5304a40040f9e89d3f4ae4bd105e2cf6f708",
+        "passed": 15,
+        "attempts": 16,
+        "survivors": 16,
+        "pairing_vs_old1": {
+          "actual_domain_equal_except_named_delays": true,
+          "actual_initial_state_equal": true,
+          "full_initial_actor_observation_equal": true,
+          "initial_torch_rng_equal": true,
+          "snapshots_read_only": true
+        },
+        "historical_fields_differing": [
+          "body_roll_p95_deg",
+          "both_feet_contact_fraction",
+          "contact_phase_agreement",
+          "contact_reference_slip_m_s",
+          "contact_speed_by_support",
+          "feet_phase",
+          "forward_progress_m",
+          "impulse_transients",
+          "joints",
+          "lateral_speed_rms_m_s",
+          "mean_speed_m_s",
+          "mean_yaw_rate_rad_s",
+          "per_environment",
+          "speed_rmse_m_s",
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rmse_per_environment": [
+          0.060286,
+          0.049072,
+          0.04658,
+          0.044224,
+          0.049711,
+          0.058838,
+          0.046529,
+          0.04441,
+          0.051074,
+          0.048308,
+          0.047051,
+          0.049572,
+          0.043939,
+          0.040166,
+          0.046764,
+          0.050054
+        ],
+        "failures_per_environment": [
+          [
+            "yaw_rate_rmse_rad_s"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "new_1",
+        "report_sha256": "da01c516457bc5297f6982e05f6a88ea4a12bc6067bc3c555e59c51bd3ba2344",
+        "source_commit": "65579d36ef30e6c05a034ca1c8e0baa804f60e21",
+        "passed": 15,
+        "attempts": 16,
+        "survivors": 16,
+        "pairing_vs_old1": {
+          "actual_domain_equal_except_named_delays": true,
+          "actual_initial_state_equal": true,
+          "full_initial_actor_observation_equal": true,
+          "initial_torch_rng_equal": true,
+          "snapshots_read_only": true
+        },
+        "historical_fields_differing": [
+          "body_roll_p95_deg",
+          "both_feet_contact_fraction",
+          "contact_phase_agreement",
+          "contact_reference_slip_m_s",
+          "contact_speed_by_support",
+          "feet_phase",
+          "forward_progress_m",
+          "impulse_transients",
+          "joints",
+          "lateral_speed_rms_m_s",
+          "mean_speed_m_s",
+          "mean_yaw_rate_rad_s",
+          "per_environment",
+          "speed_rmse_m_s",
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rmse_per_environment": [
+          0.061202,
+          0.050673,
+          0.046477,
+          0.044943,
+          0.0492,
+          0.059061,
+          0.047019,
+          0.046056,
+          0.050801,
+          0.04973,
+          0.04634,
+          0.050065,
+          0.042873,
+          0.039252,
+          0.046445,
+          0.049499
+        ],
+        "failures_per_environment": [
+          [
+            "yaw_rate_rmse_rad_s"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "old_2",
+        "report_sha256": "f6d2b8bc99f01a9247edbb5834d99a8b5e52c2e87431f12fec9e5ae9ce2bfd72",
+        "source_commit": "0dce5304a40040f9e89d3f4ae4bd105e2cf6f708",
+        "passed": 15,
+        "attempts": 16,
+        "survivors": 16,
+        "pairing_vs_old1": {
+          "actual_domain_equal_except_named_delays": true,
+          "actual_initial_state_equal": true,
+          "full_initial_actor_observation_equal": true,
+          "initial_torch_rng_equal": true,
+          "snapshots_read_only": true
+        },
+        "historical_fields_differing": [
+          "body_roll_p95_deg",
+          "both_feet_contact_fraction",
+          "contact_phase_agreement",
+          "contact_reference_slip_m_s",
+          "contact_speed_by_support",
+          "feet_phase",
+          "forward_progress_m",
+          "impulse_transients",
+          "joints",
+          "lateral_speed_rms_m_s",
+          "mean_speed_m_s",
+          "mean_yaw_rate_rad_s",
+          "per_environment",
+          "speed_rmse_m_s",
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rmse_per_environment": [
+          0.06115,
+          0.049396,
+          0.048154,
+          0.044029,
+          0.049642,
+          0.058599,
+          0.045941,
+          0.046494,
+          0.049568,
+          0.048724,
+          0.047828,
+          0.051257,
+          0.043151,
+          0.04019,
+          0.047663,
+          0.049981
+        ],
+        "failures_per_environment": [
+          [
+            "yaw_rate_rmse_rad_s"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "new_2",
+        "report_sha256": "c4731f210256b35397906aea6110c8b43396ff638974c8a8b1191d5c85c0bc32",
+        "source_commit": "65579d36ef30e6c05a034ca1c8e0baa804f60e21",
+        "passed": 16,
+        "attempts": 16,
+        "survivors": 16,
+        "pairing_vs_old1": {
+          "actual_domain_equal_except_named_delays": true,
+          "actual_initial_state_equal": true,
+          "full_initial_actor_observation_equal": true,
+          "initial_torch_rng_equal": true,
+          "snapshots_read_only": true
+        },
+        "historical_fields_differing": [
+          "body_roll_p95_deg",
+          "both_feet_contact_fraction",
+          "contact_phase_agreement",
+          "contact_reference_slip_m_s",
+          "contact_speed_by_support",
+          "feet_phase",
+          "forward_progress_m",
+          "impulse_transients",
+          "joints",
+          "lateral_speed_rms_m_s",
+          "mean_speed_m_s",
+          "mean_yaw_rate_rad_s",
+          "per_environment",
+          "speed_rmse_m_s",
+          "stage_pass",
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rmse_per_environment": [
+          0.058763,
+          0.04945,
+          0.046019,
+          0.044837,
+          0.048638,
+          0.059235,
+          0.047605,
+          0.045805,
+          0.049361,
+          0.047324,
+          0.047461,
+          0.049052,
+          0.044015,
+          0.041146,
+          0.047023,
+          0.049798
+        ],
+        "failures_per_environment": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      }
+    ],
+    "environment_switches": {
+      "PYTHONHASHSEED": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "OMP_NUM_THREADS": null
+    }
+  },
+  "native_tests": {
+    "passed": 472,
+    "warnings": 50,
+    "seconds": 14.98
+  },
+  "analysis": [
+    "Fixed old1/new1/old2/new2 gives15,15,15,16 passes; all64 first episodes survive.",
+    "All four actual recorded physical domains, recorded initial state, full initial actor observation and CPU+CUDA Torch RNG hashes exactly match. This does not measure all internal solver state or future RNG.",
+    "Old-source env0 yaw RMSE .060286 and .061150 differ from one another and historical .061369. New-source values .061202 and .058763 differ and cross the original .06 gate. No best repeat selected; no confidence interval or causal source-change effect inferred from four runs.",
+    "Same-source numerical variability exists before any motion logging. The exact historical-report precondition is not a valid way to isolate export effects from simulation variability. Original8-job suite remains error; no retry or reinterpretation as passed.",
+    "Next observational trace suite must prove export nonmutation within the SAME completed evaluation: exact original report JSON, all already collected metric tensors/mask, CPU and policy-device CUDA RNG before/after serialization. It may describe new trajectories at the same exposed settings but must preserve historical scores, all fresh failures and recorded-domain/initial pairing, with no exact historical trajectory or independent acceptance claim.",
+    "54 remains509/512 original development and508/512 auxiliary; the favorable replay does not replace either. No training or acceptance-tolerance exception is selected."
+  ],
+  "error_archive": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/motion54_parent51_control_20261027.tar.gz",
+    "sha256": "fafe0667b323e2ce2b0ea6869b01a5e7bc637f54488de400ab8ee1a85a4e9375",
+    "files": 332,
+    "bytes": 29286935,
+    "accepted": false,
+    "copies_verified": [
+      "workstation",
+      "local",
+      "github"
+    ],
+    "inventory_files_verified": 332,
+    "source_files_verified": 305
+  },
+  "archive": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/repeatability54_motion_control_20261027.tar.gz",
+    "sha256": "9bfc0e5456566fae189dc437210e67acabd93257f42ead95b661a3e55de918cb",
+    "files": 335,
+    "bytes": 28225344,
+    "accepted": false,
+    "copies_verified": [
+      "workstation",
+      "local",
+      "github"
+    ],
+    "inventory_files_verified": 335,
+    "source_files_verified": 310,
+    "github_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/repeatability54_motion_control_20261027.tar.gz"
+  },
+  "no_training": true,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}
