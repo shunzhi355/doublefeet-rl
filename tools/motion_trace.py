@@ -28,6 +28,8 @@ def validate_destination(path, report_path):
 
 def export_motion_trace(path, history, quality_mask, step_dt, metadata):
     """Serialize existing post-step buffers only after all metric computation."""
+    import torch
+
     path = Path(path)
     if path.suffix != ".npz" or path.exists():
         raise ValueError("Need a new explicit .npz trace")
@@ -35,6 +37,11 @@ def export_motion_trace(path, history, quality_mask, step_dt, metadata):
         raise ValueError("Need a finite positive policy step")
     if not REQUIRED <= history.keys() or "quality_mask" in history or "metadata_utf8" in history:
         raise ValueError("Missing required buffers or reserved array name")
+    protected = {name: value.detach().clone() for name, value in history.items()}
+    original_mask = quality_mask.detach().clone()
+    cpu_rng = torch.get_rng_state().clone()
+    cuda_rng = (torch.cuda.get_rng_state(quality_mask.device).clone()
+                if quality_mask.is_cuda else None)
     mask = quality_mask.detach().cpu().numpy()
     if mask.ndim != 2 or mask.dtype != np.bool_ or 0 in mask.shape:
         raise ValueError("Quality mask must be a nonempty boolean time-by-environment array")
@@ -65,6 +72,18 @@ def export_motion_trace(path, history, quality_mask, step_dt, metadata):
     )
     with path.open("xb") as stream:
         np.savez_compressed(stream, **arrays)
+    if not all(torch.equal(protected[name], history[name]) for name in history):
+        raise RuntimeError("Trace serialization modified a metric buffer")
+    if not torch.equal(original_mask, quality_mask):
+        raise RuntimeError("Trace serialization modified the quality mask")
+    if not torch.equal(cpu_rng, torch.get_rng_state()):
+        raise RuntimeError("Trace serialization modified CPU Torch RNG")
+    if cuda_rng is not None and not torch.equal(
+            cuda_rng, torch.cuda.get_rng_state(quality_mask.device)):
+        raise RuntimeError("Trace serialization modified policy-device CUDA RNG")
     return dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 bytes=path.stat().st_size, samples=mask.shape[0], num_envs=mask.shape[1],
-                step_dt_s=step_dt, accepted=False, hardware_qualified=False)
+                step_dt_s=step_dt, protected_history_and_mask_unchanged=True,
+                cpu_torch_rng_unchanged=True,
+                policy_device_cuda_rng_unchanged=True if cuda_rng is not None else None,
+                accepted=False, hardware_qualified=False)

@@ -510,7 +510,8 @@ def main():
             if args.motion_trace:
                 from tools.motion_trace import export_motion_trace
 
-                report["motion_trace"] = export_motion_trace(
+                historical_fields = json.dumps(report, sort_keys=True, allow_nan=False)
+                receipt = export_motion_trace(
                     args.motion_trace, h, mask, env.step_dt,
                     {name: report[name] for name in (
                         "task", "checkpoint", "seed", "num_envs", "requested_seconds",
@@ -518,6 +519,9 @@ def main():
                         "first_episode_failures",
                     )},
                 )
+                assert json.dumps(report, sort_keys=True, allow_nan=False) == historical_fields
+                receipt["same_run_historical_report_fields_unchanged"] = True
+                report["motion_trace"] = receipt
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             if args.camera_trace_dir:
                 (args.camera_trace_dir / "trace.json").write_text(

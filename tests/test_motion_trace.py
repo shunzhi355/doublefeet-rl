@@ -29,6 +29,8 @@ def test_exact_buffers_rng_and_inputs_preserved(tmp_path):
     assert all(torch.equal(before[k], history[k]) for k in history)
     assert result["samples"] == 6 and result["num_envs"] == 2
     assert result["step_dt_s"] == 0.02 and result["accepted"] is False
+    assert result["protected_history_and_mask_unchanged"] is True
+    assert result["cpu_torch_rng_unchanged"] is True
     with np.load(path, allow_pickle=False) as data:
         assert all(np.array_equal(data[k], history[k].numpy()) for k in history)
         assert np.array_equal(data["quality_mask"], mask.numpy())
@@ -81,3 +83,29 @@ def test_destination_and_no_overwrite(tmp_path):
     with pytest.raises(ValueError):
         export_motion_trace(path, history, mask, 0.02, {})
     assert path.read_bytes() == original
+
+
+def test_mutated_history_is_detected(tmp_path, monkeypatch):
+    history, mask = buffers()
+    save = np.savez_compressed
+
+    def corrupt(stream, **arrays):
+        arrays["yaw_error"][0, 0] += 1
+        save(stream, **arrays)
+
+    monkeypatch.setattr(np, "savez_compressed", corrupt)
+    with pytest.raises(RuntimeError, match="modified a metric buffer"):
+        export_motion_trace(tmp_path / "corrupt.npz", history, mask, 0.02, {})
+
+
+def test_rng_draw_is_detected(tmp_path, monkeypatch):
+    history, mask = buffers()
+    save = np.savez_compressed
+
+    def draw(stream, **arrays):
+        torch.rand(1)
+        save(stream, **arrays)
+
+    monkeypatch.setattr(np, "savez_compressed", draw)
+    with pytest.raises(RuntimeError, match="modified CPU Torch RNG"):
+        export_motion_trace(tmp_path / "rng.npz", history, mask, 0.02, {})
