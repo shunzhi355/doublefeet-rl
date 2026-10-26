@@ -1,0 +1,38 @@
+{
+  "status":"complete_development_rejected_pending_interaction_diagnostics",
+  "run":"robust45_balanced_mu_20261026",
+  "source_commit":"5367b700670879fc49142515b22dde506a936df6",
+  "candidate_sha256":"568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e",
+  "manifest_sha256":"2f621cff97af871a95fe8f9b7d03a60819dcd1dabe135c5a19d2becedbc43dcb",
+  "training":{"profile":"balanced_mu","seed":105,"num_envs":512,"updates":600,"parent":"robust44_full_mu_rehearsal_20261026 model19776","parent_sha256":"9c92c3c568075dd80ffdff200f4cde758eb4848bd36d362523f977ce3d4429b9","change":"Training-only simultaneous friction bands:128nominal(mu1),192lower[.65,.8],192upper[.8,1.1]. All44rewards/physics/actionlimits/optimizer/history preserved. Formal tests remain full-range uniform; no startup-neutral intervention."},
+  "preflight":{
+    "native_tests":"315passed50upstreamwarnings in11.37s",
+    "local_tests":"26focusedpassed1native-skip; fullsuite284passed30skipped1Windows-only URDF CRLF/LF reproducibility failure. No model/preparation edits. Native fullsuite passed.",
+    "probes":"Memory,walk,line,nominalanchor and512envbalancedmaterial allpassed. Native contactworldIDs coverall512; actualsolvercontactmu,mass,impulse and nominal overrides checked.",
+    "material_probe":{"cohort_counts":[128,192,192],"sampled_mu_ranges":[[1,1],[0.6507766246795654,0.7995223999023438],[0.8059325218200684,1.0970622301101685]],"seed":3290,"scope":"Independent native preflight, not a recorded512envPPOinitial-state snapshot. Runtime term retains sampledmu/mask; auxiliary16envposttrain report also records4/6/6bands but has noiseOFF and is not formal evidence."},
+    "before_control":{"passed":15,"attempts":16,"sha256":"a1ab71d206bc87984fc0319038b887cf4aa673dc8578d2f9e0708464701ce38c","strict_parent_count_matched":true,"actual_initial_domain_equals44":true,"same_failed_index":1,"repeatability_exception":false}
+  },
+  "passed_attempts":{"mixed_walk":[14,16],"nominal_walk":[16,16],"mixed_line":[7,8],"nominal_line":[8,8]},
+  "all48_first_episodes_survive":true,"all16_line_starts_complete_one_lap":true,
+  "provenance":"All217frozen source hashes, candidate bytes, before report and all four formal reports checked; passed_starts recomputed. Mixed walk and mixed line actualinitial_domain each exactly equal44. Nominal reports have noinitial_domain: no claim that two missing records prove pairing. All old gates/seeds/durations/noise retained;3500block remains unused.",
+  "reports":[
+    {"name":"mixed_walk","sha256":"744179eedefddaeff01f8c00390b1299492c5628d1e8c8dd91f679c758a22503","mean_speed":0.058344,"speed_rmse":0.010375,"yaw_rmse":0.048089,"raw_clip":0.000013,"phase":0.901164,"clear_right_left":[0.6274867058,0.8179708123],"stance_right_left":[0.9880090952,0.9681424499],"minimum_individual_clear":0.6047745347,"minimum_individual_stance":0.9165739417,"max50Hz_joint_speed":4.613635},
+    {"name":"nominal_walk","sha256":"0e8c621912957e9b691d8799646817fd1d479207c18a990737d9d638725a54db","mean_speed":0.059607,"speed_rmse":0.006926,"yaw_rmse":0.026330,"raw_clip":0,"phase":0.833685,"clear_right_left":[0.6132294536,0.7435344458],"stance_right_left":[0.9756132960,0.9212229252],"minimum_individual_clear":0.5755968094,"minimum_individual_stance":0.9068965316,"max50Hz_joint_speed":4.460053},
+    {"name":"mixed_line","sha256":"32065f8a07948e156684381e55d34a99362aaf135bba48c1946397840e76028f","mean_speed":0.059716,"speed_rmse":0.011769,"yaw_rmse":0.047535,"raw_clip":0.000002,"phase":0.908515,"clear_right_left":[0.6415849328,0.8442178369],"stance_right_left":[0.9937062860,0.9707037210],"cross_mean":0.018416,"cross_p95":0.040807,"minimum_individual_clear":0.5761486888,"minimum_individual_stance":0.9395973086,"max50Hz_joint_speed":4.860648},
+    {"name":"nominal_line","sha256":"cb5833fbfd106585a5f0a05ebe552548720673a00b13c34e49550f5575387d6b","mean_speed":0.060573,"speed_rmse":0.009784,"yaw_rmse":0.033956,"raw_clip":0,"phase":0.840428,"clear_right_left":[0.6175787449,0.7433531284],"stance_right_left":[0.9802293181,0.9262024760],"cross_mean":0.017615,"cross_p95":0.035886,"minimum_individual_clear":0.6107382178,"minimum_individual_stance":0.9178971052,"max50Hz_joint_speed":4.378420}
+  ],
+  "failures":[
+    {"case":"mixed_walk","index":1,"metric":"yaw_rate_rmse_rad_s","value":0.064984,"limit":0.06,"parent44":0.061044,"signed_mean_error":0.013805,"centered_std_from_rounded_report":0.0635007262,"actual_mu":0.8860275149,"base_mass_kg":1.3823146820,"action_lag_steps":1,"sensor_lag_steps":{"gyro":1,"gravity":1,"q":0,"qd":1}},
+    {"case":"mixed_walk","index":4,"metric":"yaw_rate_rmse_rad_s","value":0.061202,"limit":0.06,"parent44":0.059800,"signed_mean_error":-0.000198,"centered_std_from_rounded_report":0.0612016797,"actual_mu":0.6550414562,"base_mass_kg":1.3016629219,"action_lag_steps":1,"sensor_lag_steps":{"gyro":1,"gravity":1,"q":1,"qd":0}},
+    {"case":"mixed_line","index":0,"metric":"mean_yaw_tracking","signed_mean_error":0.021502,"limit":0.02,"parent44_signed_mean_error":0.011210,"mean_command":-0.058734,"mean_actual":-0.037232,"yaw_rmse":0.048777,"note":"Full lap and lower aggregateRMSE do not waive this signed-mean tracking failure. Closed-loop commands differ between policies; identical initialphysicaldomain does not mean identical trajectories/commands."}
+  ],
+  "interpretation":"Balanced friction density did not improve this fourcase development suite (45/48vs44's47/48). Support margins improved, some leftfootclearance improved, but nominal rightfootclearance margin and mixedyawtracking worsened. Walk failures are dominated by fluctuation rather than constantbias and shareaction/IMUlags; association alone does not establish causation. Do not further change yawcost based on a mistaken deadband assumption: yaw_tracking_cost is normalized squared error capped at25, not a tolerance deadband. Training already samplesyawcommands[-.12,.12].",
+  "archive":{"name":"robust45_balanced_mu_20261026.tar.gz","sha256":"510f6009f9e25aefe79e37c778070d1d8f4eff850424a11faafaa9e768fec1b5","bytes":29961220,"files":259,"verification":"Workstation archive read-back verified; other copies verified separately before release upload is claimed."},
+  "next_fixed_diagnostic_plan":{
+    "name":"diag45_interactions_20261026","candidate_sha256":"568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e",
+    "scope":"Same8interactioncasesas41/42/44:2x2x2mu1/.65,action+all4sensorlags0/20ms,servonominal/random;16starts30sseed3361each,total128. Allnoise2x,nominalmass,zeroimpulses; full unchanged gates. No training between tests; no holdout use or automatic promotion.",
+    "purpose":"Determine whether any lowmu+delay improvement offsets the observed regression before selecting another parent/training change. Compareactualinitial_domain before assertingpairing. Coupled4sensorlags are not exactreplays of mixedenv1or4.",
+    "runtime_note":"Defaultmaterial mapping is testedidentity/noextraRNG, and45beforecontrolmatched44withidenticalactualdomain; runtimefiles are not byte-identical44because optionalstratification was added. Native suite mustpassagain. No new46training/profile is selected until thisfixeddiagnostic is reviewed."
+  },
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}
