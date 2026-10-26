@@ -1,0 +1,39 @@
+{
+  "status":"planned_after_complete43_review_not_qualified",
+  "round43_review":{
+    "run":"robust43_low_mu_focus_20261026",
+    "source_commit":"039f9a71836961a518ee9429c9b496d14efd1096",
+    "candidate_sha256":"31a14d8f6e1fbc81246d381ecfbf8c1ad0f5d892fb33bafb40ed7403a41b00ee",
+    "manifest_sha256":"7c1fbfee7dfda086049a236bf17ce456186fb35ed10e6c552eb4319f71422c32",
+    "passed_attempts":{"mixed_walk":[14,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+    "all48_first_episodes_survive":true,"all16_line_starts_complete_one_lap":true,
+    "provenance":"All209frozen source hashes and candidate bytes verified. Mixed-walk initial_domain exactly equals parent41. All four formal reports completed; no rescoring or best-repeat selection.",
+    "reports":[
+      {"name":"mixed_walk","sha256":"8cf2148c9a698b983671811e6facf152a2370313be5e90cac6fd2f6de693b0ea","mean_speed":0.060253,"speed_rmse":0.010249,"yaw_rmse":0.046717,"raw_clip":0.000009,"phase":0.884461,"clear_right_left":[0.5979774594,0.7637599111],"stance_right_left":[0.9851709604,0.9472115636]},
+      {"name":"nominal_walk","sha256":"405e87b4eea2cc05679f489d53ae1c84824c7f276ff4b7973a0a3dd066bfaf2b","mean_speed":0.060998,"speed_rmse":0.006780,"yaw_rmse":0.028636,"raw_clip":0,"phase":0.816056,"clear_right_left":[0.5663129687,0.6944628358],"stance_right_left":[0.9787415862,0.8914327025]},
+      {"name":"mixed_line","sha256":"d840c6d803fcee64c44353185885e65f09015db9317650931ce035f8ba5e9c43","mean_speed":0.061996,"speed_rmse":0.011400,"yaw_rmse":0.050249,"raw_clip":0.000008,"phase":0.893540,"clear_right_left":[0.6096411943,0.7874935269],"stance_right_left":[0.9944581985,0.9498732686],"cross_mean":0.018089,"cross_p95":0.040780},
+      {"name":"nominal_line","sha256":"1e09683de27c87e6e6456efc17e9f0656c0332cb18e1ca0efbc86e675dda6ee2","mean_speed":0.062027,"speed_rmse":0.010246,"yaw_rmse":0.033584,"raw_clip":0,"phase":0.813582,"clear_right_left":[0.6124806404,0.6784976721],"stance_right_left":[0.9814876914,0.8855145574],"cross_mean":0.017148,"cross_p95":0.035613}
+    ],
+    "failures":[
+      {"case":"mixed_walk","index":0,"metric":"yaw_rate_rmse_rad_s","value":0.060122,"limit":0.06,"parent41":0.058131,"actual_mu":0.9903065562},
+      {"case":"mixed_walk","index":1,"metric":"yaw_rate_rmse_rad_s","value":0.067500,"limit":0.06,"parent41":0.057463,"actual_mu":0.8860275149}
+    ],
+    "previous_difficult_env4":{"mu":0.6550414562,"yaw_rmse41":0.062537,"yaw_rmse43":0.050728},
+    "minimum_individual_foot_clearance_fractions_by_case":[0.5278514624,0.5411140323,0.5281363129,0.6055756211],
+    "interpretation":"46/48is not qualified. Low-muenv4improved but higher-muenv0/1worsened, and nominal right-foot clearance margin decreased. This is consistent with a curriculum adaptation trade-off, not proof friction alone caused each failure: actuator/mass/independent-delay interactions remain. Do not erase the borderline0.060122failure. Preserve41/42/43and original scores.",
+    "archive":{"name":"robust43_low_mu_focus_20261026.tar.gz","sha256":"b6fc1d088d53df523eac6a90234533a4009b1362aada511269acc43bbb3f3422","bytes":29853052,"files":251}
+  },
+  "training":{
+    "name":"robust44_full_mu_rehearsal_20261026","profile":"full_mu_rehearsal",
+    "task":"DoubleFeet-AlignedMemoryWalk-v6","seed":104,"num_envs":512,"updates":300,
+    "parent":"robust43_low_mu_focus_20261026 model19477 (not42model19477)",
+    "parent_sha256":"31a14d8f6e1fbc81246d381ecfbf8c1ad0f5d892fb33bafb40ed7403a41b00ee",
+    "change":"Only restore mixed TRAINING material uniform[.65,.8] to original[.65,1.1], explicitly setting both friction fields. Keep25percent exact nominal physical cohort atmu1.0. Use a shorter300update rehearsal after43's600low-muupdates; no automatic subsequent training.",
+    "unchanged":"All41/43rewards(yaw-5,rawexcess-1500,coreclear-6,support-12), actor270/critic47, Adam moments, std0.04,LR3e-5, independent delays, noise2x, mass/servo/push ranges, all motor/action/filter/rate/clock limits.",
+    "hypothesis_and_risk":"Broader rehearsal may recover higher-friction combinations while retaining low-friction gains; it may instead undo43's improvement or reduce clearance/support margins. This is an explicit bounded follow-up, not assumed improvement or a deployment promise.",
+    "preflight":"Full native tests, original memory/walk/line/anchor probes, actual native material range[.65,1.1]plusnominal-cohort check. Strict original43beforemixed14/16control required before PPO. No39/37specific repeatability exception reused; abort and investigate any mismatch.",
+    "evaluation":"All original four formal development cases unchanged. Review every original report and foot/yaw/raw-action margin. Only afterall4pass: full-range factors/turns/interactions, candidate impact/video/interface checks, then still-unused416-start3500holdout. No waived failure or tuned acceptance seed."
+  },
+  "additional_realism_gap":"Read-only camera inventory found24older trace files, sampled once per0.4s rather than full25Hz. Existing tests cover synthetic geometry/association, not real illumination/shadows/blur. No new photometric validation or closed-loop camera robustness claim; vision code and current training are unchanged.",
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}

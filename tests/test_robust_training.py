@@ -19,6 +19,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("margin_refine", 101),
         ("margin_yaw", 102),
         ("low_mu_focus", 103),
+        ("full_mu_rehearsal", 104),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -84,6 +85,22 @@ def test_low_mu_curriculum_changes_only_training_material_range_not41_rewards_or
     }
     assert new["env.nominal_fraction"] == "0.25"
     assert new["env.rewards.yaw_error.weight"] == "-5.0"
+
+
+def test_full_mu_rehearsal_restores_only_training_range_from43():
+    _, before = training_setup("low_mu_focus", Path("payload.usd"))
+    seed, after = training_setup("full_mu_rehearsal", Path("payload.usd"))
+    assert seed == 104
+    old, new = (dict(item.split("=", 1) for item in rows) for rows in (before, after))
+    changed = {key for key in old if old[key] != new[key]}
+    assert old.keys() == new.keys()
+    assert changed == {
+        "env.events.physics_material.params.static_friction_range",
+        "env.events.physics_material.params.dynamic_friction_range",
+    }
+    assert all(old[key] == "[0.65,0.8]" and new[key] == "[0.65,1.1]" for key in changed)
+    _, original41 = training_setup("margin_refine", Path("payload.usd"))
+    assert all(new[key] == value for key, value in (s.split("=", 1) for s in original41))
 
 
 def test_native_material_probe_accepts_only_bounded_finite_intervals():
