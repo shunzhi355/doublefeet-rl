@@ -1,5 +1,6 @@
 {
-  "status": "native_preflight_passed_training_started_no_candidate_selected",
+  "status": "historical_preflight_passed_later_auxiliary_error_and_separate_evaluation_repair",
+  "follow_up": ["releases/robust52-post-training-error-review.json", "releases/robust52-evaluation-partial-review.json"],
   "source_commit": "a24f3fb6df4c3b76e8bf791bccbda40be314fb3e",
   "run": "robust52_half_gyro_small_step_20261026",
   "native_tests": "386passed50warnings12.44s",
