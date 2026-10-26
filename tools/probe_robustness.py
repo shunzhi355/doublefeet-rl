@@ -34,7 +34,10 @@ def main():
                         help="Opt-in balanced mixed-env friction bands; requires --mu-range")
     parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--num-envs", type=int, choices=(8, 512), default=8)
-    parser.add_argument("--imu-action-lag-focus", action="store_true")
+    lag = parser.add_mutually_exclusive_group()
+    lag.add_argument("--imu-action-lag-focus", action="store_true")
+    lag.add_argument("--upper-mu-lag-focus", action="store_true",
+                     help="Joint action/IMUlag in half the upper endpoint-curriculum band only")
     parser.add_argument("--mu-endpoint-focus", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -49,7 +52,11 @@ def main():
             or not math.isfinite(args.mu_split) or not low_mu < args.mu_split < high_mu):
         parser.error("Use --mu-range with a finite strictly interior --mu-split")
     if args.mu_endpoint_focus and (args.mu_split is None or args.imu_action_lag_focus):
-        parser.error("Endpoint focus requires split bands and independent delays")
+        parser.error("Endpoint focus requires split bands, not the legacy mixed-wide lag focus")
+    if args.upper_mu_lag_focus and (not args.mu_endpoint_focus or args.mu_split != .8
+                                    or (low_mu, high_mu) != (.65, 1.1)):
+        parser.error("Upper-only lag requires the reviewed full-range endpoint curriculum")
+    lag_enabled = args.imu_action_lag_focus or args.upper_mu_lag_focus
 
     import gymnasium as gym
     import numpy as np
@@ -66,7 +73,8 @@ def main():
     count_envs = args.num_envs
     cfg.scene.num_envs = count_envs
     cfg.nominal_fraction = args.nominal_fraction
-    cfg.imu_action_lag_focus = args.imu_action_lag_focus
+    cfg.imu_action_lag_focus = lag_enabled
+    cfg.imu_action_lag_upper_only = args.upper_mu_lag_focus
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
@@ -184,17 +192,22 @@ def main():
                     ("gyro", "base_ang_vel"), ("gravity", "projected_gravity"),
                     ("q", "joint_pos"), ("qd", "joint_vel"))}}
             focus = None
-            if args.imu_action_lag_focus:
+            if lag_enabled:
                 focus = env._robust_imu_action_lag_cohort
                 expected = torch.zeros_like(focus)
                 mixed = (~env._robust_nominal_cohort).nonzero().flatten()
+                if args.upper_mu_lag_focus:
+                    mixed = mixed[len(mixed) // 2:]
                 expected[mixed[::2][:len(mixed) // 2]] = True
                 assert torch.equal(focus, expected)
                 assert not (focus & env._robust_nominal_cohort).any()
                 if lower is not None and count_envs == 512 and args.nominal_fraction == .25:
-                    assert int(focus.sum()) == 192
-                    assert int((focus.cpu().numpy() & lower).sum()) == 96
+                    assert int(focus.sum()) == (96 if args.upper_mu_lag_focus else 192)
+                    assert int((focus.cpu().numpy() & lower).sum()) == (
+                        0 if args.upper_mu_lag_focus else 96)
                     assert int((focus.cpu().numpy() & ~lower & ~cohort).sum()) == 96
+                    if args.upper_mu_lag_focus:
+                        assert not (focus.cpu().numpy() & endpoint).any()
             for channel, buffer in buffers.items():
                 assert ((buffer.delay >= 0) & (buffer.delay <= 1)).all()
                 assert not buffer.delay[env._robust_nominal_cohort].any()
@@ -236,7 +249,8 @@ def main():
                 "critic_shape": list(obs["critic"].shape),
                 "actuator_parameters": {name: getattr(motor, name).cpu().tolist()
                                         for name in gains},
-                "imu_action_lag_focus": args.imu_action_lag_focus,
+                "imu_action_lag_focus": lag_enabled,
+                "imu_action_lag_upper_only": args.upper_mu_lag_focus,
                 "imu_action_lag_focus_cohort": None if focus is None else focus.cpu().tolist(),
                 "delay_steps": {k: v.delay.cpu().tolist() for k, v in buffers.items()},
                 "pre_focus_delay_steps": None if focus is None else {

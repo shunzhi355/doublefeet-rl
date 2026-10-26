@@ -7,6 +7,9 @@ def compare_lag_focus_probes(off, on):
     """Compare recorded native domains and pre-override draws, not just ranges."""
     if off.get("imu_action_lag_focus") is not False or on.get("imu_action_lag_focus") is not True:
         raise ValueError("Require an explicit focus-off/on probe pair")
+    upper_only = on.get("imu_action_lag_upper_only", False)
+    if type(upper_only) is not bool or off.get("imu_action_lag_upper_only", False) is not False:
+        raise ValueError("Require explicit valid upper-only selection and focus-off control")
     unchanged = (
         "task", "num_envs", "mu_range", "mu_split", "sampled_mu", "lower_mu_cohort",
         "nominal_fraction", "nominal_cohort", "loaded_base_masses_kg", "solver_body_masses_kg",
@@ -32,9 +35,10 @@ def compare_lag_focus_probes(off, on):
             or any(type(v) is not bool for v in [*nominal, *focus])):
         raise ValueError("Missing full boolean nominal/focus masks")
     mixed = [i for i, flag in enumerate(nominal) if not flag]
-    expected_ids = set(mixed[::2][:len(mixed) // 2])
+    eligible = mixed[len(mixed) // 2:] if upper_only else mixed
+    expected_ids = set(eligible[::2][:len(eligible) // 2])
     if focus != [i in expected_ids for i in range(count)] or len(expected_ids) == 0:
-        raise ValueError("Focus mask is not an interleaved half of the mixed cohort")
+        raise ValueError("Focus mask is not an interleaved half of the selected cohort")
     for channel in ("action", "gyro", "gravity", "q", "qd"):
         raw = on["pre_focus_delay_steps"][channel]
         if len(raw) != count or any(type(v) is not int or v not in (0, 1) for v in raw):
@@ -47,6 +51,34 @@ def compare_lag_focus_probes(off, on):
     return {"accepted_preflight": True, "mixed_envs": len(mixed),
             "focus_envs": len(expected_ids), "domain_and_rng_equal": True,
             "q_qd_samples_preserved": True, "hardware_qualified": False}
+
+
+def compare_upper_lag_probes(off, on):
+    """Endpoint-on pair: only96upper mixed environments receive joint action/IMUlag."""
+    if (off.get("imu_action_lag_upper_only") is not False
+            or on.get("imu_action_lag_upper_only") is not True
+            or any(r.get("mu_endpoint_focus") is not True for r in (off, on))):
+        raise ValueError("Require endpoint-on upper-lag OFF/ON comparison")
+    result = compare_lag_focus_probes(off, on)
+    equal = ("mu_endpoint_focus", "endpoint_mu_cohort", "pre_endpoint_mu", "sampled_delta_v")
+    if any(k not in off or k not in on or off[k] != on[k] for k in equal):
+        raise ValueError("Upper-only focus changed endpoint material or impulse draws")
+    if (on["num_envs"] != 512 or on["nominal_fraction"] != .25
+            or on["mu_range"] != [.65, 1.1] or on["mu_split"] != .8
+            or on["nominal_cohort"] != [i < 128 for i in range(512)]
+            or on["lower_mu_cohort"] != [128 <= i < 320 for i in range(512)]
+            or on["endpoint_mu_cohort"] != [128 <= i < 320 and i % 2 == 0 for i in range(512)]
+            or on["imu_action_lag_focus_cohort"] != [i >= 320 and i % 2 == 0 for i in range(512)]):
+        raise ValueError("Missing exact96upper-only focus and retained endpoint bands")
+    for r in (off, on):
+        if (set(r["contact_world_ids"]) != set(range(512))
+                or len(r["contact_world_ids"]) != len(r["contact_friction"])
+                or any(len(row) < 2 or any(abs(v - r["sampled_mu"][i]) > 1e-6
+                                           for v in row[:2])
+                       for i, row in zip(r["contact_world_ids"], r["contact_friction"],
+                                         strict=True))):
+            raise ValueError("Upper-lag native contacts do not match actual materials")
+    return result | {"upper_only": True, "lower_and_endpoint_delay_samples_preserved": True}
 
 
 def compare_strict_control(case, before, reference):

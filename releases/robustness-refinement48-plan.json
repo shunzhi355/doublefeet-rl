@@ -1,5 +1,5 @@
 {
-  "status":"planned_not_implemented_or_started",
+  "status":"implemented_local47passed8native-skipped_native_preflight_required_no48training_started",
   "formal_review":"releases/robust47-development-review.json",
   "completed47_diagnostics":{
     "source_commit":"9a0551da93ef118f85a31daf0dee65c502561922",
@@ -25,7 +25,8 @@
       "minimum_clear_per_case":[0.5915119052,0.5888593793,0.5968169570,0.6100795865],
       "minimum_stance_per_case":[0.9735631943,0.9701149464,0.9827586412,0.9866517782],
       "report_sha256":["99228489f3b464d42e2c6b8a3458856ac975547346b1938ba397cecd6341206d","5ef7544eba875721649855a3b12b2d274bec25aa682aa756d47b45f9d9738c7c","d8312a45d29ad7034e3791f1bfb46fbc753e3e9a6551c48d761dbe4477ecf377","c47819346b60f8b0081854d28345e42d003659abe0a847754d8e6cd826e689df"],
-      "comparison":"45:57/64,46:42/64. These are fixeddevelopmentcontrasts, notindependentqualification or exactmixedenv1replays."
+      "comparison":"45:57/64,46:42/64. These are fixeddevelopmentcontrasts, notindependentqualification or exactmixedenv1replays.",
+      "archive":{"sha256":"a26725b0b4b806fbac7cc6f666f3cf0dd29f3635313e7039678b678403aaa1ee","bytes":27699423,"files":245,"verification":"Workstation readback verified; othercopies verified separately."}
     }
   },
   "remaining_evidence":{

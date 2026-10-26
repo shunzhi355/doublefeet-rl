@@ -3,15 +3,23 @@
 import torch
 
 
-def imu_action_lag_cohort(nominal, enabled=False):
-    """Deterministic interleaved half of mixed IDs, independent of friction draws."""
-    if type(enabled) is not bool:
+def imu_action_lag_cohort(nominal, enabled=False, upper_only=False):
+    """Interleave half of mixed IDs, optionally restricted to their upper band.
+
+    The upper band uses the same global-ID split as stratify_friction; it is not
+    selected by a sample value, so no random stream or actor information changes.
+    """
+    if type(enabled) is not bool or type(upper_only) is not bool:
         raise ValueError("Joint-lag focus must be an explicit boolean")
+    if upper_only and not enabled:
+        raise ValueError("Upper-only selection requires enabled joint-lag focus")
     if not enabled:
         return None
     if nominal.ndim != 1 or nominal.dtype != torch.bool:
         raise ValueError("Expected the full boolean nominal cohort")
     mixed = (~nominal).nonzero().flatten()
+    if upper_only:
+        mixed = mixed[len(mixed) // 2:]
     if len(mixed) < 2:
         raise ValueError("Joint-lag focus requires at least two mixed environments")
     focus = torch.zeros_like(nominal)

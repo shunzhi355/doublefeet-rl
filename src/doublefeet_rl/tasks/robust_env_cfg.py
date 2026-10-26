@@ -69,6 +69,7 @@ def configure_robust(cfg, *, line):
 class DoubleFeetRobustWalkEnvCfg(DoubleFeetCommandWalkEnvCfg):
     nominal_fraction: float = 0.
     imu_action_lag_focus: bool = False
+    imu_action_lag_upper_only: bool = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -79,6 +80,7 @@ class DoubleFeetRobustWalkEnvCfg(DoubleFeetCommandWalkEnvCfg):
 class DoubleFeetRobustLineEnvCfg(DoubleFeetCommandLineEnvCfg):
     nominal_fraction: float = 0.
     imu_action_lag_focus: bool = False
+    imu_action_lag_upper_only: bool = False
 
     def __post_init__(self):
         super().__post_init__()

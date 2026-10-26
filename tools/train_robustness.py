@@ -16,6 +16,10 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "upper_mu_lag_focus":
+        _, settings = training_setup("mu_endpoint", usd)
+        return 108, [*settings, "env.imu_action_lag_focus=True",
+                     "env.imu_action_lag_upper_only=True"]
     if profile == "mu_endpoint":
         _, settings = training_setup("balanced_mu", usd)
         return 107, [*settings, "env.events.physics_material.params.endpoint_focus=True"]
@@ -193,6 +197,7 @@ def main():
             "balanced_mu",
             "imu_action_lag_focus",
             "mu_endpoint",
+            "upper_mu_lag_focus",
         ),
         default="stage1",
     )
@@ -226,6 +231,7 @@ def main():
         "balanced_mu",
         "imu_action_lag_focus",
         "mu_endpoint",
+        "upper_mu_lag_focus",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -306,7 +312,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     control_review = control_reference = None
     if args.repeatability_review:
-        if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint"):
+        if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
+                            "upper_mu_lag_focus"):
             parser.error("This profile requires strict parent control, no repeatability exception")
         if args.profile not in (
             "memory_continue",
@@ -349,6 +356,7 @@ def main():
             "balanced_mu",
             "imu_action_lag_focus",
             "mu_endpoint",
+            "upper_mu_lag_focus",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -365,11 +373,13 @@ def main():
         "balanced_mu",
         "imu_action_lag_focus",
         "mu_endpoint",
+        "upper_mu_lag_focus",
     )
     training_task = observation_task(training_task, memory=memory)
     if args.profile in (
         "aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw", "low_mu_focus",
         "full_mu_rehearsal", "balanced_mu", "imu_action_lag_focus", "mu_endpoint",
+        "upper_mu_lag_focus",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
@@ -534,6 +544,7 @@ def main():
                             "balanced_mu",
                             "imu_action_lag_focus",
                             "mu_endpoint",
+                            "upper_mu_lag_focus",
                         )
                         else []
                     ),
@@ -573,7 +584,7 @@ def main():
                 ],
             )
         if args.profile in ("low_mu_focus", "full_mu_rehearsal", "balanced_mu",
-                            "imu_action_lag_focus", "mu_endpoint"):
+                            "imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus"):
             run(
                 "probe_friction_curriculum",
                 [
@@ -582,7 +593,8 @@ def main():
                     "0.8" if args.profile == "low_mu_focus" else "1.1",
                     "--nominal-fraction", "0.25",
                     *(["--mu-split", "0.8", "--num-envs", "512"]
-                      if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint")
+                      if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
+                                          "upper_mu_lag_focus")
                       else []),
                     "--output", str(output / "probe_friction_curriculum.json"),
                 ],
@@ -603,7 +615,7 @@ def main():
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
-        if args.profile == "mu_endpoint":
+        if args.profile in ("mu_endpoint", "upper_mu_lag_focus"):
             from tools.endpoint_checks import compare_endpoint_probes
 
             run("probe_mu_endpoint", [
@@ -616,6 +628,23 @@ def main():
                 "probe_friction_curriculum.json", "probe_mu_endpoint.json"))
             manifest["endpoint_probe_comparison"] = {
                 **compare_endpoint_probes(json.loads(off.read_text()), json.loads(on.read_text())),
+                "off_sha256": sha(off), "on_sha256": sha(on),
+            }
+            save()
+        if args.profile == "upper_mu_lag_focus":
+            from tools.lag_focus_checks import compare_upper_lag_probes
+
+            run("probe_upper_mu_lag", [
+                sys.executable, "-u", "-m", "tools.probe_robustness",
+                "--task", training_task, "--mu-range", "0.65", "1.1",
+                "--mu-split", "0.8", "--num-envs", "512", "--nominal-fraction", "0.25",
+                "--mu-endpoint-focus", "--upper-mu-lag-focus",
+                "--output", str(output / "probe_upper_mu_lag.json"),
+            ])
+            off, on = (output / name for name in (
+                "probe_mu_endpoint.json", "probe_upper_mu_lag.json"))
+            manifest["upper_lag_probe_comparison"] = {
+                **compare_upper_lag_probes(json.loads(off.read_text()), json.loads(on.read_text())),
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
@@ -633,6 +662,7 @@ def main():
             "balanced_mu",
             "imu_action_lag_focus",
             "mu_endpoint",
+            "upper_mu_lag_focus",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
@@ -650,7 +680,7 @@ def main():
                 raise ValueError(
                     "Paired continuation control did not reproduce the parent pass count"
                 )
-            if args.profile in ("imu_action_lag_focus", "mu_endpoint"):
+            if args.profile in ("imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus"):
                 from tools.lag_focus_checks import compare_strict_control
 
                 compare_strict_control(

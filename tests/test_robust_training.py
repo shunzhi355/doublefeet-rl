@@ -23,6 +23,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("balanced_mu", 105),
         ("imu_action_lag_focus", 106),
         ("mu_endpoint", 107),
+        ("upper_mu_lag_focus", 108),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -139,3 +140,10 @@ def test_mu_endpoint_changes_only_training_material_density_not_lags_or_rewards(
     seed, after = training_setup("mu_endpoint", Path("payload.usd"))
     assert seed == 107
     assert after == [*before, "env.events.physics_material.params.endpoint_focus=True"]
+
+
+def test_upper_lag_changes_only_training_delay_cohort_preserving47endpoint_curriculum():
+    _, before = training_setup("mu_endpoint", Path("payload.usd"))
+    seed, after = training_setup("upper_mu_lag_focus", Path("payload.usd"))
+    assert seed == 108
+    assert after == [*before, "env.imu_action_lag_focus=True", "env.imu_action_lag_upper_only=True"]

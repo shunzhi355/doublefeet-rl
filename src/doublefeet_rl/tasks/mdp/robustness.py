@@ -31,12 +31,21 @@ def _nominal(env):
 
 def _apply_lag_focus(env, buffer, env_ids, source):
     enabled = getattr(env.cfg, "imu_action_lag_focus", False)
-    if type(enabled) is not bool:
+    upper_only = getattr(env.cfg, "imu_action_lag_upper_only", False)
+    if type(enabled) is not bool or type(upper_only) is not bool:
         raise ValueError("Joint-lag focus must be an explicit boolean")
+    if upper_only:
+        if not enabled:
+            raise ValueError("Upper-only selection requires enabled joint-lag focus")
+        params = env.cfg.events.physics_material.params
+        if (params.get("stratify_at") != .8
+                or params.get("endpoint_focus") is not True
+                or tuple(params.get("static_friction_range", ())) != (.65, 1.1)):
+            raise ValueError("Upper-only lag requires the reviewed full-range endpoint bands")
     if not enabled:
         return
     if not hasattr(env, "_robust_imu_action_lag_cohort"):
-        env._robust_imu_action_lag_cohort = imu_action_lag_cohort(_nominal(env), True)
+        env._robust_imu_action_lag_cohort = imu_action_lag_cohort(_nominal(env), True, upper_only)
     ids = buffer.indices if env_ids is None else buffer.indices[env_ids]
     original = buffer.delay[ids]
     # Opt-in audit state only, never an actor input or extra random draw.
