@@ -6,7 +6,12 @@ from isaaclab.managers import ManagerTermBase
 from isaaclab.utils import configclass
 
 from doublefeet_rl.actuators.lx824 import LX824Actuator
-from doublefeet_rl.robustness import StepDelay, material_shape_groups, nominal_cohort
+from doublefeet_rl.robustness import (
+    StepDelay,
+    material_shape_groups,
+    nominal_cohort,
+    stratify_friction,
+)
 from doublefeet_rl.tasks.mdp.smooth_motion import (
     SmoothJointPositionAction,
     SmoothJointPositionActionCfg,
@@ -89,15 +94,19 @@ class RandomizeContactMaterial(ManagerTermBase):
         self.mu = wp.to_torch(model.shape_material_mu)
         self.restitution = wp.to_torch(model.shape_material_restitution)
         self.sampled_mu = torch.zeros(env.num_envs, device=env.device)
+        self.lower_mu_cohort = None
 
     def __call__(self, env, env_ids, static_friction_range, dynamic_friction_range,
-                 restitution_range, num_buckets, asset_cfg, floor_mu=.2):
+                 restitution_range, num_buckets, asset_cfg, floor_mu=.2, stratify_at=None):
         del dynamic_friction_range, num_buckets, asset_cfg
         low, high = static_friction_range
         if not 0 < floor_mu <= low <= high <= 2 or tuple(restitution_range) != (0., 0.):
             raise ValueError("Expected a lower floor mu and zero restitution")
         ids = torch.arange(env.num_envs, device=env.device) if env_ids is None else env_ids
-        self.sampled_mu[ids] = torch.empty(len(ids), device=env.device).uniform_(low, high)
+        samples = torch.empty(len(ids), device=env.device).uniform_(low, high)
+        self.sampled_mu[ids], self.lower_mu_cohort = stratify_friction(
+            samples, ids, _nominal(env), (low, high), stratify_at
+        )
         self.sampled_mu[_nominal(env)] = 1.
         self.mu[self.robots[ids]] = self.sampled_mu[ids, None]
         self.restitution[self.robots[ids]] = 0

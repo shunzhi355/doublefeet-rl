@@ -16,6 +16,9 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "balanced_mu":
+        _, settings = training_setup("full_mu_rehearsal", usd)
+        return 105, [*settings, "env.events.physics_material.params.stratify_at=0.8"]
     if profile == "full_mu_rehearsal":
         _, settings = training_setup("margin_refine", usd)
         return 104, [
@@ -181,6 +184,7 @@ def main():
             "margin_yaw",
             "low_mu_focus",
             "full_mu_rehearsal",
+            "balanced_mu",
         ),
         default="stage1",
     )
@@ -211,6 +215,7 @@ def main():
         "margin_yaw",
         "low_mu_focus",
         "full_mu_rehearsal",
+        "balanced_mu",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -291,6 +296,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     control_review = control_reference = None
     if args.repeatability_review:
+        if args.profile == "balanced_mu":
+            parser.error("Balanced-mu requires a strict parent control, no repeatability exception")
         if args.profile not in (
             "memory_continue",
             "aligned",
@@ -329,6 +336,7 @@ def main():
             "margin_yaw",
             "low_mu_focus",
             "full_mu_rehearsal",
+            "balanced_mu",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -342,11 +350,12 @@ def main():
         "margin_yaw",
         "low_mu_focus",
         "full_mu_rehearsal",
+        "balanced_mu",
     )
     training_task = observation_task(training_task, memory=memory)
     if args.profile in (
         "aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw", "low_mu_focus",
-        "full_mu_rehearsal",
+        "full_mu_rehearsal", "balanced_mu",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
@@ -508,6 +517,7 @@ def main():
                             "margin_yaw",
                             "low_mu_focus",
                             "full_mu_rehearsal",
+                            "balanced_mu",
                         )
                         else []
                     ),
@@ -546,7 +556,7 @@ def main():
                     str(output / "probe_anchor.json"),
                 ],
             )
-        if args.profile in ("low_mu_focus", "full_mu_rehearsal"):
+        if args.profile in ("low_mu_focus", "full_mu_rehearsal", "balanced_mu"):
             run(
                 "probe_friction_curriculum",
                 [
@@ -554,6 +564,8 @@ def main():
                     "--task", training_task, "--mu-range", "0.65",
                     "0.8" if args.profile == "low_mu_focus" else "1.1",
                     "--nominal-fraction", "0.25",
+                    *(["--mu-split", "0.8", "--num-envs", "512"]
+                      if args.profile == "balanced_mu" else []),
                     "--output", str(output / "probe_friction_curriculum.json"),
                 ],
             )
@@ -568,6 +580,7 @@ def main():
             "margin_yaw",
             "low_mu_focus",
             "full_mu_rehearsal",
+            "balanced_mu",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:

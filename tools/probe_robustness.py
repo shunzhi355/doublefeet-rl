@@ -29,7 +29,10 @@ def main():
     material.add_argument("--mu", type=float, default=.6)
     material.add_argument("--mu-range", type=float, nargs=2,
                           help="Audit sampled material range as well as native contact values")
+    parser.add_argument("--mu-split", type=float,
+                        help="Opt-in balanced mixed-env friction bands; requires --mu-range")
     parser.add_argument("--nominal-fraction", type=float, default=0.)
+    parser.add_argument("--num-envs", type=int, choices=(8, 512), default=8)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -39,6 +42,9 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     requested_mu = args.mu if args.mu_range is None else None
+    if args.mu_split is not None and (args.mu_range is None
+            or not math.isfinite(args.mu_split) or not low_mu < args.mu_split < high_mu):
+        parser.error("Use --mu-range with a finite strictly interior --mu-split")
 
     import gymnasium as gym
     import numpy as np
@@ -52,8 +58,10 @@ def main():
         "physics=newton_mjwarp",
         f"env.events.physics_material.params.static_friction_range=[{low_mu},{high_mu}]",
     ])
-    cfg.scene.num_envs = 8
+    count_envs = args.num_envs
+    cfg.scene.num_envs = count_envs
     cfg.nominal_fraction = args.nominal_fraction
+    cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.seed = 3290
     cfg.episode_length_s = 20
     cfg.validate()
@@ -62,7 +70,7 @@ def main():
         try:
             env = wrapped.unwrapped
             obs, _ = wrapped.reset()
-            assert obs["policy"].shape == (8, 270 if "Memory" in args.task else 220)
+            assert obs["policy"].shape == (count_envs, 270 if "Memory" in args.task else 220)
             robot = env.scene["robot"]
             motor = robot.actuators["motors"]
             gains = {}
@@ -79,13 +87,13 @@ def main():
             masses = robot.data.body_mass.torch[:, base_id].cpu().tolist()
             assert all(1.19723 <= v <= 1.39724 for v in masses), masses
             for _ in range(25):
-                obs, _, _, _, _ = wrapped.step(torch.zeros(8, 10, device=env.device))
+                obs, _, _, _, _ = wrapped.step(torch.zeros(count_envs, 10, device=env.device))
                 assert torch.isfinite(obs["policy"]).all()
             solver = env.sim.physics_manager._solver
             data = solver.mjw_data
             solver_masses = solver.mjw_model.body_mass.numpy()
             public_masses = robot.data.body_mass.torch.cpu().numpy()
-            assert solver_masses.shape == (8, 12), solver_masses.shape
+            assert solver_masses.shape == (count_envs, 12), solver_masses.shape
             mass_solver_pass = bool(np.allclose(np.sort(solver_masses[:, 1:], axis=1),
                                                 np.sort(public_masses, axis=1), atol=1e-6))
             assert mass_solver_pass, (solver_masses, public_masses)
@@ -94,12 +102,25 @@ def main():
             friction = data.contact.friction.numpy()[:count]
             cohort = env._robust_nominal_cohort.cpu().numpy()
             world_ids = data.contact.worldid.numpy()[:count]
-            sampled_mu = env.event_manager.get_term_cfg(
-                "physics_material").func.sampled_mu.detach().cpu().numpy()
-            assert np.isfinite(sampled_mu).all() and sampled_mu.shape == (8,)
+            material_term = env.event_manager.get_term_cfg("physics_material").func
+            sampled_mu = material_term.sampled_mu.detach().cpu().numpy()
+            assert np.isfinite(sampled_mu).all() and sampled_mu.shape == (count_envs,)
             assert np.all(sampled_mu[~cohort] >= low_mu - 1e-6)
             assert np.all(sampled_mu[~cohort] <= high_mu + 1e-6)
             assert np.allclose(sampled_mu[cohort], 1., atol=1e-6)
+            lower = None
+            if args.mu_split is not None:
+                lower = material_term.lower_mu_cohort.detach().cpu().numpy()
+                expected_lower = np.zeros(count_envs, dtype=bool)
+                mixed_ids = np.flatnonzero(~cohort)
+                expected_lower[mixed_ids[:len(mixed_ids) // 2]] = True
+                assert np.array_equal(lower, expected_lower) and not np.any(lower & cohort)
+                assert np.all(sampled_mu[lower] <= args.mu_split + 1e-6)
+                assert np.all(sampled_mu[~lower & ~cohort] >= args.mu_split - 1e-6)
+                # Every band, including the nominal cohort, has real native contacts.
+                assert set(world_ids.tolist()) == set(range(count_envs))
+            else:
+                assert material_term.lower_mu_cohort is None
             expected_mu = sampled_mu[world_ids]
             material_pass = bool(np.allclose(friction[:, :2], expected_mu[:, None], atol=1e-6))
             if not material_pass:
@@ -124,7 +145,7 @@ def main():
                 args.output.write_text(json.dumps(diagnostic, indent=2), encoding="utf-8")
             assert material_pass, np.unique(friction[:, :2])
             push = env.event_manager.get_term_cfg("push_robot").func
-            ids = torch.arange(8, device=env.device)
+            ids = torch.arange(count_envs, device=env.device)
             before = robot.data.root_vel_w.torch.clone()
             pose = robot.data.root_link_pos_w.torch.clone()
             push(env, ids, x=.03, y=.02)
@@ -142,7 +163,11 @@ def main():
                 assert torch.allclose(nominal_kp, torch.full_like(nominal_kp, 8.))
             report = {
                 "task": args.task, "mu": requested_mu, "mu_range": [low_mu, high_mu],
+                "num_envs": count_envs,
                 "sampled_mu": sampled_mu.tolist(), "contact_count": count,
+                "mu_split": args.mu_split,
+                "lower_mu_cohort": None if lower is None else lower.tolist(),
+                "contact_world_ids": world_ids.tolist(),
                 "contact_mu_pass": material_pass, "contact_friction": friction.tolist(),
                 "geom_priority_unique": np.unique(solver.mjw_model.geom_priority.numpy()).tolist(),
                 "contact_geom_ids": data.contact.geom.numpy()[:count].tolist(),

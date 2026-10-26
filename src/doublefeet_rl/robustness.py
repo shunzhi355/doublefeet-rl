@@ -3,6 +3,43 @@
 import torch
 
 
+def stratify_friction(samples, env_ids, nominal, bounds, split=None):
+    """Map one existing uniform draw to two equally sized mixed-env bands.
+
+    Opt-in, no random draws. Cohorts use global nonnominal IDs, so partial calls
+    cannot reshuffle assignments. None returns the original tensor unchanged.
+    The caller retains its existing exact nominal-mu override.
+    """
+    if split is None:
+        return samples, None
+    import math
+
+    if (len(bounds) != 2
+            or any(isinstance(v, bool) or not isinstance(v, (float, int))
+                   or not math.isfinite(v) for v in (*bounds, split))
+            or not 0 < bounds[0] < split < bounds[1] <= 2):
+        raise ValueError("Friction split must be finite and strictly inside positive bounds<=2")
+    if (nominal.ndim != 1 or nominal.dtype != torch.bool
+            or env_ids.ndim != 1 or env_ids.dtype != torch.long
+            or samples.ndim != 1 or samples.shape != env_ids.shape
+            or not samples.is_floating_point()
+            or samples.device != nominal.device or samples.device != env_ids.device
+            or bool(((env_ids < 0) | (env_ids >= len(nominal))).any())
+            or not bool(torch.isfinite(samples).all())
+            or bool(((samples < bounds[0]) | (samples > bounds[1])).any())):
+        raise ValueError("Expected finite in-range samples, global IDs and a full boolean cohort")
+    mixed_ids = (~nominal).nonzero().flatten()
+    if len(mixed_ids) < 2:
+        raise ValueError("At least two mixed environments are required for stratification")
+    lower = torch.zeros_like(nominal)
+    lower[mixed_ids[:len(mixed_ids) // 2]] = True
+    low, high = bounds
+    quantile = (samples - low) / (high - low)
+    mapped = torch.where(lower[env_ids], low + quantile * (split - low),
+                         split + quantile * (high - split))
+    return torch.where(nominal[env_ids], samples, mapped), lower
+
+
 def nominal_cohort(count, fraction, device):
     """Training-only exact nominal environments; evaluation must use fraction zero."""
     import math

@@ -8,7 +8,69 @@ from doublefeet_rl.robustness import (
     impulse_metrics,
     material_shape_groups,
     nominal_cohort,
+    stratify_friction,
 )
+
+
+def test_default_material_mapping_is_identity_and_consumes_no_rng():
+    torch.manual_seed(105)
+    samples = torch.empty(512).uniform_(.65, 1.1)
+    original = samples.clone()
+    rng = torch.get_rng_state().clone()
+    result, lower = stratify_friction(samples, torch.arange(512),
+                                      nominal_cohort(512, .25, "cpu"), (.65, 1.1))
+    assert result is samples and lower is None
+    assert torch.equal(result, original) and torch.equal(rng, torch.get_rng_state())
+
+
+def test_balanced_material_cohorts_quantiles_and_partial_ids_without_extra_draws():
+    torch.manual_seed(105)
+    samples = torch.empty(512).uniform_(.65, 1.1)
+    original = samples.clone()
+    nominal = nominal_cohort(512, .25, "cpu")
+    ids = torch.arange(512)
+    rng = torch.get_rng_state().clone()
+    result, lower = stratify_friction(samples, ids, nominal, (.65, 1.1), .8)
+    assert torch.equal(torch.get_rng_state(), rng) and torch.equal(samples, original)
+    assert lower.sum() == 192 and nominal.sum() == 128 and (~lower & ~nominal).sum() == 192
+    assert not (lower & nominal).any()
+    assert torch.equal(lower.nonzero().flatten(), torch.arange(128, 320))
+    assert torch.equal(result[nominal], original[nominal])
+    q = (original - .65) / .45
+    assert torch.allclose(result[lower], (.65 + .15 * q)[lower])
+    assert torch.allclose(result[~lower & ~nominal], (.8 + .3 * q)[~lower & ~nominal])
+    result[nominal] = 1.  # The unchanged native caller's nominal override.
+    assert torch.all(result[nominal] == 1.)
+    assert torch.all((result[lower] >= .65) & (result[lower] <= .8))
+    assert torch.all((result[~lower & ~nominal] >= .8) & (result[~lower & ~nominal] <= 1.1))
+    subset = torch.tensor([511, 128, 320, 0, 319, 127])
+    partial, same_lower = stratify_friction(samples[subset], subset, nominal, (.65, 1.1), .8)
+    partial[nominal[subset]] = 1.
+    assert torch.equal(partial, result[subset]) and torch.equal(same_lower, lower)
+    assert torch.equal(torch.get_rng_state(), rng)
+
+
+def test_material_stratification_validates_bounds_and_global_ids():
+    samples, ids = torch.full((8,), .7), torch.arange(8)
+    nominal = nominal_cohort(8, .25, "cpu")
+    for bounds, split in (((.65, 1.1), True), ((.65, 1.1), float("nan")),
+                          ((.65, 1.1), float("inf")), ((.65, 1.1), .65),
+                          ((.65, 1.1), 1.1), ((1.1, .65), .8),
+                          ((0, 1.1), .8), ((.65, 2.1), .8), ((.65,), .8)):
+        with pytest.raises(ValueError):
+            stratify_friction(samples, ids, nominal, bounds, split)
+    for bad_samples, bad_ids, bad_nominal in (
+        (samples * float("nan"), ids, nominal), (samples * 2, ids, nominal),
+        (samples, ids + 1, nominal), (samples, ids - 1, nominal),
+        (samples, ids.float(), nominal), (samples, ids, nominal.long()),
+        (samples, ids, torch.ones_like(nominal)),
+    ):
+        with pytest.raises(ValueError):
+            stratify_friction(bad_samples, bad_ids, bad_nominal, (.65, 1.1), .8)
+    # Noncontiguous nominal IDs and odd mixed counts are deterministic too.
+    nominal = torch.tensor([True, False, True, False, False])
+    _, lower = stratify_friction(torch.full((5,), .7), torch.arange(5), nominal, (.65, 1.1), .8)
+    assert lower.tolist() == [False, True, False, False, False]
 
 
 def test_nominal_anchor_is_opt_in_and_bounded():
@@ -101,6 +163,7 @@ def test_robust_config_copy_and_nominal_preservation():
         assert cfg.observations.policy.history_length == 5
         assert cfg.observations.policy.joint_vel.scale == 0.05
         assert cfg.nominal_fraction == 0
+        assert cfg.events.physics_material.params["stratify_at"] is None
         cfg.nominal_fraction = 0.25
         cfg.events.push_robot.params["x"] = 0.01
         cfg.actions.joint_pos.delay_steps = (0, 0)

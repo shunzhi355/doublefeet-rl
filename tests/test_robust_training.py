@@ -20,6 +20,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("margin_yaw", 102),
         ("low_mu_focus", 103),
         ("full_mu_rehearsal", 104),
+        ("balanced_mu", 105),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -112,3 +113,13 @@ def test_native_material_probe_accepts_only_bounded_finite_intervals():
                 [.65, float("nan")], [.65, float("inf")], [.65, "0.8"]):
         with pytest.raises(ValueError):
             friction_probe_range(.6, bad)
+
+
+def test_balanced_mu_changes_only_training_density_not_range_rewards_or_evaluation():
+    _, before = training_setup("full_mu_rehearsal", Path("payload.usd"))
+    seed, after = training_setup("balanced_mu", Path("payload.usd"))
+    assert seed == 105
+    assert after == [*before, "env.events.physics_material.params.stratify_at=0.8"]
+    values = dict(row.split("=", 1) for row in after)
+    assert values["env.events.physics_material.params.static_friction_range"] == "[0.65,1.1]"
+    assert values["env.nominal_fraction"] == "0.25"

@@ -115,6 +115,11 @@ def main():
                                      "motor_velocity_limit")
                     },
                 }
+                if material.lower_mu_cohort is not None:
+                    initial_domain["lower_mu_cohort"] = material.lower_mu_cohort.cpu().tolist()
+                    initial_domain["nominal_cohort"] = env._robust_nominal_cohort.cpu().tolist()
+                    initial_domain["friction_split"] = cfg.events.physics_material.params[
+                        "stratify_at"]
             slide = env.reward_manager.get_term_cfg("slide").params
             sensor = env.scene.sensors[slide["sensor_cfg"].name]
             active = torch.ones(args.num_envs, device=env.device, dtype=torch.bool)

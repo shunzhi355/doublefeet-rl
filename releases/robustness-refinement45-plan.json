@@ -1,5 +1,6 @@
 {
-  "status":"planned_not_implemented_no45_training_started",
+  "status":"implemented_local_focused_tests_passed_native_preflight_required_no45_training_started",
+  "implementation_check":"Local focused26passed1native-skip; Ruff and diff checks passed. Windows fullsuite284passed30skipped1failure: test_model reproducible URDF bytes differ CRLF/LF on Windows. No model/preparation edits were made; full Linux native suite must pass before running. New native stratification probe uses512envs and records actual mu/cohorts/contact worldIDs, expecting128nominal192lower192upper. Default None returns unchanged samples and draws no new random numbers. No repeatability exception is allowed for this profile.",
   "evidence":["releases/robustness-refinement44-plan.json","releases/robust44-development-review.json","releases/robust44-diagnostic-review.json","releases/startup44-diagnostic-review.json"],
   "reason":"43low-mu-onlytraining improved originalenv4butlosthigher-muperformance.44full-uniformrehearsal improvedfootclearanceandhigher-mudevelopment cases, yet lowmu+delay combinations regressed:44interaction120/128versus41's125/128, with7of8failuresin lowmu+20mslags. A bounded simultaneous stratified curriculum is the next hypothesis, not an assumption of success. Do not keep alternating ranges that omit highermu in mixed training.",
   "training":{
