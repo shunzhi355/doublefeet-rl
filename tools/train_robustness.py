@@ -16,6 +16,13 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "endpoint_lag_small_step":
+        _, settings = training_setup("endpoint_lag_rehearsal", usd)
+        return 110, [
+            "agent.algorithm.learning_rate=0.000015"
+            if item.startswith("agent.algorithm.learning_rate=") else item
+            for item in settings
+        ]
     if profile == "endpoint_lag_rehearsal":
         _, settings = training_setup("upper_mu_lag_focus", usd)
         return 109, [*settings, "env.endpoint_imu_action_lag_focus=True"]
@@ -200,7 +207,7 @@ def main():
             "balanced_mu",
             "imu_action_lag_focus",
             "mu_endpoint",
-            "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+            "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
         ),
         default="stage1",
     )
@@ -234,7 +241,7 @@ def main():
         "balanced_mu",
         "imu_action_lag_focus",
         "mu_endpoint",
-        "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+        "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -316,7 +323,8 @@ def main():
     control_review = control_reference = None
     if args.repeatability_review:
         if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
-                            "upper_mu_lag_focus", "endpoint_lag_rehearsal"):
+                            "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+                            "endpoint_lag_small_step"):
             parser.error("This profile requires strict parent control, no repeatability exception")
         if args.profile not in (
             "memory_continue",
@@ -359,7 +367,7 @@ def main():
             "balanced_mu",
             "imu_action_lag_focus",
             "mu_endpoint",
-            "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+            "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -376,13 +384,13 @@ def main():
         "balanced_mu",
         "imu_action_lag_focus",
         "mu_endpoint",
-        "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+        "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
     )
     training_task = observation_task(training_task, memory=memory)
     if args.profile in (
         "aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw", "low_mu_focus",
         "full_mu_rehearsal", "balanced_mu", "imu_action_lag_focus", "mu_endpoint",
-        "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+        "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
@@ -392,6 +400,22 @@ def main():
         assert sha(args.checkpoint) == args.checkpoint_sha256
         resume = frozen / "outputs/robust_inputs/resume.pt"
         shutil.copy2(args.checkpoint, resume)
+    training_resume = resume
+    learning_rate_derivation = None
+    if args.profile == "endpoint_lag_small_step":
+        import torch
+
+        from tools.learning_rate_checks import compare_lr_only, retarget_checkpoint
+
+        original = torch.load(resume, map_location="cpu", weights_only=False)
+        training_resume = frozen / "outputs/robust_inputs/training_resume.pt"
+        torch.save(retarget_checkpoint(original), training_resume)
+        reloaded = torch.load(training_resume, map_location="cpu", weights_only=False)
+        learning_rate_derivation = {
+            **compare_lr_only(original, reloaded),
+            "source_sha256": sha(resume), "checkpoint_sha256": sha(training_resume),
+        }
+        assert sha(resume) == args.checkpoint_sha256
     if args.parent_manifest:
         shutil.copy2(args.parent_manifest, output / "parent_manifest.json")
     if args.repeatability_review:
@@ -420,6 +444,9 @@ def main():
         "baseline_sha256": MODEL_SHA,
         "resume_sha256": sha(resume),
         "resume_checkpoint": str(resume),
+        "training_resume_checkpoint": str(training_resume),
+        "training_resume_sha256": sha(training_resume),
+        "learning_rate_derivation": learning_rate_derivation,
         "parent_manifest_sha256": sha(args.parent_manifest) if args.parent_manifest else None,
         "payload_sha256": PAYLOAD_SHA,
         "hardware_qualified": False,
@@ -518,6 +545,21 @@ def main():
 
     save()
     try:
+        if learning_rate_derivation is not None:
+            run("probe_learning_rate", [
+                sys.executable, "-u", "-m", "tools.probe_learning_rate",
+                "--source-checkpoint", str(resume), "--source-sha256", sha(resume),
+                "--checkpoint", str(training_resume),
+                "--checkpoint-sha256", sha(training_resume),
+                "--output", str(output / "probe_learning_rate.json"),
+                *[arg for item in [*setup, *noise] for arg in ("--override", item)],
+            ])
+            lr_path = output / "probe_learning_rate.json"
+            lr_report = json.loads(lr_path.read_text())
+            assert lr_report["accepted_preflight"]
+            assert lr_report["checkpoint_sha256"] == sha(training_resume)
+            manifest["learning_rate_probe_sha256"] = sha(lr_path)
+            save()
         if memory:
             run(
                 "probe_memory",
@@ -548,6 +590,7 @@ def main():
                             "imu_action_lag_focus",
                             "mu_endpoint",
                             "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+                            "endpoint_lag_small_step",
                         )
                         else []
                     ),
@@ -588,7 +631,7 @@ def main():
             )
         if args.profile in ("low_mu_focus", "full_mu_rehearsal", "balanced_mu",
                             "imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
-                            "endpoint_lag_rehearsal"):
+                            "endpoint_lag_rehearsal", "endpoint_lag_small_step"):
             run(
                 "probe_friction_curriculum",
                 [
@@ -598,7 +641,8 @@ def main():
                     "--nominal-fraction", "0.25",
                     *(["--mu-split", "0.8", "--num-envs", "512"]
                       if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
-                                          "upper_mu_lag_focus", "endpoint_lag_rehearsal")
+                                          "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+                                          "endpoint_lag_small_step")
                       else []),
                     "--output", str(output / "probe_friction_curriculum.json"),
                 ],
@@ -619,7 +663,8 @@ def main():
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
-        if args.profile in ("mu_endpoint", "upper_mu_lag_focus", "endpoint_lag_rehearsal"):
+        if args.profile in ("mu_endpoint", "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+                            "endpoint_lag_small_step"):
             from tools.endpoint_checks import compare_endpoint_probes
 
             run("probe_mu_endpoint", [
@@ -635,7 +680,8 @@ def main():
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
-        if args.profile in ("upper_mu_lag_focus", "endpoint_lag_rehearsal"):
+        if args.profile in ("upper_mu_lag_focus", "endpoint_lag_rehearsal",
+                            "endpoint_lag_small_step"):
             from tools.lag_focus_checks import compare_upper_lag_probes
 
             run("probe_upper_mu_lag", [
@@ -652,7 +698,7 @@ def main():
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
-        if args.profile == "endpoint_lag_rehearsal":
+        if args.profile in ("endpoint_lag_rehearsal", "endpoint_lag_small_step"):
             from tools.lag_focus_checks import compare_endpoint_lag_probes
 
             run("probe_endpoint_lag_rehearsal", [
@@ -684,7 +730,7 @@ def main():
             "balanced_mu",
             "imu_action_lag_focus",
             "mu_endpoint",
-            "upper_mu_lag_focus", "endpoint_lag_rehearsal",
+            "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
@@ -703,7 +749,7 @@ def main():
                     "Paired continuation control did not reproduce the parent pass count"
                 )
             if args.profile in ("imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
-                                "endpoint_lag_rehearsal"):
+                                "endpoint_lag_rehearsal", "endpoint_lag_small_step"):
                 from tools.lag_focus_checks import compare_strict_control
 
                 compare_strict_control(
@@ -732,13 +778,18 @@ def main():
                 "--seed",
                 str(training_seed),
                 "--checkpoint",
-                str(resume),
+                str(training_resume),
                 *[arg for item in [*setup, *noise] for arg in ("--override", item)],
             ],
         )
         inner_path = frozen / "outputs/iterations" / args.name / "manifest.json"
         inner = json.loads(inner_path.read_text())
         checkpoint = Path(inner["checkpoint"])
+        if learning_rate_derivation is not None:
+            trained = torch.load(checkpoint, map_location="cpu", weights_only=False)
+            assert all(g["lr"] == 1.5e-5
+                       for g in trained["optimizer_state_dict"]["param_groups"])
+            manifest["final_optimizer_lr_verified"] = 1.5e-5
         manifest.update(
             status="evaluating", candidate=str(checkpoint), candidate_sha256=sha(checkpoint)
         )

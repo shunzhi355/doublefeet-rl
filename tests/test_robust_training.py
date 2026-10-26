@@ -25,6 +25,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("mu_endpoint", 107),
         ("upper_mu_lag_focus", 108),
         ("endpoint_lag_rehearsal", 109),
+        ("endpoint_lag_small_step", 110),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -156,3 +157,13 @@ def test_endpoint_lag_rehearsal_only_adds_one_flag_to48_without_startup_changes(
     assert seed == 109
     assert after == [*before, "env.endpoint_imu_action_lag_focus=True"]
     assert not any("init_state" in s or "neutral" in s for s in after)
+
+
+def test_small_step_changes_only_learning_rate_and_seed_not_domain_or_gate():
+    _, before = training_setup("endpoint_lag_rehearsal", Path("payload.usd"))
+    seed, after = training_setup("endpoint_lag_small_step", Path("payload.usd"))
+    assert seed == 110 and len(before) == len(after)
+    assert [(a, b) for a, b in zip(before, after, strict=True) if a != b] == [
+        ("agent.algorithm.learning_rate=0.00003", "agent.algorithm.learning_rate=0.000015")]
+    assert "agent.algorithm.schedule=fixed" in after
+    assert "env.endpoint_imu_action_lag_focus=True" in after

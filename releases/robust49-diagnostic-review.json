@@ -1,0 +1,453 @@
+{
+  "status": "complete399of400_rejected_with_original47of48",
+  "source_commit": "5a305a0b215143007aee9e90cb9333bbbdc793c1",
+  "candidate_sha256": "c0d3a289b854d5f1d1b5df8329ca50f5a3f8d2d128af62c494af512e2f837818",
+  "original_review": "releases/robust49-development-review.json",
+  "native_tests": "356passed50warnings13.24s",
+  "passed": 399,
+  "attempts": 400,
+  "all400_first_episodes_survive30s": true,
+  "runs": {
+    "diag49_factors_turns_20261026": {
+      "status": "awaiting_analysis",
+      "reports": [
+        {
+          "name": "nominalized",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "6b4a5ff0345a7e17321a77d8a600df6bf400aa3116aaf58b0a96998b3be14ea1",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5968169569969177,
+          "min_stance": 0.9087874889373779,
+          "max_yaw": 0.035043,
+          "failures": []
+        },
+        {
+          "name": "friction_low",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "5b7e5953d792773d1d51fbb58b696081d289eea1f64c71e78247b5023f0a52f3",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6074270606040955,
+          "min_stance": 0.9091954231262207,
+          "max_yaw": 0.038643,
+          "failures": []
+        },
+        {
+          "name": "friction_high",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "f06d140c474ef9062b22117cdc86d53fb2265f686012e5bd3077724479e66126",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6074270606040955,
+          "min_stance": 0.9098998308181763,
+          "max_yaw": 0.036119,
+          "failures": []
+        },
+        {
+          "name": "mass_low",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "2857f008108ca5a7c1ff7f122486d42550f5e6628c8b24974afdfb931a9109c1",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5862069129943848,
+          "min_stance": 0.8931034207344055,
+          "max_yaw": 0.037272,
+          "failures": []
+        },
+        {
+          "name": "mass_high",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "8fae30b5cacfef684ef0baea3654358653e27bce280bd991c0e4c1878c2bf3e6",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6074270606040955,
+          "min_stance": 0.9110121726989746,
+          "max_yaw": 0.037154,
+          "failures": []
+        },
+        {
+          "name": "servo_gains",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "5ae986007edb86454546839489e2460d1e752bda52d4c9df4107f8f9322d4b1a",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5543766617774963,
+          "min_stance": 0.9034482836723328,
+          "max_yaw": 0.046467,
+          "failures": []
+        },
+        {
+          "name": "servo_strength_speed",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "3ca6fc9fc03bee8e02a3bef810060e1208da1a1710c893fb82b55d966080eb7c",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.604774534702301,
+          "min_stance": 0.9065628051757812,
+          "max_yaw": 0.034868,
+          "failures": []
+        },
+        {
+          "name": "action_lag_20ms",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "845b350482ae551c243677812fc94341e2d61e37df2428a60a4727ca5760d09f",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.615384578704834,
+          "min_stance": 0.9833147525787354,
+          "max_yaw": 0.039671,
+          "failures": []
+        },
+        {
+          "name": "sensor_lag_20ms",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "f35c3fc1f577f1db8e312a2fe4f1a7b2d75834c1647f88469019f79d6239d96d",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.615384578704834,
+          "min_stance": 0.9413793087005615,
+          "max_yaw": 0.043869,
+          "failures": []
+        },
+        {
+          "name": "push_xy",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "634d763e1e1ce540e132ae1da05f0c3b3e93db3bbda914fc0c42cb56af16b2ce",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6021220088005066,
+          "min_stance": 0.912124514579773,
+          "max_yaw": 0.035484,
+          "failures": []
+        },
+        {
+          "name": "actor_noise2x",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "1b56c9419074bebd9ec031321609a34bbf786f506032cf73658565f5120f28e6",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5941644310951233,
+          "min_stance": 0.912124514579773,
+          "max_yaw": 0.037069,
+          "failures": []
+        },
+        {
+          "name": "yaw_positive",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "ac0908bc1178b167582161199f07687bcb82b2dab1e0046b37a440bd7e6c76d9",
+          "actual_domain_equals_prior": null,
+          "all_survive": true,
+          "min_clear": 0.5702917575836182,
+          "min_stance": 0.8977011442184448,
+          "max_yaw": 0.032382,
+          "failures": []
+        },
+        {
+          "name": "yaw_negative",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "62195f5b78651b7b7a5f0b1d45c8819fb2a115796c7ebec5c4fcec9a5dc29c15",
+          "actual_domain_equals_prior": null,
+          "all_survive": true,
+          "min_clear": 0.6127321124076843,
+          "min_stance": 0.9172413945198059,
+          "max_yaw": 0.031451,
+          "failures": []
+        }
+      ],
+      "run": "diag49_factors_turns_20261026",
+      "manifest_sha256": "aeebd54feb31a863bb6b417c3fc8165cb3b4115466afab3f100c6c349f2e886f",
+      "source_files_verified": 236,
+      "passed": 208,
+      "attempts": 208
+    },
+    "diag49_interactions_20261026": {
+      "status": "awaiting_analysis",
+      "reports": [
+        {
+          "name": "mu1p0_lag0_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "b55e342ec8a8bb25f0523575486e9201c6e7854a2b04cfbbaee1750da86681a0",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5994694828987122,
+          "min_stance": 0.9098998308181763,
+          "max_yaw": 0.036442,
+          "failures": []
+        },
+        {
+          "name": "mu1p0_lag0_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "9a987d5a08ff4c5072ac05d28a22fb7812ebdfc3621a225b921dd1236237789b",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5702917575836182,
+          "min_stance": 0.9087874889373779,
+          "max_yaw": 0.043315,
+          "failures": []
+        },
+        {
+          "name": "mu1p0_lag1_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "54d20844ef4eb77c97ae598d6ccb07b54492e8e9b28634dcb91c49fcce36a531",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6657825112342834,
+          "min_stance": 0.9942528605461121,
+          "max_yaw": 0.049236,
+          "failures": []
+        },
+        {
+          "name": "mu1p0_lag1_servo1",
+          "passed": 15,
+          "attempts": 16,
+          "report_sha256": "eae08e661973ec870627ce7fd2a489214db8df855ac65233bbcd5e5a18765f25",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6206896305084229,
+          "min_stance": 0.9931034445762634,
+          "max_yaw": 0.060738,
+          "failures": [
+            {
+              "index": 15,
+              "stage_failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rate_rmse_rad_s": 0.060738
+            }
+          ]
+        },
+        {
+          "name": "mu0p65_lag0_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "1d8c556ed08082df9539075cd95838059af07dfb521667fd21f4b34537983e2f",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6021220088005066,
+          "min_stance": 0.9076751470565796,
+          "max_yaw": 0.040322,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag0_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "26964431d00f36748fba5e3609392a9879c8ad69b6a441e22e734610aa65a97f",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5676392316818237,
+          "min_stance": 0.9022988677024841,
+          "max_yaw": 0.052657,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag1_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "3188c9a133347674d05e2789323a68e67a60970ac866884acce0cf649e77c0bd",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6816976070404053,
+          "min_stance": 0.9931034445762634,
+          "max_yaw": 0.045721,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag1_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "bb69c3c0ed9f68497aea6c621b4b97477ef917dab7a0f6b8f51a7408baae7c19",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6206896305084229,
+          "min_stance": 0.9844270944595337,
+          "max_yaw": 0.050617,
+          "failures": []
+        }
+      ],
+      "run": "diag49_interactions_20261026",
+      "manifest_sha256": "ad7b217610d09e8ead462ef988d60ad08ea0d394ad6e442e4b180e7aebce5d0c",
+      "source_files_verified": 236,
+      "passed": 127,
+      "attempts": 128
+    },
+    "diag49_feedback_delays_20261026": {
+      "status": "awaiting_analysis",
+      "reports": [
+        {
+          "name": "feedback_q0_qd0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "b6db374d65a72f8cc93f5d968ae6cbcaab5c0b3dcae6ce8d2dd8cba78157e762",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.644562304019928,
+          "min_stance": 0.982202410697937,
+          "max_yaw": 0.053068,
+          "failures": []
+        },
+        {
+          "name": "feedback_q0_qd1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "3a56d7c17b19cd6cad2bdfedb4023941c5eda0e0c0a7668fa4bf6a0ae8a53797",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6233421564102173,
+          "min_stance": 0.982758641242981,
+          "max_yaw": 0.05315,
+          "failures": []
+        },
+        {
+          "name": "feedback_q1_qd0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "9ab6148d02d867f7ada805f0b2e3977da41f0933bfaffd3fdde2428391e1199e",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6259946823120117,
+          "min_stance": 0.977011501789093,
+          "max_yaw": 0.049407,
+          "failures": []
+        },
+        {
+          "name": "feedback_q1_qd1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "9e314a478b2886ae993782a77137fc9c8627a212e9db336c9621785e6c0d0ccc",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6233421564102173,
+          "min_stance": 0.9804597496986389,
+          "max_yaw": 0.05168,
+          "failures": []
+        }
+      ],
+      "run": "diag49_feedback_delays_20261026",
+      "manifest_sha256": "a6133ca8afcd21f93216834608cbd0f4267e6f01789b5813b07d3da4a134cdb0",
+      "source_files_verified": 236,
+      "passed": 64,
+      "attempts": 64
+    }
+  },
+  "provenance": "All25frozen plans equal48 except payload path; allcandidate/report/source hashes checked and originalgates recomputed. All11factor,8interaction,4feedback actualinitialdomains equal48. Nominalturnreports do not recorddomain and are notproof ofphysicalpairing. Withinfeedback cases, allotherdomainvalues equalafterremovingq/qd; allfourcrossmodeldomains equal. No focus flags duringevaluation; no PPO between suites;3500unused.",
+  "comparison": {
+    "round48": {
+      "original": 48,
+      "diagnostics": 398
+    },
+    "round49": {
+      "original": 47,
+      "diagnostics": 399
+    },
+    "total_per_model": 448,
+    "passed_per_model": 446,
+    "interpretation": "Same combinedpasscount masksdifferentfailures. Neither qualifies; this is not an overallimprovement orindependentholdout.",
+    "upper_mu_joint_lag_varied_servo_env15": {
+      "round48": 0.059307,
+      "round49": 0.060738,
+      "limit": 0.06
+    },
+    "low_mu_feedback_env5": {
+      "case_order": [
+        "q0qd0",
+        "q0qd1",
+        "q1qd0",
+        "q1qd1"
+      ],
+      "round48": [
+        0.060067,
+        0.061616,
+        0.055157,
+        0.056797
+      ],
+      "round49": [
+        0.052042,
+        0.05315,
+        0.047046,
+        0.04798
+      ]
+    },
+    "servo_gains_min_clear": {
+      "round48": 0.5941644311,
+      "round49": 0.5543766618,
+      "limit": 0.5
+    },
+    "additional_tradeoffs": "Originalmixedline failsenv6yaw .060189 versus48 .049327. Allfouroriginal50Hzjoint-speed peaks rise; no500Hz safety claim. Bothlinecross-trackmeans/p95worsen. See originalreview forfullresults."
+  },
+  "line_env6_window_audit": {
+    "scope": "Descriptive existing3s windows before20impulses; not a no-pushcounterfactual. Same initialdomains and first3impulse times/vectors checked; closed-loopcommands differ withtrajectory. Doesnotprove causalmechanism.",
+    "round48": {
+      "pre_window_max_yaw_rmse": 0.05746091157,
+      "pre_windows_above_point06": 0
+    },
+    "round49": {
+      "pre_window_max_yaw_rmse": 0.06857349724,
+      "pre_windows_above_point06": 8
+    },
+    "note": "The excess is not confined to immediate post-push windows. Firstpush prewindow .050953to.054555 remainsbelow.06; subsequent prewindows mayinclude normalturn/gaitmotion and residualpriorpushresponse."
+  },
+  "archives": [
+    {
+      "name": "diag49_factors_turns_20261026.tar.gz",
+      "sha256": "8b863092e4b89eb975916ab55193a383782fbc4d51adc5535a540da6d710610b",
+      "bytes": 27934016,
+      "files": 273,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/diag49_interactions_20261026.tar.gz",
+      "sha256": "e5f35bbd4b36dcc833fcdc49a46edc5612bceb0dc9c09569c141a4b97d1cd043",
+      "files": 263,
+      "bytes": 27862400,
+      "accepted": false,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/diag49_feedback_delays_20261026.tar.gz",
+      "sha256": "9f50373ae04a75d60982ffe46c6d8913e0e8ef31bb31634f0ae954ff7e791368",
+      "files": 255,
+      "bytes": 27730369,
+      "accepted": false,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    }
+  ],
+  "sidecar": {
+    "name": "diagnostics49-research.sha256",
+    "bytes": 310,
+    "sha256": "a4fbdf5573ee03b8e3a28895b6c347031217d0ad5019bc5a3190f6fc1d97ab83"
+  },
+  "next": "Round50 plan is a fresh600update continuation from48, same49curriculum buthalvedactualoptimizerLR, not a selectedintermediate orparent49continuation. No effectclaimedbeforetesting. Keep original4cases andfixed400diagnostics, noqualificationonfailedcandidate.",
+  "accepted": false,
+  "recovery_enabled": false,
+  "hardware_qualified": false
+}

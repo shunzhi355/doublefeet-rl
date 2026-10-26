@@ -1,0 +1,28 @@
+{
+  "status": "implemented_locally_native_preflight_and_training_pending",
+  "evidence": [
+    "releases/robust49-development-review.json",
+    "releases/robust49-diagnostic-review.json",
+    "releases/robust48-diagnostic-review.json"
+  ],
+  "selection": "Parent48 retainsall48originalcases and128interactions butfails2lowmufeedbackstarts.49fixesbothwithmargin(.052042/.053150)butregressesoneoriginalmixedline andoneuppermuinteraction. Bothremain446/448onreuseddevelopmentstarts. Freshboundedcontinuationfrom48 aims tobalanceadaptationandretention; not a same-seed causalablation.",
+  "training": {
+    "name": "robust50_endpoint_lag_small_step_20261026",
+    "profile": "endpoint_lag_small_step",
+    "task": "DoubleFeet-AlignedMemoryWalk-v6",
+    "seed": 110,
+    "num_envs": 512,
+    "updates": 600,
+    "parent": "/home/up70/dog/doublefeet-rl-robust/outputs/robust48_upper_mu_lag_20261026/frozen/logs/rsl_rl/doublefeet_smooth/2026-10-26_12-06-53_robust48_upper_mu_lag_20261026_20261026_120649/model_21573.pt",
+    "parent_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+    "comparison_to49": "Samefrictiondensity,upper96+endpoint32lagfocus,independentq/qd,allotherphysics/sensor/reward/control/std.04 andmomenta/steps. Onlylearningrate3e-5to1.5e-5; seed109to110alsochanges. From48not49. No newactioncontract,modelaveraging,shorterselectedcheckpoint orstartupchange.",
+    "hypothesis": "49improveslowmu delaytail butotherconditionsdrift. Smallerfixedoptimizerstepsmayretain48behaviorwhilelearningthesameadditional32endpointcombinations. No guaranteedgain; metricsarenonlinear andstochastictrainingseedchanges. Do not assume halfLR means halfbehaviorchange.",
+    "learning_rate_safety": "PinnedRSLloadrestoresoptimizerparamgroups; fixedschedule doesnotoverwriteLRfromagentconfig. Retain originalresume.ptforbeforecontrol. Create separatelyhashedtraining_resume.ptwithonlyoptimizerparam_groups[].lrchanged3e-5to1.5e-5; recursiveexactcomparisonmustpreserveallotherweights,moments,steps,infos anditeration. Native512runnerloadpreflightmustobserveold3e-5despiteconfigured1.5e-5,thenactualnew1.5e-5withfixedschedule,identicalactoroutputs onsameobservations,unchangedmodelweights,moments,steps andRNG. FinalcandidateoptimizerLRcheckedalso. Neverresetmomenta.",
+    "preflight": "Fullnativesuite; newLRloadprobe; same49memory/physicalandfour512pairednativeprobes,actualcontactfrictionandallnonselecteddrawsverified. Strictbefore48mixedwalk16/16withsameactualdomain/failure-signatures/survival. Noexceptions.",
+    "evaluation": "Originalfourfulluniformmu.65..1.1 independentlagcases,allfocusOFF,samegates,seeds,noise,durations,2mmstartup. Reviewallfour andexisting400diagnostics beforechoosingnexttrainingorqualification. Noearly3500claim. Latestimpact/video/exportreviewstillrequired."
+  },
+  "local_tests": "Finalfocused46passed12native-onlyskipped2.55s; Ruff anddiffcheckclean. FullWindowslegacyURDFCRLFfailure documentedin49plan, notfixedhere. Native tests pending.",
+  "limitations": "No50nativepreflight,trainingorresults yet. Payloadcollisionextent/inertia,realfriction/servo/sensortiming unmeasured. Autorecoveryunsuccessfulanddisabled. Nohardwareoperation.",
+  "accepted": false,
+  "hardware_qualified": false
+}
