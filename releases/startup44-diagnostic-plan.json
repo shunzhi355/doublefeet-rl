@@ -1,0 +1,16 @@
+{
+  "status":"planned_diagnostic_only_no_training_or_controller_promotion",
+  "run":"startup44_neutral100ms_20261026",
+  "motivation":"44formal47/48andbroader328/336remainunqualified.500Hzcurrentnominal trace foundj2111=-5.64329815rad/s at0.022s,env0. Spawn root height is0.18127281022505706+0.002m; a2mmfreefall timescale near20ms is only a hypothesis, not proven causality or permission to erase startup.",
+  "parent":"robust44_full_mu_rehearsal_20261026",
+  "parent_manifest_sha256":"c2ed9d68798b84f8055a43b3e4772ebaec948fdb2c6ebf8990707c94414cd946",
+  "candidate_sha256":"9c92c3c568075dd80ffdff200f4cde758eb4848bd36d362523f977ce3d4429b9",
+  "baseline_sha256":"ca64d72ea995f95d5dc40f9b1bb3794f9910f31d624a033cabd7b7eecc03a8cb",
+  "fixed_design":"8cases,8starts each,2seconds,seed3347. Fixedorder nominalbaseline immediate/neutral100ms, nominalcurrent immediate/neutral100ms, mixedbaseline immediate/neutral100ms, mixedcurrent immediate/neutral100ms.64shortdevelopment starts; no3500use. Pinnedmodels/physics, allnoiseON, standardmixednoise2x.",
+  "intervention":"For first5policyticks only, issue zero normalized requests through the SAME delay/filter/motor chain; compute policy asusual and advance observations, gait, commands, physics and clocks. Thereafter issue rawpolicy unchanged. No root/joint teleport, clock freeze, hidden settling, excluded initial samples or changed spawn height. It is not a tested deployment startup controller.",
+  "provenance_fix":"Recordactualpostreset shape/solvermaterials, masses, gains/limits, transport/sensorlags, initialroot/joint/target/commandstate and common220observationprefix. Verify snapshots preserveCPU/CUDARNG, counters, ownedcontacthistory/timestamp, actions and existingobservations. No additional Sensor.data or observation-manager compute.",
+  "pairing":"Require identical domain/state/commonobservationprefix within same-model intervention pairs orstopandretainbothreports. Record ratherthanassume crossarchitecturebaseline/currentpairing; unequalinitialnoisesamplesorparametersareaconfound,notfixedbyrelabeling.",
+  "measurement":"2ms500Hzfullfirstepisodetrace includingstartup/failingstep, normalnetforce/actualjointspeed/modeledmotoreffort. Existing50Hzread-onlyhistory/actionchecks and raw/nativeforceagreement retained. Store first10policy raw/issuedrequeststoconfirm intervention. Allsource/report/tracehashes checked.",
+  "interpretation":"If neutralprefixreducesstartupspikewithverifiedsameinitialstate, it implicates earlyrequests inthisfixedexperiment; itdoesnotidentifyeverycauseorprovesafehardware. Ifspikeremains, initialcontact/geometryandunmodeledcompliance remainhypotheses. Do notoverwrite44full10straces orformalqualityreports, removepeaks, relaxgates, orqualifyfrom2secondsurvival. Reviewall8beforeanyfollowup. No45trainingprofileselected.",
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}

@@ -1,10 +1,98 @@
-"""Observer-only Newton physics-step trace. No contact-history reads at500Hz."""
+"""Newton physics-step trace, with an explicit optional startup-command contrast.
+
+Default control is unchanged. The optional neutral prefix is a diagnostic intervention,
+not a qualified startup controller. Both modes retain every sample from time zero.
+"""
 
 import argparse
 import importlib.metadata
 import json
 import math
 from pathlib import Path
+
+
+def startup_neutral_steps(seconds, step_dt):
+    if (isinstance(seconds, bool) or not isinstance(seconds, (float, int))
+            or not math.isfinite(seconds) or not 0 <= seconds <= .2
+            or isinstance(step_dt, bool) or not isinstance(step_dt, (int, float))
+            or not math.isfinite(step_dt) or step_dt <= 0):
+        raise ValueError("Neutral diagnostic prefix must be finite and within[0,.2]seconds")
+    ticks = seconds / step_dt
+    if not math.isclose(ticks, round(ticks), abs_tol=1e-8):
+        raise ValueError("Neutral prefix must contain whole policy ticks")
+    return round(ticks)
+
+
+def startup_request(raw, step, neutral_steps):
+    """Never mutate network outputs; zero means the existing default joint targets."""
+    return raw.new_zeros(raw.shape) if step < neutral_steps else raw
+
+
+def snapshot_initial_state(env, obs):
+    """Read actual postreset state without recomputing observations or drawing RNG."""
+    import torch
+    import warp as wp
+
+    robot = env.scene["robot"]
+    motor = robot.actuators["motors"]
+    action = env.action_manager.get_term("joint_pos")
+    sensor = env.scene.sensors["contact_forces"]
+    protected = [wp.to_torch(sensor._data._net_normal_forces_w_history),
+                 wp.to_torch(sensor._timestamp_last_update), action.processed_actions,
+                 action.requested_targets, env.action_manager.action, obs["policy"]]
+    before = [x.clone() for x in protected]
+    rng_cpu = torch.get_rng_state()
+    rng_cuda = torch.cuda.get_rng_state(env.device)
+    counters = (env.common_step_counter, env._sim_step_counter)
+    zero_delay = [0] * env.num_envs
+    terms = dict(zip(env.observation_manager.active_terms["policy"],
+                     env.observation_manager._group_obs_term_cfgs["policy"], strict=True))
+    model = env.sim.physics_manager.get_model()
+    solver = env.sim.physics_manager._solver.mjw_model
+    domain = {
+        "scope": "Actual postreset parameters before first physics step; not policy inputs",
+        "body_names": robot.body_names,
+        "body_mass_kg": robot.data.body_mass.torch.cpu().tolist(),
+        "shape_labels": list(model.shape_label),
+        "shape_material_mu": model.shape_material_mu.numpy().tolist(),
+        "shape_material_restitution": model.shape_material_restitution.numpy().tolist(),
+        "solver_body_mass_kg": solver.body_mass.numpy().tolist(),
+        "solver_geom_friction": solver.geom_friction.numpy().tolist(),
+        "solver_geom_priority": solver.geom_priority.numpy().tolist(),
+        "action_delay_steps": action.transport.delay.cpu().tolist()
+        if hasattr(action, "transport") else zero_delay,
+        "measurement_delay_steps": {
+            name: terms[name].func.buffer.delay.cpu().tolist()
+            if hasattr(terms[name].func, "buffer") else zero_delay
+            for name in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel")
+        },
+        "motor_joint_names": motor.joint_names,
+        "actuator_parameters": {
+            name: getattr(motor, name).cpu().tolist()
+            for name in ("stiffness", "damping", "motor_effort_limit", "motor_velocity_limit")
+        },
+    }
+    state = {
+        "root_xyz_relative": (robot.data.root_link_pos_w.torch
+                              - env.scene.env_origins).cpu().tolist(),
+        "root_quat_xyzw": robot.data.root_link_quat_w.torch.cpu().tolist(),
+        "root_velocity": robot.data.root_vel_w.torch.cpu().tolist(),
+        "joint_names": robot.joint_names,
+        "joint_pos": robot.data.joint_pos.torch.cpu().tolist(),
+        "joint_vel": robot.data.joint_vel.torch.cpu().tolist(),
+        "applied_targets": action.processed_actions.cpu().tolist(),
+        "requested_targets": action.requested_targets.cpu().tolist(),
+        "base_velocity_command": env.command_manager.get_command("base_velocity").cpu().tolist(),
+    }
+    observation = {"shape": list(obs["policy"].shape),
+                   "common_prefix220": obs["policy"][:, :220].cpu().tolist()}
+    json.dumps((domain, state, observation), allow_nan=False)
+    for old, new in zip(before, protected, strict=True):
+        torch.testing.assert_close(old, new, atol=0, rtol=0)
+    assert torch.equal(rng_cpu, torch.get_rng_state())
+    assert torch.equal(rng_cuda, torch.cuda.get_rng_state(env.device))
+    assert counters == (env.common_step_counter, env._sim_step_counter)
+    return domain, state, observation
 
 
 def trace_summary(trace, foot_ids, dt):
@@ -100,6 +188,8 @@ def main():
     parser.add_argument("--seconds", type=float, default=10)
     parser.add_argument("--num-envs", type=int, default=8)
     parser.add_argument("--seed", type=int, default=3347)
+    parser.add_argument("--startup-neutral-seconds", type=float, default=0,
+                        help="Diagnostic only: issue zero normalized requests initially, max0.2s")
     parser.add_argument("--override", action="append", default=[])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -126,6 +216,9 @@ def main():
     cfg.scene.num_envs, cfg.seed = args.num_envs, args.seed
     cfg.observations.policy.enable_corruption = True
     cfg.episode_length_s = args.seconds + 1
+    neutral_steps = startup_neutral_steps(args.startup_neutral_seconds, cfg.sim.dt * cfg.decimation)
+    if args.startup_neutral_seconds >= args.seconds:
+        parser.error("Observe policy motion after the neutral prefix as well")
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
         wrapped = RslRlVecEnvWrapper(gym.make(args.task, cfg=cfg), clip_actions=agent.clip_actions)
         observer = None
@@ -135,16 +228,24 @@ def main():
             runner.load(str(args.checkpoint))
             policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
+            initial_domain, initial_state, initial_observation = snapshot_initial_state(env, obs)
             observer = PhysicsObserver(env)
             env.scene.update = observer.update
             foot_ids = env.reward_manager.get_term_cfg("support").params["sensor_cfg"].body_ids
             failures = [[] for _ in range(env.num_envs)]
             boundary_error = 0.0
             steps = math.ceil(args.seconds / env.step_dt)
+            startup_commands = []
             with torch.inference_mode():
                 for _step in range(steps):
                     count = observer.counter
-                    obs, reward, done, _ = wrapped.step(policy(obs))
+                    raw = policy(obs)
+                    issued = startup_request(raw, _step, neutral_steps)
+                    if _step < 10:
+                        startup_commands.append({"step": _step, "time_s": _step * env.step_dt,
+                                                 "raw": raw.cpu().tolist(),
+                                                 "issued": issued.cpu().tolist()})
+                    obs, reward, done, _ = wrapped.step(issued)
                     assert observer.counter - count == cfg.decimation
                     assert torch.isfinite(reward).all() and torch.isfinite(obs["policy"]).all()
                     alive = observer.active & ~done.bool()
@@ -176,6 +277,15 @@ def main():
                 "overrides": args.override,
                 "checkpoint_sha256": sha(args.checkpoint),
                 "source_sha256": sha(__file__),
+                "observations_corruption": True,
+                "policy_deterministic": True,
+                "startup_neutral_seconds": args.startup_neutral_seconds,
+                "startup_neutral_policy_ticks": neutral_steps,
+                "startup_commands_first10_policy_ticks": startup_commands,
+                "initial_domain": initial_domain,
+                "initial_state": initial_state,
+                "initial_observation": initial_observation,
+                "initial_snapshot_preserves_rng_counters_history_actions_observation": True,
                 "survivors": int(observer.active.sum()),
                 "first_episode_failures": failures,
                 "sensor_names": observer.sensor.sensor_names,
@@ -187,12 +297,14 @@ def main():
                 "summary": trace_summary(trace, foot_ids, env.physics_dt),
                 "accepted": False,
                 "hardware_qualified": False,
-                "scope": "Observer-only500Hz sampled net normal force per body, actual joint "
+                "scope": "500Hz sampled net normal force per body, actual joint "
                 "velocity and modeled applied motor effort. Includes startup and first failing "
                 "step, excludes later reset episodes. Not individual contact-point force, "
                 "continuous-time maxima, calibrated real-servo loads or a delivery qualification. "
                 "No extra Sensor.data reads, observation recomputes, reward changes "
-                "or action writes.",
+                "or observer action writes. Nonzero startup_neutral_seconds explicitly changes "
+                "issued requests only during the recorded initial prefix; no pose reset, "
+                "hidden settling period, clock freeze or deleted startup samples.",
             }
             args.output.parent.mkdir(parents=True, exist_ok=True)
             torch.save(trace, args.output.with_suffix(".pt"))
