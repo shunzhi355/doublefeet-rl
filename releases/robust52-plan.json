@@ -1,0 +1,56 @@
+{
+  "status": "planned_after_complete51_review_pending_native_preflight",
+  "run": "robust52_half_gyro_small_step_20261026",
+  "profile": "half_gyro_small_step",
+  "seed": 112,
+  "iterations": 600,
+  "num_envs": 512,
+  "parent_run": "robust51_upper_gyro_small_step_20261026",
+  "parent_manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
+  "parent_candidate_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "evidence": "releases/robust51-diagnostic-review.json",
+  "change": "Retain extra gyro-only focus on48IDs321,325,...509; release48IDs323,327,...511 to their exact original independent0/1 draws. Old upper96 action/IMU focus, lowendpoint32focus, action/gravity/q/qd draws unchanged. No extraRNG or actor inputs.",
+  "expected_upper_mixed_gyro1_fraction": {
+    "round51": 1,
+    "round52": 0.875,
+    "note": "Training expectation only: old96+extra48forced, remaining48independent. Actual batch counts must be measured. Formal independent sampling unchanged."
+  },
+  "retained": {
+    "learning_rate": 0.000015,
+    "checkpoint_derivation": false,
+    "optimizer_weights_moments_steps": "preserve exactly before continuing",
+    "std": 0.04,
+    "yaw_reward": -5,
+    "raw_excess_reward": -1500,
+    "core_clearance_reward": -6,
+    "support_reward": -12,
+    "nominal_fraction": 0.25,
+    "friction_range": [
+      0.65,
+      1.1
+    ],
+    "friction_split": 0.8,
+    "payload": "Same1kgpoint mass; no calibrated added intrinsic inertia/collision",
+    "startup": "Original2mm clearance; zero neutral hold",
+    "formal_evaluation": "All focus flags OFF; original independent0/20ms delays, ranges, noise, gates"
+  },
+  "tradeoff": "Hypothesis: retain51gyro-delay gains while rehearsing more gyro0 upper-domain cases. Does not directly alter lowendpoint failure curriculum; all old failures and successes must be rechecked. Not a guaranteed improvement or same-seed causal ablation.",
+  "required_before_ppo": [
+    "Completed and reviewed all464diag51 plus original48",
+    "Full native tests",
+    "512env unchanged checkpoint/native optimizer/fixed1.5e-5 and identical actor/RNG preflight",
+    "Full original physical/memory/curriculum probes",
+    "Both extra96 and extra48 native comparisons against same endpoint base, actual contacts/domain/RNG/all other delays preserved",
+    "Strict16/16 original parent mixed-walk count, per-start failure signature and actual-domain reproduction"
+  ],
+  "after": [
+    "Only final600-update endpoint selected",
+    "Original48 plus unchanged400 plus all8exposed mixed150s cases64starts retained",
+    "No3600claim until all512 development and startup500Hz/video/export/interface review",
+    "No hardware operation or safe get-up claim"
+  ],
+  "local_tests": "51passed18native-onlyskipped2.74s;Ruffclean",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

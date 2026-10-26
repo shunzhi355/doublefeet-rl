@@ -63,12 +63,14 @@ def test_native_training_flag_is_opt_in_and_formal_tasks_keep_all_independent_de
 
 @pytest.mark.skipif(importlib.util.find_spec("isaaclab") is None, reason="Native stack required")
 @pytest.mark.parametrize("source", ["action", "gyro", "gravity", "q", "qd"])
-def test_native_only_gyro_changes_and_partial_resets_preserve_other_ids_and_history(source):
+@pytest.mark.parametrize("half", [False, True])
+def test_native_only_gyro_changes_and_partial_resets_preserve_other_ids_and_history(source, half):
     from doublefeet_rl.tasks.mdp.robustness import _apply_lag_focus
 
     cfg = SimpleNamespace(nominal_fraction=.25, imu_action_lag_focus=True,
                           imu_action_lag_upper_only=True, endpoint_imu_action_lag_focus=True,
-                          upper_gyro_lag_focus=True, events=SimpleNamespace(
+                          upper_gyro_lag_focus=True, upper_gyro_lag_half_focus=half,
+                          events=SimpleNamespace(
                               physics_material=SimpleNamespace(params=dict(
                                   stratify_at=.8, endpoint_focus=True,
                                   static_friction_range=(.65, 1.1)))))
@@ -79,7 +81,7 @@ def test_native_only_gyro_changes_and_partial_resets_preserve_other_ids_and_hist
     _apply_lag_focus(env, buffer, None, source)
     oldmask = env._robust_imu_action_lag_cohort | env._robust_endpoint_lag_cohort
     extra = env._robust_upper_gyro_lag_cohort
-    assert extra.sum() == 96 and not (extra & oldmask).any()
+    assert extra.sum() == (48 if half else 96) and not (extra & oldmask).any()
     expected = raw.clone()
     if source in ("action", "gyro", "gravity"):
         expected[oldmask] = 1

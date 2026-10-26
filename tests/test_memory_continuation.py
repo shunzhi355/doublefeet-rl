@@ -15,7 +15,8 @@ from doublefeet_rl.action_memory import expand_checkpoint
     "profile", ["memory_continue", "aligned", "phase_support", "yaw_refine", "margin_refine",
                 "margin_yaw", "low_mu_focus", "full_mu_rehearsal", "balanced_mu",
                 "imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
-                "endpoint_lag_rehearsal", "endpoint_lag_small_step"]
+                "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+                "upper_gyro_small_step", "half_gyro_small_step"]
 )
 def test_continuation_requires_finished_original_reports_and_preserves_checkpoint(
     tmp_path, monkeypatch, profile
@@ -23,6 +24,9 @@ def test_continuation_requires_finished_original_reports_and_preserves_checkpoin
     checkpoint = tmp_path / "model.pt"
     model, _ = expand_checkpoint(refresh(checkpoint_fixture()))
     model["actor_state_dict"]["mlp.0.weight"][:, 220:] = 0.01  # genuinely trained new columns
+    if profile in train_robustness.UNCHANGED_SMALL_STEP_PROFILES:
+        for group in model["optimizer_state_dict"]["param_groups"]:
+            group["lr"] = 1.5e-5
     torch.save(model, checkpoint)
     digest = sha(checkpoint)
     manifest_path = tmp_path / "manifest.json"
@@ -76,6 +80,7 @@ def test_continuation_requires_finished_original_reports_and_preserves_checkpoin
             digest,
             "--parent-manifest",
             str(manifest_path),
+            "--num-envs", "512", "--iterations", "600",
         ],
     )
 

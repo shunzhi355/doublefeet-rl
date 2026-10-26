@@ -26,6 +26,8 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("upper_mu_lag_focus", 108),
         ("endpoint_lag_rehearsal", 109),
         ("endpoint_lag_small_step", 110),
+        ("upper_gyro_small_step", 111),
+        ("half_gyro_small_step", 112),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
