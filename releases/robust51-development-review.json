@@ -1,0 +1,547 @@
+{
+  "status": "original48_pass_pending_fixed400_exposed64_and_new_independent_qualification",
+  "run": "robust51_upper_gyro_small_step_20261026",
+  "manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
+  "candidate": "/home/up70/dog/doublefeet-rl-robust/outputs/robust51_upper_gyro_small_step_20261026/frozen/logs/rsl_rl/doublefeet_smooth/2026-10-26_17-19-33_robust51_upper_gyro_small_step_20261026_20261026_171929/model_22771.pt",
+  "candidate_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "source_commit": "52dde673d0fa130f56663d079b68180bf96f81a6",
+  "source_hashes_verified": 253,
+  "before": {
+    "name": "before_mixed_walk",
+    "passed": 16,
+    "attempts": 16,
+    "report_sha256": "da88b240b730dafab68bf662f80a363326feaa6b2e60ef525a7e790a25365944"
+  },
+  "before_actual_domain_equals_parent": true,
+  "control_consistency": "strict_same_count_failures_and_actual_domain",
+  "training": {
+    "profile": "upper_gyro_small_step",
+    "seed": 111,
+    "num_envs": 512,
+    "updates": 600,
+    "parent": "round50",
+    "parent_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+    "all_source_weights_optimizer_moments_steps_preserved_before_training": true,
+    "actual_learning_rate": 0.000015,
+    "plan": "releases/robust51-plan.json"
+  },
+  "native_tests": "373passed50warnings11.89s",
+  "local_tests": "34passed18native-onlyskipped2.40s;Ruffclean",
+  "preflight": [
+    {
+      "endpoint_probe_comparison": {
+        "accepted_preflight": true,
+        "endpoint_envs": 96,
+        "mixed_envs": 384,
+        "other_domain_delays_and_rng_equal": true,
+        "original_friction_draws_preserved": true,
+        "hardware_qualified": false,
+        "off_sha256": "100315dff8d2b967e323a32d8e9a5ff090bdfc509d5d64a45ef727b4d179f691",
+        "on_sha256": "5f65cfe73d057d7c507da646b519297844f641eeaec03e428c34eb1d878dbb58"
+      }
+    },
+    {
+      "upper_lag_probe_comparison": {
+        "accepted_preflight": true,
+        "mixed_envs": 384,
+        "focus_envs": 96,
+        "domain_and_rng_equal": true,
+        "q_qd_samples_preserved": true,
+        "hardware_qualified": false,
+        "upper_only": true,
+        "lower_and_endpoint_delay_samples_preserved": true,
+        "off_sha256": "5f65cfe73d057d7c507da646b519297844f641eeaec03e428c34eb1d878dbb58",
+        "on_sha256": "2e693d976c642ba8f23c8a4c47a560d05ed52142ba919874786ef6f275396f3b"
+      }
+    },
+    {
+      "endpoint_lag_probe_comparison": {
+        "accepted_preflight": true,
+        "upper_focus_envs": 96,
+        "endpoint_focus_envs": 32,
+        "combined_focus_envs": 128,
+        "domain_and_rng_equal": true,
+        "original_delay_draws_equal": true,
+        "q_qd_samples_preserved": true,
+        "nonselected_delay_samples_preserved": true,
+        "hardware_qualified": false,
+        "off_sha256": "2e693d976c642ba8f23c8a4c47a560d05ed52142ba919874786ef6f275396f3b",
+        "on_sha256": "07133f3a9896c9ccb8d819dca945f428c613fb5a6f9914d3a372f5e71916d202"
+      }
+    },
+    {
+      "upper_gyro_probe_comparison": {
+        "accepted_preflight": true,
+        "extra_gyro_focus_envs": 96,
+        "domain_and_rng_equal": true,
+        "original_delay_draws_equal": true,
+        "action_gravity_q_qd_preserved": true,
+        "old_upper96_and_low_endpoint32_focus_preserved": true,
+        "nonselected_gyro_samples_preserved": true,
+        "hardware_qualified": false,
+        "off_sha256": "07133f3a9896c9ccb8d819dca945f428c613fb5a6f9914d3a372f5e71916d202",
+        "on_sha256": "6fb557b72fbb1ea5a800397d70288a42bdef016d83b8dcd4d215d6ab324fd842"
+      },
+      "native_lr_probe_sha256": "2c975beb784dc58d2f2ca636717931bc0c73edd265143a8d28468a3933cba370",
+      "unchanged_source_checkpoint_and_native_optimizer_verified": true,
+      "final_actual_optimizer_lr": 0.000015,
+      "actual_training_resume_and_configuration_verified": true
+    }
+  ],
+  "reports": [
+    {
+      "mean_speed_m_s": 0.060923,
+      "speed_rmse_m_s": 0.009288,
+      "yaw_rate_rmse_rad_s": 0.044367,
+      "raw_clip_fraction": 0.000009,
+      "contact_phase_agreement": 0.91153,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "mixed_walk",
+      "report_sha256": "b1b1b22db8a066f01ed6f88f8177bb25ccb121b100e3ced8ba67ccd8ffd466a4",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.733919084072113,
+        0.8400198817253113
+      ],
+      "stance_right_left": [
+        0.9848161935806274,
+        0.9770824313163757
+      ],
+      "minimum_individual_clear": 0.6657825112342834,
+      "minimum_individual_stance": 0.9265850782394409,
+      "max50Hz_joint_speed": 4.939796,
+      "actual_domain_equals_parent": true,
+      "yaw_by_env": [
+        0.047981,
+        0.049042,
+        0.036776,
+        0.048296,
+        0.048723,
+        0.043454,
+        0.049244,
+        0.047017,
+        0.044575,
+        0.039491,
+        0.042632,
+        0.045994,
+        0.03604,
+        0.043571,
+        0.040328,
+        0.043605
+      ]
+    },
+    {
+      "mean_speed_m_s": 0.062568,
+      "speed_rmse_m_s": 0.00699,
+      "yaw_rate_rmse_rad_s": 0.027121,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.854612,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "nominal_walk",
+      "report_sha256": "6a5a5c1f42583ce4eaf9d383090ddb3da2bb7cb8e1a69f1c5f57326b8944030c",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.6800397634506226,
+        0.7738726735115051
+      ],
+      "stance_right_left": [
+        0.9783861041069031,
+        0.9532172679901123
+      ],
+      "minimum_individual_clear": 0.6604774594306946,
+      "minimum_individual_stance": 0.9354838132858276,
+      "max50Hz_joint_speed": 4.907609,
+      "actual_domain_equals_parent": null
+    },
+    {
+      "mean_speed_m_s": 0.062037,
+      "speed_rmse_m_s": 0.011338,
+      "yaw_rate_rmse_rad_s": 0.045627,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.923138,
+      "cross_track_mean_m": 0.020166,
+      "cross_track_p95_m": 0.044598,
+      "name": "mixed_line",
+      "report_sha256": "ab5463b0ad58fff4398d9df908bb450a7bf16339abdca3c6189571b9db1273f4",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.7381259799003601,
+        0.8580278754234314
+      ],
+      "stance_right_left": [
+        0.9927316308021545,
+        0.9851847290992737
+      ],
+      "minimum_individual_clear": 0.6365513801574707,
+      "minimum_individual_stance": 0.972259521484375,
+      "max50Hz_joint_speed": 5.098301,
+      "actual_domain_equals_parent": true
+    },
+    {
+      "mean_speed_m_s": 0.063149,
+      "speed_rmse_m_s": 0.0091,
+      "yaw_rate_rmse_rad_s": 0.036913,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.86172,
+      "cross_track_mean_m": 0.020403,
+      "cross_track_p95_m": 0.042924,
+      "name": "nominal_line",
+      "report_sha256": "15fa9a9d6602948e130aab84c70a94cbf8e1c539a14d658f1ac0561d24c202d5",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.688758373260498,
+        0.7810402512550354
+      ],
+      "stance_right_left": [
+        0.9809004664421082,
+        0.961828887462616
+      ],
+      "minimum_individual_clear": 0.6799173951148987,
+      "minimum_individual_stance": 0.9543624520301819,
+      "max50Hz_joint_speed": 5.278376,
+      "actual_domain_equals_parent": null
+    }
+  ],
+  "passed_attempts": [
+    48,
+    48
+  ],
+  "all48_first_episodes_survive": true,
+  "all16_line_starts_complete_one_lap": true,
+  "original_stage_and_line_gates_recomputed": true,
+  "comparison": {
+    "by_case": [
+      {
+        "name": "mixed_walk",
+        "metrics": {
+          "yaw_rate_rmse_rad_s": {
+            "before": 0.045838,
+            "after": 0.044367,
+            "delta": -0.001471
+          },
+          "minimum_individual_clear": {
+            "before": 0.6286472082138062,
+            "after": 0.6657825112342834,
+            "delta": 0.037135303020477295
+          },
+          "minimum_individual_stance": {
+            "before": 0.9103448390960693,
+            "after": 0.9265850782394409,
+            "delta": 0.016240239143371582
+          },
+          "max50Hz_joint_speed": {
+            "before": 4.907866,
+            "after": 4.939796,
+            "delta": 0.031930000000000014
+          },
+          "cross_track_mean_m": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "cross_track_p95_m": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        }
+      },
+      {
+        "name": "nominal_walk",
+        "metrics": {
+          "yaw_rate_rmse_rad_s": {
+            "before": 0.02857,
+            "after": 0.027121,
+            "delta": -0.0014490000000000024
+          },
+          "minimum_individual_clear": {
+            "before": 0.6127321124076843,
+            "after": 0.6604774594306946,
+            "delta": 0.047745347023010254
+          },
+          "minimum_individual_stance": {
+            "before": 0.9110121726989746,
+            "after": 0.9354838132858276,
+            "delta": 0.024471640586853027
+          },
+          "max50Hz_joint_speed": {
+            "before": 4.770371,
+            "after": 4.907609,
+            "delta": 0.13723799999999997
+          },
+          "cross_track_mean_m": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "cross_track_p95_m": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        }
+      },
+      {
+        "name": "mixed_line",
+        "metrics": {
+          "yaw_rate_rmse_rad_s": {
+            "before": 0.046236,
+            "after": 0.045627,
+            "delta": -0.0006089999999999984
+          },
+          "minimum_individual_clear": {
+            "before": 0.6055756211280823,
+            "after": 0.6365513801574707,
+            "delta": 0.030975759029388428
+          },
+          "minimum_individual_stance": {
+            "before": 0.9612975716590881,
+            "after": 0.972259521484375,
+            "delta": 0.010961949825286865
+          },
+          "max50Hz_joint_speed": {
+            "before": 4.984719,
+            "after": 5.098301,
+            "delta": 0.11358200000000007
+          },
+          "cross_track_mean_m": {
+            "before": 0.020988,
+            "after": 0.020166,
+            "delta": -0.0008219999999999998
+          },
+          "cross_track_p95_m": {
+            "before": 0.046911,
+            "after": 0.044598,
+            "delta": -0.0023130000000000026
+          }
+        }
+      },
+      {
+        "name": "nominal_line",
+        "metrics": {
+          "yaw_rate_rmse_rad_s": {
+            "before": 0.032176,
+            "after": 0.036913,
+            "delta": 0.004736999999999998
+          },
+          "minimum_individual_clear": {
+            "before": 0.6510066986083984,
+            "after": 0.6799173951148987,
+            "delta": 0.028910696506500244
+          },
+          "minimum_individual_stance": {
+            "before": 0.9371364712715149,
+            "after": 0.9543624520301819,
+            "delta": 0.017225980758666992
+          },
+          "max50Hz_joint_speed": {
+            "before": 5.107992,
+            "after": 5.278376,
+            "delta": 0.17038399999999942
+          },
+          "cross_track_mean_m": {
+            "before": 0.023457,
+            "after": 0.020403,
+            "delta": -0.0030539999999999977
+          },
+          "cross_track_p95_m": {
+            "before": 0.050192,
+            "after": 0.042924,
+            "delta": -0.007268000000000004
+          }
+        }
+      }
+    ],
+    "worst_mixed_walk_yaw_before": 0.058153,
+    "worst_mixed_walk_yaw_after": 0.049244,
+    "interpretation": "Minimum individual clearance/stance improve in all4cases. Mixed-walk worst yaw improves; both line cross-track errors improve. Nominal-line yaw worsens and all four50Hz joint-speed peaks rise, nominal-line5.278376rad/s. Small mixed-walk raw clipping9e-6 (still below original gate). Not a uniform improvement or hardware safety proof. Mixed actual domains match50; nominal tasks do not record compact initial_domain, so no full nominal-state pairing claim."
+  },
+  "archive": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/robust51_upper_gyro_small_step_20261026.tar.gz",
+    "sha256": "904e5670917156c6b435ba13c379d3f3312b89fc36c3e2db1010b2bc3ba422b5",
+    "files": 308,
+    "bytes": 31123704,
+    "accepted": false,
+    "copies_verified": [
+      "remote"
+    ],
+    "local_download": "in_progress",
+    "github_upload": "pending"
+  },
+  "next_fixed_plan": {
+    "candidate_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+    "no_training_between_suites": true,
+    "suites": [
+      {
+        "name": "diag51_factors_turns_20261026",
+        "starts": 208
+      },
+      {
+        "name": "diag51_interactions_20261026",
+        "starts": 128
+      },
+      {
+        "name": "diag51_feedback_delays_20261026",
+        "starts": 64
+      },
+      {
+        "name": "diag51_exposed_mixed_lines_20261026",
+        "starts": 64
+      }
+    ],
+    "semantics": "Original400 development plus all8EXPOSED3500 mixed150s cases64starts. Frozen model, original ranges/noise/gates/startup. All464 retained even if any fail.3500 permanently development only; no3600 use before full development/impact/video/contract review."
+  },
+  "limitations": [
+    "Point1kg load lacks measured extent/intrinsic inertia.",
+    "Increased sampled joint speeds require fresh500Hz startup/impact audit if development passes; no startup waiver.",
+    "Real vision/IMU/servo latency and noise, OrangePi throughput and hardware bring-up unverified.",
+    "Fallen recovery remains unsuccessful and disabled; no safe get-up claimed."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
