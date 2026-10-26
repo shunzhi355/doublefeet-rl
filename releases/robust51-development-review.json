@@ -507,10 +507,11 @@
     "bytes": 31123704,
     "accepted": false,
     "copies_verified": [
-      "remote"
+      "remote",
+      "local",
+      "github"
     ],
-    "local_download": "in_progress",
-    "github_upload": "pending"
+    "sidecar_sha256": "2650cceef9b4f12448f76221814353708999ed5cb39eaa93d56022c399e95803"
   },
   "next_fixed_plan": {
     "candidate_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
