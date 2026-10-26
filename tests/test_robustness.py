@@ -163,6 +163,7 @@ def test_robust_config_copy_and_nominal_preservation():
         assert cfg.observations.policy.history_length == 5
         assert cfg.observations.policy.joint_vel.scale == 0.05
         assert cfg.nominal_fraction == 0
+        assert cfg.imu_action_lag_focus is False
         assert cfg.events.physics_material.params["stratify_at"] is None
         cfg.nominal_fraction = 0.25
         cfg.events.push_robot.params["x"] = 0.01

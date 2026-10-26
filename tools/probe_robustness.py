@@ -1,6 +1,7 @@
 """Read native solver contacts, mass, actuator tensors and applied impulse before training."""
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -33,6 +34,7 @@ def main():
                         help="Opt-in balanced mixed-env friction bands; requires --mu-range")
     parser.add_argument("--nominal-fraction", type=float, default=0.)
     parser.add_argument("--num-envs", type=int, choices=(8, 512), default=8)
+    parser.add_argument("--imu-action-lag-focus", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -61,6 +63,7 @@ def main():
     count_envs = args.num_envs
     cfg.scene.num_envs = count_envs
     cfg.nominal_fraction = args.nominal_fraction
+    cfg.imu_action_lag_focus = args.imu_action_lag_focus
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.seed = 3290
     cfg.episode_length_s = 20
@@ -71,6 +74,7 @@ def main():
             env = wrapped.unwrapped
             obs, _ = wrapped.reset()
             assert obs["policy"].shape == (count_envs, 270 if "Memory" in args.task else 220)
+            assert obs["critic"].shape == (count_envs, 47)
             robot = env.scene["robot"]
             motor = robot.actuators["motors"]
             gains = {}
@@ -155,6 +159,36 @@ def main():
             assert impulse_pass, (actual_delta, push.last_delta)
             assert torch.equal(pose, robot.data.root_link_pos_w.torch)
             action = env.action_manager.get_term("joint_pos")
+            policy_terms = dict(zip(env.observation_manager.active_terms["policy"],
+                                    env.observation_manager._group_obs_term_cfgs["policy"],
+                                    strict=True))
+            buffers = {"action": action.transport, **{
+                channel: policy_terms[term].func.buffer for channel, term in (
+                    ("gyro", "base_ang_vel"), ("gravity", "projected_gravity"),
+                    ("q", "joint_pos"), ("qd", "joint_vel"))}}
+            focus = None
+            if args.imu_action_lag_focus:
+                focus = env._robust_imu_action_lag_cohort
+                expected = torch.zeros_like(focus)
+                mixed = (~env._robust_nominal_cohort).nonzero().flatten()
+                expected[mixed[::2][:len(mixed) // 2]] = True
+                assert torch.equal(focus, expected)
+                assert not (focus & env._robust_nominal_cohort).any()
+                if lower is not None and count_envs == 512 and args.nominal_fraction == .25:
+                    assert int(focus.sum()) == 192
+                    assert int((focus.cpu().numpy() & lower).sum()) == 96
+                    assert int((focus.cpu().numpy() & ~lower & ~cohort).sum()) == 96
+            for channel, buffer in buffers.items():
+                assert ((buffer.delay >= 0) & (buffer.delay <= 1)).all()
+                assert not buffer.delay[env._robust_nominal_cohort].any()
+                if focus is not None:
+                    expected_delay = buffer.pre_focus_delay.clone()
+                    if channel in ("action", "gyro", "gravity"):
+                        expected_delay[focus] = 1
+                    expected_delay[env._robust_nominal_cohort] = 0
+                    assert torch.equal(buffer.delay, expected_delay)
+                else:
+                    assert not hasattr(buffer, "pre_focus_delay")
             if cohort.any():
                 assert np.allclose(np.asarray(masses)[cohort], 1.2972317934, atol=1e-6)
                 assert not action.transport.delay[env._robust_nominal_cohort].any()
@@ -177,6 +211,19 @@ def main():
                 "action_delay_steps": action.transport.delay.cpu().tolist(),
                 "impulse_pass": impulse_pass, "actual_delta_v": actual_delta.cpu().tolist(),
                 "actor_shape": list(obs["policy"].shape),
+                "critic_shape": list(obs["critic"].shape),
+                "actuator_parameters": {name: getattr(motor, name).cpu().tolist()
+                                        for name in gains},
+                "imu_action_lag_focus": args.imu_action_lag_focus,
+                "imu_action_lag_focus_cohort": None if focus is None else focus.cpu().tolist(),
+                "delay_steps": {k: v.delay.cpu().tolist() for k, v in buffers.items()},
+                "pre_focus_delay_steps": None if focus is None else {
+                    k: v.pre_focus_delay.cpu().tolist() for k, v in buffers.items()},
+                "rng_sha256": {
+                    "cpu": hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest(),
+                    "cuda": hashlib.sha256(torch.cuda.get_rng_state(env.device).cpu().numpy()
+                                           .tobytes()).hexdigest(),
+                },
                 "nominal_fraction": args.nominal_fraction, "nominal_cohort": cohort.tolist(),
                 "accepted_preflight": True, "hardware_qualified": False,
             }

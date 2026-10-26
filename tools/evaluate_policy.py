@@ -120,6 +120,10 @@ def main():
                     initial_domain["nominal_cohort"] = env._robust_nominal_cohort.cpu().tolist()
                     initial_domain["friction_split"] = cfg.events.physics_material.params[
                         "stratify_at"]
+                if getattr(cfg, "imu_action_lag_focus", False):
+                    initial_domain["imu_action_lag_focus_cohort"] = (
+                        env._robust_imu_action_lag_cohort.cpu().tolist())
+                    initial_domain["nominal_cohort"] = env._robust_nominal_cohort.cpu().tolist()
             slide = env.reward_manager.get_term_cfg("slide").params
             sensor = env.scene.sensors[slide["sensor_cfg"].name]
             active = torch.ones(args.num_envs, device=env.device, dtype=torch.bool)

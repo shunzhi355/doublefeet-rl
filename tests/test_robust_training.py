@@ -21,6 +21,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("low_mu_focus", 103),
         ("full_mu_rehearsal", 104),
         ("balanced_mu", 105),
+        ("imu_action_lag_focus", 106),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -123,3 +124,10 @@ def test_balanced_mu_changes_only_training_density_not_range_rewards_or_evaluati
     values = dict(row.split("=", 1) for row in after)
     assert values["env.events.physics_material.params.static_friction_range"] == "[0.65,1.1]"
     assert values["env.nominal_fraction"] == "0.25"
+
+
+def test_joint_lag_focus_changes_only_training_sampling_not_physics_or_rewards():
+    _, before = training_setup("balanced_mu", Path("payload.usd"))
+    seed, after = training_setup("imu_action_lag_focus", Path("payload.usd"))
+    assert seed == 106
+    assert after == [*before, "env.imu_action_lag_focus=True"]

@@ -3,6 +3,46 @@
 import torch
 
 
+def imu_action_lag_cohort(nominal, enabled=False):
+    """Deterministic interleaved half of mixed IDs, independent of friction draws."""
+    if type(enabled) is not bool:
+        raise ValueError("Joint-lag focus must be an explicit boolean")
+    if not enabled:
+        return None
+    if nominal.ndim != 1 or nominal.dtype != torch.bool:
+        raise ValueError("Expected the full boolean nominal cohort")
+    mixed = (~nominal).nonzero().flatten()
+    if len(mixed) < 2:
+        raise ValueError("Joint-lag focus requires at least two mixed environments")
+    focus = torch.zeros_like(nominal)
+    focus[mixed[::2][:len(mixed) // 2]] = True
+    return focus
+
+
+def focused_delay_samples(samples, env_ids, focus, bounds, source):
+    """After existing draws, change only action/IMU samples in the global focus cohort.
+
+    Never mutate the input or draw random numbers. Joint feedback keeps its exact
+    original independent samples; nominal zeroing remains the caller's operation.
+    """
+    if focus is None:
+        return samples
+    if (tuple(bounds) != (0, 1) or any(type(v) is not int for v in bounds)
+            or source not in ("action", "gyro", "gravity", "q", "qd")):
+        raise ValueError("Joint-lag focus supports only known channels with integer0/1 bounds")
+    if (focus.ndim != 1 or focus.dtype != torch.bool
+            or env_ids.ndim != 1 or env_ids.dtype != torch.long
+            or samples.ndim != 1 or samples.dtype != torch.long
+            or samples.shape != env_ids.shape
+            or samples.device != focus.device or samples.device != env_ids.device
+            or bool(((env_ids < 0) | (env_ids >= len(focus))).any())
+            or bool(((samples < 0) | (samples > 1)).any())):
+        raise ValueError("Expected0/1 samples, global IDs and full boolean focus mask")
+    if source in ("q", "qd"):
+        return samples
+    return torch.where(focus[env_ids], torch.ones_like(samples), samples)
+
+
 def stratify_friction(samples, env_ids, nominal, bounds, split=None):
     """Map one existing uniform draw to two equally sized mixed-env bands.
 

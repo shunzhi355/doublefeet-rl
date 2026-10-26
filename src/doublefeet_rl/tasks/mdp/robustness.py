@@ -8,6 +8,8 @@ from isaaclab.utils import configclass
 from doublefeet_rl.actuators.lx824 import LX824Actuator
 from doublefeet_rl.robustness import (
     StepDelay,
+    focused_delay_samples,
+    imu_action_lag_cohort,
     material_shape_groups,
     nominal_cohort,
     stratify_friction,
@@ -26,6 +28,25 @@ def _nominal(env):
     return env._robust_nominal_cohort
 
 
+def _apply_lag_focus(env, buffer, env_ids, source):
+    enabled = getattr(env.cfg, "imu_action_lag_focus", False)
+    if type(enabled) is not bool:
+        raise ValueError("Joint-lag focus must be an explicit boolean")
+    if not enabled:
+        return
+    if not hasattr(env, "_robust_imu_action_lag_cohort"):
+        env._robust_imu_action_lag_cohort = imu_action_lag_cohort(_nominal(env), True)
+    ids = buffer.indices if env_ids is None else buffer.indices[env_ids]
+    original = buffer.delay[ids]
+    # Opt-in audit state only, never an actor input or extra random draw.
+    if not hasattr(buffer, "pre_focus_delay"):
+        buffer.pre_focus_delay = buffer.delay.clone()
+    buffer.pre_focus_delay[ids] = original
+    buffer.delay[ids] = focused_delay_samples(
+        original, ids, env._robust_imu_action_lag_cohort, buffer.bounds, source
+    )
+
+
 class DelayedJointAction(SmoothJointPositionAction):
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
@@ -40,6 +61,7 @@ class DelayedJointAction(SmoothJointPositionAction):
         super().reset(env_ids)
         if hasattr(self, "transport"):
             self.transport.reset(env_ids)
+            _apply_lag_focus(self._env, self.transport, env_ids, "action")
             self.transport.delay[_nominal(self._env)] = 0
 
 
@@ -56,12 +78,14 @@ class DelayedMeasurement(ManagerTermBase):
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
         name = cfg.params["source"]
+        self.source_name = name
         self.source = self.SOURCES[name]
         self.buffer = StepDelay(env.num_envs, 3 if name in ("gyro", "gravity") else 10,
                                 cfg.params["delay_steps"], env.device)
 
     def reset(self, env_ids=None):
         self.buffer.reset(env_ids)
+        _apply_lag_focus(self._env, self.buffer, env_ids, self.source_name)
         self.buffer.delay[_nominal(self._env)] = 0
 
     def __call__(self, env, source, asset_cfg, delay_steps):
