@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--endpoint-lag-rehearsal", action="store_true",
                         help="Add one third of low endpoint IDs to the upper-band lag curriculum")
     parser.add_argument("--mu-endpoint-focus", action="store_true")
+    parser.add_argument("--upper-gyro-lag-focus", action="store_true",
+                        help="Gyro-only lag on the complementary96upper IDs, all else unchanged")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -61,6 +63,8 @@ def main():
     lag_enabled = args.imu_action_lag_focus or args.upper_mu_lag_focus
     if args.endpoint_lag_rehearsal and not args.upper_mu_lag_focus:
         parser.error("Endpoint lag rehearsal requires the reviewed upper-only base focus")
+    if args.upper_gyro_lag_focus and not args.endpoint_lag_rehearsal:
+        parser.error("Upper gyro focus requires the endpoint-lag base curriculum")
 
     import gymnasium as gym
     import numpy as np
@@ -80,6 +84,7 @@ def main():
     cfg.imu_action_lag_focus = lag_enabled
     cfg.imu_action_lag_upper_only = args.upper_mu_lag_focus
     cfg.endpoint_imu_action_lag_focus = args.endpoint_lag_rehearsal
+    cfg.upper_gyro_lag_focus = args.upper_gyro_lag_focus
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
@@ -229,6 +234,19 @@ def main():
                 effective_focus = focus | endpoint_lag
             else:
                 assert not hasattr(env, "_robust_endpoint_lag_cohort")
+            gyro_focus = None
+            if args.upper_gyro_lag_focus:
+                gyro_focus = env._robust_upper_gyro_lag_cohort
+                expected_gyro = torch.zeros_like(gyro_focus)
+                upper_ids = (~env._robust_nominal_cohort).nonzero().flatten()
+                upper_ids = upper_ids[len(upper_ids) // 2:]
+                expected_gyro[upper_ids[1::2]] = True
+                assert torch.equal(gyro_focus, expected_gyro)
+                assert not (gyro_focus & (effective_focus | env._robust_nominal_cohort)).any()
+                if count_envs == 512 and args.nominal_fraction == .25:
+                    assert int(gyro_focus.sum()) == 96
+            else:
+                assert not hasattr(env, "_robust_upper_gyro_lag_cohort")
             for channel, buffer in buffers.items():
                 assert ((buffer.delay >= 0) & (buffer.delay <= 1)).all()
                 assert not buffer.delay[env._robust_nominal_cohort].any()
@@ -236,6 +254,8 @@ def main():
                     expected_delay = buffer.pre_focus_delay.clone()
                     if channel in ("action", "gyro", "gravity"):
                         expected_delay[effective_focus] = 1
+                    if gyro_focus is not None and channel == "gyro":
+                        expected_delay[gyro_focus] = 1
                     expected_delay[env._robust_nominal_cohort] = 0
                     assert torch.equal(buffer.delay, expected_delay)
                 else:
@@ -273,6 +293,9 @@ def main():
                 "imu_action_lag_focus": lag_enabled,
                 "imu_action_lag_upper_only": args.upper_mu_lag_focus,
                 "endpoint_imu_action_lag_focus": args.endpoint_lag_rehearsal,
+                "upper_gyro_lag_focus": args.upper_gyro_lag_focus,
+                "upper_gyro_lag_cohort": None if gyro_focus is None else
+                    gyro_focus.cpu().tolist(),
                 "endpoint_lag_cohort": None if endpoint_lag is None else
                     endpoint_lag.cpu().tolist(),
                 "imu_action_lag_focus_cohort": None if focus is None else focus.cpu().tolist(),

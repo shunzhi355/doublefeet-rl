@@ -16,6 +16,9 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "upper_gyro_small_step":
+        _, settings = training_setup("endpoint_lag_small_step", usd)
+        return 111, [*settings, "env.upper_gyro_lag_focus=True"]
     if profile == "endpoint_lag_small_step":
         _, settings = training_setup("endpoint_lag_rehearsal", usd)
         return 110, [
@@ -208,6 +211,7 @@ def main():
             "imu_action_lag_focus",
             "mu_endpoint",
             "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+            "upper_gyro_small_step",
         ),
         default="stage1",
     )
@@ -229,6 +233,8 @@ def main():
         parser.error("Explicit resume requires both checkpoint and SHA256")
     if args.profile != "stage1" and not args.checkpoint:
         parser.error("Refinement requires the reviewed parent checkpoint")
+    if args.profile == "upper_gyro_small_step" and (args.num_envs != 512 or args.iterations != 600):
+        parser.error("Upper gyro focus is a reviewed512-environment600-update experiment")
     if args.profile in (
         "memory_continue",
         "aligned",
@@ -242,6 +248,7 @@ def main():
         "imu_action_lag_focus",
         "mu_endpoint",
         "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+        "upper_gyro_small_step",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -290,7 +297,8 @@ def main():
             raise ValueError("Nonfinite continuation model")
         if not torch.allclose(
             checked["actor_state_dict"]["distribution.std_param"], torch.full((10,), 0.04)
-        ) or any(g["lr"] != 3e-5 for g in checked["optimizer_state_dict"]["param_groups"]):
+        ) or any(g["lr"] != (1.5e-5 if args.profile == "upper_gyro_small_step" else 3e-5)
+                 for g in checked["optimizer_state_dict"]["param_groups"]):
             raise ValueError(
                 "Continuation must preserve the reviewed fixed exploration and optimizer"
             )
@@ -324,7 +332,7 @@ def main():
     if args.repeatability_review:
         if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
                             "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step"):
+                            "endpoint_lag_small_step", "upper_gyro_small_step"):
             parser.error("This profile requires strict parent control, no repeatability exception")
         if args.profile not in (
             "memory_continue",
@@ -368,6 +376,7 @@ def main():
             "imu_action_lag_focus",
             "mu_endpoint",
             "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+            "upper_gyro_small_step",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -385,12 +394,14 @@ def main():
         "imu_action_lag_focus",
         "mu_endpoint",
         "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+        "upper_gyro_small_step",
     )
     training_task = observation_task(training_task, memory=memory)
     if args.profile in (
         "aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw", "low_mu_focus",
         "full_mu_rehearsal", "balanced_mu", "imu_action_lag_focus", "mu_endpoint",
         "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+        "upper_gyro_small_step",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
@@ -545,13 +556,14 @@ def main():
 
     save()
     try:
-        if learning_rate_derivation is not None:
+        if learning_rate_derivation is not None or args.profile == "upper_gyro_small_step":
             run("probe_learning_rate", [
                 sys.executable, "-u", "-m", "tools.probe_learning_rate",
                 "--source-checkpoint", str(resume), "--source-sha256", sha(resume),
                 "--checkpoint", str(training_resume),
                 "--checkpoint-sha256", sha(training_resume),
                 "--output", str(output / "probe_learning_rate.json"),
+                *(["--unchanged"] if args.profile == "upper_gyro_small_step" else []),
                 *[arg for item in [*setup, *noise] for arg in ("--override", item)],
             ])
             lr_path = output / "probe_learning_rate.json"
@@ -590,7 +602,7 @@ def main():
                             "imu_action_lag_focus",
                             "mu_endpoint",
                             "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step",
+                            "endpoint_lag_small_step", "upper_gyro_small_step",
                         )
                         else []
                     ),
@@ -631,7 +643,8 @@ def main():
             )
         if args.profile in ("low_mu_focus", "full_mu_rehearsal", "balanced_mu",
                             "imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
-                            "endpoint_lag_rehearsal", "endpoint_lag_small_step"):
+                            "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+                            "upper_gyro_small_step"):
             run(
                 "probe_friction_curriculum",
                 [
@@ -642,7 +655,7 @@ def main():
                     *(["--mu-split", "0.8", "--num-envs", "512"]
                       if args.profile in ("balanced_mu", "imu_action_lag_focus", "mu_endpoint",
                                           "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                                          "endpoint_lag_small_step")
+                                          "endpoint_lag_small_step", "upper_gyro_small_step")
                       else []),
                     "--output", str(output / "probe_friction_curriculum.json"),
                 ],
@@ -664,7 +677,7 @@ def main():
             }
             save()
         if args.profile in ("mu_endpoint", "upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step"):
+                            "endpoint_lag_small_step", "upper_gyro_small_step"):
             from tools.endpoint_checks import compare_endpoint_probes
 
             run("probe_mu_endpoint", [
@@ -681,7 +694,7 @@ def main():
             }
             save()
         if args.profile in ("upper_mu_lag_focus", "endpoint_lag_rehearsal",
-                            "endpoint_lag_small_step"):
+                            "endpoint_lag_small_step", "upper_gyro_small_step"):
             from tools.lag_focus_checks import compare_upper_lag_probes
 
             run("probe_upper_mu_lag", [
@@ -698,7 +711,8 @@ def main():
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
-        if args.profile in ("endpoint_lag_rehearsal", "endpoint_lag_small_step"):
+        if args.profile in ("endpoint_lag_rehearsal", "endpoint_lag_small_step",
+                            "upper_gyro_small_step"):
             from tools.lag_focus_checks import compare_endpoint_lag_probes
 
             run("probe_endpoint_lag_rehearsal", [
@@ -713,6 +727,24 @@ def main():
             manifest["endpoint_lag_probe_comparison"] = {
                 **compare_endpoint_lag_probes(json.loads(off.read_text()),
                                               json.loads(on.read_text())),
+                "off_sha256": sha(off), "on_sha256": sha(on),
+            }
+            save()
+        if args.profile == "upper_gyro_small_step":
+            from tools.lag_focus_checks import compare_upper_gyro_probes
+
+            run("probe_upper_gyro_lag", [
+                sys.executable, "-u", "-m", "tools.probe_robustness",
+                "--task", training_task, "--mu-range", "0.65", "1.1",
+                "--mu-split", "0.8", "--num-envs", "512", "--nominal-fraction", "0.25",
+                "--mu-endpoint-focus", "--upper-mu-lag-focus", "--endpoint-lag-rehearsal",
+                "--upper-gyro-lag-focus", "--output", str(output / "probe_upper_gyro_lag.json"),
+            ])
+            off, on = (output / name for name in (
+                "probe_endpoint_lag_rehearsal.json", "probe_upper_gyro_lag.json"))
+            manifest["upper_gyro_probe_comparison"] = {
+                **compare_upper_gyro_probes(json.loads(off.read_text()),
+                                          json.loads(on.read_text())),
                 "off_sha256": sha(off), "on_sha256": sha(on),
             }
             save()
@@ -731,6 +763,7 @@ def main():
             "imu_action_lag_focus",
             "mu_endpoint",
             "upper_mu_lag_focus", "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+            "upper_gyro_small_step",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
@@ -749,7 +782,8 @@ def main():
                     "Paired continuation control did not reproduce the parent pass count"
                 )
             if args.profile in ("imu_action_lag_focus", "mu_endpoint", "upper_mu_lag_focus",
-                                "endpoint_lag_rehearsal", "endpoint_lag_small_step"):
+                                "endpoint_lag_rehearsal", "endpoint_lag_small_step",
+                                "upper_gyro_small_step"):
                 from tools.lag_focus_checks import compare_strict_control
 
                 compare_strict_control(
@@ -785,7 +819,7 @@ def main():
         inner_path = frozen / "outputs/iterations" / args.name / "manifest.json"
         inner = json.loads(inner_path.read_text())
         checkpoint = Path(inner["checkpoint"])
-        if learning_rate_derivation is not None:
+        if learning_rate_derivation is not None or args.profile == "upper_gyro_small_step":
             trained = torch.load(checkpoint, map_location="cpu", weights_only=False)
             assert all(g["lr"] == 1.5e-5
                        for g in trained["optimizer_state_dict"]["param_groups"])

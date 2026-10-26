@@ -149,6 +149,72 @@ def compare_endpoint_lag_probes(off, on):
             "nonselected_delay_samples_preserved": True, "hardware_qualified": False}
 
 
+def compare_upper_gyro_probes(off, on):
+    """Add96complementary upper gyro-lag IDs, preserving all other sampled channels."""
+    if (off.get("upper_gyro_lag_focus") is not False
+            or on.get("upper_gyro_lag_focus") is not True
+            or off.get("upper_gyro_lag_cohort") is not None
+            or any(r.get(k) is not True for r in (off, on) for k in (
+                "imu_action_lag_focus", "imu_action_lag_upper_only", "mu_endpoint_focus",
+                "endpoint_imu_action_lag_focus", "accepted_preflight", "contact_mu_pass",
+                "solver_mass_pass", "impulse_pass"))):
+        raise ValueError("Require complete endpoint-lag base and upper-gyroOFF/ON native pair")
+    unchanged = (
+        "task", "num_envs", "mu_range", "mu_split", "sampled_mu", "lower_mu_cohort",
+        "nominal_fraction", "nominal_cohort", "loaded_base_masses_kg", "solver_body_masses_kg",
+        "actuator_parameters", "actor_shape", "critic_shape", "rng_sha256",
+        "endpoint_mu_cohort", "pre_endpoint_mu", "sampled_delta_v",
+        "imu_action_lag_focus_cohort", "endpoint_lag_cohort", "pre_focus_delay_steps",
+    )
+    if any(k not in off or k not in on or off[k] != on[k] for k in unchanged):
+        raise ValueError("Upper gyro focus changed domain, original draws or random stream")
+    nominal = [i < 128 for i in range(512)]
+    upper = [i >= 320 and i % 2 == 0 for i in range(512)]
+    endpoint = [i in range(128, 320, 6) for i in range(512)]
+    gyro = [i >= 320 and i % 2 == 1 for i in range(512)]
+    if (on["num_envs"] != 512 or on["actor_shape"] != [512, 270]
+            or on["critic_shape"] != [512, 47] or on["nominal_fraction"] != .25
+            or on["mu_range"] != [.65, 1.1] or on["mu_split"] != .8
+            or on["nominal_cohort"] != nominal
+            or on["imu_action_lag_focus_cohort"] != upper
+            or on["endpoint_lag_cohort"] != endpoint
+            or on["upper_gyro_lag_cohort"] != gyro):
+        raise ValueError("Missing exact512-cohort evidence for complementary96upper gyro IDs")
+    rng = on["rng_sha256"]
+    if (not isinstance(rng, dict) or set(rng) != {"cpu", "cuda"}
+            or any(not isinstance(h, str) or len(h) != 64
+                   or any(c not in "0123456789abcdef" for c in h) for h in rng.values())):
+        raise ValueError("Missing CPU/CUDA random-stream evidence")
+    for channel in ("action", "gyro", "gravity", "q", "qd"):
+        raw = on["pre_focus_delay_steps"][channel]
+        if len(raw) != 512 or any(type(v) is not int or v not in (0, 1) for v in raw):
+            raise ValueError("Invalid original delay draws")
+        expected = [0 if nominal[i] else
+                    1 if (upper[i] or endpoint[i]) and channel in ("action", "gyro", "gravity")
+                    else raw[i] for i in range(512)]
+        if off["delay_steps"][channel] != expected:
+            raise ValueError("Upper gyro control changed the original base curriculum")
+        if channel == "gyro":
+            expected = [1 if gyro[i] else v for i, v in enumerate(expected)]
+        if on["delay_steps"][channel] != expected:
+            raise ValueError("Upper gyro changed a nonselected sample/channel")
+    for r in (off, on):
+        if (r.get("action_delay_steps") != r["delay_steps"]["action"]
+                or set(r["contact_world_ids"]) != set(range(512))
+                or len(r["contact_world_ids"]) != len(r["contact_friction"])
+                or any(len(row) < 2 or any(not math.isfinite(v)
+                                           or abs(v - r["sampled_mu"][i]) > 1e-6
+                                           for v in row[:2])
+                       for i, row in zip(r["contact_world_ids"], r["contact_friction"],
+                                         strict=True))):
+            raise ValueError("Upper gyro native contact/action alias inconsistent")
+    return {"accepted_preflight": True, "extra_gyro_focus_envs": 96,
+            "domain_and_rng_equal": True, "original_delay_draws_equal": True,
+            "action_gravity_q_qd_preserved": True,
+            "old_upper96_and_low_endpoint32_focus_preserved": True,
+            "nonselected_gyro_samples_preserved": True, "hardware_qualified": False}
+
+
 def compare_strict_control(case, before, reference):
     """No count-only laundering: same actual domain and per-start failure signature."""
     if (not before.get("initial_domain") or not reference.get("initial_domain")

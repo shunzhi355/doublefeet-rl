@@ -1,0 +1,53 @@
+{
+  "status": "implementation_pending_native_preflight_no_training_yet",
+  "run": "robust51_upper_gyro_small_step_20261026",
+  "profile": "upper_gyro_small_step",
+  "seed": 111,
+  "iterations": 600,
+  "num_envs": 512,
+  "parent_run": "robust50_endpoint_lag_small_step_20261026",
+  "parent_manifest_sha256": "6bfdf6d1830adbd7902c95dd1aad7742d58ced269ededa822f7fbcd9b0a8d217",
+  "parent_candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "evidence": [
+    "releases/robust50-holdout-final-review.json",
+    "releases/robust50-feedback-timing-review.json"
+  ],
+  "change": "Complementary96upper-band globalIDs321,323,...511 receive gyrodelay1 only; independent action/gravity/q/qd samples, oldupper96jointlag and lowendpoint32jointlag preserved. No extra RNG draws, no new policy inputs. Training seed111 differs110 so not a same-seed causal ablation.",
+  "retained": {
+    "learning_rate": 0.000015,
+    "checkpoint_derivation": false,
+    "optimizer_weights_moments_steps": "preserve exactly before continuing",
+    "std": 0.04,
+    "yaw_reward": -5,
+    "raw_excess_reward": -1500,
+    "core_clearance_reward": -6,
+    "support_reward": -12,
+    "nominal_fraction": 0.25,
+    "friction_range": [
+      0.65,
+      1.1
+    ],
+    "friction_split": 0.8,
+    "payload": "Unchanged1kg point mass; no calibrated added inertia/geometry",
+    "formal_evaluation": "All focus flags OFF, independent original0/20ms delays and original ranges/noise/gates/startup"
+  },
+  "tradeoff": "All192upper mixed training IDs now gyrolag1. Nominal128 stillgyro0 and lower mixed retain independent samples outsideold32focus. Highmu/gyro0 generalization must be checked; do not narrow evaluation or assume no forgetting.",
+  "required_before_ppo": [
+    "Full native tests",
+    "512env actual fixedLR load, same mean outputs/RNG and exact weights/optimizer no reset",
+    "Original physical, memory and curriculum native checks",
+    "Extra96gyro native comparison: actual contacts/domain/RNG/original draws unchanged except namedgyro IDs",
+    "Strict original16/16 parent mixed-walk count, failures and actual-domain reproduction"
+  ],
+  "after": [
+    "Review final selected endpoint only, not best midrun",
+    "Original48 development unchanged",
+    "Fixed400 development unchanged",
+    "All8 exposed3500 mixed150s cases64starts now development only, not independent",
+    "Fresh unused reviewed single-use independent block only after development pass;3500..3599 never independent again",
+    "Startup impacts, video and deployment-contract review; no hardware claim"
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

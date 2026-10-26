@@ -3,6 +3,23 @@
 import torch
 
 
+def upper_gyro_lag_cohort(nominal, enabled=False):
+    """Complementary upper-band IDs: gyro-only focus, preserving the old joint focus."""
+    if type(enabled) is not bool:
+        raise ValueError("Upper gyro focus must be an explicit boolean")
+    if not enabled:
+        return None
+    if nominal.ndim != 1 or nominal.dtype != torch.bool:
+        raise ValueError("Expected the full boolean nominal cohort")
+    mixed = (~nominal).nonzero().flatten()
+    upper = mixed[len(mixed) // 2:]
+    if len(upper) < 2:
+        raise ValueError("Upper gyro focus requires at least two upper environments")
+    focus = torch.zeros_like(nominal)
+    focus[upper[1::2]] = True
+    return focus
+
+
 def endpoint_lag_cohort(nominal, enabled=False):
     """Separate opt-in third of endpoint IDs; no RNG and no upper-band changes."""
     if type(enabled) is not bool:

@@ -15,6 +15,8 @@ def main():
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--override", action="append", default=[])
+    parser.add_argument("--unchanged", action="store_true",
+                        help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Fresh output required")
@@ -31,6 +33,7 @@ def main():
         OLD_LR,
         assert_exact_tree,
         compare_lr_only,
+        compare_unchanged_checkpoint,
         validate_fixed_runner_lr,
     )
     from tools.train_payload import sha
@@ -39,7 +42,10 @@ def main():
     assert sha(args.checkpoint) == args.checkpoint_sha256
     original = torch.load(args.source_checkpoint, map_location="cpu", weights_only=False)
     changed = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
-    comparison = compare_lr_only(original, changed)
+    compare = compare_unchanged_checkpoint if args.unchanged else compare_lr_only
+    comparison = compare(original, changed)
+    if args.unchanged:
+        assert args.source_sha256 == args.checkpoint_sha256
     cfg, agent = resolve_task_config(
         "DoubleFeet-AlignedMemoryWalk-v6", "rsl_rl_cfg_entry_point",
         overrides=["physics=newton_mjwarp", *args.override],
@@ -56,7 +62,8 @@ def main():
             runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
             runner.load(str(args.source_checkpoint))
             old_optimizer = copy.deepcopy(runner.alg.optimizer.state_dict())
-            assert all(g["lr"] == OLD_LR for g in runner.alg.optimizer.param_groups)
+            expected_before = NEW_LR if args.unchanged else OLD_LR
+            assert all(g["lr"] == expected_before for g in runner.alg.optimizer.param_groups)
             obs, _ = wrapped.reset()
             assert obs["policy"].shape == (512, 270) and obs["critic"].shape == (512, 47)
             cpu_rng, cuda_rng = torch.get_rng_state().clone(), torch.cuda.get_rng_state().clone()
@@ -68,7 +75,7 @@ def main():
             assert torch.isfinite(after).all() and torch.equal(before, after)
             assert torch.equal(cpu_rng, torch.get_rng_state())
             assert torch.equal(cuda_rng, torch.cuda.get_rng_state())
-            native = compare_lr_only(
+            native = compare(
                 {"optimizer_state_dict": old_optimizer},
                 {"optimizer_state_dict": runner.alg.optimizer.state_dict()},
             )
@@ -79,6 +86,7 @@ def main():
             assert sha(args.checkpoint) == args.checkpoint_sha256
             report = {
                 "accepted_preflight": True, "source_sha256": args.source_sha256,
+                "unchanged_checkpoint": args.unchanged,
                 "checkpoint_sha256": args.checkpoint_sha256, "checkpoint_comparison": comparison,
                 "native_optimizer_comparison": native,
                 "configured_lr": runner.alg.learning_rate,

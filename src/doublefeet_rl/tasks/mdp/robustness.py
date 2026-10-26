@@ -15,6 +15,7 @@ from doublefeet_rl.robustness import (
     material_shape_groups,
     nominal_cohort,
     stratify_friction,
+    upper_gyro_lag_cohort,
 )
 from doublefeet_rl.tasks.mdp.smooth_motion import (
     SmoothJointPositionAction,
@@ -34,8 +35,12 @@ def _apply_lag_focus(env, buffer, env_ids, source):
     enabled = getattr(env.cfg, "imu_action_lag_focus", False)
     upper_only = getattr(env.cfg, "imu_action_lag_upper_only", False)
     endpoint_rehearsal = getattr(env.cfg, "endpoint_imu_action_lag_focus", False)
-    if any(type(value) is not bool for value in (enabled, upper_only, endpoint_rehearsal)):
+    gyro_only = getattr(env.cfg, "upper_gyro_lag_focus", False)
+    if any(type(value) is not bool for value in (
+            enabled, upper_only, endpoint_rehearsal, gyro_only)):
         raise ValueError("Joint-lag focus must be an explicit boolean")
+    if gyro_only and not (enabled and upper_only and endpoint_rehearsal):
+        raise ValueError("Upper gyro focus requires the complete endpoint-lag base curriculum")
     if endpoint_rehearsal and not (enabled and upper_only):
         raise ValueError("Endpoint lag rehearsal requires the reviewed upper-only base focus")
     if upper_only:
@@ -64,6 +69,13 @@ def _apply_lag_focus(env, buffer, env_ids, source):
     buffer.delay[ids] = focused_delay_samples(
         original, ids, effective_focus, buffer.bounds, source
     )
+    if gyro_only:
+        if not hasattr(env, "_robust_upper_gyro_lag_cohort"):
+            env._robust_upper_gyro_lag_cohort = upper_gyro_lag_cohort(_nominal(env), True)
+        if source == "gyro":
+            buffer.delay[ids] = focused_delay_samples(
+                buffer.delay[ids], ids, env._robust_upper_gyro_lag_cohort, buffer.bounds, source
+            )
 
 
 class DelayedJointAction(SmoothJointPositionAction):

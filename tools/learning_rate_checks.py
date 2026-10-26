@@ -61,3 +61,15 @@ def validate_fixed_runner_lr(algorithm):
             or not groups or any(g["lr"] != NEW_LR for g in groups)):
         raise ValueError("Native fixed-schedule optimizer did not load the reviewed learning rate")
 
+
+def compare_unchanged_checkpoint(original, loaded):
+    """Continue a reviewed1.5e-5 checkpoint with no derivation or optimizer reset."""
+    assert_exact_tree(original, loaded)
+    optimizer = original.get("optimizer_state_dict", {})
+    groups = optimizer.get("param_groups")
+    if (not optimizer.get("state") or not groups
+            or any(g.get("lr") != NEW_LR for g in groups)):
+        raise ValueError("Require preserved nonempty optimizer state and actual1.5e-5 LR")
+    return {"groups": len(groups), "before": NEW_LR, "after": NEW_LR,
+            "all_checkpoint_fields_equal": True, "optimizer_moments_and_steps_preserved": True}
+

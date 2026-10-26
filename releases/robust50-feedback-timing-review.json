@@ -1,0 +1,990 @@
+{
+  "run": "timing50_exposed_feedback_v1_20261026",
+  "source_commit": "a116678e6e82bee3112022db50971365abb64989",
+  "manifest_sha256": "f748652bea8690cddd882573e7b915ef5c12ae31204837a8b0231ce8cc5f8b05",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "source_files_verified": 250,
+  "archive_files_verified": 291,
+  "native_tests_tail": "s, **kwargs)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n363 passed, 50 warnings in 12.07s\n",
+  "results": [
+    {
+      "name": "mixed_line_1_control",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "2a2c248af6aeb6e82cd662e5df8b52532133aca4914117c3a5b627e0df1f4b65",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.046927,
+        0.066518,
+        0.057012,
+        0.053194,
+        0.052574,
+        0.054671,
+        0.06144,
+        0.046753
+      ],
+      "stage_failures": [
+        {
+          "env": 1,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "env": 6,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 1,
+          "yaw_rmse": 0.066518,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.457936114313306,
+            "tilt_max_deg": 14.695006857762571,
+            "speed_error_rmse_m_s": 0.010547073557972908,
+            "yaw_error_rmse_rad_s": 0.06614082306623459
+          },
+          "first_impulse_time_s": 9.1
+        },
+        {
+          "env": 6,
+          "yaw_rmse": 0.06144,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 15.732160837945251,
+            "tilt_max_deg": 16.004115065033066,
+            "speed_error_rmse_m_s": 0.010036404244601727,
+            "yaw_error_rmse_rad_s": 0.055077023804187775
+          },
+          "first_impulse_time_s": 8
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6180371046066284,
+      "minimum_stance_fraction": 0.9377084970474243,
+      "max50Hz_joint_speed": 4.58989,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_1_gyro0",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "f0d6c5092e8aede5f5887c6290ebd65bc85f19a372be4345ede5578fede15beb",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.048003,
+        0.047292,
+        0.046197,
+        0.049544,
+        0.052928,
+        0.05108,
+        0.046629,
+        0.047239
+      ],
+      "stage_failures": [],
+      "targets": [
+        {
+          "env": 1,
+          "yaw_rmse": 0.047292,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.537711016271762,
+            "tilt_max_deg": 15.005860719720898,
+            "speed_error_rmse_m_s": 0.009515084326267242,
+            "yaw_error_rmse_rad_s": 0.04528358206152916
+          },
+          "first_impulse_time_s": 9.1
+        },
+        {
+          "env": 6,
+          "yaw_rmse": 0.046629,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 15.882855301603243,
+            "tilt_max_deg": 16.197803861968993,
+            "speed_error_rmse_m_s": 0.008720438927412033,
+            "yaw_error_rmse_rad_s": 0.0396747812628746
+          },
+          "first_impulse_time_s": 8
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6233421564102173,
+      "minimum_stance_fraction": 0.9354838132858276,
+      "max50Hz_joint_speed": 5.093138,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap"
+      ]
+    },
+    {
+      "name": "mixed_line_1_q0_qd0",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "aac95451b65a073f6539c9017c695387f89e8e646e522fe620243d885602ee03",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.046236,
+        0.066511,
+        0.057031,
+        0.045824,
+        0.053056,
+        0.05523,
+        0.055767,
+        0.042163
+      ],
+      "stage_failures": [
+        {
+          "env": 1,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 1,
+          "yaw_rmse": 0.066511,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.45987588803759,
+            "tilt_max_deg": 14.746694314306643,
+            "speed_error_rmse_m_s": 0.009533277712762356,
+            "yaw_error_rmse_rad_s": 0.06670017540454865
+          },
+          "first_impulse_time_s": 9.1
+        },
+        {
+          "env": 6,
+          "yaw_rmse": 0.055767,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 16.15318906631047,
+            "tilt_max_deg": 16.47417380635522,
+            "speed_error_rmse_m_s": 0.011534876190125942,
+            "yaw_error_rmse_rad_s": 0.0465775728225708
+          },
+          "first_impulse_time_s": 8
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6259946823120117,
+      "minimum_stance_fraction": 0.9377084970474243,
+      "max50Hz_joint_speed": 4.875684,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_1_q0_qd1",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "81da6c79fd622f0ad07172c41dc71e6875e67e3b7370e400deda4cedba01b531",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.049677,
+        0.067075,
+        0.05675,
+        0.049495,
+        0.051768,
+        0.055047,
+        0.055038,
+        0.045015
+      ],
+      "stage_failures": [
+        {
+          "env": 1,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 1,
+          "yaw_rmse": 0.067075,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.469438152875608,
+            "tilt_max_deg": 14.658788072141286,
+            "speed_error_rmse_m_s": 0.010736275464296341,
+            "yaw_error_rmse_rad_s": 0.06671448796987534
+          },
+          "first_impulse_time_s": 9.1
+        },
+        {
+          "env": 6,
+          "yaw_rmse": 0.055038,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 16.549527868373385,
+            "tilt_max_deg": 16.898263667015897,
+            "speed_error_rmse_m_s": 0.011878940276801586,
+            "yaw_error_rmse_rad_s": 0.04993874579668045
+          },
+          "first_impulse_time_s": 8
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6180371046066284,
+      "minimum_stance_fraction": 0.9288097620010376,
+      "max50Hz_joint_speed": 4.862295,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_1_q1_qd0",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "becbfba503cf9c0ce7f64f292a21e6af31a42e9f3689d0aa73ba31bdf755e2ff",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.047804,
+        0.061867,
+        0.049733,
+        0.053101,
+        0.045593,
+        0.049422,
+        0.061798,
+        0.045992
+      ],
+      "stage_failures": [
+        {
+          "env": 1,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "env": 6,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 1,
+          "yaw_rmse": 0.061867,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.039222466303075,
+            "tilt_max_deg": 14.255220368615559,
+            "speed_error_rmse_m_s": 0.009405883960425854,
+            "yaw_error_rmse_rad_s": 0.06677401810884476
+          },
+          "first_impulse_time_s": 9.1
+        },
+        {
+          "env": 6,
+          "yaw_rmse": 0.061798,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 15.75833412284474,
+            "tilt_max_deg": 16.005551112306062,
+            "speed_error_rmse_m_s": 0.009954120963811874,
+            "yaw_error_rmse_rad_s": 0.05574610084295273
+          },
+          "first_impulse_time_s": 8
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6180371046066284,
+      "minimum_stance_fraction": 0.9343714714050293,
+      "max50Hz_joint_speed": 4.723638,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_1_q1_qd1",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "c0d2a3ae3efb38df8da3aab0b6ddfa143ee54280ae9ede771d32dea1d16790a5",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.051565,
+        0.05928,
+        0.048648,
+        0.056544,
+        0.043097,
+        0.047851,
+        0.056786,
+        0.04705
+      ],
+      "stage_failures": [],
+      "targets": [
+        {
+          "env": 1,
+          "yaw_rmse": 0.05928,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 13.998066307685518,
+            "tilt_max_deg": 14.190167939413065,
+            "speed_error_rmse_m_s": 0.010285505093634129,
+            "yaw_error_rmse_rad_s": 0.06326110661029816
+          },
+          "first_impulse_time_s": 9.1
+        },
+        {
+          "env": 6,
+          "yaw_rmse": 0.056786,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 16.188630917913667,
+            "tilt_max_deg": 16.3243279937016,
+            "speed_error_rmse_m_s": 0.010476971045136452,
+            "yaw_error_rmse_rad_s": 0.05570417642593384
+          },
+          "first_impulse_time_s": 8
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6206896305084229,
+      "minimum_stance_fraction": 0.9477196335792542,
+      "max50Hz_joint_speed": 4.868164,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap"
+      ]
+    },
+    {
+      "name": "mixed_line_7_control",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "e22168df747c04c63f095bb42b4448a780b4a0d245eea28fea1b38883585e746",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.04682,
+        0.049337,
+        0.054825,
+        0.072957,
+        0.048371,
+        0.048613,
+        0.048476,
+        0.059237
+      ],
+      "stage_failures": [
+        {
+          "env": 3,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 3,
+          "yaw_rmse": 0.072957,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.761456060650332,
+            "tilt_max_deg": 15.307377713083818,
+            "speed_error_rmse_m_s": 0.009626396931707859,
+            "yaw_error_rmse_rad_s": 0.07262883335351944
+          },
+          "first_impulse_time_s": 6.4
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6259946823120117,
+      "minimum_stance_fraction": 0.9356321692466736,
+      "max50Hz_joint_speed": 4.90349,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_7_gyro0",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "dc4940783b3ca2cd94f6408c9680cfa227c9a6d6fa69a904f4aa9956f8980dc5",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.043765,
+        0.048454,
+        0.047627,
+        0.060709,
+        0.039763,
+        0.038147,
+        0.047231,
+        0.046501
+      ],
+      "stage_failures": [
+        {
+          "env": 3,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 3,
+          "yaw_rmse": 0.060709,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.422098111738249,
+            "tilt_max_deg": 15.060292204764023,
+            "speed_error_rmse_m_s": 0.008880353532731533,
+            "yaw_error_rmse_rad_s": 0.06449922919273376
+          },
+          "first_impulse_time_s": 6.4
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6127321124076843,
+      "minimum_stance_fraction": 0.9199109673500061,
+      "max50Hz_joint_speed": 4.869611,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_7_q0_qd0",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "5ae300f61abeb1af77837ef6572306d6ce5a7c0b30294ddd3a937c828b04eb4b",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.045926,
+        0.050071,
+        0.058533,
+        0.074927,
+        0.0478,
+        0.044971,
+        0.046184,
+        0.058702
+      ],
+      "stage_failures": [
+        {
+          "env": 3,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 3,
+          "yaw_rmse": 0.074927,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 15.101394575641867,
+            "tilt_max_deg": 15.77619165242974,
+            "speed_error_rmse_m_s": 0.011372316628694534,
+            "yaw_error_rmse_rad_s": 0.07491001486778259
+          },
+          "first_impulse_time_s": 6.4
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6259946823120117,
+      "minimum_stance_fraction": 0.9154615998268127,
+      "max50Hz_joint_speed": 4.695371,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_7_q0_qd1",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "0403aad4d9f7755fb07750ddab43a90f094f9b3d28889c8b9f7af43bd00c9c44",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.044888,
+        0.051617,
+        0.056979,
+        0.076981,
+        0.051421,
+        0.048922,
+        0.048575,
+        0.054405
+      ],
+      "stage_failures": [
+        {
+          "env": 3,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 3,
+          "yaw_rmse": 0.076981,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 15.46792984726143,
+            "tilt_max_deg": 16.25259734703813,
+            "speed_error_rmse_m_s": 0.011180194094777107,
+            "yaw_error_rmse_rad_s": 0.07766617089509964
+          },
+          "first_impulse_time_s": 6.4
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6259946823120117,
+      "minimum_stance_fraction": 0.9288097620010376,
+      "max50Hz_joint_speed": 4.606521,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_7_q1_qd0",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "8705931697c94eff45cd65074f8e042614797629e7832ccf26206d9d5ce29ab3",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.046069,
+        0.053536,
+        0.054165,
+        0.072569,
+        0.053112,
+        0.053355,
+        0.046699,
+        0.051117
+      ],
+      "stage_failures": [
+        {
+          "env": 3,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 3,
+          "yaw_rmse": 0.072569,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 14.741540936577868,
+            "tilt_max_deg": 15.296637240613974,
+            "speed_error_rmse_m_s": 0.009685392491519451,
+            "yaw_error_rmse_rad_s": 0.07492843270301819
+          },
+          "first_impulse_time_s": 6.4
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6259946823120117,
+      "minimum_stance_fraction": 0.9377084970474243,
+      "max50Hz_joint_speed": 4.532447,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    },
+    {
+      "name": "mixed_line_7_q1_qd1",
+      "attempts": 8,
+      "survivors": 8,
+      "report_sha256": "8d57c755eba15261e484d8ea323a9f36c6e8a35343fe2bc4bb1fff3123d9200c",
+      "pairing": {
+        "actual_domain_equal_except_named_delays": true,
+        "actual_initial_state_equal": true,
+        "full_initial_actor_observation_equal": true,
+        "initial_torch_rng_equal": true,
+        "snapshots_read_only": true
+      },
+      "control_compact_domain_matches_parent": true,
+      "yaw_rmse_per_environment": [
+        0.046947,
+        0.051717,
+        0.051424,
+        0.069471,
+        0.052549,
+        0.054951,
+        0.04887,
+        0.053701
+      ],
+      "stage_failures": [
+        {
+          "env": 3,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "env": 3,
+          "yaw_rmse": 0.069471,
+          "first_pre3s": {
+            "samples": 150,
+            "tilt_p95_deg": 15.135717983768474,
+            "tilt_max_deg": 15.682541221172402,
+            "speed_error_rmse_m_s": 0.009412389248609543,
+            "yaw_error_rmse_rad_s": 0.07040900737047195
+          },
+          "first_impulse_time_s": 6.4
+        }
+      ],
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "minimum_clear_fraction": 0.6578249335289001,
+      "minimum_stance_fraction": 0.9443826079368591,
+      "max50Hz_joint_speed": 4.674479,
+      "line_failure_types": [
+        "less_than_150_seconds",
+        "no_complete_lap",
+        "yaw_rate_rmse_rad_s"
+      ]
+    }
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "interpretation": {
+    "all96_first_episodes_survived": true,
+    "all_pairs_initial_domain_state_actor_torch_rng_verified": true,
+    "only_locomotion_gate_failures": "yaw_rate_rmse_rad_s",
+    "not_qualification": "All snippets30s, no full laps; original150s/lap failures retained, not waived.",
+    "findings": "Removing20ms gyro lag lowers target yaw errors .066518->.047292, .061440->.046629, .072957->.060709. Last still fails. Joint-feedback00/01/10/11 is not a universal fix; worstscene remains .069471.. .076981. Initial pairing is exact; future trajectories/RNG not claimed identical. Limits: two exposed scenes, no real-world causality claim.",
+    "next": "Round51: fixed600 updates512env seed111 from unchanged round50 checkpoint/LR. Extra96upper mixed IDs gyro20ms; all their other original channel samples retained. Keep oldupper96jointlag+lowendpoint32jointlag, physics/rewards/oldgates. Review all original48 and fixed400 plus exposed64 mixed150s checks before any NEW independent seed block.",
+    "recovery_enabled": false
+  },
+  "archive": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/timing50_exposed_feedback_v1_20261026.tar.gz",
+    "sha256": "3b5c4d6d9b46ff232522681f8dd0285855cbb52e20bfc7cfa26d7f82025dbafc",
+    "files": 291,
+    "bytes": 28314121,
+    "accepted": false,
+    "copies_verified": [
+      "remote",
+      "local",
+      "github"
+    ]
+  }
+}

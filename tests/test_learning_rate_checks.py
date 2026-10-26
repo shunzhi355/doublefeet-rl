@@ -6,6 +6,7 @@ import torch
 from tools.learning_rate_checks import (
     assert_exact_tree,
     compare_lr_only,
+    compare_unchanged_checkpoint,
     retarget_checkpoint,
     validate_fixed_runner_lr,
 )
@@ -61,3 +62,20 @@ def test_native_lr_guard_checks_loaded_groups_not_only_configuration():
     algorithm.schedule = "adaptive"
     with pytest.raises(ValueError):
         validate_fixed_runner_lr(algorithm)
+
+
+def test_unchanged_small_step_continuation_rejects_any_checkpoint_or_lr_reset():
+    original = retarget_checkpoint(fixture())
+    loaded = copy.deepcopy(original)
+    assert compare_unchanged_checkpoint(original, loaded)["all_checkpoint_fields_equal"]
+    for key in ("exp_avg", "exp_avg_sq", "step"):
+        changed = copy.deepcopy(loaded)
+        changed["optimizer_state_dict"]["state"][0][key] += 1
+        with pytest.raises(ValueError):
+            compare_unchanged_checkpoint(original, changed)
+    bad = fixture()
+    with pytest.raises(ValueError, match="actual1.5e-5"):
+        compare_unchanged_checkpoint(bad, copy.deepcopy(bad))
+    bad["optimizer_state_dict"]["state"] = {}
+    with pytest.raises(ValueError, match="nonempty"):
+        compare_unchanged_checkpoint(bad, copy.deepcopy(bad))
