@@ -1,0 +1,13 @@
+{
+  "status": "implemented_local_tests_pass_native_preflight_required",
+  "candidate_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+  "parent": "robust48_upper_mu_lag_20261026",
+  "evidence_review": "releases/robust48-diagnostic-review.json",
+  "why": "48passes48originaldevelopmentstarts but fails2of400additionalqualitystarts. Independent500Hz32start audit finds currentmixed speed5.7743216rad/s at22ms,env0,leftankleroll; currentnominal force117.721N at22ms exceeds baseline87.308N. Fullstartup evidence is retained. Model metadata gives2mm initial sole clearance; determine whether that initialization contributes to the transient before choosing further startup/control changes. This is separate from the two post1s feedback quality failures.",
+  "run": "startup48_clearance0mm_20261026",
+  "design": "Existingbaseline10687 and48candidate, nominal/mixed, each explicit2mm versus0mminitialsoleheight. Eight cases,8environments each,2seconds,seed3347,allobservationnoiseON with originalmixednoise2x. Immediate original actor requests throughout, no neutralprefix, no settling, no pose reset after initialization, no clock changes, no extra action writes. All1000physics samples retained perenv including firstcontact/failure. Nativegeometry validation tolerance1umroot and10umsole; not a gait acceptance tolerance.",
+  "unchanged": "Source assets/mass/inertia,geometry,friction/restitution,motor/filters,commands/gait,randomstreams and all evaluation gates. Original2mmformal startup remains the default; the newmode must beexplicit and doesnot replace original10simpact or30/150sgait results. Existing100msneutralstartup plan remains unchanged. Reserved3500block untouched.",
+  "provenance": "Add read-only initial right/left sole minima using existing geometry helper; protect RNG,counters,observation,contact history/timestamps and action states. Verify actual root and bothsoles match requestedheight. Within each2mm/0mmpair require actualdomain and allotherinitialstate equal, exactly2mmlowering, common220noisyobservations equal. Record cross-model comparisons atbothheights. Abort on unexpected differences, preserving both reports. Fullnative suite beforelaunch.",
+  "decision": "Review all8cases and retain allmaxima before deciding49. A favorable0mmresult is not authorization to switch formal initialization or a hardware safety waiver. No49profile selected. Do not retrytochoosefavorableinitialconditions.",
+  "accepted": false, "recovery_enabled": false, "hardware_qualified": false
+}

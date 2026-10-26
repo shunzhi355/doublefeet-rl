@@ -1,0 +1,703 @@
+{
+  "status": "all_fixed_diagnostics_complete_research_not_qualified",
+  "source_commit": "f83c60379127ba698af9d9247f897277db0fd5d7",
+  "candidate_sha256": "b77ff71aafa206a44dee704df1bfe9bbad4dca0a46863242e9668840423277f2",
+  "native_tests": "344passed50upstreamwarnings10.55s",
+  "formal_review": "releases/robust48-development-review.json",
+  "passed": 398,
+  "attempts": 400,
+  "all400_first_episodes_survive_30s": true,
+  "provenance": "All25report hashes and gates independently recomputed, all229frozen source hashes per suite and candidate bytes verified. Normalized case definitions equal the fixed original plans. All11factor actualinitialdomains equal44, all8interaction and4feedback actualinitialdomains equal47. Two nominalturn reports lack initial_domain; no missing-record pairing claim. Within feedback all other domain fields remain equal after removing q/qd delays; recorded channel values match requested0/20ms. All four cross-model47/48actualdomains equal.",
+  "suites": {
+    "diag48_factors_turns_20261026": {
+      "cases": [
+        {
+          "name": "nominalized",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "59cac55e6b7485fc568f024320be9d8b46b9341f9dfbab18f5e6187591324634",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5941644310951233,
+          "min_stance": 0.9068965315818787,
+          "max_yaw": 0.033712,
+          "failures": []
+        },
+        {
+          "name": "friction_low",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "78ecae390201a9fcfef7c60225f88bc214839d68b9d0e4800c7662c8fee096a3",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5915119051933289,
+          "min_stance": 0.9022988677024841,
+          "max_yaw": 0.037126,
+          "failures": []
+        },
+        {
+          "name": "friction_high",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "f1ff767c12893d9eef1e7a606ba6739c2c144db95ba5ea0bc0d1d9684ab84eee",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5809018611907959,
+          "min_stance": 0.9032257795333862,
+          "max_yaw": 0.034008,
+          "failures": []
+        },
+        {
+          "name": "mass_low",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "d94816d87f86edcb5c868881f61402144374b0eaa216ac69fdabe4072b459c80",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5702917575836182,
+          "min_stance": 0.8747126460075378,
+          "max_yaw": 0.03806,
+          "failures": []
+        },
+        {
+          "name": "mass_high",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "f9cbcc04f3df192dd9762882fdd135d8a142bc3a7c2f22085395514d172aa8b4",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5968169569969177,
+          "min_stance": 0.9080459475517273,
+          "max_yaw": 0.034954,
+          "failures": []
+        },
+        {
+          "name": "servo_gains",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "4e4f227364dae823f70024af3e771b7b918d1cd860ac82ce20d8093c16418e23",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5941644310951233,
+          "min_stance": 0.8931034207344055,
+          "max_yaw": 0.0457,
+          "failures": []
+        },
+        {
+          "name": "servo_strength_speed",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "0d79b7805bd316755af6a0730dbda20be3cb789df9d43b80359bf25008ade6e7",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5941644310951233,
+          "min_stance": 0.9011493921279907,
+          "max_yaw": 0.034065,
+          "failures": []
+        },
+        {
+          "name": "action_lag_20ms",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "333401da697598ebe747131dc50ebe48dff81628909937c27315cf13b7ef074b",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6127321124076843,
+          "min_stance": 0.9833147525787354,
+          "max_yaw": 0.037058,
+          "failures": []
+        },
+        {
+          "name": "sensor_lag_20ms",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "5de62a656e74bef989f5a1d4b28cf7dee783dd465a1d885029f4ecc56a18769c",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6127321124076843,
+          "min_stance": 0.9343714714050293,
+          "max_yaw": 0.043379,
+          "failures": []
+        },
+        {
+          "name": "push_xy",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "d7079ee97cd6b7b67ec0fa3664bd0734e3848bad047f58cfcfde94f81c263f5b",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5915119051933289,
+          "min_stance": 0.9054504632949829,
+          "max_yaw": 0.034175,
+          "failures": []
+        },
+        {
+          "name": "actor_noise2x",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "18433e5447ba664b653db1f6965253eb6abae2891f16826a8500aa75dc3a15ac",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5835543870925903,
+          "min_stance": 0.9045976996421814,
+          "max_yaw": 0.036896,
+          "failures": []
+        },
+        {
+          "name": "yaw_positive",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "9a6fecfbcd49bbd66ca0347e5ca6e2439ce13e5d92cfd7848a1a42b386ece573",
+          "actual_domain_equals_prior": null,
+          "all_survive": true,
+          "min_clear": 0.5649867057800293,
+          "min_stance": 0.8921023011207581,
+          "max_yaw": 0.033787,
+          "failures": []
+        },
+        {
+          "name": "yaw_negative",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "774c29d360a32d2b03aa90f0547eb1a0c59bd7e115d11ed99218d4c96fb0478c",
+          "actual_domain_equals_prior": null,
+          "all_survive": true,
+          "min_clear": 0.6127321124076843,
+          "min_stance": 0.9160919785499573,
+          "max_yaw": 0.034511,
+          "failures": []
+        }
+      ],
+      "run": "diag48_factors_turns_20261026",
+      "status": "awaiting_analysis",
+      "current_job": "yaw_negative",
+      "error": null,
+      "manifest_sha256": "12a0cce14a01d59df66a42d18d4129a91c6b34ee890cc071ad5007812346116d",
+      "source_files_verified": 229,
+      "passed": 208,
+      "attempts": 208,
+      "archive": {
+        "name": "diag48_factors_turns_20261026.tar.gz",
+        "sha256": "ad3032f04650142e2f6d141aa7daae9887cb30919259f7280ad3ddc7ec3c4329",
+        "bytes": 27914643,
+        "files": 266,
+        "verification": "Remote readback,local SHA256/size and GitHub asset digest/size/state all verified."
+      }
+    },
+    "diag48_interactions_20261026": {
+      "cases": [
+        {
+          "name": "mu1p0_lag0_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "1dde070a9833ed0fe7f2ec3c41c158ad8269be4471456021da6b1800d1d25fdf",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5968169569969177,
+          "min_stance": 0.9021134376525879,
+          "max_yaw": 0.036747,
+          "failures": []
+        },
+        {
+          "name": "mu1p0_lag0_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "65139a1c15ae4ec121229a75142e662a9ab91abc6b323be6461f063cf12961c1",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5782493352890015,
+          "min_stance": 0.8931034207344055,
+          "max_yaw": 0.042712,
+          "failures": []
+        },
+        {
+          "name": "mu1p0_lag1_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "eeb4bff239cc8e5ba398a809ee0960e60d461a226419e712a1222e7599fd3441",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6312997341156006,
+          "min_stance": 0.9899888038635254,
+          "max_yaw": 0.046338,
+          "failures": []
+        },
+        {
+          "name": "mu1p0_lag1_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "c228f8aa8f0cb53e19b87f3cb81800cbc621013944624c2a77e9f540a1372d08",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6074270606040955,
+          "min_stance": 0.9942528605461121,
+          "max_yaw": 0.059307,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag0_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "fcd71d93c19ecf060d2d4a5d70e08a450aa84d9cb3cf786fbaf9a2cf6af2746b",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.5915119051933289,
+          "min_stance": 0.8965516686439514,
+          "max_yaw": 0.043239,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag0_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "475974c434f0ec13a5584c8186cb33012fb8473e8aac2c6b47ca34afbddcd2f2",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.575596809387207,
+          "min_stance": 0.882758617401123,
+          "max_yaw": 0.052127,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag1_servo0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "5eaf752201c3ef0bbd0baa40d1f711bccf3d7a47ec3a3f696b0839bb068f0e15",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6498673558235168,
+          "min_stance": 0.9922135472297668,
+          "max_yaw": 0.054245,
+          "failures": []
+        },
+        {
+          "name": "mu0p65_lag1_servo1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "22fc357054806956d5126abe9fc63c1de1ac000f34cfd7852ae092571f5715be",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.615384578704834,
+          "min_stance": 0.9919540286064148,
+          "max_yaw": 0.056842,
+          "failures": []
+        }
+      ],
+      "run": "diag48_interactions_20261026",
+      "status": "awaiting_analysis",
+      "current_job": "mu0p65_lag1_servo1",
+      "error": null,
+      "manifest_sha256": "86378424c0936816ec59d62e7706d52d7522ac6ff38a76e90607d5d96640307b",
+      "source_files_verified": 229,
+      "passed": 128,
+      "attempts": 128,
+      "archive": {
+        "name": "diag48_interactions_20261026.tar.gz",
+        "sha256": "4a1d7a71dd611907168ca714f3f951ac88df1e6db3600c10e41e8d4c268315e9",
+        "bytes": 27841543,
+        "files": 256,
+        "verification": "Remote readback,local SHA256/size and GitHub asset digest/size/state all verified."
+      }
+    },
+    "diag48_feedback_delays_20261026": {
+      "cases": [
+        {
+          "name": "feedback_q0_qd0",
+          "passed": 15,
+          "attempts": 16,
+          "report_sha256": "868e80f57c3b3a91f149302588fb11b8ee95f624c13353e2bbc378947e42cd80",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6127321124076843,
+          "min_stance": 0.9701149463653564,
+          "max_yaw": 0.060067,
+          "failures": [
+            {
+              "index": 5,
+              "stage_failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rate_rmse_rad_s": 0.060067
+            }
+          ]
+        },
+        {
+          "name": "feedback_q0_qd1",
+          "passed": 15,
+          "attempts": 16,
+          "report_sha256": "f3800790e36643c485e4c7b72bb041a7ff7ea0061087e3d6ec0ff9fea55e6674",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6180371046066284,
+          "min_stance": 0.9643678069114685,
+          "max_yaw": 0.061616,
+          "failures": [
+            {
+              "index": 5,
+              "stage_failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rate_rmse_rad_s": 0.061616
+            }
+          ]
+        },
+        {
+          "name": "feedback_q1_qd0",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "9b01a46f0b303272319eaa6808925fff91f6e40d763f7b02155f4aaf45d167aa",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.6180371046066284,
+          "min_stance": 0.982758641242981,
+          "max_yaw": 0.057766,
+          "failures": []
+        },
+        {
+          "name": "feedback_q1_qd1",
+          "passed": 16,
+          "attempts": 16,
+          "report_sha256": "ae75789c9a0dd792713bec2ee4b52fb9c03ac51074a3fa1ab177562d352a0526",
+          "actual_domain_equals_prior": true,
+          "all_survive": true,
+          "min_clear": 0.615384578704834,
+          "min_stance": 0.9873563051223755,
+          "max_yaw": 0.056797,
+          "failures": []
+        }
+      ],
+      "run": "diag48_feedback_delays_20261026",
+      "status": "awaiting_analysis",
+      "current_job": "feedback_q1_qd1",
+      "error": null,
+      "manifest_sha256": "c68c5ecbe2db410898f5d7972731fd2d62a9c4f1eda302443acf44117fabde37",
+      "source_files_verified": 229,
+      "passed": 62,
+      "attempts": 64,
+      "archive": {
+        "name": "diag48_feedback_delays_20261026.tar.gz",
+        "sha256": "c06c15860f886fbeaf5ab6482749397c4db7f6ed08d3f074d8b6e806eccdc296",
+        "bytes": 27708215,
+        "files": 248,
+        "verification": "Remote readback,local SHA256/size and GitHub asset digest/size/state all verified."
+      }
+    }
+  },
+  "comparison": {
+    "formal": "48/48 versus47:47/48",
+    "interactions": "48:128/128 versus47:128/128",
+    "feedback": "48:62/64 versus47:64/64",
+    "feedback_env5_yaw_rmse47": [
+      0.057552,
+      0.058095,
+      0.05378,
+      0.052784
+    ],
+    "feedback_env5_yaw_rmse48": [
+      0.060067,
+      0.061616,
+      0.055157,
+      0.056797
+    ],
+    "feedback_env5_mean_yaw48": [
+      0.001717,
+      0.001476,
+      0.002815,
+      0.002891
+    ],
+    "interpretation": "Both failures are lowmu.65,nominalloadedbase1.2972318kg,action/gyro/gravitylag1,q0, variedservos,zeroimpulses andnoise2x. Qd0andqd1 both fail atenv5; q1bothpass. Mean drift is small; fluctuation drives RMSE. This is a defined feedback contrast, not proof of a unique mechanical cause or proof that the real chain has these exact delays. No new test gates, exclusions or favorable repeats. Uppermu coupledlag/servo case has maxyaw.059307 versus47:.058238, so its passingmargin is thin. Originalformal pass cannot override these two diagnostic failures."
+  },
+  "export": {
+    "directory": "outputs/export48_actor_v1_20261026",
+    "manifest_sha256": "797d777e72964d544974d831325f38e3f9494de844232288eac5f9433722b9b9",
+    "contract": "v5_requested_action_memory_270",
+    "samples": 513,
+    "max_abs_error": {
+      "copied_mlp": 0,
+      "reloaded_torchscript": 0,
+      "onnx_reference": 0.00000286102294921875
+    },
+    "actor_pt_sha256": "141d6a8dde27553b8d25336f62a49a96dae4b32ce8bcc92f2a87059c82576d08",
+    "actor_onnx_sha256": "48ec32f9a5219723738b57b5b539e63358a4539d87098b4e39187465c7347f98",
+    "verification": "Allthree remote/local files verified. CPU mathematical equivalence only; no OrangePi ONNXRuntime benchmark or physical drivers."
+  },
+  "physics_impacts": {
+    "run": "physics_impacts48_v1_20261026",
+    "status": "complete",
+    "plan": "Four existing500Hz10s8env baseline/current nominal/mixed cases,seed3347,immediate startup unchanged,all samples retained. New observer records actual initialdomain/state/common220observations; only claim pairing after checking them. Offline full/startup/after1s analysis follows. No new startup controller or waiver.",
+    "manifest_sha256": "4f76d5e04ab22563f871457284e03d661f6e560593eed443a732d4685152e3ae",
+    "analysis_sha256": "1234f2d2cd9b8b794f94235bf1e64df5e11f35624e4c5ebce698c7418a268992",
+    "analysis_bytes": 39530,
+    "source_hashes_verified": 229,
+    "source_commit": "f83c60379127ba698af9d9247f897277db0fd5d7",
+    "cases": [
+      {
+        "name": "baseline_nominal",
+        "report_sha256": "06edc2f802856ca7aa99d0c9647cb70329ade7aa8789b6c4ed07889576f5ae4d",
+        "trace_sha256": "a1eb1225b4c2e87e52c73d0a85e9cb748d84ac55fba9c84978b20cceeddab59e",
+        "windows": {
+          "all_first_episode_samples": {
+            "normal_force": 87.30754852294922,
+            "joint_velocity": 5.181591987609863,
+            "motor_effort": 1.0545759201049805,
+            "nonfoot_force": 0
+          },
+          "startup_first1s": {
+            "normal_force": 87.30754852294922,
+            "joint_velocity": 5.181591987609863,
+            "motor_effort": 1.0545759201049805,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.0899272933602333,
+              0.13234376907348633,
+              0.21805007755756378,
+              0.3602898120880127,
+              0.060491301119327545,
+              0.14106959104537964,
+              0.2182328701019287,
+              0.3398452699184418,
+              0.0033091362565755844,
+              0.003526347689330578
+            ]
+          },
+          "after_first1s": {
+            "normal_force": 52.9063606262207,
+            "joint_velocity": 4.816788196563721,
+            "motor_effort": 0.8168189525604248,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.09010167419910431,
+              0.1026802510023117,
+              0.22904232144355774,
+              0.35868850350379944,
+              0.04143109545111656,
+              0.12790824472904205,
+              0.18911410868167877,
+              0.3485476076602936,
+              0.0021984009072184563,
+              0.0025007142685353756
+            ]
+          }
+        },
+        "max_force_location": {
+          "time_s": 0.024,
+          "environment": 2,
+          "sensor_index": 4
+        },
+        "max_speed_location": {
+          "time_s": 0.02,
+          "environment": 2,
+          "joint": "j2111",
+          "signed_speed": -5.181591987609863
+        }
+      },
+      {
+        "name": "current_nominal",
+        "report_sha256": "082066314f161b47c7b940e49d79618a620a7aee04541744ae75689f59ee4c7b",
+        "trace_sha256": "575424adcbc58a4ef2841b1be787ac73ef3b8be53702eda394d3ffa94d2f4246",
+        "windows": {
+          "all_first_episode_samples": {
+            "normal_force": 117.72103881835938,
+            "joint_velocity": 4.630466461181641,
+            "motor_effort": 0.7031776309013367,
+            "nonfoot_force": 0
+          },
+          "startup_first1s": {
+            "normal_force": 117.72103881835938,
+            "joint_velocity": 3.5916829109191895,
+            "motor_effort": 0.6740007996559143,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.13459785282611847,
+              0.21386240422725677,
+              0.2822297215461731,
+              0.28039148449897766,
+              0.15637890994548798,
+              0.1730813980102539,
+              0.22436347603797913,
+              0.2852712571620941,
+              0.004529563710093498,
+              0.00439507095143199
+            ]
+          },
+          "after_first1s": {
+            "normal_force": 22.682666778564453,
+            "joint_velocity": 4.630466461181641,
+            "motor_effort": 0.7031776309013367,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.12115387618541718,
+              0.21178629994392395,
+              0.2848477065563202,
+              0.26134201884269714,
+              0.1316402703523636,
+              0.17083726823329926,
+              0.22017544507980347,
+              0.2166905254125595,
+              0.0032861928921192884,
+              0.0032927722204476595
+            ]
+          }
+        },
+        "max_force_location": {
+          "time_s": 0.022,
+          "environment": 0,
+          "sensor_index": 8
+        },
+        "max_speed_location": {
+          "time_s": 5.526,
+          "environment": 5,
+          "joint": "j1111",
+          "signed_speed": -4.630466461181641
+        }
+      },
+      {
+        "name": "baseline_mixed",
+        "report_sha256": "78e1df1b3de13f735192084081b3f73cd80f03063420f18c0d0f7d13a843efd0",
+        "trace_sha256": "ac99b870ea41827f416c4b43ddf660ad185a182964176a9b121b21b003a21e7b",
+        "windows": {
+          "all_first_episode_samples": {
+            "normal_force": 143.18527221679688,
+            "joint_velocity": 5.463855743408203,
+            "motor_effort": 1.1096556186676025,
+            "nonfoot_force": 0
+          },
+          "startup_first1s": {
+            "normal_force": 143.18527221679688,
+            "joint_velocity": 5.463855743408203,
+            "motor_effort": 1.1043497323989868,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.0909002497792244,
+              0.15190140902996063,
+              0.24054232239723206,
+              0.3535618782043457,
+              0.07829488068819046,
+              0.149875670671463,
+              0.2130167931318283,
+              0.34850573539733887,
+              0.0040956404991447926,
+              0.004439219832420349
+            ]
+          },
+          "after_first1s": {
+            "normal_force": 65.65359497070312,
+            "joint_velocity": 5.225645065307617,
+            "motor_effort": 1.1096556186676025,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.09179974347352982,
+              0.12746216356754303,
+              0.247751846909523,
+              0.36220782995224,
+              0.06160334497690201,
+              0.13724158704280853,
+              0.20317062735557556,
+              0.36063066124916077,
+              0.003356213215738535,
+              0.0032291279640048742
+            ]
+          }
+        },
+        "max_force_location": {
+          "time_s": 0.022,
+          "environment": 4,
+          "sensor_index": 8
+        },
+        "max_speed_location": {
+          "time_s": 0.02,
+          "environment": 6,
+          "joint": "j2111",
+          "signed_speed": -5.463855743408203
+        }
+      },
+      {
+        "name": "current_mixed",
+        "report_sha256": "c287395712c0b565ae64e863406ffb317ee01cfd5e2948e9cf7685a3dc8ae73c",
+        "trace_sha256": "8d2a47d2c3a2eec29accb8ff7db5d0fa1683b9f13f8ddfcf6cf9dc2834fc4e11",
+        "windows": {
+          "all_first_episode_samples": {
+            "normal_force": 113.39447021484375,
+            "joint_velocity": 5.774321556091309,
+            "motor_effort": 0.8597680330276489,
+            "nonfoot_force": 0
+          },
+          "startup_first1s": {
+            "normal_force": 113.39447021484375,
+            "joint_velocity": 5.774321556091309,
+            "motor_effort": 0.8597680330276489,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.1281869262456894,
+              0.20591801404953003,
+              0.27384352684020996,
+              0.3030339479446411,
+              0.1460227072238922,
+              0.17441967129707336,
+              0.2334168702363968,
+              0.29189571738243103,
+              0.004632072523236275,
+              0.004584007430821657
+            ]
+          },
+          "after_first1s": {
+            "normal_force": 25.63010597229004,
+            "joint_velocity": 4.903513431549072,
+            "motor_effort": 0.826305627822876,
+            "nonfoot_force": 0,
+            "motor_rms_per_joint": [
+              0.1222359761595726,
+              0.21271032094955444,
+              0.2830835282802582,
+              0.2592306435108185,
+              0.13167841732501984,
+              0.1713007241487503,
+              0.2238915115594864,
+              0.21517524123191833,
+              0.003359708236530423,
+              0.0033604647032916546
+            ]
+          }
+        },
+        "max_force_location": {
+          "time_s": 0.022,
+          "environment": 5,
+          "sensor_index": 8
+        },
+        "max_speed_location": {
+          "time_s": 0.022,
+          "environment": 0,
+          "joint": "j2111",
+          "signed_speed": -5.774321556091309
+        }
+      }
+    ],
+    "actual_initial_pairs": [
+      {
+        "pair": "nominal",
+        "actual_domain_equal": true,
+        "actual_state_equal": true,
+        "common220_observation_equal": true
+      },
+      {
+        "pair": "mixed",
+        "actual_domain_equal": true,
+        "actual_state_equal": true,
+        "common220_observation_equal": true
+      }
+    ],
+    "verification": "All229frozen source hashes,candidate,4report and rawtrace hashes checked. Offline analysis recomputes original full summaries exactly.32/32firstepisodes survive10s,5000samples perenv. Eachcase500history/timestamp/action read-only checks and zero50Hzboundary force-buffer error. Actualdomain/state/common220initial observations equalwithin bothbaseline/current pairs in this batch; no retrospective assertion for older unrecorded domains.",
+    "interpretation": "Post1sforce peaks lower than baseline in both domains, but full nominal startup force117.721N exceeds baseline87.308N. Mixed startup joint-speed5.7743rad/s at22ms,env0,j2111 exceeds both baseline5.4639 and nominal modeled no-loadspeed5.23599. No-loadspeed is not an absolute external/backdriven speed limiter, and applied-effort is a discrete preceding-step command; this alone is not a continuous torque-speed violation claim. Actual control and allstartup samples retained. Net body normal force is not single-contact or continuous force and has not been calibrated to the real sole/servo. No hardware safety/thermal qualification.",
+    "archive": {
+      "name": "physics_impacts48_v1_20261026.tar.gz",
+      "sha256": "43b02d37b31ef95ee68712837a875b6e76064d49b26088bc79c780c7e631a013",
+      "bytes": 40691828,
+      "files": 252,
+      "verification": "Remote readback verified; other copies checked separately."
+    }
+  },
+  "next": "Do not consume3500independentholdout:48passes original48starts but fails2of400additionalqualitystarts and has unresolved startup transients. Before selecting49, diagnose whether the fixed2mmspawn clearance contributes to the22msimpact, with a separately planned fixed0mmversus2mm contrast. Any such contrast is diagnostic only, not replacement of old failures or authorization to change formal startup. No49profile/parent decision or new controller yet. Auto-recovery remains unsuccessful/disabled.",
+  "accepted": false,
+  "recovery_enabled": false,
+  "hardware_qualified": false
+}

@@ -6,8 +6,10 @@ import math
 import shutil
 import subprocess
 import sys
+from copy import deepcopy
 from pathlib import Path
 
+from doublefeet_rl.parameters import model_metadata
 from tools.prepare_robustness import MODEL_SHA, PAYLOAD_SHA
 from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import sha
@@ -34,6 +36,68 @@ def startup_plan(usd, baseline, current):
                     "startup_neutral_seconds": neutral, "overrides": settings,
                 })
     return result
+
+
+def clearance_plan(usd, baseline, current):
+    """Diagnostic0/2mm initial height only; never change the original default plan."""
+    result = []
+    height = model_metadata()["nominal_root_height_m"]
+    for original in startup_plan(usd, baseline, current):
+        if original["startup_neutral_seconds"]:
+            continue
+        for clearance in (.002, 0.):
+            result.append(original | {
+                "name": original["pair"] + ("_clearance2mm" if clearance else "_clearance0mm"),
+                "spawn_clearance_m": clearance,
+                "overrides": [*original["overrides"],
+                              f"env.scene.robot.init_state.pos=[0.0,0.0,{height + clearance}]"],
+            })
+    return result
+
+
+def validate_clearance_report(case, report):
+    clearance = case["spawn_clearance_m"]
+    if isinstance(clearance, bool) or clearance not in (0., .002):
+        raise ValueError("Only fixed0/2mm startup contrasts are supported")
+    state = report.get("initial_state", {})
+    roots = state.get("root_xyz_relative", [])
+    soles = state.get("sole_minimum_height_right_left_m", [])
+    if (state.get("sole_names_right_left") != ["right_foot", "left_foot"]
+            or len(roots) != case["num_envs"] or len(soles) != case["num_envs"]):
+        raise ValueError("Missing actual root/sole startup geometry")
+    target = model_metadata()["nominal_root_height_m"] + clearance
+    for root, sole in zip(roots, soles, strict=True):
+        if (len(root) != 3 or len(sole) != 2
+                or any(not math.isfinite(x) for x in [*root, *sole])
+                or abs(root[2] - target) > 1e-6
+                or any(abs(x - clearance) > 1e-5 for x in sole)):
+            raise ValueError("Actual root/sole clearance differs from requested initialization")
+
+
+def compare_clearance_initial(high, low):
+    """Require all other actual state/parameters/noisy observations to stay identical."""
+    compare_initial(high, low)  # reject missing evidence before field comparisons
+    left, right = (deepcopy(x["initial_state"]) for x in (high, low))
+    required = ("root_xyz_relative", "sole_minimum_height_right_left_m")
+    if any(key not in x for x in (left, right) for key in required):
+        raise ValueError("Missing actual clearance records")
+    drops = []
+    for a, b in zip(left["root_xyz_relative"], right["root_xyz_relative"], strict=True):
+        drops.append(a[2] - b[2])
+    for a, b in zip(left["sole_minimum_height_right_left_m"],
+                    right["sole_minimum_height_right_left_m"], strict=True):
+        drops.extend(x - y for x, y in zip(a, b, strict=True))
+    for state in (left, right):
+        state["root_xyz_relative"] = [row[:2] for row in state["root_xyz_relative"]]
+        state.pop("sole_minimum_height_right_left_m")
+    return {
+        "domain_equal": high["initial_domain"] == low["initial_domain"],
+        "other_actual_state_equal": left == right,
+        "root_and_both_soles_lowered_2mm": bool(drops) and all(
+            math.isfinite(x) and abs(x - .002) <= 1e-6 for x in drops),
+        "common_observation_prefix_equal": high["initial_observation"]["common_prefix220"]
+        == low["initial_observation"]["common_prefix220"],
+    }
 
 
 def validate_startup_report(case, report, checksum):
@@ -90,6 +154,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", required=True)
     parser.add_argument("--parent-manifest", type=Path, required=True)
+    parser.add_argument("--spawn-clearance-contrast", action="store_true",
+                        help="Separate diagnostic:2mm versus0mm, immediate requests in both")
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Use a unique safe name")
@@ -115,7 +181,8 @@ def main():
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     usd = frozen / "outputs/robust_inputs/base_plus1kg.usd"
     assert sha(baseline) == MODEL_SHA and sha(usd) == PAYLOAD_SHA
-    plan = startup_plan(usd, baseline, current)
+    make_plan = clearance_plan if args.spawn_clearance_contrast else startup_plan
+    plan = make_plan(usd, baseline, current)
     manifest = {
         "status": "evaluating", "source_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
@@ -123,10 +190,18 @@ def main():
         "parent_manifest_sha256": sha(args.parent_manifest), "cases": plan, "results": [],
         "intervention_pairs": [], "cross_model_initial_comparisons": [],
         "accepted": False, "hardware_qualified": False,
-        "design": "Eight fixed2s8env startup cases, seed3347. Baseline/current nominal/mixed, "
+        "spawn_clearance_contrast": args.spawn_clearance_contrast,
+        "design": (
+        "Eight fixed2s8env cases,seed3347. Baseline/current nominal/mixed,each explicit2mm "
+        "versus0mm initial sole clearance. Immediate unchanged actor requests in both. "
+        "NoiseON,all samples fromtime0retained. Verify actual root/sole heights and unchanged "
+        "otherstate/domain/common220observation. Not new formal initialization, gait "
+        "qualification, pose-reset recovery or waiver of old startup impacts."
+        if args.spawn_clearance_contrast else
+        "Eight fixed2s8env startup cases, seed3347. Baseline/current nominal/mixed, "
         "each immediate versus100msneutral requests. NoiseON, unchanged2mmspawn clearance, "
         "commands/gait/filter/limits and clock; all samples fromtime0retained. "
-        "Not a new control policy, gait qualification, reset-based recovery or safety waiver.",
+        "Not a new control policy, gait qualification, reset-based recovery or safety waiver."),
     }
 
     def save():
@@ -152,21 +227,31 @@ def main():
                                stderr=subprocess.STDOUT, check=True)
             data = json.loads(path.read_text())
             validate_startup_report(case, data, checksum)
+            if args.spawn_clearance_contrast:
+                validate_clearance_report(case, data)
             assert sha(path.with_suffix(".pt")) == data["trace_sha256"]
             completed[case["name"]] = data
             manifest["results"].append({"name": case["name"], "report_sha256": sha(path),
                                         "survivors": data["survivors"]})
-            if case["startup_neutral_seconds"]:
-                pair = compare_initial(completed[case["pair"] + "_immediate"], data)
+            second = (case["spawn_clearance_m"] == 0 if args.spawn_clearance_contrast
+                      else bool(case["startup_neutral_seconds"]))
+            if second:
+                pair = (compare_clearance_initial(completed[case["pair"] + "_clearance2mm"], data)
+                        if args.spawn_clearance_contrast else
+                        compare_initial(completed[case["pair"] + "_immediate"], data))
                 manifest["intervention_pairs"].append({"pair": case["pair"], **pair})
                 save()
                 if not all(pair.values()):
-                    raise ValueError("Intervention pair did not start identically; retain both")
+                    raise ValueError("Unexpected startup pair difference; retain both reports")
             save()
-        for domain in ("nominal", "mixed"):
-            pair = compare_initial(completed["baseline_" + domain + "_immediate"],
-                                   completed["current_" + domain + "_immediate"])
-            manifest["cross_model_initial_comparisons"].append({"domain": domain, **pair})
+        suffixes = ("_clearance2mm", "_clearance0mm") if args.spawn_clearance_contrast else (
+            "_immediate",)
+        for suffix in suffixes:
+            for domain in ("nominal", "mixed"):
+                pair = compare_initial(completed["baseline_" + domain + suffix],
+                                       completed["current_" + domain + suffix])
+                manifest["cross_model_initial_comparisons"].append(
+                    {"domain": domain, "mode": suffix, **pair})
         assert all(sha(frozen / k) == v for k, v in hashes.items())
         manifest["status"] = "awaiting_analysis"
         save()

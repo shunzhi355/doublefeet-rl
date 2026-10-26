@@ -86,6 +86,14 @@ def snapshot_initial_state(env, obs):
     }
     observation = {"shape": list(obs["policy"].shape),
                    "common_prefix220": obs["policy"][:, :220].cpu().tolist()}
+    # Geometry-only startup evidence; do not read ContactSensor.data or advance clocks.
+    from doublefeet_rl.tasks.mdp.rewards import sole_minimum_height
+
+    sole = env.reward_manager.get_term_cfg("clearance").params
+    state["sole_names_right_left"] = [robot.body_names[i] for i in sole["asset_cfg"].body_ids]
+    state["sole_minimum_height_right_left_m"] = sole_minimum_height(
+        env, sole["asset_cfg"], sole["offsets"], sole["sizes"]
+    ).cpu().tolist()
     json.dumps((domain, state, observation), allow_nan=False)
     for old, new in zip(before, protected, strict=True):
         torch.testing.assert_close(old, new, atol=0, rtol=0)
