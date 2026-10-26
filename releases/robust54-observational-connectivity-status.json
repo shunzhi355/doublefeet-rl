@@ -1,0 +1,36 @@
+{
+  "status": "remote_observational_status_temporarily_unknown",
+  "checked_utc": "2026-10-26T19:37:00Z",
+  "last_success_utc": "2026-10-26T19:33:00Z",
+  "remote_last_known_source": "9bab029662dec17a427ba795580480b6d6fa4111",
+  "frozen_source_files": 314,
+  "run": "motion54_observational_20261027",
+  "tmux": "doublefeet-observe54",
+  "launcher_sha256": "4f1ca197cedb31bf1edc88a07480dd8cf0465aa1a6c3d8774a67c9694c5b7ae2",
+  "last_read_manifest": null,
+  "last_read_progress": "model51_mixed_line_1_trace EVAL7000/7500 alive8; three earlier jobs terminal with same-run integrity and recorded initial pairing checks",
+  "connection_evidence": {
+    "ipv4": "banner exchange timeout",
+    "ipv6": "connect timeout",
+    "lan": "connection closed during SSH",
+    "tailscale": "Online and Active reported true; current data-plane ping times out. Local UDP/DERP netcheck succeeds. Do not infer power-off or training failure from these readings."
+  },
+  "preservation": "No task restarted, no network settings changed. Original54 training+4diagnostics+auxiliary and stopped motion+four-repeat audit:8 full archives independently verified workstation/local/GitHub. Original quality gates and all failed reports retained.",
+  "original54_status": {
+    "passed": 509,
+    "attempts": 512,
+    "all_survive": true,
+    "line_starts": 80,
+    "all_lines_one_lap": true,
+    "auxiliary_passed": 508,
+    "auxiliary_attempts": 512,
+    "accepted": false
+  },
+  "no55_training_selected": true,
+  "pending_payload_question": "User asked approximate length x width x height of1kg central payload. Present point-mass addition has no added intrinsic inertia; do not silently substitute geometry or claim hardware match.",
+  "next": "Reconnect and inspect existing six-job task before any command that launches evaluation. If terminal, verify all six trace/report hashes, same-run/initial pairing, all64 offline analysis results; archive and review before55. If still running, monitor it. No duplicate retry.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}
