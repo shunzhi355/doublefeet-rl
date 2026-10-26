@@ -38,6 +38,8 @@ def main():
     lag.add_argument("--imu-action-lag-focus", action="store_true")
     lag.add_argument("--upper-mu-lag-focus", action="store_true",
                      help="Joint action/IMUlag in half the upper endpoint-curriculum band only")
+    parser.add_argument("--endpoint-lag-rehearsal", action="store_true",
+                        help="Add one third of low endpoint IDs to the upper-band lag curriculum")
     parser.add_argument("--mu-endpoint-focus", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -57,6 +59,8 @@ def main():
                                     or (low_mu, high_mu) != (.65, 1.1)):
         parser.error("Upper-only lag requires the reviewed full-range endpoint curriculum")
     lag_enabled = args.imu_action_lag_focus or args.upper_mu_lag_focus
+    if args.endpoint_lag_rehearsal and not args.upper_mu_lag_focus:
+        parser.error("Endpoint lag rehearsal requires the reviewed upper-only base focus")
 
     import gymnasium as gym
     import numpy as np
@@ -75,6 +79,7 @@ def main():
     cfg.nominal_fraction = args.nominal_fraction
     cfg.imu_action_lag_focus = lag_enabled
     cfg.imu_action_lag_upper_only = args.upper_mu_lag_focus
+    cfg.endpoint_imu_action_lag_focus = args.endpoint_lag_rehearsal
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
@@ -208,13 +213,29 @@ def main():
                     assert int((focus.cpu().numpy() & ~lower & ~cohort).sum()) == 96
                     if args.upper_mu_lag_focus:
                         assert not (focus.cpu().numpy() & endpoint).any()
+            endpoint_lag = None
+            effective_focus = focus
+            if args.endpoint_lag_rehearsal:
+                endpoint_lag = env._robust_endpoint_lag_cohort
+                expected_endpoint_lag = torch.zeros_like(endpoint_lag)
+                endpoint_ids = torch.as_tensor(endpoint, device=env.device).nonzero().flatten()
+                expected_endpoint_lag[endpoint_ids[::3][:len(endpoint_ids) // 3]] = True
+                assert torch.equal(endpoint_lag, expected_endpoint_lag)
+                assert not (endpoint_lag & focus).any()
+                if count_envs == 512 and args.nominal_fraction == .25:
+                    assert int(endpoint_lag.sum()) == 32
+                    assert torch.equal(endpoint_lag.nonzero().flatten(),
+                                       torch.arange(128, 320, 6, device=env.device))
+                effective_focus = focus | endpoint_lag
+            else:
+                assert not hasattr(env, "_robust_endpoint_lag_cohort")
             for channel, buffer in buffers.items():
                 assert ((buffer.delay >= 0) & (buffer.delay <= 1)).all()
                 assert not buffer.delay[env._robust_nominal_cohort].any()
                 if focus is not None:
                     expected_delay = buffer.pre_focus_delay.clone()
                     if channel in ("action", "gyro", "gravity"):
-                        expected_delay[focus] = 1
+                        expected_delay[effective_focus] = 1
                     expected_delay[env._robust_nominal_cohort] = 0
                     assert torch.equal(buffer.delay, expected_delay)
                 else:
@@ -251,6 +272,9 @@ def main():
                                         for name in gains},
                 "imu_action_lag_focus": lag_enabled,
                 "imu_action_lag_upper_only": args.upper_mu_lag_focus,
+                "endpoint_imu_action_lag_focus": args.endpoint_lag_rehearsal,
+                "endpoint_lag_cohort": None if endpoint_lag is None else
+                    endpoint_lag.cpu().tolist(),
                 "imu_action_lag_focus_cohort": None if focus is None else focus.cpu().tolist(),
                 "delay_steps": {k: v.delay.cpu().tolist() for k, v in buffers.items()},
                 "pre_focus_delay_steps": None if focus is None else {

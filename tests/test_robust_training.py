@@ -24,6 +24,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("imu_action_lag_focus", 106),
         ("mu_endpoint", 107),
         ("upper_mu_lag_focus", 108),
+        ("endpoint_lag_rehearsal", 109),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected
@@ -147,3 +148,11 @@ def test_upper_lag_changes_only_training_delay_cohort_preserving47endpoint_curri
     seed, after = training_setup("upper_mu_lag_focus", Path("payload.usd"))
     assert seed == 108
     assert after == [*before, "env.imu_action_lag_focus=True", "env.imu_action_lag_upper_only=True"]
+
+
+def test_endpoint_lag_rehearsal_only_adds_one_flag_to48_without_startup_changes():
+    _, before = training_setup("upper_mu_lag_focus", Path("payload.usd"))
+    seed, after = training_setup("endpoint_lag_rehearsal", Path("payload.usd"))
+    assert seed == 109
+    assert after == [*before, "env.endpoint_imu_action_lag_focus=True"]
+    assert not any("init_state" in s or "neutral" in s for s in after)

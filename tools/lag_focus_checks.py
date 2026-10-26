@@ -1,5 +1,7 @@
 """Fail-closed preflight comparisons for the opt-in joint-lag curriculum."""
 
+import math
+
 from tools.train_payload import passed_starts
 
 
@@ -79,6 +81,72 @@ def compare_upper_lag_probes(off, on):
                                          strict=True))):
             raise ValueError("Upper-lag native contacts do not match actual materials")
     return result | {"upper_only": True, "lower_and_endpoint_delay_samples_preserved": True}
+
+
+def compare_endpoint_lag_probes(off, on):
+    """Keep48upper96 and all native draws; add only32low endpoint action/IMUlags."""
+    if (off.get("endpoint_imu_action_lag_focus") is not False
+            or on.get("endpoint_imu_action_lag_focus") is not True
+            or off.get("endpoint_lag_cohort") is not None
+            or any(r.get(k) is not True for r in (off, on) for k in (
+                "imu_action_lag_focus", "imu_action_lag_upper_only", "mu_endpoint_focus",
+                "accepted_preflight", "contact_mu_pass", "solver_mass_pass", "impulse_pass"))):
+        raise ValueError("Require reviewed upper-focusON endpoint-rehearsalOFF/ON native probes")
+    unchanged = (
+        "task", "num_envs", "mu_range", "mu_split", "sampled_mu", "lower_mu_cohort",
+        "nominal_fraction", "nominal_cohort", "loaded_base_masses_kg", "solver_body_masses_kg",
+        "actuator_parameters", "actor_shape", "critic_shape", "rng_sha256",
+        "endpoint_mu_cohort", "pre_endpoint_mu", "sampled_delta_v",
+        "imu_action_lag_focus_cohort", "pre_focus_delay_steps",
+    )
+    if any(k not in off or k not in on or off[k] != on[k] for k in unchanged):
+        raise ValueError("Endpoint rehearsal changed domain, original draws or random stream")
+    count = on["num_envs"]
+    nominal = [i < 128 for i in range(512)]
+    upper = [i >= 320 and i % 2 == 0 for i in range(512)]
+    endpoint_lag = [i in range(128, 320, 6) for i in range(512)]
+    if (count != 512 or on["actor_shape"] != [512, 270] or on["critic_shape"] != [512, 47]
+            or on["nominal_fraction"] != .25 or on["mu_range"] != [.65, 1.1]
+            or on["mu_split"] != .8 or on["nominal_cohort"] != nominal
+            or on["lower_mu_cohort"] != [128 <= i < 320 for i in range(512)]
+            or on["endpoint_mu_cohort"] != [128 <= i < 320 and i % 2 == 0 for i in range(512)]
+            or on["imu_action_lag_focus_cohort"] != upper
+            or on["endpoint_lag_cohort"] != endpoint_lag
+            or len(on["sampled_mu"]) != 512 or len(on["loaded_base_masses_kg"]) != 512
+            or any(type(v) is not bool for k in ("nominal_cohort", "lower_mu_cohort",
+                       "endpoint_mu_cohort", "imu_action_lag_focus_cohort", "endpoint_lag_cohort")
+                   for v in on[k])):
+        raise ValueError("Missing exact upper96 plus endpoint32 cohorts and native domain")
+    rng = on["rng_sha256"]
+    if (not isinstance(rng, dict) or set(rng) != {"cpu", "cuda"}
+            or any(not isinstance(h, str) or len(h) != 64
+                   or any(c not in "0123456789abcdef" for c in h) for h in rng.values())):
+        raise ValueError("Missing CPU/CUDA random-stream evidence")
+    for channel in ("action", "gyro", "gravity", "q", "qd"):
+        raw = on["pre_focus_delay_steps"][channel]
+        if len(raw) != count or any(type(v) is not int or v not in (0, 1) for v in raw):
+            raise ValueError("Invalid original delay draws")
+        for report, extra in ((off, False), (on, True)):
+            mask = [upper[i] or (extra and endpoint_lag[i]) for i in range(count)]
+            expected = [0 if nominal[i] else
+                        1 if mask[i] and channel in ("action", "gyro", "gravity") else raw[i]
+                        for i in range(count)]
+            if report["delay_steps"][channel] != expected:
+                raise ValueError("Endpoint rehearsal changed a nonselected sample/channel")
+    for r in (off, on):
+        if (r.get("action_delay_steps") != r["delay_steps"]["action"]
+                or set(r["contact_world_ids"]) != set(range(512))
+                or len(r["contact_world_ids"]) != len(r["contact_friction"])
+                or any(len(row) < 2 or any(not math.isfinite(v)
+                                           or abs(v - r["sampled_mu"][i]) > 1e-6
+                                           for v in row[:2])
+                       for i, row in zip(r["contact_world_ids"], r["contact_friction"],
+                                         strict=True))):
+            raise ValueError("Endpoint rehearsal native contacts/action alias inconsistent")
+    return {"accepted_preflight": True, "upper_focus_envs": 96, "endpoint_focus_envs": 32,
+            "combined_focus_envs": 128, "domain_and_rng_equal": True,
+            "original_delay_draws_equal": True, "q_qd_samples_preserved": True,
+            "nonselected_delay_samples_preserved": True, "hardware_qualified": False}
 
 
 def compare_strict_control(case, before, reference):

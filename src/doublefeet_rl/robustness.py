@@ -3,6 +3,24 @@
 import torch
 
 
+def endpoint_lag_cohort(nominal, enabled=False):
+    """Separate opt-in third of endpoint IDs; no RNG and no upper-band changes."""
+    if type(enabled) is not bool:
+        raise ValueError("Endpoint lag rehearsal must be an explicit boolean")
+    if not enabled:
+        return None
+    if nominal.ndim != 1 or nominal.dtype != torch.bool:
+        raise ValueError("Expected the full boolean nominal cohort")
+    mixed = (~nominal).nonzero().flatten()
+    lower = mixed[:len(mixed) // 2]
+    endpoints = lower[::2][:len(lower) // 2]
+    if len(endpoints) < 3:
+        raise ValueError("Endpoint lag rehearsal needs at least three endpoint environments")
+    focus = torch.zeros_like(nominal)
+    focus[endpoints[::3][:len(endpoints) // 3]] = True
+    return focus
+
+
 def imu_action_lag_cohort(nominal, enabled=False, upper_only=False):
     """Interleave half of mixed IDs, optionally restricted to their upper band.
 

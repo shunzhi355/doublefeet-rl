@@ -8,6 +8,7 @@ from isaaclab.utils import configclass
 from doublefeet_rl.actuators.lx824 import LX824Actuator
 from doublefeet_rl.robustness import (
     StepDelay,
+    endpoint_lag_cohort,
     focused_delay_samples,
     friction_endpoint_samples,
     imu_action_lag_cohort,
@@ -32,8 +33,11 @@ def _nominal(env):
 def _apply_lag_focus(env, buffer, env_ids, source):
     enabled = getattr(env.cfg, "imu_action_lag_focus", False)
     upper_only = getattr(env.cfg, "imu_action_lag_upper_only", False)
-    if type(enabled) is not bool or type(upper_only) is not bool:
+    endpoint_rehearsal = getattr(env.cfg, "endpoint_imu_action_lag_focus", False)
+    if any(type(value) is not bool for value in (enabled, upper_only, endpoint_rehearsal)):
         raise ValueError("Joint-lag focus must be an explicit boolean")
+    if endpoint_rehearsal and not (enabled and upper_only):
+        raise ValueError("Endpoint lag rehearsal requires the reviewed upper-only base focus")
     if upper_only:
         if not enabled:
             raise ValueError("Upper-only selection requires enabled joint-lag focus")
@@ -46,6 +50,11 @@ def _apply_lag_focus(env, buffer, env_ids, source):
         return
     if not hasattr(env, "_robust_imu_action_lag_cohort"):
         env._robust_imu_action_lag_cohort = imu_action_lag_cohort(_nominal(env), True, upper_only)
+    effective_focus = env._robust_imu_action_lag_cohort
+    if endpoint_rehearsal:
+        if not hasattr(env, "_robust_endpoint_lag_cohort"):
+            env._robust_endpoint_lag_cohort = endpoint_lag_cohort(_nominal(env), True)
+        effective_focus = effective_focus | env._robust_endpoint_lag_cohort
     ids = buffer.indices if env_ids is None else buffer.indices[env_ids]
     original = buffer.delay[ids]
     # Opt-in audit state only, never an actor input or extra random draw.
@@ -53,7 +62,7 @@ def _apply_lag_focus(env, buffer, env_ids, source):
         buffer.pre_focus_delay = buffer.delay.clone()
     buffer.pre_focus_delay[ids] = original
     buffer.delay[ids] = focused_delay_samples(
-        original, ids, env._robust_imu_action_lag_cohort, buffer.bounds, source
+        original, ids, effective_focus, buffer.bounds, source
     )
 
 
