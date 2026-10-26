@@ -1,0 +1,45 @@
+{
+  "status": "complete_development_rejected_pending_fixed192diagnostics",
+  "run": "robust47_mu_endpoint_20261026",
+  "source_commit": "495e62ba06f1ead278e09b0c44a94013e08f5a91",
+  "candidate_sha256": "44bf1ad5f72c8c2cb86744e55442cccc3b2babeb65a912cf09e8416088f4d502",
+  "manifest_sha256": "4a1b09f81fff5d8937a24d44384b4024f1c2a61613a6be0035e1beddfe36df13",
+  "training": {
+    "profile": "mu_endpoint", "seed": 107, "num_envs": 512, "updates": 600,
+    "parent": "robust45_balanced_mu_20261026 model20375",
+    "parent_sha256": "568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e",
+    "only_change": "128nominalmu1; retain192upper uniform[.8,1.1]; of192lower mixed,96interleaved IDs use exactmu.65 and96retain uniform[.65,.8]. Independent0/1action/gyro/gravity/q/qd delays and all45otherphysics/rewards/control/history/Adamstate/std.04/LR3e-5 unchanged. Joint-lag focusOFF. Formal evaluation endpointfocusOFF and fulluniformmu[.65,1.1]."
+  },
+  "preflight": {
+    "native_tests": "335passed50upstreamwarnings11.31s",
+    "local_tests": "43focusedpassed3native-onlyskipped; Ruffclean. Last impulse-audit-only refinement14passed1native-skip before fullnative335pass.",
+    "probes": "Memory,walk,line,anchor and512env endpointOFF/ON passed. Actual contacts present in all512envs and agree with assignedmu. Exactly96endpointIDs; premappingmu exactly equalsOFFsamples, and all othermu samples bitwise equal. Mass, complete motor arrays, all5delaychannels, sampledimpulses and CPU/CUDA RNGstates equal. Recorded appliedimpulse separately validated within native floating-point tolerance; no assumption that subtraction at differing velocities is bitwise equal.",
+    "endpoint_off_sha256": "afc001637513c27c5f724c397c746ed85c41139081dc2d108aeb5035d5c38308",
+    "endpoint_on_sha256": "9fe7e40956f838e5b876ab1ab9e2dfeb209cf7dc9e5cd41d0d718ac8dc495d31",
+    "strict_before": {"passed":14,"attempts":16,"failed_indices":[1,4],"sha256":"774f74a5cfb201ccb563344a477e3f59f4f0ca2e3f76495513a69b1a3df629f3","actual_domain_equals45":true,"same_failure_signatures_and_survival":true,"repeatability_exception":false}
+  },
+  "provenance": "All225frozen source hashes,candidate andbefore/fourafter report hashes checked. passed_starts recomputed. Both mixed actualinitial_domains exactly equal45. Nominalreports do not recordinitial_domain; no missing-record pairing claim. Originalgates,seeds,durations andnoise retained. Auxiliary inner evaluation with noiseOFF is not formal evidence. Reserved3500block untouched.",
+  "passed_attempts": {"mixed_walk":[15,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+  "all48_first_episodes_survive": true,
+  "all16_line_starts_complete_one_lap": true,
+  "reports": [
+    {"name":"mixed_walk","sha256":"aed104f358fc7c45b1194f67c8de3036a2dce6f4b341814699b1c63d828b9848","mean_speed":0.059331,"speed_rmse":0.010471,"yaw_rmse":0.045366,"raw_clip":0.000043,"phase":0.893427,"clear_right_left":[0.6409150958,0.8076922894],"stance_right_left":[0.9877252579,0.9655172229],"minimum_individual_clear":0.5649867058,"minimum_individual_stance":0.9034482837,"max50Hz_joint_speed":4.666533},
+    {"name":"nominal_walk","sha256":"d4e57150be5ee3c82f2e4bd55f6e5bdee0f2fd1e3fca8eff62cbb478f2f0f6c7","mean_speed":0.060513,"speed_rmse":0.007525,"yaw_rmse":0.027173,"raw_clip":0,"phase":0.831703,"clear_right_left":[0.6002984047,0.7135278583],"stance_right_left":[0.9795237184,0.9240669012],"minimum_individual_clear":0.5729442835,"minimum_individual_stance":0.9087874889,"max50Hz_joint_speed":4.270438},
+    {"name":"mixed_line","sha256":"3a7bd3c46abc7aa9591db9c51f4517770d7b53659176de37fce2d743e61c698e","mean_speed":0.060165,"speed_rmse":0.012311,"yaw_rmse":0.046834,"raw_clip":0,"phase":0.904144,"clear_right_left":[0.6428110600,0.8147263527],"stance_right_left":[0.9937620163,0.9720125794],"cross_mean":0.018270,"cross_p95":0.039822,"minimum_individual_clear":0.5720185637,"minimum_individual_stance":0.9485458732,"max50Hz_joint_speed":4.592020},
+    {"name":"nominal_line","sha256":"cc7387625c015978b996a46c41776bec83e5bf4205482962e30d0dc7a89e232b","mean_speed":0.060850,"speed_rmse":0.010655,"yaw_rmse":0.034122,"raw_clip":0,"phase":0.836200,"clear_right_left":[0.6228058934,0.7211538553],"stance_right_left":[0.9828579426,0.9335570931],"cross_mean":0.020762,"cross_p95":0.044507,"minimum_individual_clear":0.6138358116,"minimum_individual_stance":0.9228187799,"max50Hz_joint_speed":4.781070}
+  ],
+  "remaining_failure": {"case":"mixed_walk","index":1,"metric":"yaw_rate_rmse_rad_s","value":0.062366,"limit":0.06,"parent45":0.064984,"comparison46":0.055074,"signed_mean_error":0.009236,"actual_mu":0.8860275149,"base_mass_kg":1.3823146820,"action_delay_steps":1,"measurement_delays":{"gyro":1,"gravity":1,"q":0,"qd":1}},
+  "improved_failed_starts": [
+    {"case":"mixed_walk","index":4,"yaw_rmse45":0.061202,"yaw_rmse46":0.067361,"yaw_rmse47":0.050896,"signed_mean_error47":0.000879,"actual_mu":0.6550414562,"base_mass_kg":1.3016629219},
+    {"case":"mixed_line","index":0,"signed_mean_error45":0.021502,"signed_mean_error47":0.013417,"mean_command47":-0.054191,"mean_actual47":-0.040774,"yaw_rmse47":0.053878,"note":"Closed-loop command trajectories differ; actualinitialdomain equality does not mean identical commands."}
+  ],
+  "tradeoffs": "Formal47/48 improves over45's45/48 but does not qualify. Lowmuenv4 improves substantially; env1 remains above0.06. Mixedwalk minimum footclearance fraction decreases45:.604775 to47:.564987, minimumstance .916574 to.903448. Nominalwalk footclearance and speedRMSE worsen; nominal-line cross-track mean/p95 worsen versus45. Mixedwalk rawclip is small but nonzero, allfromj21 aggregatefraction.000431; belowunchangedgates, not rounded away. No claim of overall superiority until fixedadditional cases are reviewed. 50Hz joint speeds are not500Hz/continuous peaks; previousstartupimpact limitations unresolved.",
+  "archive": {"name":"robust47_mu_endpoint_20261026.tar.gz","sha256":"95d4fda82f175c59769f70a8b4ed92a855036ca019da1367b25c3b44371da151","bytes":30366532,"files":269,"verification":"Workstation readback verified. Othercopies checked separately before asserting complete replication."},
+  "next_fixed_diagnostic_plan": {
+    "runs": ["diag47_interactions_20261026","diag47_feedback_delays_20261026"],
+    "design": "Serial128originalinteractionstarts (8cases,seed3361,16x30s) then64feedbackdelaystarts (4cases,seed3371,16x30s); same existingplans/gates/noise2x and focusOFF. Compare all actualinitialdomains to45/46 and olderinteractionreferences before pairing claims. This is192developmentstarts, not independentqualification. No PPO between cases and no48parent/profile selected until bothfinish.",
+    "why_despite_formal_rejection": "Boundarytraining was intended to address lowmu interactiontails. Improvedoriginalenv4 alone does not establish broad improvement; determine whether those tails improve or newfoot/feedback failures offset gains before selecting furthertraining. No test exclusions or seed replacement.",
+    "qualification": "Reserved416start3500block, latest500Hzimpact/video/export and hardware remain unperformed for47. Originalformal failure cannot be waived by additionalpassingdiagnostics."
+  },
+  "accepted": false, "recovery_enabled": false, "hardware_qualified": false
+}
