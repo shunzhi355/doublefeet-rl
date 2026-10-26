@@ -99,6 +99,25 @@ def interaction_plan(usd):
     return result
 
 
+def feedback_delay_plan(usd):
+    """Four q/qd delay contrasts; action/IMU lag1, lowmu and varied servos fixed.
+
+    New development seed3371, not an exact mixed-env4 replay or holdout. Repeat
+    the same four cases for each preselected parent/candidate before interpreting.
+    """
+    base = next(c for c in interaction_plan(usd) if c["name"] == "mu0p65_lag1_servo1")
+    result = []
+    for q, qd in product((0, 1), repeat=2):
+        settings = dict(item.split("=", 1) for item in base["overrides"])
+        settings["env.observations.policy.joint_pos.params.delay_steps"] = f"[{q},{q}]"
+        settings["env.observations.policy.joint_vel.params.delay_steps"] = f"[{qd},{qd}]"
+        result.append(base | {
+            "name": f"feedback_q{q}_qd{qd}", "seed": 3371,
+            "overrides": [key + "=" + value for key, value in settings.items()],
+        })
+    return result
+
+
 def evaluation_command(python, case, checkpoint, report):
     """Use recorded case fields, not hard-coded defaults for a different plan."""
     command = [python, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
@@ -132,9 +151,11 @@ def main():
                         help="Append two fixed nominal +/-0.08rad/s development checks")
     parser.add_argument("--interactions-only", action="store_true",
                         help="Use fixed8-case friction/delay/servo contrasts, all noise2x")
+    parser.add_argument("--feedback-delays-only", action="store_true",
+                        help="Four q/qd delay contrasts at lowmu with action/IMUlag1, seed3371")
     args = parser.parse_args()
-    if args.turning_checks and args.interactions_only:
-        parser.error("Interaction contrasts and the factor/turn suite are separate runs")
+    if sum((args.turning_checks, args.interactions_only, args.feedback_delays_only)) > 1:
+        parser.error("Factor/turn, interaction and feedback-delay suites are separate runs")
     if not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Unique safe experiment name required")
     checkpoint = args.checkpoint.resolve()
@@ -148,8 +169,9 @@ def main():
     checkpoint = frozen / "outputs/robust_inputs/diagnostic_candidate.pt"
     shutil.copy2(original_checkpoint, checkpoint)
     assert sha(checkpoint) == args.checkpoint_sha256
-    plan = (interaction_plan if args.interactions_only else diagnostic_plan)(
-        frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    make_plan = (feedback_delay_plan if args.feedback_delays_only else
+                 interaction_plan if args.interactions_only else diagnostic_plan)
+    plan = make_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
     if args.turning_checks:
         plan += turning_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
     for case in plan:
@@ -165,7 +187,14 @@ def main():
                 "source_hashes": hashes, "results": [], "hardware_qualified": False,
                 "turning_checks": args.turning_checks,
                 "interactions_only": args.interactions_only,
+                "feedback_delays_only": args.feedback_delays_only,
                 "scope": (
+                    "Four fixed q/qd0/20ms feedback contrasts, seed3371, all actornoise2x. "
+                    "Action/gyro/gravitylag1, mu.65, servoranges unchanged, nominalmass and "
+                    "zeroimpulses. FocusOFF. Compare actualdomain within/across selected models; "
+                    "Not an exact mixed-failure replay or independent qualification. "
+                    "No3500block use."
+                    if args.feedback_delays_only else
                     "Fixed2x2x2 development contrast, pairedseed3361, all actornoise2x. "
                     "Friction1/.65, delays0/20ms, servo nominal/random within existingbounds. "
                     "All four sensor delays coupled; mass nominal, impulses zero. Not an exact "

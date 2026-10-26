@@ -4,6 +4,7 @@ import pytest
 from tools.diagnose_robustness import (
     diagnostic_plan,
     evaluation_command,
+    feedback_delay_plan,
     interaction_plan,
     turning_plan,
     validate_report,
@@ -106,3 +107,34 @@ def test_interaction_plan_is_fixed_existing_physics_contrast_without_holdout_reu
             )
         command = evaluation_command("python", case, Path("candidate.pt"), Path("report.json"))
         assert command[command.index("--seed") + 1] == "3361"
+
+
+def test_feedback_contrast_changes_only_q_qd_delays_from_lowmu_lagged_servo_case():
+    from itertools import product
+
+    usd = Path("payload.usd")
+    original = interaction_plan(usd)
+    base = dict(item.split("=", 1) for item in original[-1]["overrides"])
+    plan = feedback_delay_plan(usd)
+    assert len(plan) == len({c["name"] for c in plan}) == 4
+    assert {c["seed"] for c in plan} == {3371}
+    assert sum(c["num_envs"] for c in plan) == 64
+    assert interaction_plan(usd) == original
+    keys = {"env.observations.policy.joint_pos.params.delay_steps",
+            "env.observations.policy.joint_vel.params.delay_steps"}
+    for c, (q, qd) in zip(plan, product((0, 1), repeat=2), strict=True):
+        values = dict(item.split("=", 1) for item in c["overrides"])
+        assert len(c["overrides"]) == len(values) and values.keys() == base.keys()
+        assert c["name"] == f"feedback_q{q}_qd{qd}" and c["seconds"] == 30
+        assert {key for key in values if values[key] != base[key]} <= keys
+        assert values["env.observations.policy.joint_pos.params.delay_steps"] == f"[{q},{q}]"
+        assert values["env.observations.policy.joint_vel.params.delay_steps"] == f"[{qd},{qd}]"
+        for key in ("env.actions.joint_pos.delay_steps",
+                    "env.observations.policy.base_ang_vel.params.delay_steps",
+                    "env.observations.policy.projected_gravity.params.delay_steps"):
+            assert values[key] == "[1,1]"
+        assert values["env.events.physics_material.params.static_friction_range"] == "[0.65,0.65]"
+        assert values["env.events.payload_mass.params.mass_distribution_params"] == "[0.0,0.0]"
+        assert "env.imu_action_lag_focus" not in values
+        command = evaluation_command("python", c, Path("candidate.pt"), Path("report.json"))
+        assert command[command.index("--seed") + 1] == "3371"

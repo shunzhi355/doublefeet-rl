@@ -1,0 +1,37 @@
+{
+  "status":"complete_development_rejected_pending_fixed_diagnostics",
+  "run":"robust46_imu_action_lag_focus_20261026",
+  "source_commit":"7a477c793960f75bd5358eb003f34849607c2e6f",
+  "candidate_sha256":"a31cf12fe546481f94b28d4ece7424a1e5f6847fe4c6ae4615299a0d16b4937c",
+  "manifest_sha256":"4c1b0d7fa0c7c70c2763b354d4d70bdb6676f646fa417b6c3cb15771ea385a83",
+  "training":{"profile":"imu_action_lag_focus","seed":106,"num_envs":512,"updates":600,"parent_sha256":"568c195eb67eb23a372f643d44d17848842ae3138b6910eaaeba14cfe7cbd80e","change":"Retained45balancedmu training andallrewards/control. Interleaved192mixedenvs haveaction/gyro/gravitylag1; other192mixedenvs retainindependentlags; q/qdindependentinallmixedenvs;128nominalenvszerolag. FormalfocusOFF,fulluniformmu/independentlagsunchanged."},
+  "preflight":{
+    "native_tests":"327passed50upstreamwarnings10.97s",
+    "local_focused_tests":"37passed2native-onlyskipped;Ruff/diffpassed",
+    "joint_lag_native_pair":{"accepted_preflight":true,"mixed_envs":384,"focus_envs":192,"lower_upper_focus_counts":[96,96],"domain_and_rng_equal":true,"q_qd_samples_preserved":true,"off_sha256":"d4bb1f1809dad45cc44a3a2ce65d49eb9fc0f6fb66bc696ebc9ed9086a580ac2","on_sha256":"44a2d25f817fae5473cbf2cc9e3487a6374a2705ce84e4b75a6ca0137892a4fc","scope":"512envfocus-off/onzero-actionnativeprobe seed3290. Actualmaterial,base/solvermass,fullmotorparameters,270/47shapes andCPU/CUDARNGhashes equal;recordedpre-focusdraws reproduceoffdelaysafterunchangednominalzeroing. Nativeactualcontactchecks pass. Thisispreflight, notPPO512envinitialstatesnapshotorqualification."},
+    "other_probes":"Memory,walk,line andnominalanchor allpassed.",
+    "before":{"passed":14,"attempts":16,"sha256":"225afc19aab54b0578311a83ade0944ae5bc600916bd7d591517d8664be2bcea","consistency":"strict_same_count_failures_and_actual_domain","failed_ids":[1,4],"repeatability_exception":false}
+  },
+  "passed_attempts":{"mixed_walk":[15,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+  "all48_first_episodes_survive":true,"all16_line_starts_complete_one_lap":true,
+  "provenance":"All221frozen source hashes,candidate,preflightpair,before and4formalreporthashes checked;passed_starts recomputed. Mixedwalk/mixedline actualinitial_domain each exactlyequal45. Nominalreportslackinitial_domain; nofalsepairingclaimfrommissingrecords. No3500use,gatechange,exclusion,bestrepeatselection orstartupneutralintervention.",
+  "reports":[
+    {"name":"mixed_walk","sha256":"d1ea0f8ffde2b6526d6b32b42547c1b33a5d2b210864c17073f2ce7d25e83e31","mean_speed":0.059317,"speed_rmse":0.009612,"yaw_rmse":0.046940,"raw_clip":0,"phase":0.895410,"clear_right_left":[0.6555039883,0.8390251994],"stance_right_left":[0.9829005003,0.9602667689],"minimum_individual_clear":0.6100795865,"minimum_individual_stance":0.8854281902,"max50Hz_joint_speed":4.647610},
+    {"name":"nominal_walk","sha256":"d756e80ffd88d7cea96d46c6ad45bc4f85537cc0b52cac7a2f2ea2fd2a0d552f","mean_speed":0.060499,"speed_rmse":0.006314,"yaw_rmse":0.026749,"raw_clip":0,"phase":0.828664,"clear_right_left":[0.6230105758,0.7281166911],"stance_right_left":[0.9707785845,0.9204408526],"minimum_individual_clear":0.5994694829,"minimum_individual_stance":0.9032257795,"max50Hz_joint_speed":4.261052},
+    {"name":"mixed_line","sha256":"4a1ed9cefd1d94b5763cf4410ea925cc0799be6fd35a432af48e37e85d409519","mean_speed":0.060682,"speed_rmse":0.011039,"yaw_rmse":0.044645,"raw_clip":0,"phase":0.905034,"clear_right_left":[0.6693985462,0.8544140458],"stance_right_left":[0.9915341139,0.9666378498],"cross_mean":0.019120,"cross_p95":0.041896,"minimum_individual_clear":0.5911203027,"minimum_individual_stance":0.9335570931,"max50Hz_joint_speed":4.712229},
+    {"name":"nominal_line","sha256":"14b4366dfff7ffff57da2ecec173f3e593c23b966f87c109f0fa39b1c30a24f7","mean_speed":0.061322,"speed_rmse":0.009204,"yaw_rmse":0.034507,"raw_clip":0,"phase":0.835403,"clear_right_left":[0.6258389354,0.7245740891],"stance_right_left":[0.9766498804,0.9218121171],"cross_mean":0.020864,"cross_p95":0.044873,"minimum_individual_clear":0.6148683429,"minimum_individual_stance":0.9129754305,"max50Hz_joint_speed":4.160167}
+  ],
+  "remaining_failure":{"case":"mixed_walk","index":4,"metric":"yaw_rate_rmse_rad_s","value":0.067361,"limit":0.06,"parent45":0.061202,"signed_mean_error":-0.000030,"centered_std_from_rounded_report":0.0673609933,"actual_mu":0.6550414562,"base_mass_kg":1.3016629219,"action_lag_steps":1,"sensor_lag_steps":{"gyro":1,"gravity":1,"q":1,"qd":0}},
+  "improved_previous_failures":{"mixed_walk_env1":{"yaw45":0.064984,"yaw46":0.055074},"mixed_line_env0":{"signed_mean_error45":0.021502,"signed_mean_error46":0.009340,"yaw_rmse46":0.048774,"mean_command46":-0.045171,"mean_actual46":-0.035831,"note":"Closed-loopcommandsdifferbetweenpolicies; sameinitialphysicaldomain isnot identicaltrajectoryorcommandsequence."}},
+  "env4_impulse_review":{"all_times_and_deltas_equal45":true,"first_time_s":6.42,"first_delta_v_xy":[0.0197105482,0.0105024977],"pre_first3s_yaw45":0.0530766323,"pre_first3s_yaw46":0.0584949404,"post_first1s_yaw45":0.0594480298,"post_first1s_yaw46":0.0585556775,"post_last1s_yaw45":0.0494089201,"post_last1s_yaw46":0.0641828999,"scope":"Descriptivewindows only,notno-pushcounterfactual; original settling_completion_snull retained. Cannotattributeallchange to push, friction oronefeedbackchannel."},
+  "interpretation":"Joint-lag training improves formal45/48to47/48butremaininglowmuenv4yawworsens. Somefootclearancemarginsimprove, butmixedwalkminimumstancefallsfrom.91657to.88543andnominal-linecrosstrackerrorincreaseswhilepassing. Do notclaimuniversalimprovement. Full48passandbroaderqualificationare stillmissing; rawclipzeroandnoloss-of-balancealonearenotdelivery.",
+  "archive":{"name":"robust46_imu_action_lag_focus_20261026.tar.gz","sha256":"a9ac7456af05bb413cff351767b6252a2958150533a1beadf35b8f8e06dd1741","bytes":30339037,"files":265,"verification":"Workstation read-backverified;local/GitHubcopiescheckedseparatelybeforeclaimingupload."},
+  "next_fixed_diagnostic_plan":{
+    "order":["diag46_interactions_20261026","diag45_feedback_delays_20261026","diag46_feedback_delays_20261026"],
+    "existing_interactions":"Unchanged8cases16starts30sseed3361for46,128starts. Compareactualdomainswith45/44/41beforeassertingpairing. Originalgates/noise2x; nofocusorbalancedmuoverride.",
+    "new_feedback_contrast":"Fourcases q/qd0or20ms crossed2x2,16starts30sseed3371each. Fixedmu.65,action/gyro/gravity20ms,nominalmass,originalvariedservoranges,zeroimpulses,noise2x. Runall4firstfor45thenall4for46,total128additionalstarts. No47trainingbetweencases. Compareactualdomainsacrossmodels andwithinmodelafterremovingonlyq/qdlagfields. Stopinterpretationonunintendeddomainmismatch;retainallresults.",
+    "motivation":"Existing8interactioncasescoupleall4sensorlags andcannotseparateq1/qd0fromq1/qd1. Remainingmixedenv4hasq1/qd0. Newfactorialcheckcoversbothmatchedandasymmetricfeedback,notonlythefailedpattern. Itisnotexactenv4replay(mu,mass,servo/pushhistorydiffer), notnewheldoutqualification orproofofrealhardwaretiming. Noextraphysicalrangeorrelaxedgate.",
+    "scope":"Fixed256developmentstarts. Newdiagnosticfunctionandtestadded; runtimephysics/observations/rewardsunchangedfrom46. Fullnative testsrequiredbeforelaunch. No47profile/modelselecteduntilall3runscompletedandreviewed. Reserved3500block remainsunused. Startupimpact,recoveryandhardwaredeploymentremainunqualified."
+  },
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}
