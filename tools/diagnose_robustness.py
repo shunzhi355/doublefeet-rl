@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 import sys
+from itertools import product
 from pathlib import Path
 
 from tools.refine_payload import overrides, policy_noise_overrides
@@ -65,6 +66,39 @@ def turning_plan(usd):
     ]
 
 
+def interaction_plan(usd):
+    """Fixed2x2x2 development contrast, with2x actor noise in all eight cases.
+
+    All four measurement delays are coupled deliberately here, unlike the mixed
+    task's independently sampled delays. This is not an exact failed-start replay
+    or an independent qualification, and does not introduce new physical ranges.
+    """
+    neutral = diagnostic_plan(usd)[0]["overrides"]
+    result = []
+    for friction, delay, varied in product((1.0, 0.65), (0, 1), (False, True)):
+        changes = [
+            f"env.events.physics_material.params.static_friction_range=[{friction},{friction}]",
+            f"env.actions.joint_pos.delay_steps=[{delay},{delay}]",
+            *[f"env.observations.policy.{name}.params.delay_steps=[{delay},{delay}]"
+              for name in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel")],
+            *policy_noise_overrides(2),
+        ]
+        if varied:
+            changes += [
+                f"env.events.servo_variation.params.{name}={bounds}"
+                for name, bounds in (("kp_range", "[0.9,1.1]"), ("kd_range", "[0.9,1.1]"),
+                                     ("strength_range", "[0.85,1.0]"),
+                                     ("speed_range", "[0.85,1.0]"))
+            ]
+        values = dict(item.split("=", 1) for item in [*neutral, *changes])
+        result.append({
+            "name": f"mu{str(friction).replace('.', 'p')}_lag{delay}_servo{int(varied)}",
+            "task": "DoubleFeet-RobustWalk-v3", "seed": 3361, "seconds": 30, "num_envs": 16,
+            "overrides": [key + "=" + value for key, value in values.items()],
+        })
+    return result
+
+
 def evaluation_command(python, case, checkpoint, report):
     """Use recorded case fields, not hard-coded defaults for a different plan."""
     command = [python, "-u", "-m", "tools.evaluate_policy", "--task", case["task"],
@@ -96,7 +130,11 @@ def main():
                         help="Explicit270-input v5 family; physical factor plan is unchanged")
     parser.add_argument("--turning-checks", action="store_true",
                         help="Append two fixed nominal +/-0.08rad/s development checks")
+    parser.add_argument("--interactions-only", action="store_true",
+                        help="Use fixed8-case friction/delay/servo contrasts, all noise2x")
     args = parser.parse_args()
+    if args.turning_checks and args.interactions_only:
+        parser.error("Interaction contrasts and the factor/turn suite are separate runs")
     if not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Unique safe experiment name required")
     checkpoint = args.checkpoint.resolve()
@@ -110,7 +148,8 @@ def main():
     checkpoint = frozen / "outputs/robust_inputs/diagnostic_candidate.pt"
     shutil.copy2(original_checkpoint, checkpoint)
     assert sha(checkpoint) == args.checkpoint_sha256
-    plan = diagnostic_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
+    plan = (interaction_plan if args.interactions_only else diagnostic_plan)(
+        frozen / "outputs/robust_inputs/base_plus1kg.usd")
     if args.turning_checks:
         plan += turning_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd")
     for case in plan:
@@ -125,9 +164,16 @@ def main():
                 if args.memory else "v2_scaled_220",
                 "source_hashes": hashes, "results": [], "hardware_qualified": False,
                 "turning_checks": args.turning_checks,
-                "scope": "Development ablation; factor seed3331 is deliberate pairing, "
-                         "not independence. Optional turning seeds3349/3350 are development "
-                         "checks, not reserved3500-block qualification."}
+                "interactions_only": args.interactions_only,
+                "scope": (
+                    "Fixed2x2x2 development contrast, pairedseed3361, all actornoise2x. "
+                    "Friction1/.65, delays0/20ms, servo nominal/random within existingbounds. "
+                    "All four sensor delays coupled; mass nominal, impulses zero. Not an exact "
+                    "mixed-failure replay or independent qualification. No3500block use."
+                    if args.interactions_only else
+                    "Development ablation; factor seed3331 is deliberate pairing, "
+                    "not independence. Optional turning seeds3349/3350 are development "
+                    "checks, not reserved3500-block qualification.")}
 
     def save():
         (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

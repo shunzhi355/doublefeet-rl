@@ -4,6 +4,7 @@ import pytest
 from tools.diagnose_robustness import (
     diagnostic_plan,
     evaluation_command,
+    interaction_plan,
     turning_plan,
     validate_report,
 )
@@ -62,3 +63,46 @@ def test_command_uses_actual_case_and_report_provenance_is_checked():
                      ("overrides", [])):
         with pytest.raises(ValueError, match="recorded case"):
             validate_report(case, report | {key: bad}, checkpoint)
+
+
+def test_interaction_plan_is_fixed_existing_physics_contrast_without_holdout_reuse():
+    import itertools
+
+    from tools.refine_payload import policy_noise_overrides
+
+    usd = Path("payload.usd")
+    original = diagnostic_plan(usd)
+    plan = interaction_plan(usd)
+    assert len(plan) == len({case["name"] for case in plan}) == 8
+    assert diagnostic_plan(usd) == original
+    assert {case["seed"] for case in plan} == {3361}
+    assert sum(case["num_envs"] for case in plan) == 128
+    noise = dict(item.split("=", 1) for item in policy_noise_overrides(2))
+    for case, (friction, delay, varied) in zip(
+        plan, itertools.product((1.0, 0.65), (0, 1), (False, True)), strict=True
+    ):
+        values = dict(item.split("=", 1) for item in case["overrides"])
+        assert len(values) == len(case["overrides"])
+        assert case["task"] == "DoubleFeet-RobustWalk-v3" and case["seconds"] == 30
+        assert values["env.events.physics_material.params.static_friction_range"] == (
+            f"[{friction},{friction}]"
+        )
+        assert values["env.actions.joint_pos.delay_steps"] == f"[{delay},{delay}]"
+        for term in ("base_ang_vel", "projected_gravity", "joint_pos", "joint_vel"):
+            assert values[f"env.observations.policy.{term}.params.delay_steps"] == (
+                f"[{delay},{delay}]"
+            )
+        assert all(values[key] == value for key, value in noise.items())
+        assert values["env.events.payload_mass.params.mass_distribution_params"] == "[0.0,0.0]"
+        assert values["env.events.push_robot.params.x"] == "0.0"
+        assert values["env.events.push_robot.params.y"] == "0.0"
+        for name in ("kp_range", "kd_range"):
+            assert values[f"env.events.servo_variation.params.{name}"] == (
+                "[0.9,1.1]" if varied else "[1.0,1.0]"
+            )
+        for name in ("strength_range", "speed_range"):
+            assert values[f"env.events.servo_variation.params.{name}"] == (
+                "[0.85,1.0]" if varied else "[1.0,1.0]"
+            )
+        command = evaluation_command("python", case, Path("candidate.pt"), Path("report.json"))
+        assert command[command.index("--seed") + 1] == "3361"
