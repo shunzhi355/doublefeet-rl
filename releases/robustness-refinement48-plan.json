@@ -1,0 +1,48 @@
+{
+  "status":"planned_not_implemented_or_started",
+  "formal_review":"releases/robust47-development-review.json",
+  "completed47_diagnostics":{
+    "source_commit":"9a0551da93ef118f85a31daf0dee65c502561922",
+    "native_tests":"335passed50upstreamwarnings11.81s",
+    "provenance":"Both completed runs,226frozen source hashes each,candidates and all12reports verified; passed_starts recomputed. All192firstepisodes survive30s. Interactionactualdomains exactly equal41/42/44/45/46. Eachfeedbackcase actualdomain equals45and46; within eachmodel allfields except q/qd delays equal. No newseeds, exclusions, alteredgates, orholdoutuse.",
+    "interactions":{
+      "run":"diag47_interactions_20261026","passed":128,"attempts":128,
+      "manifest_sha256":"5728dba76ff3955ef5729be814a4614fdca3975d9e9a41d95d87bc839e2b52ad",
+      "case_order":"mu1lag0servo0,mu1lag0servo1,mu1lag1servo0,mu1lag1servo1,mu.65lag0servo0,mu.65lag0servo1,mu.65lag1servo0,mu.65lag1servo1",
+      "counts":[16,16,16,16,16,16,16,16],
+      "max_yaw_rmse_per_case":[0.034380,0.043557,0.048508,0.058238,0.047464,0.051003,0.052061,0.052521],
+      "minimum_clear_per_case":[0.5809018612,0.5305039883,0.6180371046,0.5835543871,0.5755968094,0.5331565142,0.6180371046,0.6074270606],
+      "minimum_stance_per_case":[0.9054504633,0.8999999762,0.9955505729,0.9933258891,0.8987763524,0.8854281902,0.9954022765,0.9873563051],
+      "report_sha256":["9b8360730e4b3c0cac1e340af3de84152f7b3fb135427293d93ec4000e0f1c27","212951db861c3456ad9044496640dbdfc85cd99cbdb0f9ec13e6a5f611b2b9fc","06931e3deb2c7a6b738e3a08b94b693e95bbf51e861abaea5e7a2bfc7b25533c","ada0dbcd01d9e2a04615278b1e029bc78db0b4397e1d067591120f0df02ccf4f","9fd3c6cee7e5eef656fed1eaebfceb1631104c538ee152437a7187f4f5ba3221","b29779785b59ca1d7fc7ff2bc29f922036b49cd5686030298bb86ac0a56b2bf9","02a3f6113c0859aea10dc9aca7bd18674acb2cbd57c1f21a5ff4ce460f8a90be","b44ba10df3a589e34b8175dab65071c16f4b27e480dbee665d05e3111e6d66c6"],
+      "comparison":"45:123/128,46:113/128,44:120/128,41:125/128. No47foot/stance failures here, butminimumclear.5305 still has limitedmargin and originalformal mixedwalkclearance regression remains.",
+      "archive":{"sha256":"d8a794fda704920eb23c5ad20d39a0d03ee48731d826b1a0d5a3681effed9615","bytes":27833004,"files":253,"verification":"Workstation readback verified; othercopies verified separately."}
+    },
+    "feedback":{
+      "run":"diag47_feedback_delays_20261026","passed":64,"attempts":64,
+      "manifest_sha256":"eba3f1cd69b9c51143e5414a043ff7e91b884954edc945b40862f0d4ff1f9eaf",
+      "case_order":"q0qd0,q0qd1,q1qd0,q1qd1; seed3371,mu.65,action/gyro/gravity20ms,variedservos,nominalmass,zeropush,noise2x",
+      "counts":[16,16,16,16],"max_yaw_rmse_per_case":[0.057552,0.058095,0.053780,0.052784],
+      "minimum_clear_per_case":[0.5915119052,0.5888593793,0.5968169570,0.6100795865],
+      "minimum_stance_per_case":[0.9735631943,0.9701149464,0.9827586412,0.9866517782],
+      "report_sha256":["99228489f3b464d42e2c6b8a3458856ac975547346b1938ba397cecd6341206d","5ef7544eba875721649855a3b12b2d274bec25aa682aa756d47b45f9d9738c7c","d8312a45d29ad7034e3791f1bfb46fbc753e3e9a6551c48d761dbe4477ecf377","c47819346b60f8b0081854d28345e42d003659abe0a847754d8e6cd826e689df"],
+      "comparison":"45:57/64,46:42/64. These are fixeddevelopmentcontrasts, notindependentqualification or exactmixedenv1replays."
+    }
+  },
+  "remaining_evidence":{
+    "formal47":"47/48rejected: mixedwalkenv1yawRMSE.062366>.06,actualmu.8860275,base1.3823147kg,action/gyro/gravity/qdlag1,q0. Same originaldomain as45/46. Other47formalregressions remain inpriorreview.",
+    "before_first_push":"Forenv1thefirstpushist8.04swithdelta_v(-.0069899261,.0019371986). Completepreceding3s yawRMSE:45=.0697401315,46=.0503050536,47=.0681020170. 47postfirst1s=.0671672598,last1sof3s=.0593014322. Preexistingfluctuation is real; these descriptivewindows do not prove a unique cause or replace originalgates. No newruntimeexperiment was performed for this analysis.",
+    "selection":"Use47asparent: both128interaction and64feedback suites passallstarts versus45/46, and formal45lowmuenv4andline0failuresimprove. StillNOTgloballyqualified; formalremaining1failure,footmargins/startupimpactandrealgeometry/timinglimits remain."
+  },
+  "training":{
+    "name":"robust48_upper_mu_lag_20261026","profile":"upper_mu_lag_focus","task":"DoubleFeet-AlignedMemoryWalk-v6",
+    "seed":108,"num_envs":512,"updates":600,
+    "parent":"robust47_mu_endpoint_20261026 model20974","parent_sha256":"44bf1ad5f72c8c2cb86744e55442cccc3b2babeb65a912cf09e8416088f4d502",
+    "only_change":"Retain47frictiondensity:128nominal,96lowendpoint.65,96uniform[.65,.8],192uniform[.8,1.1]. In the192uppermixedIDs only, choose96interleaved IDs; after existingdraws forceactiontransport,gyro,gravitylag1(20ms). All192lower mixed and96otheruppermixed retain originalindependent0/1delays. Q/qd remain originalindependent draws inALLmixed. Nominalzero unchanged. No RNGdraw added, no rangeexpanded, no hiddenactorcontext.",
+    "hypothesis":"46jointlag curriculum improvedupper-muenv1but regressedlowmu;47endpointcurriculum restoreslowmu acrossfixed192testsbutenv1stillfails. Test upperband-only jointlag rehearsal while retaining47lowerbandtraining unchanged. This is a bounded curriculumhypothesis, not evidence that realfriction/delaycorrelations follow this distribution. Do not accidentally reuse46globalinterleavedmask: its lower96IDs exactly coincidewith47endpointcohort, which would coupleeveryendpoint tolag1.",
+    "unchanged":"All47mass/servo/push/noise ranges,rewards, gaitclock, immediate startup, motor/filter/targetlimits, actor270/critic47 observationcontract, optimizerstate,std.04 andLR3e-5. Existing46mixed-wide focus behavior must staybackward-compatible and defaultbothflagsOFF.",
+    "preflight":"Puredefault/RNG/96uppermask/nominalandlowerexclusion/partialreset/qfeedback tests, wrongbandconfig rejection. Fullnative suite. Retain47endpointOFF/ON actualcontactpair, then pairendpointONlagOFF againstendpointONupperlagON with identicalmu/mass/motors/CPU+CUDA RNG/sampledpush and preoverride delaydraws. All512actualcontactmaterials checked; focus96entirelyupper,zeroendpointoverlap. Strict47before15/16, samefailedID1,reasons,survival and actualdomain. Stopon mismatch; no repeatabilityexception.",
+    "evaluation":"All4originalformalcases, fulluniformmu.65..1.1, independent0/1lags, alltrainingfocusOFF, oldgates/seeds/noise/durations. Reviewall4 beforefurthertraining. Retain47comparisonandallfailures. Onlyafterfulloriginalgates andbroaderdiagnostic/impact/video/exportreview may reserved3500independentqualificationbegin. Noautomaticpromotion."
+  },
+  "risks":"Sharedpolicyweights maystillregresslower-mu orzero/asymmetricdelaybehavior even though those trainingdistributions stayunchanged. Realpayloadextent/inertia,solematerial,servodynamics andsensoralignment remain unmeasured. Recoveryunsuccessfulanddisabled; userwalking-firstscopequestionpending. No hardwareoperation ornew48results yet.",
+  "accepted":false,"hardware_qualified":false
+}
