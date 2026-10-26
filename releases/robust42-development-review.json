@@ -1,0 +1,48 @@
+{
+  "status":"complete_development_rejected_pending_interaction_diagnostics",
+  "run":"robust42_margin_yaw_20261026",
+  "source_commit":"6c8bafbac46c305dc0c3da296c14479ac91b135d",
+  "candidate_sha256":"d7bcc8df0da0fe50ed93de146404481ee37fd9b8bf34576c21dac6fa8f6b8f68",
+  "manifest_sha256":"4d5d2a26e630e6062514adac3869d450f5adfa1a680123f1691440192c4edc21",
+  "passed_attempts":{"mixed_walk":[15,16],"nominal_walk":[16,16],"mixed_line":[8,8],"nominal_line":[8,8]},
+  "all48_first_episodes_survive":true,"all16_line_starts_complete_one_lap":true,
+  "mixed_walk":{
+    "mean_speed_m_s":0.062092,"speed_rmse_m_s":0.011128,"yaw_rmse_rad_s":0.046519,
+    "raw_clip_fraction":0.000138,"contact_phase_agreement":0.885647,
+    "clear_right_left":[0.6173740029,0.7854774594],"stance_loaded_right_left":[0.9811976552,0.9453667998],
+    "only_failure":{"index":4,"yaw_rmse_rad_s":0.065362,"old_limit":0.06,"parent41":0.062537},
+    "report_sha256":"6dfe5a7ddc41324faef00376b7a8112718815ac9e3956609f3833e35fa4fe758"
+  },
+  "nominal_walk":{
+    "mean_speed_m_s":0.062765,"speed_rmse_m_s":0.008683,"yaw_rmse_rad_s":0.027533,
+    "raw_clip_fraction":0.000004,"contact_phase_agreement":0.814138,
+    "clear_right_left":[0.5822281241,0.6942970753],"stance_loaded_right_left":[0.9741913080,0.8915748596],
+    "report_sha256":"fcccbf6703c929c62a2390fcf42520d545e4cc134ba79aca075bfea3ec1f6b3b"
+  },
+  "mixed_line":{
+    "mean_speed_m_s":0.064003,"speed_rmse_m_s":0.013173,"yaw_rmse_rad_s":0.049172,
+    "raw_clip_fraction":0.000475,"contact_phase_agreement":0.894186,
+    "clear_right_left":[0.6368094683,0.7953019738],"stance_loaded_right_left":[0.9911164045,0.9504859447],
+    "cross_track_mean_m":0.019277,"cross_track_p95_m":0.044648,
+    "report_sha256":"568ffbbde3b2f1261f1bc79f2546a6453c601a2bf4838e789c5aab716f12e7a5"
+  },
+  "nominal_line":{
+    "mean_speed_m_s":0.063969,"speed_rmse_m_s":0.012011,"yaw_rmse_rad_s":0.037668,
+    "raw_clip_fraction":0.000149,"contact_phase_agreement":0.810638,
+    "clear_right_left":[0.6155782342,0.6759808660],"stance_loaded_right_left":[0.9780480862,0.8789988756],
+    "cross_track_mean_m":0.017078,"cross_track_p95_m":0.035831,
+    "report_sha256":"f19b1a77e3abbfd08f6b0e79863d4abe853b403fc4180ddb2126a0bf2295ef1c"
+  },
+  "max50Hz_joint_speed_rad_s_by_case":[4.359307,4.2782,4.658525,4.433573],
+  "interpretation":"47/48passes, not qualified. Mixed-line improved to8/8, but the difficult mixed-walk yaw case worsened and some nominal clearance/support margins decreased. Increasing yaw weight alone in this bounded run did not resolve the persistent failure; this does not prove a universal causal limit. Keep41and42, retain all original scores, and do not select best repeat or waive the only failed start.",
+  "next_diagnostic_plan":{
+    "runs":["diag41_interactions_20261026","diag42_interactions_20261026"],
+    "fixed_order":"All8contrasts for41, then the same8for42, no training between or automatic selection.",
+    "models":{"41":"d81d70bf18fd626752fd611b55c952fa5a17628058c1f6b5c73931c91559821a","42":"d7bcc8df0da0fe50ed93de146404481ee37fd9b8bf34576c21dac6fa8f6b8f68"},
+    "design":"2x2x2: friction1.0/.65; action and all four sensor delays0/20ms together; servos nominal/varied(kp,kd0.9-1.1,strength,speed0.85-1.0). All cases actornoise2x, nominal+1kgpointload, no impulses. Each case16starts30seconds, seed3361paired, deterministic mean.128starts per model,256total.",
+    "reason":"41passed all208single-factor/turn starts, yet41and42fail the recurrent mixed-walk condition. Joint contrasts may identify an interaction to target without another blind reward increase. Full-range combinedrandomization remains the formal development task.",
+    "limits":"This couples all sensor delays, unlike original independently sampled mixed delays, and excludes mass/push changes. It is not an exact replay of failedenv4, does not test every possible interaction, and cannot establish hardware robustness. Fresh seed3361is still development, not the reserved3500holdout. No physical ranges, rewards, actual control chain, or acceptance gates are changed.",
+    "next_training":"No43profile or training selected yet. Review all16paired reports, verify effective domains and retain failures before choosing a bounded next experiment."
+  },
+  "accepted":false,"recovery_enabled":false,"hardware_qualified":false
+}
