@@ -1,0 +1,49 @@
+{
+  "status": "three_copy_hash_verified_research_only",
+  "candidate_sha256": "b6a76256105be0920afa69f40034d4b111c9b1d2d29aa64ec81c021254547a73",
+  "archives": [
+    {
+      "name": "robust52_half_gyro_small_step_20261026.tar.gz",
+      "sha256": "74dba496b71daab9977ac4baf61856e1586393920033457ed8b1cfb0d2b687cb",
+      "bytes": 31192019,
+      "files": 310,
+      "entire_local_inventory_verified": true,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ],
+      "note": "Original training auxiliary initialization error and final600update checkpoint retained, candidate field remains null."
+    },
+    {
+      "name": "robust52_evaluation_repair_20261026.tar.gz",
+      "sha256": "7b9cc3c902773f44ce854fad262788a58185a71416ed3cd92ee6339c488deb09",
+      "files": 295,
+      "bytes": 28897479,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ],
+      "entire_local_inventory_verified": true
+    },
+    {
+      "name": "torchscript52_local_v1_20261026.zip",
+      "sha256": "0e9801546033e0cfba1e43ad2521bca703af65f9b8f81ef31947d6a8c341eb41",
+      "bytes": 265043,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ],
+      "note": "Local Torch2.5.0 CPU only;513synthetic inputs exact raw actor match. Includes checked actor,manifest and exact helper. NOTONNX/nativeTorch2.11 equivalence/OrangePi/hardware/behavioral acceptance."
+    }
+  ],
+  "formal48_pass": true,
+  "sidecar": {"name": "round52-research.sha256", "sha256": "d132518ab9cb48b491b5b04a36c795449187aeee8f7d7d8776a2198549347bd1", "bytes": 323, "copies_verified": ["remote", "local", "github"]},
+  "auxiliary_quality": "510/512; two yaw failures retained",
+  "development464": "running with immutable source97276669bb8888d9c1250dd9e1ed02b6adaaaff2; no PPO",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

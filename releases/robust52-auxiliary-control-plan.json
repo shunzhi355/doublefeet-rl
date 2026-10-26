@@ -1,0 +1,18 @@
+{
+  "status": "planned_no_training_or_control_evaluation_started",
+  "run": "aux52_parent51_20261026",
+  "reference52_run": "robust52_evaluation_repair_20261026",
+  "reference_manifest_sha256": "bfe08182ffc75d0ccace86cfa1a472d583965e07bb0d1aff0b66a3ad9287b979",
+  "reference_report_sha256": "2fba2235fea7437e579304ee7e5d72ada17ea1b3fbeae4db20148d51503bfcbb",
+  "parent51_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "candidate52_sha256": "b6a76256105be0920afa69f40034d4b111c9b1d2d29aa64ec81c021254547a73",
+  "hypothesis": "Determine whether exposed52auxiliary env202/245 yaw failures also occur with parent51, and quantify all other changes; no preselected success claim.",
+  "case": "Exact512env30sseed212half-focus training-domain/noiseOFF case from immutable52 repair. Only asset path and control weight differ; recorded actual domain must match, but no full-state/RNG snapshot was retained so do not claim exact full-state pairing.",
+  "preserved": "All512 parent/control outcomes, unchanged original numeric gates. No learning, no new physical range, no independent seed block. Original52report reused without rerunning or changing.",
+  "code_proof": "Original112 formal/evaluation related source hashes must match52 repair; payload byte hash must match; all new frozen files checked at end.",
+  "ordering": "Finish existing immutable464 regression before syncing/launching control; no repository/source changes on remote during sequential464 suite freezes.",
+  "tests": "Local30passed1.45s, Ruffclean; native full tests required before launch.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
