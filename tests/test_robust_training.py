@@ -17,6 +17,7 @@ def test_reviewed_profiles_preserve_seed_and_unique_settings():
         ("phase_support", 99),
         ("yaw_refine", 100),
         ("margin_refine", 101),
+        ("margin_yaw", 102),
     ):
         seed, settings = training_setup(profile, Path("/checked/base_plus1kg.usd"))
         assert seed == expected

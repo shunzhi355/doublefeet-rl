@@ -1,0 +1,34 @@
+{
+  "status":"planned_after_complete41_four_case_and13_diagnostic_review_not_qualified",
+  "parent_review":"releases/robust41-development-review.json",
+  "parent41":{
+    "source_commit":"ada76f6b4b1cf12f2e4609e0ea85bc89fb2b31b5",
+    "candidate_sha256":"d81d70bf18fd626752fd611b55c952fa5a17628058c1f6b5c73931c91559821a",
+    "manifest_sha256":"dcfda7c85423f117b9a9d00695b4d617c6305124a18d153acaf8c55b1dc267a9",
+    "archive_sha256":"4fbcda3456c32a98301503ddf37f877715ec5d1adcd9a5a72d433d48375589ec",
+    "development_passes":[46,48],"all48_survive":true,"all16_line_complete_lap":true,
+    "remaining_failures":"Mixed-walk env4yawRMSE0.062537 and mixed-line env1yawRMSE0.061718 exceed original0.06. Neither failure waived."
+  },
+  "parent41_diagnostics":{
+    "run":"diag18878_factors_turns_20261026",
+    "source_commit":"d1abb784e81796e032aba58412283702dc83d909",
+    "manifest_sha256":"34a8bc1234221c0386031717c014e44144000ed729b40e8b6bbd5121556caba6",
+    "archive_sha256":"e583ac7dc9b34391bd01c77f5f0b89e847f41359c6a973673bc667a65e1ace62",
+    "passes":[208,208],"all208_survive":true,
+    "factor_cases":"Unchanged11 factors,seed3331,16starts30s each; all176pass. Same seed is deliberate paired development, not independent qualification.",
+    "turning_cases":"Nominalyaw+0.08seed3349 and -0.08seed3350,16starts30s each; all32pass. YawRMSE0.027804 and0.030642.",
+    "servo_gains":{"passes":[16,16],"minimum_individual_foot_clear_fraction":0.5066313147544861,"env13_right_foot_clear_fraction":0.5358089804649353,"old39_env13_right":0.4801060855,"report_sha256":"4891fcce7a755929076d0a1af58e0750df0e7415e98c7d55d426d6349062283a"},
+    "interpretation":"Single-factor and turning gates all pass, but weakest gain-dependent foot margin remains small and original mixed yaw failures remain. Results support retaining41clearance and raw-action penalties, not promotion or proof of broad sim-to-real robustness."
+  },
+  "training":{
+    "name":"robust42_margin_yaw_20261026","profile":"margin_yaw",
+    "task":"DoubleFeet-AlignedMemoryWalk-v6","seed":102,"num_envs":512,"updates":600,
+    "parent":"robust41_margin_refine_20261026 model18878, not39 or failed40",
+    "only_reward_change_from41":{"yaw_error_weight":[-5,-6]},
+    "rationale":"Try a modest further yaw cost increase from the improved41 actor while retaining its strengthened pre-clipping and sole-clearance costs. Failed40 also used-6 yaw, but had weaker-500 raw-excess/-4core-clearance costs and a different parent; its failure is retained and improvement here is only a hypothesis. Fixed600updates bounds drift before the full four-case review. No intermediate candidate selection.",
+    "unchanged":"Raw-excess-1500,core-clearance-6,support-12,all other rewards; actual action bounds/smoothing/rate, torque-speed model, friction/disturbance distributions, actor270/critic47, Adam moments, fixedstd0.04 andLR3e-5. Evaluation clocks/gates and noise unchanged.",
+    "control_guard":"Require complete original41parent hashes and native preflight; use default strict paired15/16 mixed-walk count check. No39-specific repeatability exception may be reused for41. Abort before PPO if consistency fails, retain evidence, review separately."
+  },
+  "evaluation":"Original four development cases first. If eligible, repeat fixed factor and turn development diagnostics and candidate-specific impact/video review before consuming untouched3500qualification block. Do not waive any gate or pretend repeated development is an independent holdout.",
+  "accepted":false,"hardware_qualified":false,"recovery_enabled":false
+}

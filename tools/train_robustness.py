@@ -16,6 +16,14 @@ from tools.train_payload import passed_starts, sha
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "margin_yaw":
+        _, settings = training_setup("margin_refine", usd)
+        return 102, [
+            "env.rewards.yaw_error.weight=-6.0"
+            if item.startswith("env.rewards.yaw_error.weight=")
+            else item
+            for item in settings
+        ]
     if profile == "margin_refine":
         _, settings = training_setup("phase_support", usd)
         replacements = {
@@ -156,6 +164,7 @@ def main():
             "phase_support",
             "yaw_refine",
             "margin_refine",
+            "margin_yaw",
         ),
         default="stage1",
     )
@@ -183,6 +192,7 @@ def main():
         "phase_support",
         "yaw_refine",
         "margin_refine",
+        "margin_yaw",
     ):
         if not args.parent_manifest:
             parser.error("Memory continuation requires its completed parent manifest")
@@ -269,6 +279,7 @@ def main():
             "phase_support",
             "yaw_refine",
             "margin_refine",
+            "margin_yaw",
         ):
             parser.error("A repeatability review requires a completed continuation parent")
         from tools.control_repeatability import load_review
@@ -295,6 +306,7 @@ def main():
             "phase_support",
             "yaw_refine",
             "margin_refine",
+            "margin_yaw",
         )
         else "DoubleFeet-RobustWalk-v3"
     )
@@ -305,9 +317,10 @@ def main():
         "phase_support",
         "yaw_refine",
         "margin_refine",
+        "margin_yaw",
     )
     training_task = observation_task(training_task, memory=memory)
-    if args.profile in ("aligned", "phase_support", "yaw_refine", "margin_refine"):
+    if args.profile in ("aligned", "phase_support", "yaw_refine", "margin_refine", "margin_yaw"):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
@@ -465,6 +478,7 @@ def main():
                             "phase_support",
                             "yaw_refine",
                             "margin_refine",
+                            "margin_yaw",
                         )
                         else []
                     ),
@@ -511,6 +525,7 @@ def main():
             "phase_support",
             "yaw_refine",
             "margin_refine",
+            "margin_yaw",
         ):
             previous = next(r for r in parent["results"] if r["name"] == "after_mixed_walk")
             if control_review is not None:
