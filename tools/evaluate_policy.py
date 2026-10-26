@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--override", action="append", default=[])
     parser.add_argument("--observation-noise", action="store_true")
+    parser.add_argument("--initial-state-audit", action="store_true",
+                        help="Read-only postreset state/actor/Torch-RNG evidence for pairing")
     parser.add_argument("--camera-trace-dir", type=Path,
                         help="Optional first-episode RGB/diagnostic snapshots every 0.4 s")
     parser.add_argument("--weight-transfer-probe", action="store_true")
@@ -88,6 +90,11 @@ def main():
                 runner.load(args.checkpoint)
                 policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
+            initial_audit = None
+            if args.initial_state_audit:
+                from tools.audit_feedback_timing import snapshot_feedback_initial
+
+                initial_audit = snapshot_feedback_initial(env, obs)
             robot = env.scene["robot"]
             action = env.action_manager.get_term("joint_pos")
             initial_domain = None
@@ -492,6 +499,8 @@ def main():
                 report["disturbance_scope"] = "Planar velocity impulses; not fallen get-up"
             if initial_domain is not None:
                 report["initial_domain"] = initial_domain
+            if initial_audit is not None:
+                report["initial_state_audit"] = initial_audit
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             if args.camera_trace_dir:
                 (args.camera_trace_dir / "trace.json").write_text(

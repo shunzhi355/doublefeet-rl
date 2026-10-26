@@ -1,5 +1,5 @@
 {
-  "status": "independent_holdout_failed_remaining_results_unread_not_delivery",
+  "status": "rejected_independent_holdout_complete_not_delivery",
   "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
   "training_run": "robust50_endpoint_lag_small_step_20261026",
   "training_source": "ffe718f4a5a04a18b12a300c88f5c178c5b93d74",
@@ -107,6 +107,18 @@
         "github"
       ],
       "sidecar_sha256": "168d4de09cb090233bb78cda87f81009cff7b5f84e3bebdd24d2fa9104f7b2ef"
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/qualify50_holdout3500_20261026.tar.gz",
+      "sha256": "b8ba9ef4023896921fbe0bbc8ffa1899d14a1c450c0262187c443b1c153b3ee2",
+      "files": 333,
+      "bytes": 29037707,
+      "accepted": false,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
     }
   ],
   "export": {
@@ -128,17 +140,24 @@
     "releases/robust50-diagnostic-review.json",
     "releases/physics-impact50-review.json",
     "releases/visual50-review.json",
-    "releases/recovery-contact-review.json"
+    "releases/recovery-contact-review.json",
+    "releases/robust50-holdout-final-review.json"
   ],
   "holdout": {
-    "status": "evaluating",
+    "status": "awaiting_analysis",
     "name": "qualify50_holdout3500_20261026",
     "source": "ad5db9dff0e882751fc5bdd75e47329fd72e8c22",
     "tmux": "doublefeet-holdout50",
     "planned_attempts": 416,
     "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
     "native_tests": "10passed50warnings5.30s",
-    "qualification_policy": "All416 planned starts and original gates unchanged. Onlyfirstepisodes. Long600s cases require4laps. Single-use3500block; no automatic promotion or later candidate reuse."
+    "qualification_policy": "All416 planned starts and original gates unchanged. Onlyfirstepisodes. Long600s cases require4laps. Single-use3500block; no automatic promotion or later candidate reuse.",
+    "passed": 411,
+    "completed_attempts": 416,
+    "all_first_episodes_survive": true,
+    "all_numeric_pass": false,
+    "manifest_sha256": "28c24e646dd57d8ef05e0a281a5e3144a4da678da86c5f3bf1df482c70a20aac",
+    "review": "releases/robust50-holdout-final-review.json"
   },
   "recovery_enabled": false,
   "accepted": false,
