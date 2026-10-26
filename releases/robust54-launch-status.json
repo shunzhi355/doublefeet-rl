@@ -1,0 +1,32 @@
+{
+  "status": "native_tests_passed_preflight_in_progress",
+  "observed_utc": "2026-10-26T16:56:51Z",
+  "source_commit": "0dce5304a40040f9e89d3f4ae4bd105e2cf6f708",
+  "source_files": 292,
+  "run": "robust54_upper_gyro_rehearsal_small_step_20261027",
+  "native_tests": {
+    "passed": 433,
+    "warnings": 50,
+    "seconds": 16.81
+  },
+  "local_tests": {
+    "passed": 375,
+    "skipped": 57,
+    "failed": 1,
+    "failure": "tests/test_model.py::test_source_is_protected_and_prepare_is_reproducible",
+    "investigation": "Generated and committed URDF text exactly equal after CRLF->LF normalization. prepare_model.py,model_io.py,test_model.py unchanged. Native full suite passes; no test waived or model bytes changed."
+  },
+  "targeted_local_regressions": {
+    "passed": 38,
+    "skipped": 14,
+    "ruff": "passed",
+    "diff_check": "passed"
+  },
+  "launcher_sha256": "a653b755dca358915bb5d7ef816a6778e49dd9e0e06134b58d41031913361db2",
+  "last_job": "probe_upper_mu_lag",
+  "training_started": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}
