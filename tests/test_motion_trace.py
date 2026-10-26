@@ -1,0 +1,83 @@
+import json
+
+import numpy as np
+import pytest
+from tools.motion_trace import REQUIRED, export_motion_trace, validate_destination
+
+torch = pytest.importorskip("torch")
+
+
+def buffers():
+    history = {name: torch.arange(12, dtype=torch.float32).reshape(6, 2)
+               for name in REQUIRED}
+    history["first_active"] = torch.ones(6, 2, dtype=torch.bool)
+    history["q"] = torch.zeros(6, 2, 10)
+    mask = torch.ones(6, 2, dtype=torch.bool)
+    mask[0] = False
+    return history, mask
+
+
+def test_exact_buffers_rng_and_inputs_preserved(tmp_path):
+    history, mask = buffers()
+    history["first_active"][4:, 1] = False
+    mask[4:, 1] = False
+    before = {k: v.clone() for k, v in history.items()}
+    state = torch.get_rng_state().clone()
+    path = tmp_path / "trace.npz"
+    result = export_motion_trace(path, history, mask, 0.02, {"seed": 213})
+    assert torch.equal(torch.get_rng_state(), state)
+    assert all(torch.equal(before[k], history[k]) for k in history)
+    assert result["samples"] == 6 and result["num_envs"] == 2
+    assert result["step_dt_s"] == 0.02 and result["accepted"] is False
+    with np.load(path, allow_pickle=False) as data:
+        assert all(np.array_equal(data[k], history[k].numpy()) for k in history)
+        assert np.array_equal(data["quality_mask"], mask.numpy())
+        meta = json.loads(data["metadata_utf8"].tobytes().decode())
+        assert meta["evaluation"] == {"seed": 213}
+        assert meta["physics_rate_trace"] is False
+        assert meta["full_state_trace"] is False
+
+
+@pytest.mark.parametrize("dt", [0, -0.02, float("nan"), float("inf")])
+def test_invalid_step_rejected(tmp_path, dt):
+    history, mask = buffers()
+    with pytest.raises(ValueError):
+        export_motion_trace(tmp_path / "bad.npz", history, mask, dt, {})
+    assert not (tmp_path / "bad.npz").exists()
+
+
+@pytest.mark.parametrize("kind", ["missing", "shape", "nan", "mask", "episode", "reserved"])
+def test_invalid_buffers_rejected_before_file_creation(tmp_path, kind):
+    history, mask = buffers()
+    if kind == "missing":
+        history.pop("yaw_error")
+    elif kind == "shape":
+        history["q"] = torch.zeros(5, 2, 10)
+    elif kind == "nan":
+        history["yaw_error"][0, 0] = float("nan")
+    elif kind == "mask":
+        mask = mask.float()
+    elif kind == "episode":
+        history["first_active"][3, 1] = False
+    else:
+        history["quality_mask"] = mask
+    with pytest.raises(ValueError):
+        export_motion_trace(tmp_path / "bad.npz", history, mask, 0.02, {})
+    assert not (tmp_path / "bad.npz").exists()
+
+
+def test_destination_and_no_overwrite(tmp_path):
+    history, mask = buffers()
+    path = tmp_path / "trace.npz"
+    validate_destination(path, tmp_path / "report.json")
+    with pytest.raises(ValueError):
+        validate_destination(tmp_path / "sub/trace.npz", tmp_path / "report.json")
+    with pytest.raises(ValueError):
+        validate_destination(tmp_path / "trace.pt", tmp_path / "report.json")
+    export_motion_trace(path, history, mask, 0.02, {})
+    original = path.read_bytes()
+    with pytest.raises(FileExistsError):
+        validate_destination(path, tmp_path / "report.json")
+    with pytest.raises(ValueError):
+        export_motion_trace(path, history, mask, 0.02, {})
+    assert path.read_bytes() == original

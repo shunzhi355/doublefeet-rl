@@ -25,6 +25,8 @@ def main():
                         help="Read-only postreset state/actor/Torch-RNG evidence for pairing")
     parser.add_argument("--camera-trace-dir", type=Path,
                         help="Optional first-episode RGB/diagnostic snapshots every 0.4 s")
+    parser.add_argument("--motion-trace", type=Path,
+                        help="Export existing metric buffers after evaluation; never feedback")
     parser.add_argument("--weight-transfer-probe", action="store_true")
     parser.add_argument("--probe-roll", type=float, default=0.10)
     args = parser.parse_args()
@@ -32,6 +34,10 @@ def main():
         parser.error("Need seconds > 1 and at least one environment")
     if args.output.exists():
         parser.error("Refusing to overwrite an existing evaluation")
+    if args.motion_trace:
+        from tools.motion_trace import validate_destination
+
+        validate_destination(args.motion_trace, args.output)
     if args.camera_trace_dir:
         if "LineFollow" not in args.task:
             parser.error("Camera trace requires a line-follow task")
@@ -501,6 +507,17 @@ def main():
                 report["initial_domain"] = initial_domain
             if initial_audit is not None:
                 report["initial_state_audit"] = initial_audit
+            if args.motion_trace:
+                from tools.motion_trace import export_motion_trace
+
+                report["motion_trace"] = export_motion_trace(
+                    args.motion_trace, h, mask, env.step_dt,
+                    {name: report[name] for name in (
+                        "task", "checkpoint", "seed", "num_envs", "requested_seconds",
+                        "overrides", "observations_corruption", "first_episode_seconds",
+                        "first_episode_failures",
+                    )},
+                )
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             if args.camera_trace_dir:
                 (args.camera_trace_dir / "trace.json").write_text(

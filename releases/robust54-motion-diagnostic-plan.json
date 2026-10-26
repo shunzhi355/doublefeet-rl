@@ -1,0 +1,24 @@
+{
+  "status": "preregistered_not_launched",
+  "run": "motion54_parent51_control_20261027",
+  "reason": "54 remains509/512 with three yaw-only quality failures; paired auxiliary improves505to508 but four old yaw failures remain. Inspect existing50Hz metric buffers before choosing more PPO.",
+  "jobs": [
+    ["54", "feedback_q1_qd1", "plain"],
+    ["54", "feedback_q1_qd1", "trace"],
+    ["54", "mixed_line_1", "plain"],
+    ["54", "mixed_line_1", "trace"],
+    ["54", "mixed_line_7", "trace"],
+    ["51", "feedback_q1_qd1", "trace"],
+    ["51", "mixed_line_1", "trace"],
+    ["51", "mixed_line_7", "trace"]
+  ],
+  "scope": "All16 environments of the existing30s feedback case and all8 of each existing150s line case retained, including passed and failed starts. Original exposed seeds, noise, payload, physics, action/measurement lag and gates. No new test-seed claim.",
+  "logging": "After original evaluator metrics finish, export its already populated history buffers. No new observation reads, policy calls, physics calls, history advancement or RNG draws. First-active and original post1s quality masks both retained.50Hz only, not500Hz contact safety audit; no full-world-state or full-RNG trace claim.",
+  "verification": "Native full tests before launch. Every replay must match its archived report exactly except relocated model/asset paths and the new trace receipt.54 plain-versus-trace comparisons for both walking and line tasks. Stop on any mismatch without tolerance waiver or further jobs. Recompute all original gates. Frozen source and checkpoint hashes retained.",
+  "analysis": "Compare yaw-error mean/RMS and waveform across contact/desired-support states, joint actions and speeds, turns and disturbance windows. Descriptive temporal association, not causal attribution. Retain full traces/all starts, not only selected failures.",
+  "ppo_updates": 0,
+  "independent3600_used": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
