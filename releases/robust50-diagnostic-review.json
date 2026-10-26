@@ -1,0 +1,62 @@
+{
+  "status": "development448of448_pass_pending_physics_visual_and_independent_holdout",
+  "source_commit": "c8247587fe6f008f5a58714cb77e53f120642de0",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "original_review": "releases/robust50-development-review.json",
+  "native_tests": "360 passed, 50 warnings, 11.15s",
+  "original_passed_attempts": [48, 48],
+  "diagnostic_passed_attempts": [400, 400],
+  "all400_first_episodes_survive30s": true,
+  "runs": [
+    {
+      "name": "diag50_factors_turns_20261026",
+      "passed_attempts": [208, 208],
+      "cases": 13,
+      "manifest_sha256": "78177d13d4310547418a55f3a417c54f30ac56c8c29ce7804a721c13bedfb40e",
+      "source_hashes_verified": 242,
+      "minimum_individual_clear_fraction": 0.5994694828987122,
+      "minimum_individual_stance_fraction": 0.8942528963088989,
+      "maximum_individual_yaw_rmse": 0.04255
+    },
+    {
+      "name": "diag50_interactions_20261026",
+      "passed_attempts": [128, 128],
+      "cases": 8,
+      "manifest_sha256": "95c7d5f43347afa754af4bd5ff8c842a602da44591968a7b56db908c9688145c",
+      "source_hashes_verified": 242,
+      "minimum_individual_clear_fraction": 0.5968169569969177,
+      "minimum_individual_stance_fraction": 0.8908045887947083,
+      "maximum_individual_yaw_rmse": 0.058358
+    },
+    {
+      "name": "diag50_feedback_delays_20261026",
+      "passed_attempts": [64, 64],
+      "cases": 4,
+      "manifest_sha256": "d75cc2209241523d99670fb0196caa35d118a2e5be57e2dc263e2c79600bad93",
+      "source_hashes_verified": 242,
+      "case_order": ["q0qd0", "q0qd1", "q1qd0", "q1qd1"],
+      "maximum_individual_yaw_rmse_by_case": [0.052996, 0.053949, 0.056642, 0.058782],
+      "minimum_individual_clear_fraction": 0.6233421564102173,
+      "minimum_individual_stance_fraction": 0.9712643623352051
+    }
+  ],
+  "verification": "All 25 plans normalized only for payload path equal49. All report/candidate/source hashes checked and original passed_starts gates recomputed. All 11 factor, 8 interaction and 4 feedback actual initial domains equal49, previously paired with48. Both nominal turn reports lack domain snapshots: not proof of physical pairing. Within feedback cases all other domain values match after removing q/qd delays; all four cross-model domains equal50/49/48. All noise, seeds, durations, gates and 2mm startup unchanged; all focus flags OFF during evaluation. No PPO between suites. All400 first episodes survive30s. Reserved3500 claim absent.",
+  "comparison": {
+    "combined_development_passes": {"round48": 446, "round49": 446, "round50": 448, "attempts_each": 448},
+    "upper_mu_lag_varied_servo_max_yaw": {"round48": 0.059307, "round49": 0.060738, "round50": 0.051261},
+    "low_mu_lag_varied_servo_max_yaw": {"round48": 0.056842, "round49": 0.050617, "round50": 0.058358},
+    "servo_gains_min_clear_fraction": {"round48": 0.5941644311, "round49": 0.5543766618, "round50": 0.5994694829},
+    "tradeoffs": "All development gates now pass, but not every metric improves. Low-friction joint-delay interaction has less yaw margin than48/49. Feedback q1qd1 maximum .058782 remains close to .06. Original line cross-track errors and all four50Hz speed peaks remain above48; see original review. These are reused development seeds, NOT independent acceptance or real-world reliability estimates."
+  },
+  "next_fixed_plan": {
+    "training": "None. Freeze candidate50 unchanged for audit and independent validation.",
+    "physics": "Existing audit_physics_impacts baseline10687/current50 x nominal/mixed, each8 starts x10s, seed3347, actual500Hz samples. Retain all startup and post-startup data, noise ON, no neutral hold, default2mm clearance. Verify trace/report/source hashes, read-only instrumentation and actual domain/state/common220 pairing. Report peaks, timing and RMS; do not discard startup or misinterpret no-load speed as a hard external-backdrive cap.",
+    "visual": "Render a short foot-detail replay and complete150s nominal line replay, with provenance and first-episode-only termination. Renderer noise OFF is illustrative, not a substitute for noisy numerical gates.",
+    "export": "CPU export50 already verified copiedMLP/TorchScript/ONNXReference over513 synthetic inputs; not OrangePi benchmark or behavioral acceptance.",
+    "holdout": "After impact/visual review, use existing single-use416-start3500..3599 plan unchanged. No training, tuning or repeated qualification on those same seeds after seeing results. Keep every failure. No automatic promotion."
+  },
+  "limitations": "No hardware qualification: physical payload envelope/inertia, actual sole friction, servodynamics, mechanical stops, sensor timestamps and real camera behavior are not calibrated. Auto-recovery remains unsuccessful and disabled. No physical robot action authorized or performed.",
+  "accepted": false,
+  "recovery_enabled": false,
+  "hardware_qualified": false
+}
