@@ -1,0 +1,146 @@
+{
+  "status": "candidate_under_reserved_holdout_not_delivery",
+  "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+  "training_run": "robust50_endpoint_lag_small_step_20261026",
+  "training_source": "ffe718f4a5a04a18b12a300c88f5c178c5b93d74",
+  "development_and_diagnostic_review_commit": "d78d4e5657538826c9a65529e4981c296952f924",
+  "impact_visual_review_and_holdout_source": "ad5db9dff0e882751fc5bdd75e47329fd72e8c22",
+  "rollback": {
+    "tag": "base1kg-10687-20261026",
+    "commit": "92726e823f8406308dec55d6df9dd81c2313da50",
+    "release": "https://github.com/shunzhi355/doublefeet-rl/releases/tag/base1kg-10687-20261026"
+  },
+  "research_release": "https://github.com/shunzhi355/doublefeet-rl/releases/tag/robust-research-20261026",
+  "release_tag_note": "Research tag is historical and is not the latest branch HEAD. Use each run's frozen source_commit/source_hashes, not tag alone.",
+  "archives": [
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/robust50_endpoint_lag_small_step_20261026.tar.gz",
+      "sha256": "e6e5695b7a0a2d14c8e628c5eb498dc0ebbc4a6fb6d9fae69f2368a0f88968bc",
+      "files": 292,
+      "bytes": 32060650,
+      "accepted": false,
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ],
+      "sidecar_sha256": "5f5d287bf3f9d9b993e93200bb333584a469162dd16d8ec824da7989eabc06a2"
+    },
+    {
+      "name": "diag50_factors_turns_20261026.tar.gz",
+      "bytes": 27946705,
+      "sha256": "4e0369465a93b45526d11ff495177bc174becbf72a9a58b1774ad520dd09124d",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "diag50_interactions_20261026.tar.gz",
+      "bytes": 27874174,
+      "sha256": "a21fd47714c7a1ef04c6789eaa2bd54bcab2043a0f9f8ae4037377bf42c50000",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "diag50_feedback_delays_20261026.tar.gz",
+      "bytes": 27741914,
+      "sha256": "1ee9ccda19c08d2cd1d2015110e2d22c72b5474607506e340a6a3d8ed18acdee",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "physics_impacts50_v1_20261026.tar.gz",
+      "bytes": 40724409,
+      "sha256": "bffcfb0aa34dd72e108b4dce5a6423fd8800089f820b79c1bf2f704cfebb5ba3",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "visual50_v1_20261026.tar.gz",
+      "bytes": 29350577,
+      "sha256": "a586a857d98007a233167e3fd32683ad293ac206340be2e29903b97a98dc894b",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "visual50_line_v1_20261026.tar.gz",
+      "bytes": 51720408,
+      "sha256": "28e74fc51f9f754d50a670638cb7d3ab7b78247326e1492b0d0229058267cfd6",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "visual50_line_preview.zip",
+      "bytes": 14273315,
+      "sha256": "5d3da50ba7445eaee1b2f63ef019e74316c258fa66dccd2993bb878287e93e8d",
+      "copies_verified": [
+        "remote",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "export50_actor_v1_20261026.zip",
+      "bytes": 520383,
+      "sha256": "94a53b57cc34dcd4c9e2cc1d3013e5b6cf3ac4e4d6786c39abe91007f1b74413",
+      "local_readback_verified": true,
+      "copies_verified": [
+        "local",
+        "remote",
+        "github"
+      ],
+      "sidecar_sha256": "168d4de09cb090233bb78cda87f81009cff7b5f84e3bebdd24d2fa9104f7b2ef"
+    }
+  ],
+  "export": {
+    "contract": "v5_requested_action_memory_270",
+    "files": {
+      "actor.pt": "20bf2fc8a1b84a7be11a9f4826d2868ab4ed5d1a32fbb400228ea448991e5cef",
+      "actor.onnx": "e21a3ac7b5a3c7374feb4bf858aff2cf489ee57d8bb2c90efb8e21b4abcd8cde"
+    },
+    "manifest_sha256": "1b79d84556f648d8f3bc2470f9f4a5e35c0976743921d7242c62b7a2b4c98dca",
+    "maximum_absolute_errors": {
+      "copied_mlp": 0,
+      "reloaded_torchscript": 0,
+      "onnx_reference": 0.000002384185791015625
+    },
+    "hardware_qualified": false
+  },
+  "reviews": [
+    "releases/robust50-development-review.json",
+    "releases/robust50-diagnostic-review.json",
+    "releases/physics-impact50-review.json",
+    "releases/visual50-review.json",
+    "releases/recovery-contact-review.json"
+  ],
+  "holdout": {
+    "status": "evaluating",
+    "name": "qualify50_holdout3500_20261026",
+    "source": "ad5db9dff0e882751fc5bdd75e47329fd72e8c22",
+    "tmux": "doublefeet-holdout50",
+    "planned_attempts": 416,
+    "candidate_sha256": "98d7df0936df7aaa4bcaff6278aaa43b788bb37d75134574c810d1c5b7b2fdef",
+    "native_tests": "10passed50warnings5.30s",
+    "qualification_policy": "All416 planned starts and original gates unchanged. Onlyfirstepisodes. Long600s cases require4laps. Single-use3500block; no automatic promotion or later candidate reuse."
+  },
+  "recovery_enabled": false,
+  "accepted": false,
+  "hardware_qualified": false
+}
