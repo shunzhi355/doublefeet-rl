@@ -22,6 +22,8 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--checkpoint")
     parser.add_argument("--eval-seconds", type=float, default=30)
+    parser.add_argument("--eval-num-envs", type=int, choices=(16, 512), default=16,
+                        help="Auxiliary training-domain smoke size, not formal acceptance")
     parser.add_argument("--override", action="append", default=[])
     args = parser.parse_args()
     if args.iterations < 1 or args.num_envs < 1:
@@ -100,7 +102,7 @@ def main():
             "--seconds",
             str(args.eval_seconds),
             "--num-envs",
-            "16",
+            str(args.eval_num_envs),
             "--seed",
             str(args.seed + 100),
             "--output",

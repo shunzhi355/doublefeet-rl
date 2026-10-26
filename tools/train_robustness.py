@@ -16,6 +16,11 @@ from tools.train_payload import passed_starts, sha
 UNCHANGED_SMALL_STEP_PROFILES = ("upper_gyro_small_step", "half_gyro_small_step")
 
 
+def auxiliary_evaluation_size(profile):
+    """Keep exact512-cohort half-focus semantics in the non-acceptance smoke only."""
+    return 512 if profile == "half_gyro_small_step" else 16
+
+
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
     if profile == "half_gyro_small_step":
@@ -837,6 +842,8 @@ def main():
                 str(args.iterations),
                 "--num-envs",
                 str(args.num_envs),
+                "--eval-num-envs",
+                str(auxiliary_evaluation_size(args.profile)),
                 "--seed",
                 str(training_seed),
                 "--checkpoint",

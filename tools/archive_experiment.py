@@ -9,9 +9,25 @@ from pathlib import Path
 from tools.train_payload import sha
 
 
+def extra_checkpoint(run, manifest, checkpoint=None, checksum=None):
+    """Preserve explicitly verified post-training weights without changing an error status."""
+    if bool(checkpoint) != bool(checksum):
+        raise ValueError("Extra checkpoint requires both path and digest")
+    if checkpoint is None:
+        return None
+    path = Path(checkpoint).resolve()
+    if (manifest.get("status") != "error" or manifest.get("candidate")
+            or not path.is_relative_to(run.resolve()) or path.suffix != ".pt"
+            or not path.name.startswith("model_") or sha(path) != checksum):
+        raise ValueError("Only explicit matching in-run post-error checkpoint retention is allowed")
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--keep-checkpoint", type=Path)
+    parser.add_argument("--keep-checkpoint-sha256")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     run = args.run.resolve()
@@ -27,19 +43,24 @@ def main():
     if candidate and (not candidate.is_relative_to(run)
                       or sha(candidate) != manifest["candidate_sha256"]):
         raise ValueError("Candidate outside run or digest mismatch")
+    extra = extra_checkpoint(run, manifest, args.keep_checkpoint, args.keep_checkpoint_sha256)
     files = []
     for path in sorted(run.rglob("*")):
         if path.is_symlink():
             raise ValueError(f"Unexpected symlink in frozen experiment: {path}")
         if not path.is_file() or "__pycache__" in path.parts or ".pytest_cache" in path.parts:
             continue
-        if path.name.startswith("model_") and path.suffix == ".pt" and path.resolve() != candidate:
+        if (path.name.startswith("model_") and path.suffix == ".pt"
+                and path.resolve() not in (candidate, extra)):
             continue  # retain candidate, all inputs and logs; intermediates remain on workstation
         files.append(path)
     inventory = {str(p.relative_to(run)): {"sha256": sha(p), "bytes": p.stat().st_size}
                  for p in files}
     metadata = {"run": run.name, "source_path": str(run), "files": inventory,
                 "candidate_sha256": manifest.get("candidate_sha256"),
+                "extra_checkpoint": None if extra is None else {
+                    "path": str(extra.relative_to(run)), "sha256": sha(extra),
+                    "reason": "Explicitly retained post-error weights; not a promoted candidate"},
                 "excluded": "Intermediate model_*.pt (candidate retained), Python/pytest caches",
                 "accepted": False, "hardware_qualified": False,
                 "note": "Evidence archive only. Original status and failed results are retained."}
