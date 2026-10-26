@@ -150,8 +150,13 @@ def compare_endpoint_lag_probes(off, on):
 
 
 def compare_upper_gyro_probes(off, on):
-    """Add96(or explicit48) upper gyro-lag IDs; preserve all other sampled channels."""
+    """Add96,48 or72 upper gyro-lag IDs; preserve all other sampled channels."""
     half = on.get("upper_gyro_lag_half_focus", False)
+    three_quarter = on.get("upper_gyro_lag_three_quarter_focus", False)
+    if (type(three_quarter) is not bool
+            or off.get("upper_gyro_lag_three_quarter_focus", False) is not False
+            or (half and three_quarter)):
+        raise ValueError("Require explicit mutually exclusive fractional gyro focus")
     if type(half) is not bool or off.get("upper_gyro_lag_half_focus", False) is not False:
         raise ValueError("Require explicit valid half-focus mode and unchanged base control")
     if (off.get("upper_gyro_lag_focus") is not False
@@ -175,6 +180,8 @@ def compare_upper_gyro_probes(off, on):
     upper = [i >= 320 and i % 2 == 0 for i in range(512)]
     endpoint = [i in range(128, 320, 6) for i in range(512)]
     gyro = [i >= 320 and i % (4 if half else 2) == 1 for i in range(512)]
+    if three_quarter:
+        gyro = [v and i % 8 != 7 for i, v in enumerate(gyro)]
     if (on["num_envs"] != 512 or on["actor_shape"] != [512, 270]
             or on["critic_shape"] != [512, 47] or on["nominal_fraction"] != .25
             or on["mu_range"] != [.65, 1.1] or on["mu_split"] != .8
@@ -215,11 +222,26 @@ def compare_upper_gyro_probes(off, on):
                        for i, row in zip(r["contact_world_ids"], r["contact_friction"],
                                          strict=True))):
             raise ValueError("Upper gyro native contact/action alias inconsistent")
-    return {"accepted_preflight": True, "extra_gyro_focus_envs": 48 if half else 96,
+    return {"accepted_preflight": True,
+            "extra_gyro_focus_envs": 72 if three_quarter else 48 if half else 96,
             "domain_and_rng_equal": True, "original_delay_draws_equal": True,
             "action_gravity_q_qd_preserved": True,
             "old_upper96_and_low_endpoint32_focus_preserved": True,
             "nonselected_gyro_samples_preserved": True, "hardware_qualified": False}
+
+
+def compare_half_gyro_replay(reference, replay):
+    """Replay immutable52 native half-mode evidence before a same-parent53 trial."""
+    if any(r.get("upper_gyro_lag_half_focus") is not True
+           or r.get("upper_gyro_lag_three_quarter_focus", False) is not False
+           or r.get("accepted_preflight") is not True or r.get("num_envs") != 512
+           for r in (reference, replay)):
+        raise ValueError("Require valid512-env half-mode native reports")
+    if (set(replay) - set(reference) - {"upper_gyro_lag_three_quarter_focus"}
+            or any(k not in replay or replay[k] != v for k, v in reference.items())):
+        raise ValueError("Historical half-mode native evidence changed")
+    return {"accepted_preflight": True, "all_historical_fields_equal": True,
+            "new_field_only_false_three_quarter_flag": True, "hardware_qualified": False}
 
 
 def compare_strict_control(case, before, reference):

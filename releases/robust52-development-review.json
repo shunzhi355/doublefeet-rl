@@ -1,5 +1,6 @@
 {
-  "status": "original48_pass_auxiliary_two_yaw_failures_retained_further_development_required",
+  "status": "original48_pass_later_development_rejected_see_full_diagnostic_review",
+  "follow_up_review": "releases/robust52-diagnostic-review.json",
   "verified_utc": "2026-10-26 11:07 UTC",
   "run": "robust52_evaluation_repair_20261026",
   "training_source_commit": "a24f3fb6df4c3b76e8bf791bccbda40be314fb3e",

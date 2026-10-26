@@ -45,6 +45,8 @@ def main():
                         help="Gyro-only lag on the complementary96upper IDs, all else unchanged")
     parser.add_argument("--upper-gyro-lag-half-focus", action="store_true",
                         help="Limit extra gyro-only focus to48 IDs; restore other48 original draws")
+    parser.add_argument("--upper-gyro-lag-three-quarter-focus", action="store_true",
+                        help="Select72 complementary gyro IDs; retain24 independent draws")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -70,6 +72,10 @@ def main():
     if args.upper_gyro_lag_half_focus and (not args.upper_gyro_lag_focus
             or args.num_envs != 512 or args.nominal_fraction != .25):
         parser.error("Half gyro focus requires the reviewed512env gyro-focus base")
+    if args.upper_gyro_lag_three_quarter_focus and (args.upper_gyro_lag_half_focus
+            or not args.upper_gyro_lag_focus or args.num_envs != 512
+            or args.nominal_fraction != .25):
+        parser.error("Three-quarter focus requires exclusive reviewed512env gyro-focus base")
 
     import gymnasium as gym
     import numpy as np
@@ -91,6 +97,7 @@ def main():
     cfg.endpoint_imu_action_lag_focus = args.endpoint_lag_rehearsal
     cfg.upper_gyro_lag_focus = args.upper_gyro_lag_focus
     cfg.upper_gyro_lag_half_focus = args.upper_gyro_lag_half_focus
+    cfg.upper_gyro_lag_three_quarter_focus = args.upper_gyro_lag_three_quarter_focus
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
@@ -247,10 +254,14 @@ def main():
                 upper_ids = (~env._robust_nominal_cohort).nonzero().flatten()
                 upper_ids = upper_ids[len(upper_ids) // 2:]
                 expected_gyro[upper_ids[1::4 if args.upper_gyro_lag_half_focus else 2]] = True
+                if args.upper_gyro_lag_three_quarter_focus:
+                    expected_gyro[upper_ids[7::8]] = False
                 assert torch.equal(gyro_focus, expected_gyro)
                 assert not (gyro_focus & (effective_focus | env._robust_nominal_cohort)).any()
                 if count_envs == 512 and args.nominal_fraction == .25:
-                    assert int(gyro_focus.sum()) == (48 if args.upper_gyro_lag_half_focus else 96)
+                    expected_count = (72 if args.upper_gyro_lag_three_quarter_focus
+                                      else 48 if args.upper_gyro_lag_half_focus else 96)
+                    assert int(gyro_focus.sum()) == expected_count
             else:
                 assert not hasattr(env, "_robust_upper_gyro_lag_cohort")
             for channel, buffer in buffers.items():
@@ -301,6 +312,7 @@ def main():
                 "endpoint_imu_action_lag_focus": args.endpoint_lag_rehearsal,
                 "upper_gyro_lag_focus": args.upper_gyro_lag_focus,
                 "upper_gyro_lag_half_focus": args.upper_gyro_lag_half_focus,
+                "upper_gyro_lag_three_quarter_focus": args.upper_gyro_lag_three_quarter_focus,
                 "upper_gyro_lag_cohort": None if gyro_focus is None else
                     gyro_focus.cpu().tolist(),
                 "endpoint_lag_cohort": None if endpoint_lag is None else

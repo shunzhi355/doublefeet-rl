@@ -37,11 +37,16 @@ def _apply_lag_focus(env, buffer, env_ids, source):
     endpoint_rehearsal = getattr(env.cfg, "endpoint_imu_action_lag_focus", False)
     gyro_only = getattr(env.cfg, "upper_gyro_lag_focus", False)
     gyro_half = getattr(env.cfg, "upper_gyro_lag_half_focus", False)
+    gyro_three_quarter = getattr(env.cfg, "upper_gyro_lag_three_quarter_focus", False)
     if any(type(value) is not bool for value in (
-            enabled, upper_only, endpoint_rehearsal, gyro_only, gyro_half)):
+            enabled, upper_only, endpoint_rehearsal, gyro_only, gyro_half, gyro_three_quarter)):
         raise ValueError("Joint-lag focus must be an explicit boolean")
+    if gyro_half and gyro_three_quarter:
+        raise ValueError("Fractional gyro focus modes are mutually exclusive")
     if gyro_half and not gyro_only:
         raise ValueError("Half upper gyro focus requires enabled gyro focus")
+    if gyro_three_quarter and not gyro_only:
+        raise ValueError("Three-quarter upper gyro focus requires enabled gyro focus")
     if gyro_only and not (enabled and upper_only and endpoint_rehearsal):
         raise ValueError("Upper gyro focus requires the complete endpoint-lag base curriculum")
     if endpoint_rehearsal and not (enabled and upper_only):
@@ -75,7 +80,7 @@ def _apply_lag_focus(env, buffer, env_ids, source):
     if gyro_only:
         if not hasattr(env, "_robust_upper_gyro_lag_cohort"):
             env._robust_upper_gyro_lag_cohort = upper_gyro_lag_cohort(
-                _nominal(env), True, half=gyro_half
+                _nominal(env), True, half=gyro_half, three_quarter=gyro_three_quarter
             )
         if source == "gyro":
             buffer.delay[ids] = focused_delay_samples(

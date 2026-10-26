@@ -1,0 +1,70 @@
+{
+  "status": "planned_implementation_locally_tested_pending_native_preflight",
+  "run": "robust53_three_quarter_gyro_small_step_20261026",
+  "profile": "three_quarter_gyro_small_step",
+  "seed": 112,
+  "iterations": 600,
+  "num_envs": 512,
+  "parent_run": "robust51_upper_gyro_small_step_20261026",
+  "parent_candidate_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "parent_manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
+  "evidence": [
+    "releases/robust52-diagnostic-review.json",
+    "releases/robust52-auxiliary-control-review.json"
+  ],
+  "reason": "52improves low-band feedback/auxiliary and uppergyro0, but uppergyro1 exposed line failures rise1->4 vs51. 52formal508/512 vs51formal509/512; neither accepted. Test an intermediate gyro-focus mixture with same parent51 and seed112 as52, not an unbounded continuation or guessed reward fix.",
+  "change": "Extra high-band gyro-only IDs72 instead of52's48 or51's96. Keep all48IDs321,325,...509 and add24IDs323,331,...507. Remaining24IDs327,335,...511 retain exact original independent0/1 gyro draws. Oldupper96action/IMUfocus and lowendpoint32focus unchanged. No extra RNG draws; action/gravity/q/qd samples unchanged.",
+  "expected_upper_gyro1_fraction": {
+    "round51": 1,
+    "round52": 0.875,
+    "round53": 0.9375,
+    "note": "Expectation only. Native sampled counts and changed IDs must be measured."
+  },
+  "controlled_comparison": {
+    "comparison_run": "robust52_half_gyro_small_step_20261026",
+    "same_parent_and_training_seed": true,
+    "same_updates_and_optimizer": true,
+    "only_training_setting_difference": "half-focus flag replaced by three-quarter-focus flag",
+    "causal_limitation": "Same-seed/profile contrast improves comparability but does not prove hardware benefit or full deterministic causal attribution; preserve all native evidence and complete outcomes."
+  },
+  "retained": {
+    "learning_rate": 0.000015,
+    "std": 0.04,
+    "yaw_reward": -5,
+    "raw_excess_reward": -1500,
+    "core_clearance_reward": -6,
+    "support_reward": -12,
+    "nominal_fraction": 0.25,
+    "friction_range": [
+      0.65,
+      1.1
+    ],
+    "friction_split": 0.8,
+    "mass_variation_kg": [
+      -0.1,
+      0.1
+    ],
+    "startup": "Original2mm clearance, no neutral hold",
+    "physical_model": "Same1kg point payload; no calibrated added intrinsic inertia/extent",
+    "formal_evaluation": "All focus flags OFF; original independent delays/noise/physics/gates unchanged",
+    "auxiliary_size": 512
+  },
+  "required_before_ppo": [
+    "Full native tests.",
+    "Exact51 checkpoint/optimizerweights/moments/steps and LR1.5e-5 preserved, no checkpoint derivation.",
+    "Original native physics/memory/contact checks.",
+    "Same-base extra96,48,72 gyro probes; unchanged domains/RNG/all other channels and exact namedsubset.",
+    "Compare new half probe to historical52 half native evidence.",
+    "Strict16/16 parent51 mixed-walk per-start signature and recorded-domain control."
+  ],
+  "after": [
+    "Only final600update endpoint selected; preserve raw auxiliary512 failures separately.",
+    "Original48, fixed400 and all64exposed lines, oldgates unchanged; review auxiliary512 retained risks.",
+    "No new independent3600claim until complete development/auxiliary/startup500Hz/video/export/interface review.",
+    "No hardware or autonomous get-up operation."
+  ],
+  "local_tests": "47passed24native-onlyskipped2.62s; Ruffclean",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

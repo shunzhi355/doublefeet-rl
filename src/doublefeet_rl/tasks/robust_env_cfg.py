@@ -73,6 +73,7 @@ class DoubleFeetRobustWalkEnvCfg(DoubleFeetCommandWalkEnvCfg):
     endpoint_imu_action_lag_focus: bool = False
     upper_gyro_lag_focus: bool = False
     upper_gyro_lag_half_focus: bool = False
+    upper_gyro_lag_three_quarter_focus: bool = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -87,6 +88,7 @@ class DoubleFeetRobustLineEnvCfg(DoubleFeetCommandLineEnvCfg):
     endpoint_imu_action_lag_focus: bool = False
     upper_gyro_lag_focus: bool = False
     upper_gyro_lag_half_focus: bool = False
+    upper_gyro_lag_three_quarter_focus: bool = False
 
     def __post_init__(self):
         super().__post_init__()

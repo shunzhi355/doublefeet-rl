@@ -3,12 +3,16 @@
 import torch
 
 
-def upper_gyro_lag_cohort(nominal, enabled=False, half=False):
+def upper_gyro_lag_cohort(nominal, enabled=False, half=False, three_quarter=False):
     """Complementary upper-band IDs: gyro-only focus, preserving the old joint focus."""
-    if type(enabled) is not bool or type(half) is not bool:
+    if any(type(v) is not bool for v in (enabled, half, three_quarter)):
         raise ValueError("Upper gyro focus must be an explicit boolean")
+    if half and three_quarter:
+        raise ValueError("Fractional gyro focus modes are mutually exclusive")
     if half and not enabled:
         raise ValueError("Half upper gyro focus requires enabled gyro focus")
+    if three_quarter and not enabled:
+        raise ValueError("Three-quarter upper gyro focus requires enabled gyro focus")
     if not enabled:
         return None
     if nominal.ndim != 1 or nominal.dtype != torch.bool:
@@ -19,8 +23,13 @@ def upper_gyro_lag_cohort(nominal, enabled=False, half=False):
         raise ValueError("Upper gyro focus requires at least two upper environments")
     if half and (len(upper) < 4 or len(upper) % 4):
         raise ValueError("Half upper gyro focus requires an upper cohort divisible by four")
+    if three_quarter and (len(upper) < 8 or len(upper) % 8):
+        raise ValueError("Three-quarter gyro focus requires an upper cohort divisible by eight")
     focus = torch.zeros_like(nominal)
-    focus[upper[1::4 if half else 2]] = True
+    indices = upper[1::4 if half else 2]
+    if three_quarter:
+        indices = indices[torch.arange(len(indices), device=indices.device) % 4 != 3]
+    focus[indices] = True
     return focus
 
 
