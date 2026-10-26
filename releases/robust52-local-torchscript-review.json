@@ -1,0 +1,32 @@
+{
+  "status": "local_cpu_torchscript_numeric_check_only",
+  "checkpoint_sha256": "b6a76256105be0920afa69f40034d4b111c9b1d2d29aa64ec81c021254547a73",
+  "original_error_archive_sha256": "74dba496b71daab9977ac4baf61856e1586393920033457ed8b1cfb0d2b687cb",
+  "actor_sha256": "2457df2c1d98145db91b8cd03c644322f329e26e8f031047afd597db91ce6dd3",
+  "actor_bytes": 285569,
+  "source_commit": "47ad66378b34c4c39a59706c56d25d33862fe53b",
+  "script_sha256": "5f3c473f8f04d3551a72274590e4442b142aa936200c9c978deb59ed35847776",
+  "exporter_sha256": "b5dc8de41aaeee94374d35330d5f2a9e431cd435a23cba4e1f2150aaa83d0d20",
+  "torch_version": "2.5.0+cpu",
+  "input_shape": [
+    1,
+    270
+  ],
+  "output_shape": [
+    1,
+    10
+  ],
+  "dtype": "float32",
+  "seed": 3348,
+  "samples": 513,
+  "maximum_absolute_errors": {
+    "copied_mlp": 0,
+    "reloaded_torchscript": 0
+  },
+  "absolute_tolerance": 0.00001,
+  "relative_tolerance": 0.00001,
+  "onnx_checked": false,
+  "accepted_policy": false,
+  "hardware_qualified": false,
+  "scope": "513synthetic inputs in local CPU PyTorch; same deterministic raw actor mean as savedMLP. Not ONNX validation, nativeTorch2.11 equivalence, OrangePi timing/ABI/runtime check, trajectory evaluation or hardware safety. Keep exact270history/scaling and downstream clip/filter/limits; no driver or stochastic exploration exported."
+}

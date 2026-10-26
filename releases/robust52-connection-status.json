@@ -1,8 +1,8 @@
 {
-  "status": "workstation_offline_completion_unverified",
-  "utc": "2026-10-26 10:55:56 UTC",
-  "last_verified": "2026-10-26 10:52:54 UTC formal40/40, after_nominal_line running",
-  "evidence": {
+  "status": "reconnected_completed_existing_evaluation_verified",
+  "utc": "2026-10-26 11:07 UTC",
+  "last_verified": "formal48/48 awaiting_analysis; no live task processes",
+  "previous_offline_evidence": {
     "ipv4_ssh": "banner exchange timeout then connect timeout",
     "ipv6_ssh": "connect timeout",
     "lan_ssh": "connection closed by192.168.31.84:22",
@@ -10,7 +10,7 @@
   },
   "current_run": "robust52_evaluation_repair_20261026",
   "no_duplicate_training_or_evaluation_launched": true,
-  "current_network_block_goal_turns": 1,
+  "current_network_block_goal_turns": 0,
   "recovery_plan": [
     "Restore connection, read manifest/process/tmux/logs first.",
     "Never rerun600PPO: final23370model is verified and archived3copies.",
