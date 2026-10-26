@@ -1,0 +1,41 @@
+{
+  "status": "preflight_error_no_ppo_network_prevents_field_diagnosis",
+  "verified_utc": "2026-10-26 12:01:38 UTC",
+  "run": "robust53_three_quarter_gyro_small_step_20261026",
+  "source_commit": "5a4ed7cc88271cdd3c7a5b83ef843c6f5846bbbb",
+  "source_files_verified": 279,
+  "native_tests": "409passed50warnings12.91s",
+  "local_tests": "47passed24native-onlyskipped2.62s;Ruffclean",
+  "last_verified_manifest_fields": {
+    "status": "error",
+    "current_job": "probe_upper_gyro_three_quarter",
+    "error": "Historical half-mode native evidence changed"
+  },
+  "diagnosis": "Exact historical half-probe replay guard rejected at preflight. Differing fields are not yet retrieved; do not assume physics changed, dismiss as floating point, or weaken checks without evidence. No baseline control/PPO stage reached in this source's execution order.",
+  "training_started": false,
+  "original_error_run_preserved": true,
+  "no_duplicate_launch": true,
+  "network": {
+    "utc": "2026-10-26 12:04:23 UTC",
+    "online": false,
+    "active_cached": true,
+    "ipv4": "connect timeout",
+    "ipv6": "connect timeout",
+    "lan": "connection closed by192.168.31.84:22",
+    "peer_ping": "no reply",
+    "current_incident_goal_turns": 1,
+    "previous52_outage_recovered": true
+  },
+  "required_next": [
+    "Restore connection and inspect manifest/process/log state first, not relaunch.",
+    "Run TEMP/doublefeet_preflight53_difference.py read-only to identify differing historical native fields, retrieve/hash raw probes and error manifest.",
+    "Preserve/archive failed279-source preflight before any revision; no rewriting frozen reports or silent retry.",
+    "Only if evidence supports a scoped semantic correction, document it and create a NEW named run with reviewed tests/preflight. Never skip physical checks or relax formal gates.",
+    "Otherwise diagnose the actual changed native domain/RNG before training."
+  ],
+  "prior_result": "52formal508/512 including48+464, allsurvive but4yaw-onlyline failures; auxiliary510/512quality and512survive, parent51aux508/512. All52archives3copies.",
+  "independent3600_unused": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
