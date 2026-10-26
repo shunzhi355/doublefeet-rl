@@ -1,0 +1,37 @@
+{
+  "status": "preregistered_evaluation_only_not_launched",
+  "run": "aux54_parent51_20261027",
+  "date_asia_shanghai": "2026-10-27",
+  "reference_run": "robust54_upper_gyro_rehearsal_small_step_20261027",
+  "reference_manifest_sha256": "8b511bad490e0796690db0477bc81e89674e6b0ab81dca6767a4eb1c2831c752",
+  "candidate54_sha256": "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1",
+  "reference_auxiliary_sha256": "18b69fe98beeb2f2d4e54d7f6ba47521ae9a90ab27f7a555666e69de510d6b13",
+  "parent51_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+  "parent_manifest_sha256": "06dcd9a740622075e2719f1fe69f9f2b4a5901f90a8ce19d6f0712dd5fd75eef",
+  "scope": {
+    "task": "DoubleFeet-AlignedMemoryWalk-v6",
+    "num_envs": 512,
+    "seconds": 30,
+    "seed": 213,
+    "observation_noise": false,
+    "all54_environment_overrides_unchanged_except_asset_location": true
+  },
+  "hypothesis": "Determine whether54's four exposed auxiliary yaw failures also occur under parent51, without preselecting success. All512 outcomes, including newly failing51 or54 starts, retained.",
+  "requires": [
+    "All292 pre-existing frozen54 source files bitwise unchanged in parent-control snapshot.",
+    "Same payload asset hash, unchanged parent51 weights.",
+    "Entire recorded initial_domain identical, including all10 servo channels and five delays.",
+    "Original stage gates recomputed, no dropped start, no retraining."
+  ],
+  "not_claimed": [
+    "Full initial-state/RNG replay.",
+    "Independent qualification.",
+    "Causal attribution to seed113 or extra600 updates.",
+    "Count-only comparison with52/53r2 auxiliary seed212."
+  ],
+  "execute_after": "Finish all33diag54 cases first; do not change workstation HEAD between diagnostic suites.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}
