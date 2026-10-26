@@ -1,0 +1,67 @@
+{
+  "status": "training",
+  "current_job": "train",
+  "source_files_verified": 292,
+  "native_learning_rate_probe_sha256": "5d3696cdf142764d782dd8efb9b58145eb386571972b77cd1a34a3c9c40e40b5",
+  "learning_rate_probe": {
+    "accepted_preflight": true,
+    "source_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+    "unchanged_checkpoint": true,
+    "checkpoint_sha256": "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799",
+    "checkpoint_comparison": {
+      "groups": 1,
+      "before": 0.000015,
+      "after": 0.000015,
+      "all_checkpoint_fields_equal": true,
+      "optimizer_moments_and_steps_preserved": true
+    },
+    "native_optimizer_comparison": {
+      "groups": 1,
+      "before": 0.000015,
+      "after": 0.000015,
+      "all_checkpoint_fields_equal": true,
+      "optimizer_moments_and_steps_preserved": true
+    },
+    "configured_lr": 0.000015,
+    "loaded_group_lrs": [
+      0.000015
+    ],
+    "schedule": "fixed",
+    "actor_shape": [
+      512,
+      270
+    ],
+    "critic_shape": [
+      512,
+      47
+    ],
+    "same_observation_actor_outputs_exact": true,
+    "native_actor_and_critic_weights_exact": true,
+    "load_and_inference_rng_unchanged": true,
+    "no_environment_step_or_optimizer_update": true,
+    "hardware_qualified": false
+  },
+  "full_gyro_probe_comparison": {
+    "accepted_preflight": true,
+    "extra_gyro_focus_envs": 96,
+    "domain_and_rng_equal": true,
+    "original_delay_draws_equal": true,
+    "action_gravity_q_qd_preserved": true,
+    "old_upper96_and_low_endpoint32_focus_preserved": true,
+    "nonselected_gyro_samples_preserved": true,
+    "hardware_qualified": false,
+    "off_sha256": "4b3268edd36071c7c90897851b55c69116c36d59e23f1b4bf3e21350a3cad5d4",
+    "on_sha256": "a83275be1565c477037bacd06ca4f2c5b68df84d752d9b9af14a74aadce57b26"
+  },
+  "settings_exact51_except_training_seed": true,
+  "upper_actual_gyro0_count": 0,
+  "selected_extra_gyro_envs": 96,
+  "before_control": {
+    "name": "before_mixed_walk",
+    "passed": 16,
+    "attempts": 16,
+    "report_sha256": "c1c33c01d1e6b88cb34322837d651604cc61e53747a6c736d0ef5e8dceef4336",
+    "strict_comparison_recomputed": true
+  },
+  "error": null
+}
