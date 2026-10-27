@@ -1,0 +1,58 @@
+{
+  "run": "aux62_five_cohort_controls_20261027",
+  "status": "complete_and_archived_NOT_QUALIFIED",
+  "manifest_sha256": "40d0b818614b975d743885c478e0d30509b2a2290068564acfe04b264be1f748",
+  "comparison_sha256": "3e4a8d85510610b691e143456ba129a3d6dd828217e36d091d621dff4293527b",
+  "archive": "aux62_five_cohort_controls_20261027.tar.gz",
+  "archive_sha256": "f4c25f6914d9a28ab0c6a9d0ec2d7cd137b41c6bfe5653214808d59caf5796bd",
+  "archive_bytes": 48712305,
+  "archive_files": 480,
+  "source_files": 425,
+  "github_asset_id": 681867638,
+  "github_digest_and_size_verified": true,
+  "workstation_full_inventory_verified": true,
+  "local_full_inventory_and_all7680_gates_verified": true,
+  "local_full2560_triplets_and2048_historical_pairs_verified": true,
+  "local_all_review_distributions_recomputed": true,
+  "native_review_sha256": "44d27c2a73d6f0d24eec32adf23a8a58e16d5186644f5040fb27f58bfb00748d",
+  "native_review_source_sha256": "b7906dfe0630386d5357ae803db807bd48276562d358fbd98480e048112bfd44",
+  "native_tests_passed": 952,
+  "cohort_order": [
+    218,
+    217,
+    216,
+    215,
+    214
+  ],
+  "passed": {
+    "61": [
+      511,
+      510,
+      512,
+      510,
+      509
+    ],
+    "62a": [
+      510,
+      511,
+      510,
+      511,
+      509
+    ],
+    "62b": [
+      510,
+      511,
+      512,
+      511,
+      510
+    ]
+  },
+  "all7680_survive": true,
+  "observations_corruption": false,
+  "independent3600_unconsumed": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "decision": "Retain all historical and new outcomes.62b reduces aggregate failures but has2 new versus61 and reduced support/thin clearance margins. Complete preregistered both464 development suites; no next training or qualification yet.",
+  "review_phase": "Auxiliary review before full extended suite completion",
+  "later_complete_review": "releases/robust62-complete-development-review.json"
+}

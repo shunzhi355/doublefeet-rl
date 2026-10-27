@@ -1,0 +1,52 @@
+{
+  "cohorts": [
+    {
+      "seed": 217,
+      "switch_time": 0.1070959051724138,
+      "switch_energy": 0.13553572877703451,
+      "steady_contact_energy": 0.40705698834129767
+    },
+    {
+      "seed": 216,
+      "switch_time": 0.10831492456896552,
+      "switch_energy": 0.13701128040618904,
+      "steady_contact_energy": 0.4079438977408732
+    },
+    {
+      "seed": 215,
+      "switch_time": 0.10790813577586207,
+      "switch_energy": 0.13390235710856763,
+      "steady_contact_energy": 0.4138769170826519
+    },
+    {
+      "seed": 214,
+      "switch_time": 0.1085223599137931,
+      "switch_energy": 0.13648752787887963,
+      "steady_contact_energy": 0.4135337866356971
+    }
+  ],
+  "sha256": "7e73e5ff49ee32782a33a95e2ba22d8b996fddf42f8cf8d602c3b95a315960b6",
+  "bytes": 11862022,
+  "source_sha256": "8e3c8802094263565fe5a2d2a8eafef486736217a86f5e91aeb558bfba7851a1",
+  "native_tests_passed": 6,
+  "all4096_checked": true,
+  "scope": "Read-only association; no gate replacement or causal claim",
+  "github_full_asset_id": 681912907,
+  "github_source_asset_id": 681912909,
+  "full_json_bytes": 11862022,
+  "source_bytes": 6942,
+  "all_three_copies_digest_and_size_verified": true,
+  "local_all4096_derived_partitions_recomputed": true,
+  "local_pools_exact_with_math_fsum": true,
+  "local_derived_group_sqrt_differences": 51,
+  "local_max_sqrt_difference_ulp": 1,
+  "local_max_sqrt_abs_difference": 1.3877787807814457e-17,
+  "local_first_two_numeric_audit_failures_retained_in_provenance": true,
+  "local_raw_trace_reanalysis_claimed": false,
+  "original_and_fresh_gate_scores_unchanged": true,
+  "simulation_rerun": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "review_phase": "Complete offline command association analysis",
+  "later_complete_review": "releases/robust62-complete-development-review.json"
+}

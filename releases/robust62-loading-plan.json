@@ -1,0 +1,79 @@
+{
+  "status": "approved_diagnostic_only_requires_native_full_tests_before_launch",
+  "purpose": "Compare existing native500Hz modeled loading for61/62a/62b without modifying controller or observer. Not delivery or causal explanation of yaw failures.",
+  "policies": [
+    "61",
+    "62a",
+    "62b"
+  ],
+  "cases_per_policy": [
+    {
+      "name": "nominal_straight",
+      "task": "DoubleFeet-MemoryCommandWalk-v5",
+      "seed": 3347,
+      "num_envs": 8,
+      "seconds": 10,
+      "yaw": 0,
+      "noise_scale": 1
+    },
+    {
+      "name": "mixed_straight",
+      "task": "DoubleFeet-MemoryRobustWalk-v5",
+      "seed": 3347,
+      "num_envs": 8,
+      "seconds": 10,
+      "yaw": 0,
+      "noise_scale": 2
+    },
+    {
+      "name": "mixed_yaw_positive",
+      "task": "DoubleFeet-MemoryRobustWalk-v5",
+      "seed": 3349,
+      "num_envs": 16,
+      "seconds": 30,
+      "yaw": 0.08,
+      "noise_scale": 2
+    },
+    {
+      "name": "mixed_yaw_negative",
+      "task": "DoubleFeet-MemoryRobustWalk-v5",
+      "seed": 3350,
+      "num_envs": 16,
+      "seconds": 30,
+      "yaw": -0.08,
+      "noise_scale": 2
+    }
+  ],
+  "budget": {
+    "jobs": 12,
+    "starts": 144,
+    "physics_environment_samples": 1680000,
+    "training_updates": 0
+  },
+  "semantics": [
+    "All seeds are previously exposed development seeds; no independent holdout claim.",
+    "Straight cases preserve the earlier8env10s impact diagnostic configuration. Turning cases intentionally use mixed physics instead of original nominal-turn task; not an exact historical trajectory replay.",
+    "Reuse unchanged tools.probe_physics_impacts with startup_neutral_seconds=0; no reset teleport, settling period, hidden startup discard or new action processing.",
+    "All actor noise ON; nominal1x and mixed2x. Existing physical bounds and observations unchanged.",
+    "Retain startup, first termination step, all joint speeds and modeled efforts. Exclude only later reset episodes as existing observer defines.",
+    "Report all-first-episode, first1s and after1s separately; startup peaks are not waived.",
+    "Verify initial recorded physical domain, state and220 actor prefix across policies; existing probe does not record full270 or RNG digests, so do not claim exact full-state/RNG/future trajectory pairing.",
+    "Existing observer does not record500Hz root yaw or instantaneous sole-corner velocity; no causal impact attribution or proven softer landing from50Hz metrics.",
+    "No new training sweep or independent3600 qualification. Main-agent review required after all12 cases."
+  ],
+  "requires_before_launch": [
+    "All928 extended62 records reviewed",
+    "Fixed source and model hashes",
+    "Native full test suite",
+    "Separate explicit reviewed plan receipt"
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "run_name": "physics62_three_policy_loading_20261028",
+  "source_sha256": "20a9dbba87904b34c0e58003082229dfafef66f43a021c3885dd49073d27388e",
+  "tests_sha256": "47284de23dc9b33e070308cb4df345aab6c5366033a15c91e101d2b62b0a3ccd",
+  "review": "releases/robust62-complete-development-review.json",
+  "expected_native_tests": 964,
+  "auto_training_after_diagnostic": false
+}
