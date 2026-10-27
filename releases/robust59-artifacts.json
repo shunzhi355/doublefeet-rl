@@ -1,0 +1,143 @@
+{
+  "date": "2026-10-27",
+  "all_six_three_copies_verified": true,
+  "local_full_inventory_source_candidate_report_validation_all_passed": true,
+  "github_digest_and_size_all_match": true,
+  "archives": [
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/robust59_support_yaw10_matched_control_20261027.tar.gz",
+      "name": "robust59_support_yaw10_matched_control_20261027.tar.gz",
+      "sha256": "70114bf41625f83609ebc491fa62c0ff82e30506432e7011c6a7bbe9a8cee4fa",
+      "bytes": 32576836,
+      "files": 423,
+      "source_files": 368,
+      "github_asset": {
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/robust59_support_yaw10_matched_control_20261027.tar.gz",
+        "digest": "sha256:70114bf41625f83609ebc491fa62c0ff82e30506432e7011c6a7bbe9a8cee4fa",
+        "id": 681064303,
+        "name": "robust59_support_yaw10_matched_control_20261027.tar.gz",
+        "size": 32576836,
+        "state": "uploaded"
+      },
+      "all_three_copies_verified": true,
+      "full_inventory_readback_and_all600_updates_verified": true,
+      "transfer_and_upload_exit_codes_zero": true,
+      "sidecar": {
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/round59-training.sha256",
+        "digest": "sha256:9a7fd4ed10836e6f02da880dc5b4669b30c565781a85e5c0be12e1946bdac0f7",
+        "id": 681071700,
+        "name": "round59-training.sha256",
+        "size": 121,
+        "state": "uploaded"
+      }
+    },
+    {
+      "name": "diag59_factors_turns_20261027.tar.gz",
+      "sha256": "782fbbb550bed5494d9cd92b3847746d052b0409530ed5b8a473bdb40e07bdb1",
+      "bytes": 28337960,
+      "files": 408,
+      "source_files": 368,
+      "github_asset": {
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag59_factors_turns_20261027.tar.gz",
+        "digest": "sha256:782fbbb550bed5494d9cd92b3847746d052b0409530ed5b8a473bdb40e07bdb1",
+        "id": 681092600,
+        "name": "diag59_factors_turns_20261027.tar.gz",
+        "size": 28337960,
+        "state": "uploaded"
+      },
+      "all_three_copies_verified": true,
+      "full_inventory_validation_passed": true,
+      "transfer_and_upload_exit_codes_zero": true
+    },
+    {
+      "name": "diag59_interactions_20261027.tar.gz",
+      "sha256": "597c2dbdab0c3e509adef79e99fe683484786f2c5b7aaefbee2a9018f7e21557",
+      "files": 398,
+      "bytes": 28266199,
+      "source_files": 368,
+      "github_asset": {
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag59_interactions_20261027.tar.gz",
+        "digest": "sha256:597c2dbdab0c3e509adef79e99fe683484786f2c5b7aaefbee2a9018f7e21557",
+        "id": 681112276,
+        "name": "diag59_interactions_20261027.tar.gz",
+        "size": 28266199,
+        "state": "uploaded"
+      },
+      "all_three_copies_verified": true,
+      "full_inventory_validation_passed": true,
+      "transfer_and_upload_exit_codes_zero": true
+    },
+    {
+      "name": "diag59_feedback_delays_20261027.tar.gz",
+      "sha256": "df2421d61ffe7e2586797078866c945bca75e94980ed983bbbd06a486a5f8dab",
+      "files": 390,
+      "bytes": 28135494,
+      "source_files": 368,
+      "github_asset": {
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag59_feedback_delays_20261027.tar.gz",
+        "digest": "sha256:df2421d61ffe7e2586797078866c945bca75e94980ed983bbbd06a486a5f8dab",
+        "id": 681123303,
+        "name": "diag59_feedback_delays_20261027.tar.gz",
+        "size": 28135494,
+        "state": "uploaded"
+      },
+      "all_three_copies_verified": true,
+      "full_inventory_validation_passed": true,
+      "transfer_and_upload_exit_codes_zero": true
+    },
+    {
+      "name": "diag59_exposed_mixed_lines_20261027.tar.gz",
+      "sha256": "3436fbee5124b1b608d56a19396cb25e0fb7fe4d942709f79e3939bddff9881d",
+      "bytes": 28539361,
+      "files": 398,
+      "source_files": 368,
+      "github_asset": {
+        "id": 681159506,
+        "name": "diag59_exposed_mixed_lines_20261027.tar.gz",
+        "digest": "sha256:3436fbee5124b1b608d56a19396cb25e0fb7fe4d942709f79e3939bddff9881d",
+        "size": 28539361,
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag59_exposed_mixed_lines_20261027.tar.gz"
+      },
+      "three_copies_verified": true,
+      "local_full_inventory_source_candidate_report_validation_passed": true
+    },
+    {
+      "name": "aux59_three_seed_controls_20261027.tar.gz",
+      "sha256": "88a64b27dd6ef089f936b3d0d3b064d2b24420aeb467a3ff8d9b229ad3aed59b",
+      "bytes": 37602094,
+      "files": 406,
+      "source_files": 370,
+      "github_asset": {
+        "id": 681170563,
+        "name": "aux59_three_seed_controls_20261027.tar.gz",
+        "digest": "sha256:88a64b27dd6ef089f936b3d0d3b064d2b24420aeb467a3ff8d9b229ad3aed59b",
+        "size": 37602094,
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/aux59_three_seed_controls_20261027.tar.gz"
+      },
+      "three_copies_verified": true,
+      "local_full_inventory_source_candidate_report_validation_passed": true,
+      "transfer_and_upload_exit_codes_zero": true
+    }
+  ],
+  "checksum_sidecar": {
+    "browser_download_url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/round59-research.sha256",
+    "digest": "sha256:ddc113df04d92b01848de9778bb594875dff80699d2d1e5082152d713f3698dd",
+    "id": 681178499,
+    "name": "round59-research.sha256",
+    "size": 648,
+    "state": "uploaded"
+  },
+  "transfer_notes": [
+    "Allsixtransfer andlocalfullinventory/reportvalidation andupload exitcodes0 observed. Finalsidecar verifiedall6onworkstation; localandGitHubdigest/sizeverified.",
+    "One initialinteractionarchiveSSHhandshaketimedoutbeforeexecution; checkednoarchive/noprocess thencreatedonce. No historicalartifactoverwritten."
+  ],
+  "no_overwrites": true,
+  "not_a_promotion": true,
+  "formal_passed": 509,
+  "formal_attempts": 512,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
