@@ -1,0 +1,22 @@
+{
+  "status": "native_test_harness_failure_before_training",
+  "source_commit": "f324b53f0af42857c4a22cd6c9109b5e28ba23fc",
+  "native_tests": {
+    "passed": 493,
+    "failed": 1,
+    "warnings": 50,
+    "seconds": 16.95,
+    "log_path": "/tmp/doublefeet_round55_native_tests.log",
+    "sha256": "2f594d9e2184c660d2bb6280a4ad92cd333baa573f61dddcd101f2a1be93a5bb"
+  },
+  "failed_test": "test_native_task_changes_only_yaw_reward_and_keeps_formal_v5_unchanged",
+  "cause": "Direct dataclass runner-config equality compares deepcopy-created dataclasses._MISSING_TYPE sentinels by identity. Non-reward environment fields had already compared equal. This is a test-harness defect, not evidence that differing model settings may be ignored.",
+  "fix": "Recursively compare every agent-config field, sequence, dictionary and scalar, allowing only two instances of the exact MISSING sentinel type to compare semantically equal. Explicit regression test rejects changed LR and MISSING versus None.",
+  "implementation_scope": "Only test comparator changed; reward/training/physics/acceptance code identical to f324b53.",
+  "run_directory_created": false,
+  "ppo_updates": 0,
+  "initial_log_preserved": true,
+  "full_native_suite_must_pass_before_training": true,
+  "accepted": false,
+  "hardware_qualified": false
+}

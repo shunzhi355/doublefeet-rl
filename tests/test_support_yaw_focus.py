@@ -1,5 +1,6 @@
 import importlib.util
 import sys
+from dataclasses import MISSING, fields, is_dataclass
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,39 @@ from doublefeet_rl.support_yaw import support_yaw_cost
 PROFILE = "support_yaw_small_step"
 PARENT = "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1"
 MANIFEST = "8b511bad490e0796690db0477bc81e89674e6b0ab81dca6767a4eb1c2831c752"
+
+
+def assert_cfg_equal(a, b):
+    """Compare every setting; copied dataclass MISSING sentinels have distinct identities."""
+    assert type(a) is type(b)
+    if isinstance(a, type(MISSING)):
+        return
+    if is_dataclass(a):
+        for field in fields(a):
+            assert_cfg_equal(getattr(a, field.name), getattr(b, field.name))
+    elif isinstance(a, dict):
+        assert a.keys() == b.keys()
+        for key in a:
+            assert_cfg_equal(a[key], b[key])
+    elif isinstance(a, (list, tuple)):
+        assert len(a) == len(b)
+        for x, y in zip(a, b, strict=True):
+            assert_cfg_equal(x, y)
+    else:
+        assert a == b
+
+
+def test_config_comparison_normalizes_only_missing_sentinels_not_setting_changes():
+    from copy import deepcopy
+
+    original = {"missing": MISSING, "nested": [{"lr": 1.5e-5, "actor": [128, 128, 128]}]}
+    copied = deepcopy(original)
+    assert_cfg_equal(original, copied)
+    copied["nested"][0]["lr"] = 3e-5
+    with pytest.raises(AssertionError):
+        assert_cfg_equal(original, copied)
+    with pytest.raises(AssertionError):
+        assert_cfg_equal(MISSING, None)
 
 
 def test_cost_is_bounded_and_symmetric_and_never_discounts_existing_penalty():
@@ -95,7 +129,7 @@ def test_native_task_changes_only_yaw_reward_and_keeps_formal_v5_unchanged():
     for field in fields(old):
         if field.name != "rewards":
             assert getattr(old, field.name) == getattr(new, field.name), field.name
-    assert old_agent == new_agent
+    assert_cfg_equal(old_agent, new_agent)
     for field in fields(old.rewards):
         a, b = getattr(old.rewards, field.name), getattr(new.rewards, field.name)
         if field.name != "yaw_error":
