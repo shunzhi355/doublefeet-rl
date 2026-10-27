@@ -1,0 +1,1921 @@
+{
+  "status": "terminal_training_reviewed_NOT_QUALIFIED_overall",
+  "candidate_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+  "terminal_review": [
+    {
+      "manifest_sha256": "fce7d1a8c42b6a3ea1084fd2cd4c460617983c25e2c208aa63589922a69260d5",
+      "candidate": "/home/up70/dog/doublefeet-rl-robust/outputs/robust61_exploration03_small_step_20261027/frozen/logs/rsl_rl/doublefeet_smooth/2026-10-27_19-30-12_robust61_exploration03_small_step_20261027_20261027_193008/model_25766.pt",
+      "candidate_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+      "source_commit": "214297d2af8d4c157c43f5646d8e9eeca5dd862c",
+      "source_hashes_verified": 396,
+      "before": {
+        "name": "before_mixed_walk",
+        "passed": 16,
+        "attempts": 16,
+        "report_sha256": "ffab091ea6f1bd072d5d4d36ecdc6036883083d3adc0d029cbf9055a7e0feca5"
+      },
+      "before_actual_domain_equals_parent": true,
+      "control_consistency": "strict_same_count_failures_and_actual_domain"
+    },
+    {
+      "endpoint_probe_comparison": {
+        "accepted_preflight": true,
+        "endpoint_envs": 96,
+        "mixed_envs": 384,
+        "other_domain_delays_and_rng_equal": true,
+        "original_friction_draws_preserved": true,
+        "hardware_qualified": false,
+        "off_sha256": "30cec84da2855d839b86fe037ffdaf68cf6962291cbe740ad966ec8e9936735e",
+        "on_sha256": "39ce1547cbdf3c1b45b090ccfcbe78faa42fa68814bbfa34ff4cd23e7b27150f"
+      }
+    },
+    {
+      "upper_lag_probe_comparison": {
+        "accepted_preflight": true,
+        "mixed_envs": 384,
+        "focus_envs": 96,
+        "domain_and_rng_equal": true,
+        "q_qd_samples_preserved": true,
+        "hardware_qualified": false,
+        "upper_only": true,
+        "lower_and_endpoint_delay_samples_preserved": true,
+        "off_sha256": "39ce1547cbdf3c1b45b090ccfcbe78faa42fa68814bbfa34ff4cd23e7b27150f",
+        "on_sha256": "c842d42cd7d9e9e61999e43db0e9c537755472c017b3a75a02adc126643917a5"
+      }
+    },
+    {
+      "endpoint_lag_probe_comparison": {
+        "accepted_preflight": true,
+        "upper_focus_envs": 96,
+        "endpoint_focus_envs": 32,
+        "combined_focus_envs": 128,
+        "domain_and_rng_equal": true,
+        "original_delay_draws_equal": true,
+        "q_qd_samples_preserved": true,
+        "nonselected_delay_samples_preserved": true,
+        "hardware_qualified": false,
+        "off_sha256": "c842d42cd7d9e9e61999e43db0e9c537755472c017b3a75a02adc126643917a5",
+        "on_sha256": "4f509f9ba8afb10d6471983289a4e9d476480b43734fc24efa5c1893e9b01e45"
+      }
+    },
+    {
+      "upper_gyro_probe_comparison": {
+        "accepted_preflight": true,
+        "extra_gyro_focus_envs": 96,
+        "domain_and_rng_equal": true,
+        "original_delay_draws_equal": true,
+        "action_gravity_q_qd_preserved": true,
+        "old_upper96_and_low_endpoint32_focus_preserved": true,
+        "nonselected_gyro_samples_preserved": true,
+        "hardware_qualified": false,
+        "off_sha256": "4f509f9ba8afb10d6471983289a4e9d476480b43734fc24efa5c1893e9b01e45",
+        "on_sha256": "4035dc15ab978035ba1ee9605d15485bd1cbf66b7513ef051790122692fffb26"
+      },
+      "native_lr_probe_sha256": "5219ee8df5764d0909c776f8621a60217e6533406f50caa077e4c4a8de8940e2",
+      "unchanged_source_checkpoint_and_native_optimizer_verified": true,
+      "final_actual_optimizer_lr": 0.000015,
+      "actual_training_resume_and_configuration_verified": true
+    },
+    {
+      "mean_speed_m_s": 0.061871,
+      "speed_rmse_m_s": 0.009078,
+      "yaw_rate_rmse_rad_s": 0.041682,
+      "raw_clip_fraction": 0.000009,
+      "contact_phase_agreement": 0.918448,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "mixed_walk",
+      "report_sha256": "4a149678ecbebba0340a5c8c77050e440ce65e5d89e306966cf0fc29aaf164dc",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.7841511964797974,
+        0.8464853763580322
+      ],
+      "stance_right_left": [
+        0.9852419495582581,
+        0.977011501789093
+      ],
+      "minimum_individual_clear": 0.6923076510429382,
+      "minimum_individual_stance": 0.9199109673500061,
+      "max50Hz_joint_speed": 4.80267,
+      "actual_domain_equals_parent": true,
+      "yaw_by_env": [
+        0.051638,
+        0.051265,
+        0.030973,
+        0.041483,
+        0.046204,
+        0.035597,
+        0.040981,
+        0.046254,
+        0.04043,
+        0.040935,
+        0.042428,
+        0.038225,
+        0.03839,
+        0.039713,
+        0.039028,
+        0.038164
+      ]
+    },
+    {
+      "mean_speed_m_s": 0.063579,
+      "speed_rmse_m_s": 0.007403,
+      "yaw_rate_rmse_rad_s": 0.023246,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.863276,
+      "cross_track_mean_m": 0,
+      "cross_track_p95_m": 0,
+      "name": "nominal_walk",
+      "report_sha256": "64e5678aaa5237c6a4ac6c799a73ddd30ff4c55079e8b2fb4d953d6e7aa92274",
+      "passed": 16,
+      "attempts": 16,
+      "first_episode_seconds": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": null,
+      "failures": [],
+      "clear_right_left": [
+        0.7375662922859192,
+        0.7780172228813171
+      ],
+      "stance_right_left": [
+        0.981087863445282,
+        0.9572698473930359
+      ],
+      "minimum_individual_clear": 0.6843501329421997,
+      "minimum_individual_stance": 0.9354838132858276,
+      "max50Hz_joint_speed": 4.788369,
+      "actual_domain_equals_parent": null
+    },
+    {
+      "mean_speed_m_s": 0.063191,
+      "speed_rmse_m_s": 0.011575,
+      "yaw_rate_rmse_rad_s": 0.043851,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.931552,
+      "cross_track_mean_m": 0.020231,
+      "cross_track_p95_m": 0.04347,
+      "name": "mixed_line",
+      "report_sha256": "6527b45635a26e3fcacade44fede95cee688a64056a96d3d2af29277d1268f43",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.7733608484268188,
+        0.8681595325469971
+      ],
+      "stance_right_left": [
+        0.9923695921897888,
+        0.9909493327140808
+      ],
+      "minimum_individual_clear": 0.6504904627799988,
+      "minimum_individual_stance": 0.9762863516807556,
+      "max50Hz_joint_speed": 4.901572,
+      "actual_domain_equals_parent": true
+    },
+    {
+      "mean_speed_m_s": 0.064301,
+      "speed_rmse_m_s": 0.009561,
+      "yaw_rate_rmse_rad_s": 0.029851,
+      "raw_clip_fraction": 0,
+      "contact_phase_agreement": 0.866384,
+      "cross_track_mean_m": 0.020871,
+      "cross_track_p95_m": 0.044489,
+      "name": "nominal_line",
+      "report_sha256": "fe1445b3679cfd3f3d50bae4c753d8475afbc9fa789e9e1e4c7e9312f76ec48a",
+      "passed": 8,
+      "attempts": 8,
+      "first_episode_seconds": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "failures": [],
+      "clear_right_left": [
+        0.7620030641555786,
+        0.7976251840591431
+      ],
+      "stance_right_left": [
+        0.9845637679100037,
+        0.9560123085975647
+      ],
+      "minimum_individual_clear": 0.7480639815330505,
+      "minimum_individual_stance": 0.9498881697654724,
+      "max50Hz_joint_speed": 5.185248,
+      "actual_domain_equals_parent": null
+    },
+    {
+      "actual_training_effective_std": 0.03,
+      "stored_checkpoint_std": 0.04,
+      "training_agent_config_sha256": "8a3b51e08bdf94abfaa258951d4e4dbce783d00bb3107d5c90a163a679698479",
+      "all600_actual_noise_logs_verified": true,
+      "native_exploration_audit": {
+        "effective_training_std": 0.03,
+        "stored_std_parameter": 0.04,
+        "configured_range": [
+          0.03,
+          0.03
+        ],
+        "learn_std": false,
+        "native_entries_checked": 5120,
+        "mean_parameters_unchanged": true,
+        "input_mean_unchanged": true,
+        "cache_restored": true,
+        "no_sampling_or_environment_step": true,
+        "checkpoint_derivation": false,
+        "optimizer_reset": false,
+        "changes_physical_randomization": false,
+        "hardware_qualified": false
+      }
+    },
+    {
+      "training_updates_verified": 600,
+      "source_iteration": 25167,
+      "final_iteration": 25766,
+      "inner_manifest_sha256": "19608be9df737d9ad67a0e5baf1ad03649819bfd379ef8bfd1c08a3bf380b255",
+      "train_log_sha256": "d5bab1f4bb92ba5a5b3c05ee8b196670711797deb71182a8490bc2a44e791c3e",
+      "all_actor_critic_tensors_finite": true,
+      "final_optimizer_lr": 0.000015,
+      "formal_plan_unchanged_from57": true,
+      "independent3600_unconsumed": true
+    },
+    {
+      "auxiliary_diagnostic_only": true,
+      "report_sha256": "7b7d6195c9bd08a92c2ef639956173bdd8c3e9cf4d9f705e9e58af195307b769",
+      "num_envs": 512,
+      "seconds": 30,
+      "seed": 217,
+      "task": "DoubleFeet-SupportYawMemoryWalk-v7",
+      "noise": false,
+      "passed": 510,
+      "survivors": 512,
+      "first_episode_failure_count": 0,
+      "all_first_episodes_survive": true,
+      "failures": [
+        {
+          "env": 180,
+          "metrics": {
+            "index": 180,
+            "mean_speed_m_s": 0.062072,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.009764,
+            "yaw_rate_rmse_rad_s": 0.065189,
+            "mean_yaw_rate_rad_s": -0.025236,
+            "mean_command_yaw_rate_rad_s": -0.03159,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.9310344457626343,
+                "stance_loaded_fraction": 0.9977011680603027,
+                "swing_reference_height_mean_m": 0.012308272533118725,
+                "swing_reference_height_p95_m": 0.017174094915390015,
+                "swing_minimum_clearance_mean_m": 0.003430869895964861,
+                "swing_clear_fraction": 0.8435013294219971
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9988505840301514,
+                "swing_reference_height_mean_m": 0.012773541733622551,
+                "swing_reference_height_p95_m": 0.016961758956313133,
+                "swing_minimum_clearance_mean_m": 0.003948339261114597,
+                "swing_clear_fraction": 0.9257294535636902
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009532,
+            "foot_contact_slip_m_s": [
+              0.010194186121225357,
+              0.008840508759021759
+            ],
+            "contact_phase_agreement": 0.932069,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "mu": 0.6499999761581421,
+          "mass": 1.348096489906311,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 0,
+            "joint_pos": 1,
+            "joint_vel": 0
+          }
+        },
+        {
+          "env": 181,
+          "metrics": {
+            "index": 181,
+            "mean_speed_m_s": 0.061571,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.009967,
+            "yaw_rate_rmse_rad_s": 0.060277,
+            "mean_yaw_rate_rad_s": -0.032435,
+            "mean_command_yaw_rate_rad_s": -0.029394,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8779840469360352,
+                "stance_loaded_fraction": 0.9666295647621155,
+                "swing_reference_height_mean_m": 0.01182954665273428,
+                "swing_reference_height_p95_m": 0.018411293625831604,
+                "swing_minimum_clearance_mean_m": 0.0024594615679234266,
+                "swing_clear_fraction": 0.7692307829856873
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.912466824054718,
+                "stance_loaded_fraction": 0.9477196335792542,
+                "swing_reference_height_mean_m": 0.011478413827717304,
+                "swing_reference_height_p95_m": 0.0180884450674057,
+                "swing_minimum_clearance_mean_m": 0.002199572278186679,
+                "swing_clear_fraction": 0.824933648109436
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0.000207,
+            "joint_clip_fractions": [
+              0.002068965695798397,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.007298,
+            "foot_contact_slip_m_s": [
+              0.007962524890899658,
+              0.0066121541894972324
+            ],
+            "contact_phase_agreement": 0.886552,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "mu": 0.7004651427268982,
+          "mass": 1.3744182586669922,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 0,
+            "joint_pos": 0,
+            "joint_vel": 1
+          }
+        }
+      ],
+      "not_counted_in_formal48": true,
+      "accepted": false,
+      "hardware_qualified": false
+    }
+  ],
+  "auxiliary_seed217_fiveway": {
+    "seed217_all512_fiveway_checked": true,
+    "passed": {
+      "57": 510,
+      "58": 510,
+      "59": 510,
+      "60": 508,
+      "61": 510
+    },
+    "survivors": {
+      "57": 512,
+      "58": 512,
+      "59": 512,
+      "60": 512,
+      "61": 512
+    },
+    "report_sha256": "7b7d6195c9bd08a92c2ef639956173bdd8c3e9cf4d9f705e9e58af195307b769",
+    "failures_or_changed": [
+      {
+        "env": 180,
+        "mu": 0.6499999761581421,
+        "mass": 1.348096489906311,
+        "action_delay": 1,
+        "measurement_delays": {
+          "base_ang_vel": 0,
+          "projected_gravity": 0,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "policies": {
+          "57": {
+            "index": 180,
+            "mean_speed_m_s": 0.061658,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.009869,
+            "yaw_rate_rmse_rad_s": 0.06023,
+            "mean_yaw_rate_rad_s": -0.025811,
+            "mean_command_yaw_rate_rad_s": -0.03159,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.9257294535636902,
+                "stance_loaded_fraction": 0.9988505840301514,
+                "swing_reference_height_mean_m": 0.012270594947040081,
+                "swing_reference_height_p95_m": 0.017503736540675163,
+                "swing_minimum_clearance_mean_m": 0.0033255298621952534,
+                "swing_clear_fraction": 0.8328912258148193
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9988505840301514,
+                "swing_reference_height_mean_m": 0.012559018097817898,
+                "swing_reference_height_p95_m": 0.01721864566206932,
+                "swing_minimum_clearance_mean_m": 0.003936098422855139,
+                "swing_clear_fraction": 0.9257294535636902
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009457,
+            "foot_contact_slip_m_s": [
+              0.010189387947320938,
+              0.008679297752678394
+            ],
+            "contact_phase_agreement": 0.933104,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "58": {
+            "index": 180,
+            "mean_speed_m_s": 0.06157,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010511,
+            "yaw_rate_rmse_rad_s": 0.063572,
+            "mean_yaw_rate_rad_s": -0.025594,
+            "mean_command_yaw_rate_rad_s": -0.03159,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.9230769276618958,
+                "stance_loaded_fraction": 0.9988505840301514,
+                "swing_reference_height_mean_m": 0.012462135404348373,
+                "swing_reference_height_p95_m": 0.017624489963054657,
+                "swing_minimum_clearance_mean_m": 0.0033134296536445618,
+                "swing_clear_fraction": 0.8435013294219971
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9965516924858093,
+                "swing_reference_height_mean_m": 0.012920786626636982,
+                "swing_reference_height_p95_m": 0.01723305694758892,
+                "swing_minimum_clearance_mean_m": 0.0040580639615654945,
+                "swing_clear_fraction": 0.9230769276618958
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009328,
+            "foot_contact_slip_m_s": [
+              0.010236910544335842,
+              0.008366591297090054
+            ],
+            "contact_phase_agreement": 0.931035,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "59": {
+            "index": 180,
+            "mean_speed_m_s": 0.061384,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010384,
+            "yaw_rate_rmse_rad_s": 0.065174,
+            "mean_yaw_rate_rad_s": -0.025278,
+            "mean_command_yaw_rate_rad_s": -0.03159,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.9257294535636902,
+                "stance_loaded_fraction": 1,
+                "swing_reference_height_mean_m": 0.012523472309112549,
+                "swing_reference_height_p95_m": 0.017522944137454033,
+                "swing_minimum_clearance_mean_m": 0.003267914755269885,
+                "swing_clear_fraction": 0.8435013294219971
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9988505840301514,
+                "swing_reference_height_mean_m": 0.012926180846989155,
+                "swing_reference_height_p95_m": 0.017255719751119614,
+                "swing_minimum_clearance_mean_m": 0.004045397508889437,
+                "swing_clear_fraction": 0.9230769276618958
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009536,
+            "foot_contact_slip_m_s": [
+              0.010307364165782928,
+              0.008722823113203049
+            ],
+            "contact_phase_agreement": 0.936207,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "60": {
+            "index": 180,
+            "mean_speed_m_s": 0.061726,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010566,
+            "yaw_rate_rmse_rad_s": 0.060505,
+            "mean_yaw_rate_rad_s": -0.025749,
+            "mean_command_yaw_rate_rad_s": -0.03159,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.9257294535636902,
+                "stance_loaded_fraction": 1,
+                "swing_reference_height_mean_m": 0.012452656403183937,
+                "swing_reference_height_p95_m": 0.017595667392015457,
+                "swing_minimum_clearance_mean_m": 0.0032819120679050684,
+                "swing_clear_fraction": 0.8435013294219971
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 1,
+                "swing_reference_height_mean_m": 0.012829946354031563,
+                "swing_reference_height_p95_m": 0.017365816980600357,
+                "swing_minimum_clearance_mean_m": 0.0039511979557573795,
+                "swing_clear_fraction": 0.9230769276618958
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.00958,
+            "foot_contact_slip_m_s": [
+              0.010371617041528225,
+              0.008752038702368736
+            ],
+            "contact_phase_agreement": 0.934483,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "61": {
+            "index": 180,
+            "mean_speed_m_s": 0.062072,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.009764,
+            "yaw_rate_rmse_rad_s": 0.065189,
+            "mean_yaw_rate_rad_s": -0.025236,
+            "mean_command_yaw_rate_rad_s": -0.03159,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.9310344457626343,
+                "stance_loaded_fraction": 0.9977011680603027,
+                "swing_reference_height_mean_m": 0.012308272533118725,
+                "swing_reference_height_p95_m": 0.017174094915390015,
+                "swing_minimum_clearance_mean_m": 0.003430869895964861,
+                "swing_clear_fraction": 0.8435013294219971
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9988505840301514,
+                "swing_reference_height_mean_m": 0.012773541733622551,
+                "swing_reference_height_p95_m": 0.016961758956313133,
+                "swing_minimum_clearance_mean_m": 0.003948339261114597,
+                "swing_clear_fraction": 0.9257294535636902
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009532,
+            "foot_contact_slip_m_s": [
+              0.010194186121225357,
+              0.008840508759021759
+            ],
+            "contact_phase_agreement": 0.932069,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          }
+        }
+      },
+      {
+        "env": 181,
+        "mu": 0.7004651427268982,
+        "mass": 1.3744182586669922,
+        "action_delay": 0,
+        "measurement_delays": {
+          "base_ang_vel": 1,
+          "projected_gravity": 0,
+          "joint_pos": 0,
+          "joint_vel": 1
+        },
+        "policies": {
+          "57": {
+            "index": 181,
+            "mean_speed_m_s": 0.060879,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010262,
+            "yaw_rate_rmse_rad_s": 0.059311,
+            "mean_yaw_rate_rad_s": -0.034825,
+            "mean_command_yaw_rate_rad_s": -0.029394,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8594164252281189,
+                "stance_loaded_fraction": 0.9733036160469055,
+                "swing_reference_height_mean_m": 0.01148890145123005,
+                "swing_reference_height_p95_m": 0.01852894388139248,
+                "swing_minimum_clearance_mean_m": 0.0022991886362433434,
+                "swing_clear_fraction": 0.7718832492828369
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8567638993263245,
+                "stance_loaded_fraction": 0.9555060863494873,
+                "swing_reference_height_mean_m": 0.011115728877484798,
+                "swing_reference_height_p95_m": 0.018180210143327713,
+                "swing_minimum_clearance_mean_m": 0.0020876142662018538,
+                "swing_clear_fraction": 0.8222811818122864
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0.000759,
+            "joint_clip_fractions": [
+              0.007586207240819931,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.008698,
+            "foot_contact_slip_m_s": [
+              0.008283864706754684,
+              0.00911820586770773
+            ],
+            "contact_phase_agreement": 0.881034,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "58": {
+            "index": 181,
+            "mean_speed_m_s": 0.060959,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010088,
+            "yaw_rate_rmse_rad_s": 0.063983,
+            "mean_yaw_rate_rad_s": -0.032558,
+            "mean_command_yaw_rate_rad_s": -0.029394,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8753315210342407,
+                "stance_loaded_fraction": 0.9688542485237122,
+                "swing_reference_height_mean_m": 0.011861971579492092,
+                "swing_reference_height_p95_m": 0.0187677089124918,
+                "swing_minimum_clearance_mean_m": 0.002316117286682129,
+                "swing_clear_fraction": 0.7692307829856873
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8885941505432129,
+                "stance_loaded_fraction": 0.954393744468689,
+                "swing_reference_height_mean_m": 0.011392991989850998,
+                "swing_reference_height_p95_m": 0.01831250824034214,
+                "swing_minimum_clearance_mean_m": 0.0022111881989985704,
+                "swing_clear_fraction": 0.824933648109436
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0.000207,
+            "joint_clip_fractions": [
+              0.002068965695798397,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.00768,
+            "foot_contact_slip_m_s": [
+              0.008081969805061817,
+              0.007269734516739845
+            ],
+            "contact_phase_agreement": 0.885517,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "59": {
+            "index": 181,
+            "mean_speed_m_s": 0.060742,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010302,
+            "yaw_rate_rmse_rad_s": 0.06415,
+            "mean_yaw_rate_rad_s": -0.03202,
+            "mean_command_yaw_rate_rad_s": -0.029394,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8647214770317078,
+                "stance_loaded_fraction": 0.961067795753479,
+                "swing_reference_height_mean_m": 0.011953539215028286,
+                "swing_reference_height_p95_m": 0.01882634125649929,
+                "swing_minimum_clearance_mean_m": 0.0022828211076557636,
+                "swing_clear_fraction": 0.7692307829856873
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8859416246414185,
+                "stance_loaded_fraction": 0.9566184282302856,
+                "swing_reference_height_mean_m": 0.011390973813831806,
+                "swing_reference_height_p95_m": 0.01829160563647747,
+                "swing_minimum_clearance_mean_m": 0.0021679429337382317,
+                "swing_clear_fraction": 0.824933648109436
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0.000207,
+            "joint_clip_fractions": [
+              0.002068965695798397,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.007988,
+            "foot_contact_slip_m_s": [
+              0.008285688236355782,
+              0.007687412202358246
+            ],
+            "contact_phase_agreement": 0.882069,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "60": {
+            "index": 181,
+            "mean_speed_m_s": 0.061126,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.010206,
+            "yaw_rate_rmse_rad_s": 0.062884,
+            "mean_yaw_rate_rad_s": -0.032385,
+            "mean_command_yaw_rate_rad_s": -0.029394,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8514588475227356,
+                "stance_loaded_fraction": 0.9677419066429138,
+                "swing_reference_height_mean_m": 0.011850584298372269,
+                "swing_reference_height_p95_m": 0.01867733709514141,
+                "swing_minimum_clearance_mean_m": 0.0022645588032901287,
+                "swing_clear_fraction": 0.7692307829856873
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8859416246414185,
+                "stance_loaded_fraction": 0.957730770111084,
+                "swing_reference_height_mean_m": 0.011303933337330818,
+                "swing_reference_height_p95_m": 0.01835598051548004,
+                "swing_minimum_clearance_mean_m": 0.002123376587405801,
+                "swing_clear_fraction": 0.8169761300086975
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0.000207,
+            "joint_clip_fractions": [
+              0.002068965695798397,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.008319,
+            "foot_contact_slip_m_s": [
+              0.00889797043055296,
+              0.00772559130564332
+            ],
+            "contact_phase_agreement": 0.883103,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "61": {
+            "index": 181,
+            "mean_speed_m_s": 0.061571,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.009967,
+            "yaw_rate_rmse_rad_s": 0.060277,
+            "mean_yaw_rate_rad_s": -0.032435,
+            "mean_command_yaw_rate_rad_s": -0.029394,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.8779840469360352,
+                "stance_loaded_fraction": 0.9666295647621155,
+                "swing_reference_height_mean_m": 0.01182954665273428,
+                "swing_reference_height_p95_m": 0.018411293625831604,
+                "swing_minimum_clearance_mean_m": 0.0024594615679234266,
+                "swing_clear_fraction": 0.7692307829856873
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 0.912466824054718,
+                "stance_loaded_fraction": 0.9477196335792542,
+                "swing_reference_height_mean_m": 0.011478413827717304,
+                "swing_reference_height_p95_m": 0.0180884450674057,
+                "swing_minimum_clearance_mean_m": 0.002199572278186679,
+                "swing_clear_fraction": 0.824933648109436
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0.000207,
+            "joint_clip_fractions": [
+              0.002068965695798397,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.007298,
+            "foot_contact_slip_m_s": [
+              0.007962524890899658,
+              0.0066121541894972324
+            ],
+            "contact_phase_agreement": 0.886552,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          }
+        }
+      },
+      {
+        "env": 238,
+        "mu": 0.6499999761581421,
+        "mass": 1.2472310066223145,
+        "action_delay": 0,
+        "measurement_delays": {
+          "base_ang_vel": 0,
+          "projected_gravity": 1,
+          "joint_pos": 1,
+          "joint_vel": 0
+        },
+        "policies": {
+          "57": {
+            "index": 238,
+            "mean_speed_m_s": 0.061844,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.011065,
+            "yaw_rate_rmse_rad_s": 0.058009,
+            "mean_yaw_rate_rad_s": 0.044572,
+            "mean_command_yaw_rate_rad_s": 0.048958,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.85411137342453,
+                "stance_loaded_fraction": 0.9597700834274292,
+                "swing_reference_height_mean_m": 0.010741427540779114,
+                "swing_reference_height_p95_m": 0.017844241112470627,
+                "swing_minimum_clearance_mean_m": 0.0022192709147930145,
+                "swing_clear_fraction": 0.5676392316818237
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8514588475227356,
+                "stance_loaded_fraction": 0.928735613822937,
+                "swing_reference_height_mean_m": 0.01099761389195919,
+                "swing_reference_height_p95_m": 0.017890289425849915,
+                "swing_minimum_clearance_mean_m": 0.0033987772185355425,
+                "swing_clear_fraction": 0.8435013294219971
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.010494,
+            "foot_contact_slip_m_s": [
+              0.010261749848723412,
+              0.010732189752161503
+            ],
+            "contact_phase_agreement": 0.868276,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "58": {
+            "index": 238,
+            "mean_speed_m_s": 0.061946,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.011614,
+            "yaw_rate_rmse_rad_s": 0.052788,
+            "mean_yaw_rate_rad_s": 0.045979,
+            "mean_command_yaw_rate_rad_s": 0.048958,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8594164252281189,
+                "stance_loaded_fraction": 0.9689655303955078,
+                "swing_reference_height_mean_m": 0.011066798120737076,
+                "swing_reference_height_p95_m": 0.018055684864521027,
+                "swing_minimum_clearance_mean_m": 0.0022522315848618746,
+                "swing_clear_fraction": 0.5968169569969177
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8461538553237915,
+                "stance_loaded_fraction": 0.9298850297927856,
+                "swing_reference_height_mean_m": 0.011005554348230362,
+                "swing_reference_height_p95_m": 0.01779252290725708,
+                "swing_minimum_clearance_mean_m": 0.003531730966642499,
+                "swing_clear_fraction": 0.8461538553237915
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.010327,
+            "foot_contact_slip_m_s": [
+              0.010305036790668964,
+              0.010349489748477936
+            ],
+            "contact_phase_agreement": 0.871379,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "59": {
+            "index": 238,
+            "mean_speed_m_s": 0.061807,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.012081,
+            "yaw_rate_rmse_rad_s": 0.055121,
+            "mean_yaw_rate_rad_s": 0.047234,
+            "mean_command_yaw_rate_rad_s": 0.048958,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8647214770317078,
+                "stance_loaded_fraction": 0.9574712514877319,
+                "swing_reference_height_mean_m": 0.011117452755570412,
+                "swing_reference_height_p95_m": 0.018067972734570503,
+                "swing_minimum_clearance_mean_m": 0.0021567484363913536,
+                "swing_clear_fraction": 0.5729442834854126
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.85411137342453,
+                "stance_loaded_fraction": 0.9321839213371277,
+                "swing_reference_height_mean_m": 0.011088966391980648,
+                "swing_reference_height_p95_m": 0.017816618084907532,
+                "swing_minimum_clearance_mean_m": 0.0035200207494199276,
+                "swing_clear_fraction": 0.8461538553237915
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.010379,
+            "foot_contact_slip_m_s": [
+              0.01017407514154911,
+              0.01058792695403099
+            ],
+            "contact_phase_agreement": 0.870345,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "60": {
+            "index": 238,
+            "mean_speed_m_s": 0.06208,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.012224,
+            "yaw_rate_rmse_rad_s": 0.056322,
+            "mean_yaw_rate_rad_s": 0.047211,
+            "mean_command_yaw_rate_rad_s": 0.048958,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.85411137342453,
+                "stance_loaded_fraction": 0.9620689749717712,
+                "swing_reference_height_mean_m": 0.011026224121451378,
+                "swing_reference_height_p95_m": 0.018066756427288055,
+                "swing_minimum_clearance_mean_m": 0.0021147739607840776,
+                "swing_clear_fraction": 0.48275861144065857
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8488063812255859,
+                "stance_loaded_fraction": 0.9321839213371277,
+                "swing_reference_height_mean_m": 0.011045688763260841,
+                "swing_reference_height_p95_m": 0.01791168935596943,
+                "swing_minimum_clearance_mean_m": 0.0035219008568674326,
+                "swing_clear_fraction": 0.8435013294219971
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.010549,
+            "foot_contact_slip_m_s": [
+              0.010668323375284672,
+              0.010426932014524937
+            ],
+            "contact_phase_agreement": 0.869655,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "swing_clear_fraction"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "61": {
+            "index": 238,
+            "mean_speed_m_s": 0.062725,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.011594,
+            "yaw_rate_rmse_rad_s": 0.053256,
+            "mean_yaw_rate_rad_s": 0.04774,
+            "mean_command_yaw_rate_rad_s": 0.048958,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8514588475227356,
+                "stance_loaded_fraction": 0.9655172228813171,
+                "swing_reference_height_mean_m": 0.011020354926586151,
+                "swing_reference_height_p95_m": 0.017832748591899872,
+                "swing_minimum_clearance_mean_m": 0.002248975448310375,
+                "swing_clear_fraction": 0.6074270606040955
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 870,
+                "swing_unloaded_fraction": 0.8514588475227356,
+                "stance_loaded_fraction": 0.9321839213371277,
+                "swing_reference_height_mean_m": 0.011183402501046658,
+                "swing_reference_height_p95_m": 0.01778453402221203,
+                "swing_minimum_clearance_mean_m": 0.003464424517005682,
+                "swing_clear_fraction": 0.8461538553237915
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.010804,
+            "foot_contact_slip_m_s": [
+              0.010677620768547058,
+              0.010933791287243366
+            ],
+            "contact_phase_agreement": 0.87069,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          }
+        }
+      },
+      {
+        "env": 382,
+        "mu": 0.9169163703918457,
+        "mass": 1.2318480014801025,
+        "action_delay": 1,
+        "measurement_delays": {
+          "base_ang_vel": 1,
+          "projected_gravity": 1,
+          "joint_pos": 1,
+          "joint_vel": 1
+        },
+        "policies": {
+          "57": {
+            "index": 382,
+            "mean_speed_m_s": 0.060405,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.007562,
+            "yaw_rate_rmse_rad_s": 0.060855,
+            "mean_yaw_rate_rad_s": -0.010483,
+            "mean_command_yaw_rate_rad_s": -0.015999,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012756139039993286,
+                "swing_reference_height_p95_m": 0.016900863498449326,
+                "swing_minimum_clearance_mean_m": 0.0026265629567205906,
+                "swing_clear_fraction": 0.7294429540634155
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012837068177759647,
+                "swing_reference_height_p95_m": 0.016888154670596123,
+                "swing_minimum_clearance_mean_m": 0.003311642911285162,
+                "swing_clear_fraction": 0.9151193499565125
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009252,
+            "foot_contact_slip_m_s": [
+              0.009327233768999577,
+              0.009174217469990253
+            ],
+            "contact_phase_agreement": 0.963448,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "58": {
+            "index": 382,
+            "mean_speed_m_s": 0.060283,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.007758,
+            "yaw_rate_rmse_rad_s": 0.05358,
+            "mean_yaw_rate_rad_s": -0.008611,
+            "mean_command_yaw_rate_rad_s": -0.015999,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.0129719702526927,
+                "swing_reference_height_p95_m": 0.016903959214687347,
+                "swing_minimum_clearance_mean_m": 0.002658038167282939,
+                "swing_clear_fraction": 0.7665782570838928
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012993392534554005,
+                "swing_reference_height_p95_m": 0.016737589612603188,
+                "swing_minimum_clearance_mean_m": 0.0033186038490384817,
+                "swing_clear_fraction": 0.9151193499565125
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.00903,
+            "foot_contact_slip_m_s": [
+              0.008730292320251465,
+              0.00933559238910675
+            ],
+            "contact_phase_agreement": 0.972414,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "59": {
+            "index": 382,
+            "mean_speed_m_s": 0.060134,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.007701,
+            "yaw_rate_rmse_rad_s": 0.05785,
+            "mean_yaw_rate_rad_s": -0.008848,
+            "mean_command_yaw_rate_rad_s": -0.015999,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9988875985145569,
+                "swing_reference_height_mean_m": 0.012993485666811466,
+                "swing_reference_height_p95_m": 0.01694050431251526,
+                "swing_minimum_clearance_mean_m": 0.002566274255514145,
+                "swing_clear_fraction": 0.7559681534767151
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.01299874484539032,
+                "swing_reference_height_p95_m": 0.016854302957654,
+                "swing_minimum_clearance_mean_m": 0.003299154108390212,
+                "swing_clear_fraction": 0.9151193499565125
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.008973,
+            "foot_contact_slip_m_s": [
+              0.00872559193521738,
+              0.00922525953501463
+            ],
+            "contact_phase_agreement": 0.966207,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "60": {
+            "index": 382,
+            "mean_speed_m_s": 0.060397,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.00786,
+            "yaw_rate_rmse_rad_s": 0.060389,
+            "mean_yaw_rate_rad_s": -0.009779,
+            "mean_command_yaw_rate_rad_s": -0.015999,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012957246042788029,
+                "swing_reference_height_p95_m": 0.016951588913798332,
+                "swing_minimum_clearance_mean_m": 0.002616060199216008,
+                "swing_clear_fraction": 0.7692307829856873
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012950519099831581,
+                "swing_reference_height_p95_m": 0.01690071076154709,
+                "swing_minimum_clearance_mean_m": 0.003207804635167122,
+                "swing_clear_fraction": 0.9151193499565125
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.009086,
+            "foot_contact_slip_m_s": [
+              0.009008429013192654,
+              0.009165672585368156
+            ],
+            "contact_phase_agreement": 0.96931,
+            "target_rate_pass": true,
+            "stage_failures": [
+              "yaw_rate_rmse_rad_s"
+            ],
+            "line_failures": [
+              "not_line_task"
+            ]
+          },
+          "61": {
+            "index": 382,
+            "mean_speed_m_s": 0.060749,
+            "mean_command_speed_m_s": 0.06,
+            "speed_rmse_m_s": 0.007404,
+            "yaw_rate_rmse_rad_s": 0.053225,
+            "mean_yaw_rate_rad_s": -0.008671,
+            "mean_command_yaw_rate_rad_s": -0.015999,
+            "feet_phase": [
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012853449210524559,
+                "swing_reference_height_p95_m": 0.01670306921005249,
+                "swing_minimum_clearance_mean_m": 0.0027050161734223366,
+                "swing_clear_fraction": 0.7665782570838928
+              },
+              {
+                "swing_samples": 377,
+                "stance_samples": 899,
+                "swing_unloaded_fraction": 1,
+                "stance_loaded_fraction": 0.9999999403953552,
+                "swing_reference_height_mean_m": 0.012891177088022232,
+                "swing_reference_height_p95_m": 0.016609465703368187,
+                "swing_minimum_clearance_mean_m": 0.003089661942794919,
+                "swing_clear_fraction": 0.9204244017601013
+              }
+            ],
+            "cross_track_mean_m": 0,
+            "cross_track_signed_mean_m": 0,
+            "cross_track_p95_m": 0,
+            "raw_clip_fraction": 0,
+            "joint_clip_fractions": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "contact_reference_slip_m_s": 0.00914,
+            "foot_contact_slip_m_s": [
+              0.009111515246331692,
+              0.009169882163405418
+            ],
+            "contact_phase_agreement": 0.971035,
+            "target_rate_pass": true,
+            "stage_failures": [],
+            "line_failures": [
+              "not_line_task"
+            ]
+          }
+        }
+      }
+    ],
+    "recorded_domain_identical": true,
+    "exact_full_state_rng_pairing_claimed": false,
+    "accepted": false,
+    "hardware_qualified": false
+  },
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "final_overall_review": "releases/robust61-diagnostic-final-review.json",
+  "optimizer_post_training_audit": {
+    "manifest_sha256": "fce7d1a8c42b6a3ea1084fd2cd4c460617983c25e2c208aa63589922a69260d5",
+    "candidate_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+    "actual_model_tensors": {
+      "actor_state_dict": [
+        {
+          "name": "distribution.std_param",
+          "changed": false,
+          "max_abs_delta": 0
+        },
+        {
+          "name": "mlp.0.weight",
+          "changed": true,
+          "max_abs_delta": 0.014874309301376343
+        },
+        {
+          "name": "mlp.0.bias",
+          "changed": true,
+          "max_abs_delta": 0.0008954927325248718
+        },
+        {
+          "name": "mlp.2.weight",
+          "changed": true,
+          "max_abs_delta": 0.005845397710800171
+        },
+        {
+          "name": "mlp.2.bias",
+          "changed": true,
+          "max_abs_delta": 0.0009319335222244263
+        },
+        {
+          "name": "mlp.4.weight",
+          "changed": true,
+          "max_abs_delta": 0.003297921270132065
+        },
+        {
+          "name": "mlp.4.bias",
+          "changed": true,
+          "max_abs_delta": 0.0012595057487487793
+        },
+        {
+          "name": "mlp.6.weight",
+          "changed": true,
+          "max_abs_delta": 0.002567768096923828
+        },
+        {
+          "name": "mlp.6.bias",
+          "changed": true,
+          "max_abs_delta": 0.0016599234659224749
+        }
+      ],
+      "critic_state_dict": [
+        {
+          "name": "mlp.0.weight",
+          "changed": true,
+          "max_abs_delta": 0.03546878695487976
+        },
+        {
+          "name": "mlp.0.bias",
+          "changed": true,
+          "max_abs_delta": 0.007165193557739258
+        },
+        {
+          "name": "mlp.2.weight",
+          "changed": true,
+          "max_abs_delta": 0.02877100557088852
+        },
+        {
+          "name": "mlp.2.bias",
+          "changed": true,
+          "max_abs_delta": 0.01714860275387764
+        },
+        {
+          "name": "mlp.4.weight",
+          "changed": true,
+          "max_abs_delta": 0.027898728847503662
+        },
+        {
+          "name": "mlp.4.bias",
+          "changed": true,
+          "max_abs_delta": 0.007430138997733593
+        },
+        {
+          "name": "mlp.6.weight",
+          "changed": true,
+          "max_abs_delta": 0.006164953112602234
+        },
+        {
+          "name": "mlp.6.bias",
+          "changed": true,
+          "max_abs_delta": 0.004223335534334183
+        }
+      ]
+    },
+    "optimizer_step_increments": {
+      "1": 12000,
+      "2": 12000,
+      "3": 12000,
+      "4": 12000,
+      "5": 12000,
+      "6": 12000,
+      "7": 12000,
+      "8": 12000,
+      "9": 12000,
+      "10": 12000,
+      "11": 12000,
+      "12": 12000,
+      "13": 12000,
+      "14": 12000,
+      "15": 12000,
+      "16": 12000
+    },
+    "expected_increment": 12000,
+    "all600_times20_optimizer_minibatches_verified": true,
+    "stored_std_parameter_unchanged": true,
+    "no_checkpoint_write": true,
+    "no_simulation": true,
+    "accepted": false,
+    "hardware_qualified": false
+  }
+}

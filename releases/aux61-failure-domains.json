@@ -1,0 +1,1361 @@
+{
+  "archive_sha256": "70a2e850937167d97d2c10ee2282a4326768232041d91fdaf9e1c2cac885dc6b",
+  "manifest_sha256": "d93a6f9a3e315acbaac9c1cb985a2ea419491be7df73c6c38730f5fe94d247df",
+  "comparison_sha256": "68f62096aa61841427db3427e20dc8fdc1c0ee0593ca94eebb963aaa469bf637",
+  "all2048_checked": true,
+  "records": [
+    {
+      "seed": 217,
+      "all512_checked": true,
+      "passed": {
+        "57": 510,
+        "58": 510,
+        "59": 510,
+        "60": 508,
+        "61": 510
+      },
+      "survivors": {
+        "57": 512,
+        "58": 512,
+        "59": 512,
+        "60": 512,
+        "61": 512
+      },
+      "failed_in_any_of_five_policies": [
+        {
+          "env": 180,
+          "mu": 0.6499999761581421,
+          "mass": 1.348096489906311,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 0,
+            "joint_pos": 1,
+            "joint_vel": 0
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.06023,
+              "mean_yaw_error": 0.005778999999999999,
+              "clearance": [
+                0.8328912258148193,
+                0.9257294535636902
+              ],
+              "stance": [
+                0.9988505840301514,
+                0.9988505840301514
+              ]
+            },
+            "58": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.063572,
+              "mean_yaw_error": 0.005996000000000001,
+              "clearance": [
+                0.8435013294219971,
+                0.9230769276618958
+              ],
+              "stance": [
+                0.9988505840301514,
+                0.9965516924858093
+              ]
+            },
+            "59": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.065174,
+              "mean_yaw_error": 0.006312000000000002,
+              "clearance": [
+                0.8435013294219971,
+                0.9230769276618958
+              ],
+              "stance": [
+                1,
+                0.9988505840301514
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060505,
+              "mean_yaw_error": 0.005840999999999999,
+              "clearance": [
+                0.8435013294219971,
+                0.9230769276618958
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.065189,
+              "mean_yaw_error": 0.0063539999999999985,
+              "clearance": [
+                0.8435013294219971,
+                0.9257294535636902
+              ],
+              "stance": [
+                0.9977011680603027,
+                0.9988505840301514
+              ]
+            }
+          }
+        },
+        {
+          "env": 181,
+          "mu": 0.7004651427268982,
+          "mass": 1.3744182586669922,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 0,
+            "joint_pos": 0,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.059311,
+              "mean_yaw_error": -0.005431000000000002,
+              "clearance": [
+                0.7718832492828369,
+                0.8222811818122864
+              ],
+              "stance": [
+                0.9733036160469055,
+                0.9555060863494873
+              ]
+            },
+            "58": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.063983,
+              "mean_yaw_error": -0.0031639999999999967,
+              "clearance": [
+                0.7692307829856873,
+                0.824933648109436
+              ],
+              "stance": [
+                0.9688542485237122,
+                0.954393744468689
+              ]
+            },
+            "59": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.06415,
+              "mean_yaw_error": -0.002626,
+              "clearance": [
+                0.7692307829856873,
+                0.824933648109436
+              ],
+              "stance": [
+                0.961067795753479,
+                0.9566184282302856
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.062884,
+              "mean_yaw_error": -0.002990999999999997,
+              "clearance": [
+                0.7692307829856873,
+                0.8169761300086975
+              ],
+              "stance": [
+                0.9677419066429138,
+                0.957730770111084
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060277,
+              "mean_yaw_error": -0.0030409999999999986,
+              "clearance": [
+                0.7692307829856873,
+                0.824933648109436
+              ],
+              "stance": [
+                0.9666295647621155,
+                0.9477196335792542
+              ]
+            }
+          }
+        },
+        {
+          "env": 238,
+          "mu": 0.6499999761581421,
+          "mass": 1.2472310066223145,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 1,
+            "joint_pos": 1,
+            "joint_vel": 0
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.058009,
+              "mean_yaw_error": -0.004386000000000001,
+              "clearance": [
+                0.5676392316818237,
+                0.8435013294219971
+              ],
+              "stance": [
+                0.9597700834274292,
+                0.928735613822937
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.052788,
+              "mean_yaw_error": -0.0029790000000000025,
+              "clearance": [
+                0.5968169569969177,
+                0.8461538553237915
+              ],
+              "stance": [
+                0.9689655303955078,
+                0.9298850297927856
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.055121,
+              "mean_yaw_error": -0.0017240000000000033,
+              "clearance": [
+                0.5729442834854126,
+                0.8461538553237915
+              ],
+              "stance": [
+                0.9574712514877319,
+                0.9321839213371277
+              ]
+            },
+            "60": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.056322,
+              "mean_yaw_error": -0.0017469999999999986,
+              "clearance": [
+                0.48275861144065857,
+                0.8435013294219971
+              ],
+              "stance": [
+                0.9620689749717712,
+                0.9321839213371277
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.053256,
+              "mean_yaw_error": -0.0012180000000000038,
+              "clearance": [
+                0.6074270606040955,
+                0.8461538553237915
+              ],
+              "stance": [
+                0.9655172228813171,
+                0.9321839213371277
+              ]
+            }
+          }
+        },
+        {
+          "env": 382,
+          "mu": 0.9169163703918457,
+          "mass": 1.2318480014801025,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 1,
+            "joint_pos": 1,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060855,
+              "mean_yaw_error": 0.005516,
+              "clearance": [
+                0.7294429540634155,
+                0.9151193499565125
+              ],
+              "stance": [
+                0.9999999403953552,
+                0.9999999403953552
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.05358,
+              "mean_yaw_error": 0.007387999999999999,
+              "clearance": [
+                0.7665782570838928,
+                0.9151193499565125
+              ],
+              "stance": [
+                0.9999999403953552,
+                0.9999999403953552
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.05785,
+              "mean_yaw_error": 0.007150999999999999,
+              "clearance": [
+                0.7559681534767151,
+                0.9151193499565125
+              ],
+              "stance": [
+                0.9988875985145569,
+                0.9999999403953552
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060389,
+              "mean_yaw_error": 0.00622,
+              "clearance": [
+                0.7692307829856873,
+                0.9151193499565125
+              ],
+              "stance": [
+                0.9999999403953552,
+                0.9999999403953552
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.053225,
+              "mean_yaw_error": 0.0073279999999999994,
+              "clearance": [
+                0.7665782570838928,
+                0.9204244017601013
+              ],
+              "stance": [
+                0.9999999403953552,
+                0.9999999403953552
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 216,
+      "all512_checked": true,
+      "passed": {
+        "57": 512,
+        "58": 511,
+        "59": 511,
+        "60": 510,
+        "61": 512
+      },
+      "survivors": {
+        "57": 512,
+        "58": 512,
+        "59": 512,
+        "60": 512,
+        "61": 512
+      },
+      "failed_in_any_of_five_policies": [
+        {
+          "env": 163,
+          "mu": 0.7502073645591736,
+          "mass": 1.2708113193511963,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 1,
+            "joint_pos": 0,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.039164,
+              "mean_yaw_error": 0.0055680000000000035,
+              "clearance": [
+                0.5066313147544861,
+                0.8222811818122864
+              ],
+              "stance": [
+                0.9793103337287903,
+                0.9482758641242981
+              ]
+            },
+            "58": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.041384,
+              "mean_yaw_error": 0.010430999999999996,
+              "clearance": [
+                0.48275861144065857,
+                0.8222811818122864
+              ],
+              "stance": [
+                0.9735631942749023,
+                0.9505746960639954
+              ]
+            },
+            "59": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.043392,
+              "mean_yaw_error": 0.009181999999999996,
+              "clearance": [
+                0.4615384638309479,
+                0.8222811818122864
+              ],
+              "stance": [
+                0.9758620858192444,
+                0.9494252800941467
+              ]
+            },
+            "60": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.040866,
+              "mean_yaw_error": 0.009271000000000001,
+              "clearance": [
+                0.42175066471099854,
+                0.8196286559104919
+              ],
+              "stance": [
+                0.977011501789093,
+                0.9425287246704102
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.04177,
+              "mean_yaw_error": 0.008425000000000002,
+              "clearance": [
+                0.5225464105606079,
+                0.8461538553237915
+              ],
+              "stance": [
+                0.9816091656684875,
+                0.9482758641242981
+              ]
+            }
+          }
+        },
+        {
+          "env": 225,
+          "mu": 0.7594436407089233,
+          "mass": 1.345649003982544,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 1,
+            "joint_pos": 0,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.039911,
+              "mean_yaw_error": 0.0036279999999999993,
+              "clearance": [
+                0.6074270606040955,
+                0.7692307829856873
+              ],
+              "stance": [
+                0.982758641242981,
+                0.9574712514877319
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.039498,
+              "mean_yaw_error": 0.0070230000000000015,
+              "clearance": [
+                0.5305039882659912,
+                0.7692307829856873
+              ],
+              "stance": [
+                0.9885057210922241,
+                0.9597700834274292
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.039542,
+              "mean_yaw_error": 0.005707999999999998,
+              "clearance": [
+                0.5092837810516357,
+                0.7692307829856873
+              ],
+              "stance": [
+                0.9873563051223755,
+                0.9609195590019226
+              ]
+            },
+            "60": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.04073,
+              "mean_yaw_error": 0.0066869999999999985,
+              "clearance": [
+                0.485411137342453,
+                0.7692307829856873
+              ],
+              "stance": [
+                0.9873563051223755,
+                0.9586206674575806
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.035906,
+              "mean_yaw_error": 0.006170999999999996,
+              "clearance": [
+                0.5888593792915344,
+                0.7692307829856873
+              ],
+              "stance": [
+                0.9885057210922241,
+                0.9609195590019226
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 215,
+      "all512_checked": true,
+      "passed": {
+        "57": 509,
+        "58": 510,
+        "59": 510,
+        "60": 509,
+        "61": 510
+      },
+      "survivors": {
+        "57": 512,
+        "58": 512,
+        "59": 512,
+        "60": 512,
+        "61": 512
+      },
+      "failed_in_any_of_five_policies": [
+        {
+          "env": 161,
+          "mu": 0.653011679649353,
+          "mass": 1.364430546760559,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 0,
+            "joint_pos": 1,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.073988,
+              "mean_yaw_error": 0.013365000000000002,
+              "clearance": [
+                0.7718832492828369,
+                0.8169761300086975
+              ],
+              "stance": [
+                0.9899888038635254,
+                0.9699665904045105
+              ]
+            },
+            "58": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.073942,
+              "mean_yaw_error": 0.010495,
+              "clearance": [
+                0.7692307829856873,
+                0.824933648109436
+              ],
+              "stance": [
+                0.9866517782211304,
+                0.9755282998085022
+              ]
+            },
+            "59": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.072759,
+              "mean_yaw_error": 0.011081000000000002,
+              "clearance": [
+                0.7665782570838928,
+                0.8196286559104919
+              ],
+              "stance": [
+                0.9899888038635254,
+                0.9755282998085022
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.072505,
+              "mean_yaw_error": 0.013574000000000001,
+              "clearance": [
+                0.7692307829856873,
+                0.8169761300086975
+              ],
+              "stance": [
+                0.9833147525787354,
+                0.9755282998085022
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.077335,
+              "mean_yaw_error": 0.010784000000000002,
+              "clearance": [
+                0.7718832492828369,
+                0.8116710782051086
+              ],
+              "stance": [
+                0.978865385055542,
+                0.9799777269363403
+              ]
+            }
+          }
+        },
+        {
+          "env": 248,
+          "mu": 0.6499999761581421,
+          "mass": 1.347281813621521,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 1,
+            "joint_pos": 0,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.053897,
+              "mean_yaw_error": -0.0008499999999999966,
+              "clearance": [
+                0.7771883010864258,
+                0.8461538553237915
+              ],
+              "stance": [
+                0.9977011680603027,
+                1
+              ]
+            },
+            "58": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060846,
+              "mean_yaw_error": 0.0012850000000000014,
+              "clearance": [
+                0.7984084486961365,
+                0.8461538553237915
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.058948,
+              "mean_yaw_error": 0.0008230000000000043,
+              "clearance": [
+                0.7771883010864258,
+                0.8461538553237915
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.061202,
+              "mean_yaw_error": 0.000794000000000003,
+              "clearance": [
+                0.8196286559104919,
+                0.8461538553237915
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.064798,
+              "mean_yaw_error": 0.006612,
+              "clearance": [
+                0.8090185523033142,
+                0.8461538553237915
+              ],
+              "stance": [
+                0.9988505840301514,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "env": 252,
+          "mu": 0.6499999761581421,
+          "mass": 1.370845913887024,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 1,
+            "joint_pos": 0,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "mean_yaw_tracking"
+              ],
+              "yaw_rmse": 0.053228,
+              "mean_yaw_error": -0.021802,
+              "clearance": [
+                0.761273205280304,
+                0.912466824054718
+              ],
+              "stance": [
+                1,
+                0.9977011680603027
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.053204,
+              "mean_yaw_error": -0.019162,
+              "clearance": [
+                0.7718832492828369,
+                0.9151193499565125
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "59": {
+              "failures": [
+                "mean_yaw_tracking"
+              ],
+              "yaw_rmse": 0.053147,
+              "mean_yaw_error": -0.020849,
+              "clearance": [
+                0.7718832492828369,
+                0.9045092463493347
+              ],
+              "stance": [
+                0.9977011680603027,
+                1
+              ]
+            },
+            "60": {
+              "failures": [],
+              "yaw_rmse": 0.052142,
+              "mean_yaw_error": -0.019804,
+              "clearance": [
+                0.7692307829856873,
+                0.9230769276618958
+              ],
+              "stance": [
+                0.9988505840301514,
+                1
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.049662,
+              "mean_yaw_error": -0.017505,
+              "clearance": [
+                0.7665782570838928,
+                0.8992042541503906
+              ],
+              "stance": [
+                1,
+                0.9954022765159607
+              ]
+            }
+          }
+        },
+        {
+          "env": 278,
+          "mu": 0.6499999761581421,
+          "mass": 1.3970485925674438,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 1,
+            "joint_pos": 1,
+            "joint_vel": 0
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.061286,
+              "mean_yaw_error": 0.006547000000000001,
+              "clearance": [
+                0.7692307829856873,
+                0.8726790547370911
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.055167,
+              "mean_yaw_error": 0.0029779999999999997,
+              "clearance": [
+                0.7692307829856873,
+                0.9045092463493347
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.054199,
+              "mean_yaw_error": 0.002517,
+              "clearance": [
+                0.7692307829856873,
+                0.8965517282485962
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060251,
+              "mean_yaw_error": 0.005629,
+              "clearance": [
+                0.7692307829856873,
+                0.883289098739624
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.05493,
+              "mean_yaw_error": 0.003358,
+              "clearance": [
+                0.7692307829856873,
+                0.912466824054718
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 214,
+      "all512_checked": true,
+      "passed": {
+        "57": 510,
+        "58": 510,
+        "59": 509,
+        "60": 508,
+        "61": 509
+      },
+      "survivors": {
+        "57": 512,
+        "58": 512,
+        "59": 512,
+        "60": 512,
+        "61": 512
+      },
+      "failed_in_any_of_five_policies": [
+        {
+          "env": 176,
+          "mu": 0.6499999761581421,
+          "mass": 1.3904807567596436,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 1,
+            "joint_pos": 1,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.066676,
+              "mean_yaw_error": 0.002038,
+              "clearance": [
+                0.8063660264015198,
+                0.9151193499565125
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "58": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.069103,
+              "mean_yaw_error": 0.00269,
+              "clearance": [
+                0.8222811818122864,
+                0.8673740029335022
+              ],
+              "stance": [
+                0.9977011680603027,
+                0.9988505840301514
+              ]
+            },
+            "59": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.070549,
+              "mean_yaw_error": 0.003971000000000001,
+              "clearance": [
+                0.8196286559104919,
+                0.8700265288352966
+              ],
+              "stance": [
+                0.9977011680603027,
+                1
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.069529,
+              "mean_yaw_error": 0.003461,
+              "clearance": [
+                0.8381962776184082,
+                0.8859416246414185
+              ],
+              "stance": [
+                1,
+                0.9977011680603027
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.072245,
+              "mean_yaw_error": 0.005474,
+              "clearance": [
+                0.8408488035202026,
+                0.8514588475227356
+              ],
+              "stance": [
+                0.9988505840301514,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "env": 190,
+          "mu": 0.6499999761581421,
+          "mass": 1.30879545211792,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 0,
+            "projected_gravity": 0,
+            "joint_pos": 0,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.058593,
+              "mean_yaw_error": -0.0029669999999999974,
+              "clearance": [
+                0.8461538553237915,
+                0.9204244017601013
+              ],
+              "stance": [
+                0.9922135472297668,
+                0.9999999403953552
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.058606,
+              "mean_yaw_error": 0.002678,
+              "clearance": [
+                0.8461538553237915,
+                0.9310344457626343
+              ],
+              "stance": [
+                0.9955505728721619,
+                0.9966629147529602
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.059291,
+              "mean_yaw_error": 0.0016560000000000047,
+              "clearance": [
+                0.8435013294219971,
+                0.9177718758583069
+              ],
+              "stance": [
+                0.9922135472297668,
+                0.9988875985145569
+              ]
+            },
+            "60": {
+              "failures": [],
+              "yaw_rmse": 0.057044,
+              "mean_yaw_error": 0.001689000000000003,
+              "clearance": [
+                0.8461538553237915,
+                0.9151193499565125
+              ],
+              "stance": [
+                0.9955505728721619,
+                0.9977752566337585
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060497,
+              "mean_yaw_error": 0.00008500000000000174,
+              "clearance": [
+                0.8461538553237915,
+                0.9151193499565125
+              ],
+              "stance": [
+                0.9933258891105652,
+                0.9977752566337585
+              ]
+            }
+          }
+        },
+        {
+          "env": 197,
+          "mu": 0.7170215845108032,
+          "mass": 1.2227909564971924,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 1,
+            "joint_pos": 1,
+            "joint_vel": 0
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.046743,
+              "mean_yaw_error": 0.0017199999999999993,
+              "clearance": [
+                0.6949601769447327,
+                0.8514588475227356
+              ],
+              "stance": [
+                0.9931034445762634,
+                0.9655172228813171
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.050061,
+              "mean_yaw_error": 0.005265999999999993,
+              "clearance": [
+                0.6525198817253113,
+                0.8514588475227356
+              ],
+              "stance": [
+                0.9873563051223755,
+                0.9643678069114685
+              ]
+            },
+            "59": {
+              "failures": [],
+              "yaw_rmse": 0.048781,
+              "mean_yaw_error": 0.004246,
+              "clearance": [
+                0.6578249335289001,
+                0.8514588475227356
+              ],
+              "stance": [
+                0.9839080572128296,
+                0.9655172228813171
+              ]
+            },
+            "60": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.049533,
+              "mean_yaw_error": 0.00537,
+              "clearance": [
+                0.4694960117340088,
+                0.8514588475227356
+              ],
+              "stance": [
+                0.9850574731826782,
+                0.9643678069114685
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.045058,
+              "mean_yaw_error": 0.0038580000000000003,
+              "clearance": [
+                0.6657825112342834,
+                0.8726790547370911
+              ],
+              "stance": [
+                0.9931034445762634,
+                0.9620689749717712
+              ]
+            }
+          }
+        },
+        {
+          "env": 274,
+          "mu": 0.6499999761581421,
+          "mass": 1.3950681686401367,
+          "action_delay": 1,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 0,
+            "joint_pos": 1,
+            "joint_vel": 1
+          },
+          "policies": {
+            "57": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.060528,
+              "mean_yaw_error": 0.0069149999999999975,
+              "clearance": [
+                0.7692307829856873,
+                0.85411137342453
+              ],
+              "stance": [
+                1,
+                0.9988505840301514
+              ]
+            },
+            "58": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.063656,
+              "mean_yaw_error": 0.002042999999999996,
+              "clearance": [
+                0.7824933528900146,
+                0.8488063812255859
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "59": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.066944,
+              "mean_yaw_error": 0.002818999999999995,
+              "clearance": [
+                0.7692307829856873,
+                0.8514588475227356
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "60": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.065575,
+              "mean_yaw_error": 0.003960999999999999,
+              "clearance": [
+                0.790450930595398,
+                0.85411137342453
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            },
+            "61": {
+              "failures": [
+                "yaw_rate_rmse_rad_s"
+              ],
+              "yaw_rmse": 0.061245,
+              "mean_yaw_error": 0.005887999999999997,
+              "clearance": [
+                0.7824933528900146,
+                0.8461538553237915
+              ],
+              "stance": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "env": 359,
+          "mu": 1.048528790473938,
+          "mass": 1.254025936126709,
+          "action_delay": 0,
+          "measurement_delays": {
+            "base_ang_vel": 1,
+            "projected_gravity": 0,
+            "joint_pos": 0,
+            "joint_vel": 0
+          },
+          "policies": {
+            "57": {
+              "failures": [],
+              "yaw_rmse": 0.04041,
+              "mean_yaw_error": 0.009330999999999999,
+              "clearance": [
+                0.5994694828987122,
+                0.7824933528900146
+              ],
+              "stance": [
+                0.9896551966667175,
+                0.9574712514877319
+              ]
+            },
+            "58": {
+              "failures": [],
+              "yaw_rmse": 0.049325,
+              "mean_yaw_error": 0.009474000000000003,
+              "clearance": [
+                0.5092837810516357,
+                0.7851458787918091
+              ],
+              "stance": [
+                0.9931034445762634,
+                0.951724112033844
+              ]
+            },
+            "59": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.050855,
+              "mean_yaw_error": 0.009571000000000003,
+              "clearance": [
+                0.4482758641242981,
+                0.7851458787918091
+              ],
+              "stance": [
+                0.9885057210922241,
+                0.9551724195480347
+              ]
+            },
+            "60": {
+              "failures": [
+                "swing_clear_fraction"
+              ],
+              "yaw_rmse": 0.049915,
+              "mean_yaw_error": 0.010245000000000004,
+              "clearance": [
+                0.3819628655910492,
+                0.7851458787918091
+              ],
+              "stance": [
+                0.9839080572128296,
+                0.9482758641242981
+              ]
+            },
+            "61": {
+              "failures": [],
+              "yaw_rmse": 0.046624,
+              "mean_yaw_error": 0.010070000000000003,
+              "clearance": [
+                0.5543766617774963,
+                0.7851458787918091
+              ],
+              "stance": [
+                0.982758641242981,
+                0.9574712514877319
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": "a53f8ccfc20cc37cd1a996a32d6a7427abada24fe06c89cdb52a7057878acad7",
+  "scope": "Descriptive recorded initial domains only; not causal attribution, independent qualification or exact future RNG pairing.",
+  "accepted": false,
+  "hardware_qualified": false
+}

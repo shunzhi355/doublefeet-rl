@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-27",
+  "all_six_three_copies_verified": true,
+  "local_full_inventory_source_candidate_report_validation_all_passed": true,
+  "github_digest_and_size_all_match": true,
+  "archives": [
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/robust61_exploration03_small_step_20261027.tar.gz",
+      "sha256": "8d83d8e664d40bf81cf4331dfabc3b6ebc787bbf659af2fb6694c38be2151217",
+      "files": 451,
+      "bytes": 32885303,
+      "accepted": false,
+      "local_full_inventory_verified": true,
+      "local_files_verified": 451,
+      "source_files_verified": 396,
+      "scp_exit_code": 0,
+      "local_review_exit_code": 0,
+      "github_upload_exit_code": 0,
+      "github_asset_id": 681453641,
+      "github_size": 32885303,
+      "github_digest": "sha256:8d83d8e664d40bf81cf4331dfabc3b6ebc787bbf659af2fb6694c38be2151217",
+      "all_three_copies_verified": true
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/diag61_factors_turns_20261027.tar.gz",
+      "sha256": "c67918a60a441f6feb3f322805599d21e6961e4b64ea735c3c846d5ace111ca7",
+      "files": 436,
+      "bytes": 28624277,
+      "accepted": false,
+      "local_full_inventory_verified": true,
+      "source_files_verified": 396,
+      "scp_exit_code": 0,
+      "local_review_exit_code": 0,
+      "github_upload_exit_code": 0,
+      "github": {
+        "digest": "sha256:c67918a60a441f6feb3f322805599d21e6961e4b64ea735c3c846d5ace111ca7",
+        "id": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/681469859",
+        "name": "diag61_factors_turns_20261027.tar.gz",
+        "size": 28624277
+      },
+      "all_three_copies_verified": true
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/diag61_interactions_20261027.tar.gz",
+      "sha256": "b566d752cc9cf23ed073c53bae22517fcc4a5f1e220dfea464d7b583f6982e81",
+      "files": 426,
+      "bytes": 28551765,
+      "accepted": false,
+      "local_full_inventory_verified": true,
+      "source_files_verified": 396,
+      "scp_exit_code": 0,
+      "local_review_exit_code": 0,
+      "github_upload_exit_code": 0,
+      "github": {
+        "digest": "sha256:b566d752cc9cf23ed073c53bae22517fcc4a5f1e220dfea464d7b583f6982e81",
+        "id": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/681479492",
+        "name": "diag61_interactions_20261027.tar.gz",
+        "size": 28551765
+      },
+      "all_three_copies_verified": true
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/diag61_feedback_delays_20261027.tar.gz",
+      "sha256": "56fc15788797bacb4de3d15d87096c4b98450fcabfb884ae4c13e60043b8b3c4",
+      "files": 418,
+      "bytes": 28421736,
+      "accepted": false,
+      "local_full_inventory_verified": true,
+      "source_files_verified": 396,
+      "scp_exit_code": 0,
+      "local_review_exit_code": 0,
+      "github_upload_exit_code": 0,
+      "github": {
+        "digest": "sha256:56fc15788797bacb4de3d15d87096c4b98450fcabfb884ae4c13e60043b8b3c4",
+        "id": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/681488041",
+        "name": "diag61_feedback_delays_20261027.tar.gz",
+        "size": 28421736
+      },
+      "all_three_copies_verified": true
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/diag61_exposed_mixed_lines_20261027.tar.gz",
+      "sha256": "497f511c673a715aba9519e17eca89c7318df0222c1128eddb72612c440d7718",
+      "files": 426,
+      "bytes": 28824775,
+      "accepted": false,
+      "local_full_inventory_verified": true,
+      "source_files_verified": 396,
+      "scp_exit_code": 0,
+      "local_review_exit_code": 0,
+      "github_upload_exit_code": 0,
+      "github": {
+        "digest": "sha256:497f511c673a715aba9519e17eca89c7318df0222c1128eddb72612c440d7718",
+        "id": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/681537520",
+        "name": "diag61_exposed_mixed_lines_20261027.tar.gz",
+        "size": 28824775
+      },
+      "all_three_copies_verified": true
+    },
+    {
+      "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/aux61_three_seed_controls_20261027.tar.gz",
+      "sha256": "70a2e850937167d97d2c10ee2282a4326768232041d91fdaf9e1c2cac885dc6b",
+      "files": 447,
+      "bytes": 44380909,
+      "accepted": false,
+      "local_full_inventory_verified": true,
+      "source_files_verified": 398,
+      "scp_exit_code": 0,
+      "local_review_exit_code": 0,
+      "github_upload_exit_code": 0,
+      "github": {
+        "digest": "sha256:70a2e850937167d97d2c10ee2282a4326768232041d91fdaf9e1c2cac885dc6b",
+        "id": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/681554919",
+        "name": "aux61_three_seed_controls_20261027.tar.gz",
+        "size": 44380909
+      },
+      "all_three_copies_verified": true
+    }
+  ],
+  "combined_checksum": {
+    "sha256": "a43dbfe621bdffb11e331a2ed3592990454c0604aac882878d32cb07fd161b9d",
+    "bytes": 643,
+    "github_asset_id": 681561447,
+    "all_six_local_and_remote_checks_passed": true,
+    "github_digest_size_verified": true,
+    "all_three_copies_verified": true
+  },
+  "rollback_unchanged": {
+    "tag": "base1kg-10687-20261026",
+    "model_sha256": "ca64d72ea995f95d5dc40f9b1bb3794f9910f31d624a033cabd7b7eecc03a8cb"
+  },
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
