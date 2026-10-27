@@ -1,0 +1,108 @@
+{
+  "status": "training_not_qualified",
+  "date_asia_shanghai": "2026-10-27",
+  "run": "robust55_support_yaw_small_step_20261027",
+  "source_commit": "7220e08b81f725ae2bf78059b017159be75d25c4",
+  "source_files": 323,
+  "native_tests": "495 passed,50 warnings in17.01s",
+  "initial_failed_test_log_preserved": "2f594d9e2184c660d2bb6280a4ad92cd333baa573f61dddcd101f2a1be93a5bb",
+  "launch_script_sha256": "18d830a8c59ac1c1ee1ef03a8cd26f8156a0c7394a8839566a1529e0ac51f524",
+  "sync_recovery": "Reconnected after blocked state; found only0byte partial bundle, no v2 scripts/run/process. Retransfer exited0, all3 remote SHA256 matched local, bundle verified before starter. No duplicate training.",
+  "preflight": {
+    "status": "training",
+    "current_job": "train",
+    "source_files_verified": 323,
+    "native_learning_rate_probe_sha256": "b996347544e9da1928ba716806914bd74da26d6f1784bf9c19fc8048abec5e20",
+    "learning_rate_probe": {
+      "accepted_preflight": true,
+      "source_sha256": "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1",
+      "unchanged_checkpoint": true,
+      "checkpoint_sha256": "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1",
+      "checkpoint_comparison": {
+        "groups": 1,
+        "before": 0.000015,
+        "after": 0.000015,
+        "all_checkpoint_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true
+      },
+      "native_optimizer_comparison": {
+        "groups": 1,
+        "before": 0.000015,
+        "after": 0.000015,
+        "all_checkpoint_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true
+      },
+      "configured_lr": 0.000015,
+      "loaded_group_lrs": [
+        0.000015
+      ],
+      "schedule": "fixed",
+      "actor_shape": [
+        512,
+        270
+      ],
+      "critic_shape": [
+        512,
+        47
+      ],
+      "same_observation_actor_outputs_exact": true,
+      "native_actor_and_critic_weights_exact": true,
+      "load_and_inference_rng_unchanged": true,
+      "no_environment_step_or_optimizer_update": true,
+      "hardware_qualified": false,
+      "support_yaw_audit": {
+        "native_term_and_formula_verified": true,
+        "extra_fraction": 0.1,
+        "lead_steps": 1,
+        "input_state_unchanged": true,
+        "gate_min": 0,
+        "gate_max": 0.9272270798683167,
+        "adds_actor_inputs": false,
+        "changes_acceptance_gates": false
+      }
+    },
+    "full_gyro_probe_comparison": {
+      "accepted_preflight": true,
+      "extra_gyro_focus_envs": 96,
+      "domain_and_rng_equal": true,
+      "original_delay_draws_equal": true,
+      "action_gravity_q_qd_preserved": true,
+      "old_upper96_and_low_endpoint32_focus_preserved": true,
+      "nonselected_gyro_samples_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "9f714940e908f72cdfd2bfad29a8eda5928ffc7cd0217e2ffc37334e9c12a637",
+      "on_sha256": "a7ba8a93a69f119684b80ce3047efa14df8d70f86c96d17ad54db1c50caf7e1c"
+    },
+    "override_list_exact54_new_v7_reward_only": true,
+    "upper_actual_gyro0_count": 0,
+    "selected_extra_gyro_envs": 96,
+    "before_control": {
+      "name": "before_mixed_walk",
+      "passed": 16,
+      "attempts": 16,
+      "report_sha256": "3d560c4b8677c9efd0ab522dd338c0d351f00d5ef3f0d107ade03f7e01a60115",
+      "strict_comparison_recomputed": true
+    },
+    "error": null
+  },
+  "training": {
+    "num_envs": 512,
+    "updates": 600,
+    "seed": 114,
+    "lr": 0.000015,
+    "std": 0.04,
+    "task": "DoubleFeet-SupportYawMemoryWalk-v7",
+    "last_observed_iteration": 23435,
+    "planned_iteration_interval": [
+      23370,
+      23969
+    ],
+    "completed_observed_updates": 66,
+    "not_final_result": true
+  },
+  "all_original_gates_unchanged": true,
+  "independent3600_used": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
