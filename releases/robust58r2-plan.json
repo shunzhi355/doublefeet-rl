@@ -1,0 +1,50 @@
+{
+  "status": "preregistered_cli_repair_retry_not_launched",
+  "run": "robust58r2_support_yaw15_small_step_20261027",
+  "prior_failed_run": "robust58_support_yaw15_small_step_20261027",
+  "prior_manifest_sha256": "62a7e959cbd20cc05f3cfd1a6cd4b00596a096205bf8ffd30ebdda55df27501c",
+  "failure": {
+    "stage": "probe_walk",
+    "cause": "probe_robustness argparse whitelist omitted registered v8 task",
+    "no_training_started": true,
+    "no_candidate": true,
+    "results": [],
+    "native_tests_before_error": "654 passed",
+    "native_lr_formula_verified": true,
+    "probe_learning_rate_sha256": "4243a05dfef40c87d5322d376a33966333d03750c5f2d87c7b62dc855d6d1778"
+  },
+  "repair": {
+    "production_changes": "one additional v8 string in tools/probe_robustness.py argparse task choices",
+    "regression_tests": "three CLI acceptance tests reach fresh-output guard before native imports",
+    "no_reward_physics_training_configuration_or_gates_changed": true
+  },
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 117,
+    "auxiliary_seed": 217,
+    "expected_iteration_interval": [
+      25167,
+      25766
+    ],
+    "endpoint_only": true
+  },
+  "parent_checkpoint_sha256": "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4",
+  "parent_manifest_sha256": "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747",
+  "failure_archive": {
+    "name": "robust58_support_yaw15_small_step_20261027.tar.gz",
+    "sha256": "c772a1f6522636cde881fb2ac8a90dec80f4bb53c40439cc5802385c3ad51bf6",
+    "bytes": 27931440,
+    "files": 378
+  },
+  "original_plan": "releases/robust58-plan.json",
+  "prerequisites": [
+    "Original error manifest/logs/frozen356files retained unchanged; full failed archive verified workstation/local/GitHub before retryPPO",
+    "Native fulltests and original all preflight probes plus strictbefore16/16; no bypass",
+    "Fresh58r2directory, same600updates never previously executed; no added PPO budget"
+  ],
+  "evaluation": "Original48+all464 development;new217auxiliary512; fourfull512 controls parent57on217 and58r2on216/215/214. No holdout3600/video/export/impacts before readiness.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
