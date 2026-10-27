@@ -1,0 +1,79 @@
+{
+  "status": "preregistered_not_launched",
+  "date_asia_shanghai": "2026-10-27",
+  "name": "robust57_support_clearance_continue_20261027",
+  "profile": "support_clearance_continue",
+  "parent_round": 56,
+  "parent_role": "Research initialization only,56 remains unqualified",
+  "parent_checkpoint_sha256": "5f222eeb172c3433eea55994f7854c2b341fa28a8338f3265faeffd5c57890f4",
+  "parent_manifest_sha256": "d4fb25f4db06d30f59e1b792ec38b6c62ab44344a9cfda213b226ac530516452",
+  "rationale": [
+    "56 formal511/512 versus55 510/512, all512survive and80line starts complete laps. Fixes line4env0 (.061349->.056922), but line7env3 remains .063658 above .06.",
+    "Full matched-recorded-domain seed215:55=505/512,56=509/512, no newfailedstarts. Full originalseed214:55=506/512,56=508/512, repairs162/190/359 but newly fails198 (.058258->.060538).359rightclearance .45358->.53846, still limited margin.",
+    "Continue the same56 objective/configuration for one bounded600-update trial rather than attributing gains causally to a reward change. No new reward,domain,observation,controller,actuator or geometry tuning in57. Additional updates and seed116 remain confounded.",
+    "Preserve all56failures and both complete512control reports. No guarantee that further updates fix residual yaw, and no interpretation of survival or laps as full acceptance."
+  ],
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 116,
+    "auxiliary_seed": 216,
+    "auxiliary_envs": 512,
+    "endpoint_only": true,
+    "expected_iteration_interval": [
+      24568,
+      25167
+    ]
+  },
+  "training_task": "DoubleFeet-SupportYawMemoryWalk-v7",
+  "unchanged_from56": {
+    "all_ordered_training_overrides": true,
+    "all_native_environment_fields": true,
+    "all_native_agent_fields": true,
+    "core_clearance_weight": -7,
+    "yaw_weight": -5,
+    "support_yaw_max_multiplier": 1.1,
+    "support_weight": -12,
+    "raw_excess_weight": -1500,
+    "actor": 270,
+    "critic": 47,
+    "learning_rate": 0.000015,
+    "initial_std_configuration": 0.04,
+    "weights_and_Adam_on_load": true,
+    "full_gyro_curriculum": true,
+    "physics": true,
+    "friction": [
+      0.65,
+      1.1
+    ],
+    "formal_v5_gates_seeds_noise_and_plan": true,
+    "hardware_interfaces": true
+  },
+  "implementation_checks": {
+    "local": "61 passed,3 native-only skipped; Ruff passed",
+    "native_pending": true
+  },
+  "preflight": [
+    "All56training/diagnostic/dual-control archives must be verified workstation/local/GitHub before newPPO. Native-only preflight may run while transfers finish; no training yet.",
+    "Full native tests including exact57-versus56 config/agent/reward equality; originalv5 validation untouched.",
+    "Exact reviewed56 checkpoint/manifest and512env/600update guard. Native loaded weights andoptimizer exact;270/47shapes,core-7,yaw extra.1,unchanged RNG andnohidden updates.",
+    "All unchanged material/servo/impulse/memory/lag probes; strict before_mixed16 samepasscount,per-startfailures andactualdomain as56, no repeatabilityexception."
+  ],
+  "evaluation": [
+    "Original four48 andall33fixed464 exposed development starts, firstepisodes only withunchanged gates. No intermediatecheckpoint selection or automatic nextPPO.",
+    "Automatic full512/seed216/noiseOFF auxiliary; preserve every failure.",
+    "After terminalreview compare parent56 oncomplete512newseed216 under57case; no full-state/RNG or causalclaim.",
+    "Evaluate57 onALL512original56seed215case (core-7) against archived56report fbb7b49f2b1bf6707d1cd2eb75efca9b955c54a686bee14b1a01924b4dbd2305.",
+    "Evaluate57 onALL512original55seed214case(core-6), against56controlreport9fb09ba5dcc6ef410b73e9c23248d11f0ca1071894b85988c27ad586753c4f9c inaux56manifestdcc74f74007ad2ac3a5c1f5afbc85a5f060778dc609058c3d8e2dd1fce43b5b2. Include198and359, notonlyfailedsubsets.",
+    "Only after full readiness review consider new500Hzimpacts/video/export andunused3600. None claimedcomplete."
+  ],
+  "risks": [
+    "Furthertraining can reintroduce clearance/support/yaw regressions even withoutconfig changes; retain allfixedgates andbothprevious512seedcontrols.",
+    "Upper-band actualgyro0 training gap remains; no narrowing offormaltests.",
+    "1kg payload stillpointmass atoriginalCOM, dimensions/intrinsicinertia unknown. No hardwarequalification or recoveryactivation."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

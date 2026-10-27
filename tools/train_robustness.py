@@ -14,7 +14,8 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
-SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step")
+SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step",
+                        "support_clearance_continue")
 FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
                      *SUPPORT_YAW_PROFILES)
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
@@ -28,6 +29,9 @@ def auxiliary_evaluation_size(profile):
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "support_clearance_continue":
+        _, settings = training_setup("support_clearance_small_step", usd)
+        return 116, settings  # Same v7 objective/domain; one bounded continuation only.
     if profile == "support_clearance_small_step":
         _, settings = training_setup("support_yaw_small_step", usd)
         old = "env.rewards.core_clearance.weight=-6.0"
@@ -262,6 +266,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "support_clearance_continue" and (
+            args.checkpoint_sha256 != (
+                "5f222eeb172c3433eea55994f7854c2b341fa28a8338f3265faeffd5c57890f4")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "d4fb25f4db06d30f59e1b792ec38b6c62ab44344a9cfda213b226ac530516452")):
+        parser.error("Clearance continuation requires the exact reviewed round56 research parent")
     if args.profile == "support_clearance_small_step" and (
             args.checkpoint_sha256 != (
                 "a4ed8aa044e0a2e0c1e19b291031c9bb19c7b72fac6691724544e3cee313c62e")
