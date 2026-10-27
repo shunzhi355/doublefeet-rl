@@ -18,7 +18,8 @@ def main():
     parser.add_argument("--task", default="DoubleFeet-AlignedMemoryWalk-v6",
                         choices=("DoubleFeet-AlignedMemoryWalk-v6",
                                  "DoubleFeet-SupportYawMemoryWalk-v7",
-                                 "DoubleFeet-SupportYaw15MemoryWalk-v8"))
+                                 "DoubleFeet-SupportYaw15MemoryWalk-v8",
+                                 "DoubleFeet-YawChangeMemoryWalk-v9"))
     parser.add_argument("--unchanged", action="store_true",
                         help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
     args = parser.parse_args()
@@ -72,8 +73,10 @@ def main():
             assert obs["policy"].shape == (512, 270) and obs["critic"].shape == (512, 47)
             cpu_rng, cuda_rng = torch.get_rng_state().clone(), torch.cuda.get_rng_state().clone()
             support_yaw_audit = None
+            yaw_change_audit = None
             if args.task in ("DoubleFeet-SupportYawMemoryWalk-v7",
-                             "DoubleFeet-SupportYaw15MemoryWalk-v8"):
+                             "DoubleFeet-SupportYaw15MemoryWalk-v8",
+                             "DoubleFeet-YawChangeMemoryWalk-v9"):
                 from doublefeet_rl.gait_math import yaw_tracking_cost
                 from doublefeet_rl.reward_timing import forecast_gait
                 from doublefeet_rl.tasks.mdp.support_yaw_reward import support_yaw_error
@@ -117,6 +120,10 @@ def main():
                     gate_min=float(gate.min()), gate_max=float(gate.max()),
                     adds_actor_inputs=False, changes_acceptance_gates=False,
                     native_core_clearance_weight=clearance_weight)
+            if args.task == "DoubleFeet-YawChangeMemoryWalk-v9":
+                from tools.yaw_change_checks import audit_native_yaw_change
+
+                yaw_change_audit = audit_native_yaw_change(wrapped.unwrapped)
             with torch.inference_mode():
                 before = runner.get_inference_policy(device=agent.device)(obs).clone()
                 runner.load(str(args.checkpoint))
@@ -150,6 +157,8 @@ def main():
             }
             if support_yaw_audit is not None:
                 report["support_yaw_audit"] = support_yaw_audit
+            if yaw_change_audit is not None:
+                report["yaw_change_audit"] = yaw_change_audit
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             print(json.dumps(report))
         finally:

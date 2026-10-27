@@ -16,7 +16,7 @@ from tools.train_payload import passed_starts, sha
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
 SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step",
                         "support_clearance_continue", "support_yaw15_small_step",
-                        "support_yaw10_matched_control")
+                        "support_yaw10_matched_control", "yaw_change_small_step")
 FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
                      *SUPPORT_YAW_PROFILES)
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
@@ -30,6 +30,9 @@ def auxiliary_evaluation_size(profile):
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "yaw_change_small_step":
+        # Round60: same57parent/117seed/settings/budget as59, one v9 reward addition.
+        return training_setup("support_yaw10_matched_control", usd)
     if profile == "support_yaw10_matched_control":
         # Round59: same57 parent/seed117/budget as58r2, but unchanged v7 10% cost.
         # This is a preregistered control, not a favorable rerun of58r2.
@@ -274,6 +277,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "yaw_change_small_step" and (
+            args.checkpoint_sha256 != (
+                "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747")):
+        parser.error("Yaw-change trial requires the exact reviewed round57 research parent")
     if args.profile == "support_yaw10_matched_control" and (
             args.checkpoint_sha256 != (
                 "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4")
@@ -495,6 +505,8 @@ def main():
         training_task = ("DoubleFeet-SupportYaw15MemoryWalk-v8"
                          if args.profile == "support_yaw15_small_step"
                          else "DoubleFeet-SupportYawMemoryWalk-v7")
+    if args.profile == "yaw_change_small_step":
+        training_task = "DoubleFeet-YawChangeMemoryWalk-v9"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -663,6 +675,18 @@ def main():
             assert lr_report["accepted_preflight"]
             assert lr_report["checkpoint_sha256"] == sha(training_resume)
             manifest["learning_rate_probe_sha256"] = sha(lr_path)
+            save()
+        if args.profile == "yaw_change_small_step":
+            run("probe_yaw_change", [
+                sys.executable, "-u", "-m", "tools.probe_yaw_change",
+                "--checkpoint", str(training_resume),
+                "--checkpoint-sha256", sha(training_resume),
+                "--output", str(output / "probe_yaw_change.json"),
+                *[arg for item in [*setup, *noise] for arg in ("--override", item)],
+            ])
+            yaw_report = json.loads((output / "probe_yaw_change.json").read_text())
+            assert yaw_report["accepted_preflight"] and yaw_report["real_step_cost_exact"]
+            manifest["yaw_change_probe_sha256"] = sha(output / "probe_yaw_change.json")
             save()
         if memory:
             run(

@@ -3,6 +3,17 @@
 import gymnasium as gym
 
 gym.register(
+    id="DoubleFeet-YawChangeMemoryWalk-v9",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": "doublefeet_rl.tasks.yaw_change_env_cfg:YawChangeMemoryWalkEnvCfg",
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.action_memory_env_cfg:MemoryPPORunnerCfg",
+    },
+)
+
+gym.register(
     id="DoubleFeet-SupportYaw15MemoryWalk-v8",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,

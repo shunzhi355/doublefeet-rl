@@ -1,0 +1,84 @@
+{
+  "status": "preregistered_not_launched_native_validation_pending",
+  "name": "robust60_yaw_change_small_step_20261027",
+  "profile": "yaw_change_small_step",
+  "training_task": "DoubleFeet-YawChangeMemoryWalk-v9",
+  "parent_round": 57,
+  "parent_role": "Research initializer, NOT QUALIFIED. Do not continue regressed58r2/59.",
+  "parent_checkpoint_sha256": "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4",
+  "parent_manifest_sha256": "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747",
+  "matched_control59_candidate_sha256": "ea73a4a22b79ebd7803383d5885cd85d8f00aca3f10f6162f2625efe7fb8dd1b",
+  "matched_control59_manifest_sha256": "f0955c2ab77f4671a0cdede0e9db5556c1331feb6d58ebd4225fbe1fc62dd1e2",
+  "evidence": [
+    "59 formal509/512 versus57/58r2each510;59 fullaux217/216/215/214510/511/510/509. All2048triples reviewed. No uniform improvement.",
+    "59seed216env163rightclear.461538 and214env359new.448276 failures: neverdiscardclearance regressions orchooseonlyyawpasses.",
+    "Existingmotion57all32traces: actualbodyyawhas4-10Hzandhighercomponents, twooldweakstartsin-cycleerror73-75%phase-repeatable. This is descriptive, notcausal actuator/contactisolation.",
+    "Onefixedproposedcost scalecheckedonall32traces withoutsimulationrerun orweightsweep; meanextra/baseyawcost8.44-19.70%. No predictedtrainingbenefitclaim."
+  ],
+  "only_objective_change_vs59": {
+    "name": "yaw_change",
+    "signal": "actual root_link_ang_vel_b.z at50Hz; not actorIMU or command-error difference",
+    "formula": "min(((yaw_t-yaw_t_minus1)/0.02)^2,25)",
+    "weight": -0.1,
+    "step_dt_s": 0.02,
+    "manager_dt_multiplication_unchanged": true,
+    "reset": "Per-environment privateprevious/ready/step/cache reset; firstsamplezero, subsequentactualfirstdifferences. Sameepisode-stepquerycached.",
+    "not_a_physical_acceleration_limit": true,
+    "not_a_frequency_filter_or_500Hz_measurement": true,
+    "no_phase_gate_or_desired_contact_discount": true
+  },
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 117,
+    "auxiliary_seed": 217,
+    "auxiliary_envs": 512,
+    "endpoint_only": true,
+    "expected_iteration_interval": [25167, 25766],
+    "no_weight_or_seed_sweep": true
+  },
+  "unchanged": {
+    "support_yaw_extra_fraction": 0.1,
+    "yaw_weight": -5,
+    "core_clearance_weight": -7,
+    "support_weight": -12,
+    "raw_excess_weight": -1500,
+    "learning_rate": 0.000015,
+    "weights_adam_rng_resume_preserved": true,
+    "all59_ordered_overrides": true,
+    "actor270_critic47": true,
+    "physics_materials_servo_mass_observations_noise_delays": true,
+    "camera_controller": true,
+    "formal_v5_cases_seeds_gates": true
+  },
+  "prerequisites": [
+    "59all6archivesworkstation/local/GitHubverified; allfailuresand32-traceanalysescommitted.",
+    "Nativefullsuite andv9configcomparison: onlyoneaddedreward, alloldtasksunchanged; localunitcache/reset/shape/RNGtests.",
+    "NativeLRloadandno-steprewardwiringaudit preservesweights/Adam/actor270/critic47/RNG, nohiddenenvironmentstep.",
+    "Separate explicitlydeclared12step512envdynamicrewardprobe withfullresetafter6steps; exactnonzerocost/cache/nativeManagerresetverified. This isnot behavioralorhardwarequalification.",
+    "Allmaterial/actuator/observations/actionmemory/lagprobes andstrictbefore16/16count/failures/actualdomaincontrols mustpassbeforePPO.",
+    "Freshimmutableoutput, nocurrenttraining/evaluation/archivejob; noauto-nextPPO."
+  ],
+  "evaluation": [
+    "Alloriginal48 andall464exposeddevelopmentstarts, retainingfailures evenifearlytestsnotperfect.",
+    "Full512seed217auxnoiseOFF; compare57/58r2/59 withnativeconfigreward-onlybridgeandrecordeddomainvalidation, noexactfuturetrajectoryclaim.",
+    "Allold512cohorts216/215/214, compareall512notonlyoldfailures. Check163/359clearanceand161/176/180/181/248/252/274/278/382yaw.",
+    "No3600holdout,500Hzimpact/video/deploymentexportbeforefullreadiness. Neverrelaxcriteria orreplacefailedreportswithfavorable reruns."
+  ],
+  "decision_rule": "Inspectbothyawandfootclearance/survival/velocity/clip/slip. Rejectregressionshiddenbycounts. Singletrainingseedmatchedcontrolcannotestablishgenerality. Noautomaticpromotion oradditionaltraining.",
+  "local_validation": {
+    "focused": "46 passed,3 skipped(native-only)",
+    "full_windows_suite": "736 passed,63 skipped,1 unchangedCRLF/LFURDFtestfailure. Noasset/test/gatechange; nativeLinuxfullsuite required.",
+    "lint_and_diff_check": "passedafterformattingfixes"
+  },
+  "risks": [
+    "Penalizingactualyawchangescanimpedefastbalanceorcommandtracking, ortradeofffootclearance; fixedrewardisnotanactuator/safetyconstraint.",
+    "Discrete50Hzsignalaliasespossiblephysics500Hzmotion; startupimpactqualificationstillrequired.",
+    "Uppergyro0traininggap remains;1kgpayloadintrinsicinertiaandrealservo/camera/IMU/contactparametersuncalibrated.",
+    "Recoverydisabled/unqualified; noUART/servowrites."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}
