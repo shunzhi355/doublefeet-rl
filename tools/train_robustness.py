@@ -15,7 +15,7 @@ from tools.train_payload import passed_starts, sha
 
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
 SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step",
-                        "support_clearance_continue")
+                        "support_clearance_continue", "support_yaw15_small_step")
 FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
                      *SUPPORT_YAW_PROFILES)
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
@@ -29,6 +29,9 @@ def auxiliary_evaluation_size(profile):
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "support_yaw15_small_step":
+        _, settings = training_setup("support_clearance_continue", usd)
+        return 117, settings  # Only the explicitly selected v8 fixed support cost changes.
     if profile == "support_clearance_continue":
         _, settings = training_setup("support_clearance_small_step", usd)
         return 116, settings  # Same v7 objective/domain; one bounded continuation only.
@@ -266,6 +269,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "support_yaw15_small_step" and (
+            args.checkpoint_sha256 != (
+                "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747")):
+        parser.error("Fixed15% support trial requires the exact reviewed round57 research parent")
     if args.profile == "support_clearance_continue" and (
             args.checkpoint_sha256 != (
                 "5f222eeb172c3433eea55994f7854c2b341fa28a8338f3265faeffd5c57890f4")
@@ -470,7 +480,9 @@ def main():
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
     if args.profile in SUPPORT_YAW_PROFILES:
-        training_task = "DoubleFeet-SupportYawMemoryWalk-v7"
+        training_task = ("DoubleFeet-SupportYaw15MemoryWalk-v8"
+                         if args.profile == "support_yaw15_small_step"
+                         else "DoubleFeet-SupportYawMemoryWalk-v7")
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline

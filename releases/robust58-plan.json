@@ -1,0 +1,77 @@
+{
+  "status": "implemented_local_tests_passed_native_preflight_pending_not_launched",
+  "local_validation": {"focused_pytest":"48 passed,4 skipped; native-only skipped locally","ruff":"passed","strict_absolute_cost_cap":1.15},
+  "full_auxiliary_reference_sha256": {"seed216":"422145de6ba96b88ba2c75a623518ce78ae621f7d75c40310b812f78205add67","seed215":"969ae207719e6edc02382e3e9fc56ddc82b7a3a6eee6236f142b3d365ef525af","seed214":"41109ad47da8ed88b1e83fe528478333f773787dd276219795646cc44944203b"},
+  "name": "robust58_support_yaw15_small_step_20261027",
+  "profile": "support_yaw15_small_step",
+  "parent_round": 57,
+  "parent_role": "Research initializer only;57 NOT QUALIFIED",
+  "parent_checkpoint_sha256": "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4",
+  "parent_manifest_sha256": "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747",
+  "evidence": [
+    "57 formal510/512 versus56 511/512; oldline7 improves butfails .060697, newline4fail .060864. No identical-config continuation selected.",
+    "Full matched auxiliary: seed216510->512,215509->509 withnew252mean-yawfailure,214508->510 with196/198fixed. Keepall priorseedcohorts and clearanceweakspot216env163 .506631.",
+    "Motion57 fourfixed150s8env traces: all32survive,29pass, sameinitialdomain/state/actorobs/RNG acrossmodels but not exacthistoricaltrajectory. 57failures have~77% squaredyawerror in actualbothsupport ~40%time; errors remain outside0.5s pushwindows. Association notcausation."
+  ],
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 117,
+    "auxiliary_seed": 217,
+    "auxiliary_envs": 512,
+    "endpoint_only": true,
+    "expected_iteration_interval": [
+      25167,
+      25766
+    ]
+  },
+  "training_task": "DoubleFeet-SupportYaw15MemoryWalk-v8",
+  "only_objective_change": {
+    "description": "Fixedtraining-only supportextra .10->.15; oldv7 function/parameter0..10%guard preserved. Sameactual/forecastgate; noactorcontactinputs.",
+    "formula": "base_yaw_cost*(1+0.15*max(prod(1-exp(-(foot_normal_force/0.5)^2)),prod(forecast_desired_contact)))",
+    "maximum_multiplier": 1.15,
+    "old_maximum": 1.1,
+    "max_relative_increase_vs_v7": 0.04545454545454519,
+    "never_discount_original_cost": true,
+    "lead_steps": 1,
+    "yaw_weight": -5,
+    "tolerance": 0.06,
+    "base_cost_cap": 25
+  },
+  "unchanged": {
+    "all_ordered_training_overrides": true,
+    "core_clearance_weight": -7,
+    "support_weight": -12,
+    "raw_excess_weight": -1500,
+    "learning_rate": 0.000015,
+    "optimizer_and_weights_preserved": true,
+    "actor270_critic47": true,
+    "physics_materials_servo_mass_observations_noise_delays": true,
+    "camera_controller": true,
+    "formal_v5_cases_seeds_gates": true
+  },
+  "prerequisites": [
+    "Allsix57plusmotion57archives verified workstation/local/GitHub, retainoriginalanalysiserror andone-line repair",
+    "Nativefulltests: oldv5/v6/v7unchanged,newv8onlyyawrewarddiff; alllegacybounds retained",
+    "Exactparent57/512env600update guard, strictbefore16/16samefailures/domain",
+    "NativeRSLsameweights/optimizer/inference/RNG/270and47; verifyactualfixed1.15supportformula andunchangedcore-7, nohiddenenvstep",
+    "Allunchangedmaterial/actuator/delay/gyro/memoryprobes"
+  ],
+  "evaluation": [
+    "Original48 plusall464exposeddevelopment starts, nointermediatecheckpointselection orautomaticnextPPO",
+    "Full512newseed217noiseOFFauxiliary thenparent57full512same217control",
+    "58full512original57seed216case against57report422145...,watchenv163allcasesretained",
+    "58full512original56seed215case against57control969ae207...,retain161/252/278",
+    "58full512original55seed214case against57control41109ad...,retain176/274/359",
+    "No500Hzimpacts/video/export/unused3600 before fullreadiness review"
+  ],
+  "risks": [
+    "Higherphasecost can impair footclearance/support orintroducebiasedyaw, especially216env163; originalgatesremainstrict.",
+    "Seed117 andextra600updates confound single-objectivechange effects; no causalablation claim.",
+    "Upperactualgyro0traininggap andunknown1kgintrinsicinertia remain. No hardware qualification or recoveryenablement."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

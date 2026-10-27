@@ -17,7 +17,8 @@ def main():
     parser.add_argument("--override", action="append", default=[])
     parser.add_argument("--task", default="DoubleFeet-AlignedMemoryWalk-v6",
                         choices=("DoubleFeet-AlignedMemoryWalk-v6",
-                                 "DoubleFeet-SupportYawMemoryWalk-v7"))
+                                 "DoubleFeet-SupportYawMemoryWalk-v7",
+                                 "DoubleFeet-SupportYaw15MemoryWalk-v8"))
     parser.add_argument("--unchanged", action="store_true",
                         help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
     args = parser.parse_args()
@@ -71,15 +72,25 @@ def main():
             assert obs["policy"].shape == (512, 270) and obs["critic"].shape == (512, 47)
             cpu_rng, cuda_rng = torch.get_rng_state().clone(), torch.cuda.get_rng_state().clone()
             support_yaw_audit = None
-            if args.task == "DoubleFeet-SupportYawMemoryWalk-v7":
+            if args.task in ("DoubleFeet-SupportYawMemoryWalk-v7",
+                             "DoubleFeet-SupportYaw15MemoryWalk-v8"):
                 from doublefeet_rl.gait_math import yaw_tracking_cost
                 from doublefeet_rl.reward_timing import forecast_gait
                 from doublefeet_rl.tasks.mdp.support_yaw_reward import support_yaw_error
 
+                fixed15 = args.task == "DoubleFeet-SupportYaw15MemoryWalk-v8"
+                if fixed15:
+                    from doublefeet_rl.tasks.mdp.support_yaw15_reward import support_yaw15_error
+                expected_func = support_yaw15_error if fixed15 else support_yaw_error
+                extra_fraction = 0.15 if fixed15 else 0.1
                 env = wrapped.unwrapped
                 term = env.reward_manager.get_term_cfg("yaw_error")
-                assert term.func is support_yaw_error and term.weight == -5.0
-                assert term.params["extra_fraction"] == 0.1 and term.params["lead_steps"] == 1
+                assert term.func is expected_func and term.weight == -5.0
+                if fixed15:
+                    assert "extra_fraction" not in term.params
+                else:
+                    assert term.params["extra_fraction"] == 0.1
+                assert term.params["lead_steps"] == 1
                 assert term.params["tolerance"] == 0.06
                 gait = env.command_manager.get_term("gait")
                 sensor = term.params["sensor_cfg"]
@@ -94,14 +105,15 @@ def main():
                 gate = torch.maximum(loaded.prod(-1), desired.clamp(0, 1).prod(-1))
                 base_cost = yaw_tracking_cost(velocity[:, 2] - command[:, 2], 0.06)
                 value = term.func(env, **term.params)
-                assert torch.equal(value, base_cost * (1 + 0.1 * gate))
+                assert torch.equal(value, base_cost * (1 + extra_fraction * gate))
                 assert torch.isfinite(value).all()
-                assert (value >= base_cost).all() and (value <= base_cost * 1.1).all()
+                assert (value >= base_cost).all()
+                assert (value <= base_cost * (1 + extra_fraction)).all()
                 assert all(torch.equal(a, b) for a, b in zip(protected, snapshots, strict=True))
                 clearance_weight = env.reward_manager.get_term_cfg("core_clearance").weight
                 assert clearance_weight == cfg.rewards.core_clearance.weight
                 support_yaw_audit = dict(native_term_and_formula_verified=True,
-                    extra_fraction=0.1, lead_steps=1, input_state_unchanged=True,
+                    extra_fraction=extra_fraction, lead_steps=1, input_state_unchanged=True,
                     gate_min=float(gate.min()), gate_max=float(gate.max()),
                     adds_actor_inputs=False, changes_acceptance_gates=False,
                     native_core_clearance_weight=clearance_weight)

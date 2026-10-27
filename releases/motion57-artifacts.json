@@ -1,0 +1,57 @@
+{
+  "status": "all_three_archive_copies_verified",
+  "archive": {
+    "name": "motion57_line_support_diagnostic_20261027.tar.gz",
+    "sha256": "c7a4ff06d7724d57c9da90f164e21b57a5c50228a8a1900d715b4aed0bd9d891",
+    "files": 388,
+    "bytes": 87657194,
+    "source_files": 349,
+    "github_asset": {
+      "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680764115",
+      "contentType": "application/x-gtar",
+      "createdAt": "2026-10-27T07:05:47Z",
+      "digest": "sha256:c7a4ff06d7724d57c9da90f164e21b57a5c50228a8a1900d715b4aed0bd9d891",
+      "downloadCount": 0,
+      "id": "RA_kwDOVUZcH84ok6LT",
+      "label": "",
+      "name": "motion57_line_support_diagnostic_20261027.tar.gz",
+      "size": 87657194,
+      "state": "uploaded",
+      "updatedAt": "2026-10-27T07:07:16Z",
+      "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/motion57_line_support_diagnostic_20261027.tar.gz"
+    }
+  },
+  "checksum": {
+    "sha256": "3df95ab917b15bd515442936b162bd905cc4959a08a7a4d42caed94edc780514",
+    "bytes": 115,
+    "github_asset": {
+      "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680777311",
+      "contentType": "application/octet-stream",
+      "createdAt": "2026-10-27T07:12:05Z",
+      "digest": "sha256:3df95ab917b15bd515442936b162bd905cc4959a08a7a4d42caed94edc780514",
+      "downloadCount": 0,
+      "id": "RA_kwDOVUZcH84ok9Zf",
+      "label": "",
+      "name": "motion57-research.sha256",
+      "size": 115,
+      "state": "uploaded",
+      "updatedAt": "2026-10-27T07:12:05Z",
+      "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/motion57-research.sha256"
+    }
+  },
+  "verification": {
+    "transfer_exit_code": 0,
+    "full_inventory_entries": 388,
+    "frozen_source_files": 349,
+    "unchanged_round57_source_files": 339,
+    "trace_npz_files": 4,
+    "all32_scores_recomputed": true,
+    "first_episode_survivors": 32,
+    "passed": 29,
+    "analysis_only_repair": true,
+    "no_simulation_rerun": true,
+    "original_error_preserved": true
+  },
+  "accepted": false,
+  "hardware_qualified": false
+}
