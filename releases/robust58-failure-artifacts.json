@@ -1,0 +1,25 @@
+{
+  "name": "robust58_support_yaw15_small_step_20261027.tar.gz",
+  "sha256": "c772a1f6522636cde881fb2ac8a90dec80f4bb53c40439cc5802385c3ad51bf6",
+  "bytes": 27931440,
+  "files": 378,
+  "github_asset": {
+    "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680796986",
+    "contentType": "application/x-gtar",
+    "createdAt": "2026-10-27T07:21:39Z",
+    "digest": "sha256:c772a1f6522636cde881fb2ac8a90dec80f4bb53c40439cc5802385c3ad51bf6",
+    "downloadCount": 0,
+    "id": "RA_kwDOVUZcH84olCM6",
+    "label": "",
+    "name": "robust58_support_yaw15_small_step_20261027.tar.gz",
+    "size": 27931440,
+    "state": "uploaded",
+    "updatedAt": "2026-10-27T07:22:19Z",
+    "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/robust58_support_yaw15_small_step_20261027.tar.gz"
+  },
+  "three_copies_verified": true,
+  "local_full_inventory_verified": true,
+  "transfer_and_upload_exit_code": 0,
+  "no_PPO": true,
+  "original_error_preserved": true
+}
