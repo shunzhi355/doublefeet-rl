@@ -1,0 +1,84 @@
+{
+  "status": "preregistered_not_launched",
+  "date_asia_shanghai": "2026-10-27",
+  "name": "robust56_support_clearance_small_step_20261027",
+  "profile": "support_clearance_small_step",
+  "parent_round": 55,
+  "parent_role": "Research continuation only;55 is NOT promoted or qualified",
+  "parent_checkpoint_sha256": "a4ed8aa044e0a2e0c1e19b291031c9bb19c7b72fac6691724544e3cee313c62e",
+  "parent_manifest_sha256": "ec7173b8a1108c1ef35de7f31a42117f61f1622cb96967de5dfec5d8f25c95db",
+  "rationale": [
+    "55 development510/512, compared with54 509/512. Repairs54 feedback_q1_qd1/env0 and mixed_line_1/env1, but newly fails mixed_line_4/env0 and worsens mixed_line_7/env3. All512 survive and80line starts complete laps; not qualification.",
+    "Same-recorded-domain512 seed214 parent54=507,55=506. New env359 right-clearance failure0.6206896305 to0.4535808861 and new env162 yaw failure; env198 yaw repaired. Preserve every failed outcome.",
+    "Use55 only as a research initialization to retain observed feedback/line1 gains, not as a release. Test one bounded increase in existing core-sole-clearance penalty to repair reduced margin without increasing yaw gain or commanded movement limits.",
+    "This is a heuristic bounded experiment, not a guarantee that stronger clearance cost fixes yaw. Extra600updates and seed115 remain confounded; no claim of causal reward isolation or targeted seed/environment replay training."
+  ],
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 115,
+    "auxiliary_seed": 215,
+    "auxiliary_envs": 512,
+    "endpoint_only": true,
+    "expected_iteration_interval": [
+      23969,
+      24568
+    ]
+  },
+  "training_task": "DoubleFeet-SupportYawMemoryWalk-v7",
+  "sole_changed_training_reward": {
+    "name": "core_clearance",
+    "old_weight": -6,
+    "new_weight": -7,
+    "function_unchanged": true,
+    "central_swing_window": [
+      0.6,
+      0.9
+    ],
+    "physical_corner_target_m": 0.003,
+    "tolerance_m": 0.002,
+    "commanded_swing_clearance_m": 0.006,
+    "reason": "Increase shortfall penalty16.7percent; do not alter geometry, phase masks, target height or scoring threshold."
+  },
+  "unchanged": {
+    "support_conditioned_yaw_max_multiplier": 1.1,
+    "yaw_weight": -5,
+    "all_other_rewards": true,
+    "support_weight": -12,
+    "raw_excess_weight": -1500,
+    "actor": 270,
+    "critic": 47,
+    "learning_rate": 0.000015,
+    "std": 0.04,
+    "Adam_and_weights_on_load": true,
+    "full_gyro_curriculum": true,
+    "physics": true,
+    "friction": [
+      0.65,
+      1.1
+    ],
+    "formal_v5_gates_seeds_noise_and_plan": true,
+    "hardware_interfaces": true
+  },
+  "preflight": [
+    "Preserve55 all training and diagnostic/auxiliary archives and failures; no overwrite or restart55.",
+    "Full native regression tests before any PPO, including exact native config comparison showing only core_clearance weight changed; require native loaded optimizer identity,270/47shapes,unchanged RNG and actual core_clearance=-7 receipt.",
+    "Require exact55 checkpoint and manifest;512env/600update guard; no optimizer/exploration reset.",
+    "All domain/material/servo/impulse/memory/lag probes and strict before_mixed16 count/per-start failures/recorded actual domains equal55. No historical-repeatability exception."
+  ],
+  "evaluation": [
+    "Original four48 plus all33fixed464 exposed development starts. Stop for analysis, no automatically selected intermediate or additional PPO.",
+    "Automatic auxiliary512 seed215 noiseOFF retains all failures. If risks remain, compare parent55 on exactly the same complete512/seed215 settings; not full-state/RNG pairing.",
+    "Additionally evaluate final56 on ALL512 exposed seed214 outcomes under the unchanged original55 auxiliary case (v7 with original-6 reward; evaluation-only). Compare all outcomes to archived55, including162 and359. Do not evaluate only the previously failed subset or replace original55 reports.",
+    "Only after complete reviews consider fresh500Hz contact/startup, video/export/interface checks and still-unused3600 holdout; do not claim any of these completed."
+  ],
+  "risks": [
+    "More clearance penalty can increase lift/landing impact, motor activity or yaw variation. Retain original stance, slip, raw clip, target-rate and first-episode gates; audit impacts before promotion.",
+    "Full gyro curriculum still has no upper-band gyro0 exposure. No domain narrowing or claim this gap is resolved.",
+    "1kg remains a point mass without intrinsic inertia; dimensions still requested. No physical match or hardware safety qualification."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

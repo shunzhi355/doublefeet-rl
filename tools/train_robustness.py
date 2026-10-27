@@ -14,19 +14,27 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
+SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step")
 FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
-                     "support_yaw_small_step")
+                     *SUPPORT_YAW_PROFILES)
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
 
 
 def auxiliary_evaluation_size(profile):
     """Match512 training cohorts for fractional focus and the new full-gyro rehearsal."""
     return 512 if profile in (*FRACTIONAL_GYRO_PROFILES, "upper_gyro_rehearsal_small_step",
-                             "support_yaw_small_step") else 16
+                             *SUPPORT_YAW_PROFILES) else 16
 
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "support_clearance_small_step":
+        _, settings = training_setup("support_yaw_small_step", usd)
+        old = "env.rewards.core_clearance.weight=-6.0"
+        if settings.count(old) != 1:
+            raise ValueError("Require exactly one unchanged round55 clearance weight")
+        return 115, ["env.rewards.core_clearance.weight=-7.0" if item == old else item
+                     for item in settings]
     if profile == "support_yaw_small_step":
         _, settings = training_setup("upper_gyro_rehearsal_small_step", usd)
         return 114, settings  # Only the explicitly selected v7 training task changes its reward.
@@ -254,6 +262,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "support_clearance_small_step" and (
+            args.checkpoint_sha256 != (
+                "a4ed8aa044e0a2e0c1e19b291031c9bb19c7b72fac6691724544e3cee313c62e")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "ec7173b8a1108c1ef35de7f31a42117f61f1622cb96967de5dfec5d8f25c95db")):
+        parser.error("Clearance repair trial requires the exact reviewed round55 research parent")
     if args.profile == "support_yaw_small_step" and (
             args.checkpoint_sha256 != (
                 "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1")
@@ -443,7 +458,7 @@ def main():
         *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
-    if args.profile == "support_yaw_small_step":
+    if args.profile in SUPPORT_YAW_PROFILES:
         training_task = "DoubleFeet-SupportYawMemoryWalk-v7"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
@@ -605,7 +620,7 @@ def main():
                 "--checkpoint-sha256", sha(training_resume),
                 "--output", str(output / "probe_learning_rate.json"),
                 *(["--unchanged"] if args.profile in UNCHANGED_SMALL_STEP_PROFILES else []),
-                *(["--task", training_task] if args.profile == "support_yaw_small_step" else []),
+                *(["--task", training_task] if args.profile in SUPPORT_YAW_PROFILES else []),
                 *[arg for item in [*setup, *noise] for arg in ("--override", item)],
             ])
             lr_path = output / "probe_learning_rate.json"

@@ -98,10 +98,13 @@ def main():
                 assert torch.isfinite(value).all()
                 assert (value >= base_cost).all() and (value <= base_cost * 1.1).all()
                 assert all(torch.equal(a, b) for a, b in zip(protected, snapshots, strict=True))
+                clearance_weight = env.reward_manager.get_term_cfg("core_clearance").weight
+                assert clearance_weight == cfg.rewards.core_clearance.weight
                 support_yaw_audit = dict(native_term_and_formula_verified=True,
                     extra_fraction=0.1, lead_steps=1, input_state_unchanged=True,
                     gate_min=float(gate.min()), gate_max=float(gate.max()),
-                    adds_actor_inputs=False, changes_acceptance_gates=False)
+                    adds_actor_inputs=False, changes_acceptance_gates=False,
+                    native_core_clearance_weight=clearance_weight)
             with torch.inference_mode():
                 before = runner.get_inference_policy(device=agent.device)(obs).clone()
                 runner.load(str(args.checkpoint))
