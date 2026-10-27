@@ -56,7 +56,7 @@ def historical_fields_differing(old, fresh):
     )
 
 
-def references(root):
+def references(root, *, require_current_source=True):
     """Verify all2048 paired original59/61 records, not only failing environments."""
     run = root / "outputs" / REFERENCE
     mp, cp = run / "manifest.json", run / "comparison.json"
@@ -66,8 +66,11 @@ def references(root):
     assert m["candidate_sha256"] == MODELS["61"]
     assert [c["seed"] for c in comparisons] == list(SEEDS)
     assert all(sha(run / n) == h for n, h in m["reference_file_sha256"].items())
-    assert all(sha(run / "frozen" / n) == sha(root / n) == h
-               for n, h in m["source_hashes"].items())
+    assert all(sha(run / "frozen" / n) == h for n, h in m["source_hashes"].items())
+    # The diagnostic launcher still requires unchanged current code. Historical
+    # read-only tests may audit the original frozen source after later additions.
+    if require_current_source:
+        assert all(sha(root / n) == h for n, h in m["source_hashes"].items())
     models, reports, cases = {}, {}, {}
     paths = {"reference_aux61_manifest.json": mp, "reference_comparison.json": cp}
     for version in MODELS:

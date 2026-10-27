@@ -1,0 +1,26 @@
+{
+  "design": "Bounded matched pair from61: continuation control then one new soft-landing reward; main-agent review between jobs",
+  "parent61_manifest_sha256": "fce7d1a8c42b6a3ea1084fd2cd4c460617983c25e2c208aa63589922a69260d5",
+  "parent61_checkpoint_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+  "evidence_motion_manifest_sha256": "87e520df16ee3cd01a0aaffcce0cb0c5294733e3f4caf95e144cade14af11ed7",
+  "evidence_motion_analysis_sha256": "35d901365120fa30ea6379c1e983c4e394a34b469a1c47a2482e716b514db7ca",
+  "evidence_contact_windows_sha256": "134a1677b29bb7db46f8ecbd398beca4db2369cd4d09ce3d08c5979fbe0706df",
+  "rationale": "All4096 observed instances survived. Eight fresh61 yaw failures had64.1-82.6percent of yaw squared error within60ms of either threshold contact onset; all61 cohorts46.2-47.2percent in about13.2percent time. This is association, not causal impact or instantaneous landing-speed evidence. Preserve old7 failures and fresh newseed216env214 failure; no score replacement.",
+  "jobs": [
+    {"profile": "soft_landing_matched_control", "task": "DoubleFeet-SupportYawMemoryWalk-v7", "label": "62a_control"},
+    {"profile": "soft_landing_small_step", "task": "DoubleFeet-SoftLandingMemoryWalk-v10", "label": "62b_soft_landing"}
+  ],
+  "budget_each": {"envs": 512, "updates": 600, "training_seed": 118, "auxiliary_seed": 218, "learning_rate": 0.000015, "effective_exploration_std": 0.03, "stored_std": 0.04, "learn_std": false, "expected_endpoint_iteration": 26365},
+  "checkpoint_selection": "Final600-update endpoint only, same61 parent for both; preserve all61 MLP/Adam and no optimizer reset. Single training seed per arm, no exact future solver RNG claim.",
+  "only_arm_difference": "v10 adds weight-0.25 times fixed near-ground downward velocity cost at four sole corners. Mean four corners, sum two feet; no other reward change.",
+  "cost_formula": "exp(-(max(corner_height,0)/0.006)^2)*min((max(-corner_vz-0.04,0)/0.04)^2,25); per-envsum<=50 and gated by existing moving flag",
+  "cost_semantics": "World-space corner velocity includes omega cross lever arm. No contact query, extra actor observations, temporal cache or new RNG.0.04m/s is a shaping allowance, not a measured hardware safety threshold. No global yaw-change cost.",
+  "unchanged": ["All physical domains, base+1kg pointmass, assets and torque-speed model", "Actor270/critic47 and histories", "50Hz policy/500Hz physics", "core clearance-7/support-12/support yawextra0.1", "Formal48+464 cases and all gates", "All prior failure reports and rollback"],
+  "preflight": ["Native full test suite", "Native config equality except one reward", "Original checkpoint, MLP, Adam, actualLR and sampling-noise audit", "Isolated nativev10 512env100tick equation and corner-geometry probe before BOTH arms, no learning or shared training state; control still trainsv7", "Strict parent before_mixed_walk control"],
+  "development_review": ["Both complete48 basic and464 extended starts", "Both complete original214/215/216/217 auxiliary512-env cohorts, preserve all outcomes", "Both new218 auxiliary512-env results and parent61 full218 control; reward-only bridge checked", "Review all yaw/clearance/support regressions, not only mean scores"],
+  "decision": "Reject a soft-landing upgrade that trades yaw improvement for clearance/support regression. Do not promote from survival, average score or favorable reruns. Retain both endpoints. Readiness must include full development and auxiliary review before independent3600;500Hz actual impact/velocity verification remains necessary before claiming softer real loading.",
+  "limits": ["No independent3600 consumption yet", "No hardware/UART action", "No get-up enablement", "No finite payload inertia or material calibration claimed", "No further sweep or automaticnextpair"],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

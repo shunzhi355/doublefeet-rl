@@ -19,7 +19,8 @@ def main():
                         choices=("DoubleFeet-AlignedMemoryWalk-v6",
                                  "DoubleFeet-SupportYawMemoryWalk-v7",
                                  "DoubleFeet-SupportYaw15MemoryWalk-v8",
-                                 "DoubleFeet-YawChangeMemoryWalk-v9"))
+                                 "DoubleFeet-YawChangeMemoryWalk-v9",
+                                 "DoubleFeet-SoftLandingMemoryWalk-v10"))
     parser.add_argument("--unchanged", action="store_true",
                         help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
     parser.add_argument("--audit-exploration03", action="store_true",
@@ -28,8 +29,9 @@ def main():
     if args.output.exists():
         parser.error("Fresh output required")
     if args.audit_exploration03 and (
-            not args.unchanged or args.task != "DoubleFeet-SupportYawMemoryWalk-v7"):
-        parser.error("Exploration03 audit requires unchanged v7 research continuation")
+            not args.unchanged or args.task not in (
+                "DoubleFeet-SupportYawMemoryWalk-v7", "DoubleFeet-SoftLandingMemoryWalk-v10")):
+        parser.error("Exploration03 audit requires unchanged v7/v10 research continuation")
     import gymnasium as gym
     import torch
     from isaaclab.app import launch_simulation
@@ -79,9 +81,11 @@ def main():
             cpu_rng, cuda_rng = torch.get_rng_state().clone(), torch.cuda.get_rng_state().clone()
             support_yaw_audit = None
             yaw_change_audit = None
+            soft_landing_audit = None
             if args.task in ("DoubleFeet-SupportYawMemoryWalk-v7",
                              "DoubleFeet-SupportYaw15MemoryWalk-v8",
-                             "DoubleFeet-YawChangeMemoryWalk-v9"):
+                             "DoubleFeet-YawChangeMemoryWalk-v9",
+                             "DoubleFeet-SoftLandingMemoryWalk-v10"):
                 from doublefeet_rl.gait_math import yaw_tracking_cost
                 from doublefeet_rl.reward_timing import forecast_gait
                 from doublefeet_rl.tasks.mdp.support_yaw_reward import support_yaw_error
@@ -129,6 +133,10 @@ def main():
                 from tools.yaw_change_checks import audit_native_yaw_change
 
                 yaw_change_audit = audit_native_yaw_change(wrapped.unwrapped)
+            if args.task == "DoubleFeet-SoftLandingMemoryWalk-v10":
+                from tools.soft_landing_checks import audit_native_soft_landing
+
+                soft_landing_audit = audit_native_soft_landing(wrapped.unwrapped)
             with torch.inference_mode():
                 before = runner.get_inference_policy(device=agent.device)(obs).clone()
                 runner.load(str(args.checkpoint))
@@ -170,6 +178,8 @@ def main():
                 report["support_yaw_audit"] = support_yaw_audit
             if yaw_change_audit is not None:
                 report["yaw_change_audit"] = yaw_change_audit
+            if soft_landing_audit is not None:
+                report["soft_landing_audit"] = soft_landing_audit
             if exploration03_audit is not None:
                 report["exploration03_audit"] = exploration03_audit
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")

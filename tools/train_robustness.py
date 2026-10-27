@@ -14,10 +14,11 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
+SOFT_LANDING_PROFILES = ("soft_landing_matched_control", "soft_landing_small_step")
 SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step",
                         "support_clearance_continue", "support_yaw15_small_step",
                         "support_yaw10_matched_control", "yaw_change_small_step",
-                        "exploration03_small_step")
+                        "exploration03_small_step", *SOFT_LANDING_PROFILES)
 FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
                      *SUPPORT_YAW_PROFILES)
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
@@ -31,6 +32,9 @@ def auxiliary_evaluation_size(profile):
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile in SOFT_LANDING_PROFILES:
+        _, settings = training_setup("exploration03_small_step", usd)
+        return 118, settings  # Same61parent,600updates; only opt-in v10 reward differs.
     if profile == "exploration03_small_step":
         # Round61: same57parent/117seed/v7/settings/budget as59; sampling only.
         # Preserve stored std_param=.04 and all weights/Adam. Native range
@@ -288,6 +292,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile in SOFT_LANDING_PROFILES and (
+            args.checkpoint_sha256 != (
+                "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "fce7d1a8c42b6a3ea1084fd2cd4c460617983c25e2c208aa63589922a69260d5")):
+        parser.error("Soft-landing pair requires the exact reviewed round61 research parent")
     if args.profile == "exploration03_small_step" and (
             args.checkpoint_sha256 != (
                 "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4")
@@ -525,6 +536,8 @@ def main():
                          else "DoubleFeet-SupportYawMemoryWalk-v7")
     if args.profile == "yaw_change_small_step":
         training_task = "DoubleFeet-YawChangeMemoryWalk-v9"
+    if args.profile == "soft_landing_small_step":
+        training_task = "DoubleFeet-SoftLandingMemoryWalk-v10"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -686,19 +699,25 @@ def main():
                 "--output", str(output / "probe_learning_rate.json"),
                 *(["--unchanged"] if args.profile in UNCHANGED_SMALL_STEP_PROFILES else []),
                 *(["--task", training_task] if args.profile in SUPPORT_YAW_PROFILES else []),
-                *(["--audit-exploration03"] if args.profile == "exploration03_small_step" else []),
+                *(["--audit-exploration03"] if args.profile in (
+                    "exploration03_small_step", *SOFT_LANDING_PROFILES) else []),
                 *[arg for item in [*setup, *noise] for arg in ("--override", item)],
             ])
             lr_path = output / "probe_learning_rate.json"
             lr_report = json.loads(lr_path.read_text())
             assert lr_report["accepted_preflight"]
             assert lr_report["checkpoint_sha256"] == sha(training_resume)
-            if args.profile == "exploration03_small_step":
+            if args.profile in ("exploration03_small_step", *SOFT_LANDING_PROFILES):
                 audit = lr_report["exploration03_audit"]
                 assert audit["effective_training_std"] == .03
                 assert audit["stored_std_parameter"] == .04
                 assert audit["mean_parameters_unchanged"] and audit["cache_restored"]
                 manifest["training_exploration"] = audit
+            if args.profile == "soft_landing_small_step":
+                audit = lr_report["soft_landing_audit"]
+                assert audit["native_formula_exact"] and audit["read_only_verified"]
+                assert audit["weight"] == -.25 and audit["no_contact_sensor_reads"]
+                manifest["soft_landing_audit"] = audit
             manifest["learning_rate_probe_sha256"] = sha(lr_path)
             save()
         if args.profile == "yaw_change_small_step":
@@ -712,6 +731,22 @@ def main():
             yaw_report = json.loads((output / "probe_yaw_change.json").read_text())
             assert yaw_report["accepted_preflight"] and yaw_report["real_step_cost_exact"]
             manifest["yaw_change_probe_sha256"] = sha(output / "probe_yaw_change.json")
+            save()
+        if args.profile in SOFT_LANDING_PROFILES:
+            # Isolated v10 preflight for BOTH arms; no state/RNG/optimizer is shared
+            # with either later training process. The control still trains v7 only.
+            run("probe_soft_landing", [
+                sys.executable, "-u", "-m", "tools.probe_soft_landing",
+                "--checkpoint", str(training_resume),
+                "--checkpoint-sha256", sha(training_resume),
+                "--output", str(output / "probe_soft_landing.json"),
+                *[arg for item in [*setup, *noise] for arg in ("--override", item)],
+            ])
+            report = json.loads((output / "probe_soft_landing.json").read_text())
+            assert report["accepted_preflight"] and report["native_formula_all512x100_exact"]
+            assert report["minimum_corner_geometry_matches_existing"]
+            manifest["soft_landing_probe_sha256"] = sha(output / "probe_soft_landing.json")
+            manifest["soft_landing_probe_task"] = report["task"]
             save()
         if memory:
             run(

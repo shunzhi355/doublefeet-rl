@@ -59,7 +59,7 @@ def test_report_changes_retained_not_waived():
 def test_all2048_historical_pairs_revalidated():
     from tools.trace_auxiliary61 import references
 
-    m, models, reports, cases, paths = references(Path.cwd())
+    m, models, reports, cases, paths = references(Path.cwd(), require_current_source=False)
     assert m["status"] == "awaiting_analysis"
     assert set(models) == {"59", "61"} and len(reports) == 8
     assert set(cases) == set(SEEDS) and len(paths) == 12
