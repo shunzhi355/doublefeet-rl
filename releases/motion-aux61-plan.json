@@ -1,0 +1,18 @@
+{
+  "purpose": "Describe dynamic yaw error after61: all exposed auxiliary cohorts, both59/61; no training or qualification",
+  "reference_aux61_manifest_sha256": "d93a6f9a3e315acbaac9c1cb985a2ea419491be7df73c6c38730f5fe94d247df",
+  "policies": [61, 59],
+  "seeds_in_order": [217, 216, 215, 214],
+  "envs_per_job": 512,
+  "seconds_per_job": 30,
+  "jobs": 8,
+  "total_start_policy_instances": 4096,
+  "hypothesis": "All7 historical61 yaw failures occur at initialmu.65-.7005 and massabove1.2972317934; squared mean-bias fraction is below2percent. Association is not causation. Inspect temporal error before selecting further training.",
+  "unchanged": ["Original512 cohorts and settings", "Original auxiliary observation corruption OFF", "Original model tensors", "All gates", "All historical scores and failure records", "No physics or sensor changes", "Base+1kg pointmass simplification"],
+  "record": ["Existing50Hz evaluator buffers, exported only after metrics", "Full initial state/domain/actor/Torch RNG pairing59vs61", "All fresh outcomes and historical differences, including new failures", "All4096 traces, not only7 failures"],
+  "analysis": ["Mean bias versus time-varying error", "Yaw, command and error spectra", "Actual and desired support phases", "First0.5s after nonzero impulses and outside", "First1s after command changes and outside", "All historical/fresh failure union plus full-cohort distributions"],
+  "limits": ["Not an exact replay of historical solver trajectories", "Not a causal domain ablation", "Not500Hz impact or hardware data", "Not a new acceptance test", "No auto62 selection or training", "Independent3600 remains unused"],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
