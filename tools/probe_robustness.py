@@ -24,6 +24,7 @@ def main():
                                           "DoubleFeet-BarrierWalk-v4",
                                           "DoubleFeet-MemoryBarrierWalk-v5",
                                           "DoubleFeet-AlignedMemoryWalk-v6",
+                                          "DoubleFeet-SupportYawMemoryWalk-v7",
                                           "DoubleFeet-MemoryRobustWalk-v5",
                                           "DoubleFeet-MemoryRobustLineFollow-v5"), required=True)
     material = parser.add_mutually_exclusive_group()

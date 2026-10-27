@@ -15,6 +15,9 @@ def main():
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--override", action="append", default=[])
+    parser.add_argument("--task", default="DoubleFeet-AlignedMemoryWalk-v6",
+                        choices=("DoubleFeet-AlignedMemoryWalk-v6",
+                                 "DoubleFeet-SupportYawMemoryWalk-v7"))
     parser.add_argument("--unchanged", action="store_true",
                         help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
     args = parser.parse_args()
@@ -47,7 +50,7 @@ def main():
     if args.unchanged:
         assert args.source_sha256 == args.checkpoint_sha256
     cfg, agent = resolve_task_config(
-        "DoubleFeet-AlignedMemoryWalk-v6", "rsl_rl_cfg_entry_point",
+        args.task, "rsl_rl_cfg_entry_point",
         overrides=["physics=newton_mjwarp", *args.override],
     )
     agent = handle_deprecated_rsl_rl_cfg(agent, importlib.metadata.version("rsl-rl-lib"))
@@ -56,7 +59,7 @@ def main():
     cfg.validate()
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
         wrapped = RslRlVecEnvWrapper(
-            gym.make("DoubleFeet-AlignedMemoryWalk-v6", cfg=cfg), clip_actions=agent.clip_actions
+            gym.make(args.task, cfg=cfg), clip_actions=agent.clip_actions
         )
         try:
             runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
@@ -67,6 +70,38 @@ def main():
             obs, _ = wrapped.reset()
             assert obs["policy"].shape == (512, 270) and obs["critic"].shape == (512, 47)
             cpu_rng, cuda_rng = torch.get_rng_state().clone(), torch.cuda.get_rng_state().clone()
+            support_yaw_audit = None
+            if args.task == "DoubleFeet-SupportYawMemoryWalk-v7":
+                from doublefeet_rl.gait_math import yaw_tracking_cost
+                from doublefeet_rl.reward_timing import forecast_gait
+                from doublefeet_rl.tasks.mdp.support_yaw_reward import support_yaw_error
+
+                env = wrapped.unwrapped
+                term = env.reward_manager.get_term_cfg("yaw_error")
+                assert term.func is support_yaw_error and term.weight == -5.0
+                assert term.params["extra_fraction"] == 0.1 and term.params["lead_steps"] == 1
+                assert term.params["tolerance"] == 0.06
+                gait = env.command_manager.get_term("gait")
+                sensor = term.params["sensor_cfg"]
+                force = env.scene.sensors[sensor.name].data.net_normal_forces_w.torch
+                velocity = env.scene["robot"].data.root_link_ang_vel_b.torch
+                command = env.command_manager.get_command("base_velocity")
+                protected = (force, velocity, command, gait.phase, gait.command,
+                             env.episode_length_buf)
+                snapshots = [v.clone() for v in protected]
+                _, desired = forecast_gait(gait.phase, gait.command, gait.moving, env.step_dt, 1)
+                loaded = 1 - torch.exp(-(force[:, sensor.body_ids].norm(dim=-1) / 0.5).square())
+                gate = torch.maximum(loaded.prod(-1), desired.clamp(0, 1).prod(-1))
+                base_cost = yaw_tracking_cost(velocity[:, 2] - command[:, 2], 0.06)
+                value = term.func(env, **term.params)
+                assert torch.equal(value, base_cost * (1 + 0.1 * gate))
+                assert torch.isfinite(value).all()
+                assert (value >= base_cost).all() and (value <= base_cost * 1.1).all()
+                assert all(torch.equal(a, b) for a, b in zip(protected, snapshots, strict=True))
+                support_yaw_audit = dict(native_term_and_formula_verified=True,
+                    extra_fraction=0.1, lead_steps=1, input_state_unchanged=True,
+                    gate_min=float(gate.min()), gate_max=float(gate.max()),
+                    adds_actor_inputs=False, changes_acceptance_gates=False)
             with torch.inference_mode():
                 before = runner.get_inference_policy(device=agent.device)(obs).clone()
                 runner.load(str(args.checkpoint))
@@ -98,6 +133,8 @@ def main():
                 "no_environment_step_or_optimizer_update": True,
                 "hardware_qualified": False,
             }
+            if support_yaw_audit is not None:
+                report["support_yaw_audit"] = support_yaw_audit
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             print(json.dumps(report))
         finally:

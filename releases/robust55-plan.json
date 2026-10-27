@@ -1,0 +1,76 @@
+{
+  "status": "preregistered_not_launched",
+  "date_asia_shanghai": "2026-10-27",
+  "name": "robust55_support_yaw_small_step_20261027",
+  "profile": "support_yaw_small_step",
+  "parent_round": 54,
+  "parent_checkpoint_sha256": "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1",
+  "parent_manifest_sha256": "8b511bad490e0796690db0477bc81e89674e6b0ab81dca6767a4eb1c2831c752",
+  "rationale": [
+    "54 original development509/512, auxiliary508/512; neither qualifies. Full6 observational traces retain all64 starts and60/64 original-gate outcomes, with same-run serialization integrity and recorded initial pairing.",
+    "Double-contact-associated oscillations dominate error energy in current failing cases; adding a small bounded training cost is a hypothesis, not causal attribution.",
+    "Choose54 as the current full-gyro continuation with improved same-domain auxiliary count508 versus parent51's505; both have509/512 development. Preserve51 and all historical failures.",
+    "Do not repeat round42's global yaw weight increase to-6, which regressed quality. Keep original-5 and increase only support-weighted cost by at most10%.",
+    "This experiment also adds600updates and training seed114; changes are confounded and cannot establish a causal reward effect. No intermediate/seed scan."
+  ],
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 114,
+    "auxiliary_seed": 214,
+    "auxiliary_envs": 512,
+    "endpoint_only": true
+  },
+  "training_task": "DoubleFeet-SupportYawMemoryWalk-v7",
+  "reward": {
+    "base": "min(((body_z_yaw_rate-command_yaw_rate)/0.06)^2,25)",
+    "original_weight": -5,
+    "multiplier": "1+0.1*max(product(1-exp(-(foot_normal_force/0.5)^2)), product(forecast_desired_contact))",
+    "maximum_multiplier": 1.1,
+    "forecast_lead_steps": 1,
+    "extra_actor_inputs": 0,
+    "risks": [
+      "Actual-load gating can still encourage altered support timing. Forecast clock prevents simply eliminating the added cost by unloading during desired double support; it is not a proof against reward gaming.",
+      "Keep original support weight-12 and all first-episode stance, clearance, clipping, slip, velocity and line gates. Reject regressions; do not change commanded duty, physics or score definitions."
+    ]
+  },
+  "unchanged": {
+    "training_override_list_vs54": true,
+    "actor": 270,
+    "critic": 47,
+    "learning_rate": 0.000015,
+    "std": 0.04,
+    "weights_and_Adam_state_on_load": true,
+    "physics": true,
+    "full_gyro_curriculum": true,
+    "friction": [
+      0.65,
+      1.1
+    ],
+    "mass_payload_point_kg": 1,
+    "all_other_rewards": true,
+    "formal_eval_task_family": "v5",
+    "formal_gates_seeds_and_noise": true
+  },
+  "preflight": [
+    "Require committed source and exact54 parent/checkpoint/reports.",
+    "Full native regression tests must pass; local Windows full suite currently435passed58skipped1pre-existing CRLF/LF asset-output failure, no generated asset modified.",
+    "Native LR/actor/memory and one read-only support-cost formula/state/RNG audit; native material/servo/impulse/lag-cohort probes.",
+    "Strict parent mixed16 control count, per-start failure signature and recorded actual domain; no repeatability waiver."
+  ],
+  "evaluation": [
+    "Original four48 starts; all33fixed464 development starts without subset filtering or historical gate changes.",
+    "Auxiliary512 noise-off training-domain diagnostic is not formal acceptance; inspect all failures and same-domain parent control before promotion.",
+    "If development passes, fresh500Hz startup/contact/overspeed, full video and export/interface review before considering unused3600 holdout.",
+    "Stop after final endpoint evaluation for analysis, never automatic next run."
+  ],
+  "limits": [
+    "Point-mass payload still lacks measured dimensions/inertia; keep documented until user provides size. No fabricated real-robot match.",
+    "Full gyro curriculum lacks upper-band gyro-delay-zero exposure; all existing exposed cases including those must remain in evaluation.",
+    "No real hardware actions, no automatic get-up; recovery still unqualified."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

@@ -1,0 +1,652 @@
+{
+  "status": "complete_descriptive_diagnostic_not_qualified",
+  "date_asia_shanghai": "2026-10-27",
+  "run": "motion54_observational_20261027",
+  "source_commit": "9bab029662dec17a427ba795580480b6d6fa4111",
+  "source_files": 314,
+  "manifest_sha256": "43279ebfde835d87456bf943076388a621a6bdbaf5343322a594b8b4852c7880",
+  "analysis_sha256": "a4f94da416ff263ed7338651d85cd603fd4a1a900d3d8226a008ddb8c823191c",
+  "native_tests": "480 passed, 50 warnings in14.87s",
+  "ppo_updates": 0,
+  "original54_development": {
+    "passed": 509,
+    "attempts": 512,
+    "all_survived": true,
+    "accepted": false
+  },
+  "original54_auxiliary": {
+    "passed": 508,
+    "attempts": 512,
+    "formal_acceptance": false
+  },
+  "current_diagnostic": {
+    "passed": 60,
+    "attempts": 64,
+    "all_first_episodes_survived": true,
+    "model54_passed": 29,
+    "model51_passed": 31,
+    "each_model_attempts": 32
+  },
+  "integrity": {
+    "same_run_report_history_mask_cpu_cuda_rng_unchanged": true,
+    "recorded_pair_initial_domain_state_actor_and_rng_equal": true,
+    "full_solver_state_or_future_rng_identity_claimed": false,
+    "historical_counts_not_replaced": true,
+    "original_exact_replay_run_remains_error": true,
+    "local_all64_analysis_recomputed": true,
+    "cross_platform_descriptive_reduction_tolerance": 1e-12,
+    "max_reduction_difference": 2.7755575615628914e-16,
+    "tolerance_scope": "Windows/Linux NumPy correlation/FFT reductions only; archive/report hashes exact and no acceptance threshold changed"
+  },
+  "all_results": [
+    {
+      "name": "model54_feedback_q1_qd1_trace",
+      "passed": 15,
+      "attempts": 16,
+      "historical_passed": 15,
+      "report_sha256": "0801f2670c3a3a5675b528932c0a8bc6567c818f24f8263d38390a662489d2d3",
+      "trace_sha256": "be124c2f0991edb39120e5d7ee355c7085e888ba02898355a9aea4f88c5ac23a",
+      "all_first_episodes_survived": true,
+      "per_environment": [
+        {
+          "index": 0,
+          "yaw_rmse": 0.05949776724841364,
+          "mean_yaw_error": 0.005918308046951505,
+          "both_contact_time_fraction": 0.41586206896551725,
+          "both_contact_error_energy_fraction": 0.8739139967988949,
+          "failures": []
+        },
+        {
+          "index": 1,
+          "yaw_rmse": 0.049053110186619765,
+          "mean_yaw_error": 0.002286487348730965,
+          "both_contact_time_fraction": 0.40758620689655173,
+          "both_contact_error_energy_fraction": 0.7849918075591862,
+          "failures": []
+        },
+        {
+          "index": 2,
+          "yaw_rmse": 0.04705300725916952,
+          "mean_yaw_error": -0.0010320011462919927,
+          "both_contact_time_fraction": 0.40413793103448276,
+          "both_contact_error_energy_fraction": 0.7409438505394492,
+          "failures": []
+        },
+        {
+          "index": 3,
+          "yaw_rmse": 0.04533548902150549,
+          "mean_yaw_error": 0.004459820348119106,
+          "both_contact_time_fraction": 0.4227586206896552,
+          "both_contact_error_energy_fraction": 0.7365413386487174,
+          "failures": []
+        },
+        {
+          "index": 4,
+          "yaw_rmse": 0.04830032629789499,
+          "mean_yaw_error": -0.0019603117768138903,
+          "both_contact_time_fraction": 0.39241379310344826,
+          "both_contact_error_energy_fraction": 0.7442684071496246,
+          "failures": []
+        },
+        {
+          "index": 5,
+          "yaw_rmse": 0.06046396530129405,
+          "mean_yaw_error": 0.003969954867477947,
+          "both_contact_time_fraction": 0.4096551724137931,
+          "both_contact_error_energy_fraction": 0.8349631202738329,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.04705579277623007,
+          "mean_yaw_error": 0.005571277733924317,
+          "both_contact_time_fraction": 0.4027586206896552,
+          "both_contact_error_energy_fraction": 0.7485924451518583,
+          "failures": []
+        },
+        {
+          "index": 7,
+          "yaw_rmse": 0.04434356961116499,
+          "mean_yaw_error": 0.0034985206153340122,
+          "both_contact_time_fraction": 0.40758620689655173,
+          "both_contact_error_energy_fraction": 0.7564732858934226,
+          "failures": []
+        },
+        {
+          "index": 8,
+          "yaw_rmse": 0.04962151477825821,
+          "mean_yaw_error": 0.005519173892760842,
+          "both_contact_time_fraction": 0.41586206896551725,
+          "both_contact_error_energy_fraction": 0.7915756561233337,
+          "failures": []
+        },
+        {
+          "index": 9,
+          "yaw_rmse": 0.04823857939183077,
+          "mean_yaw_error": 0.0039901889916429106,
+          "both_contact_time_fraction": 0.4006896551724138,
+          "both_contact_error_energy_fraction": 0.7154541754562104,
+          "failures": []
+        },
+        {
+          "index": 10,
+          "yaw_rmse": 0.046839608002551554,
+          "mean_yaw_error": -0.00144423748494993,
+          "both_contact_time_fraction": 0.40413793103448276,
+          "both_contact_error_energy_fraction": 0.7944238167329596,
+          "failures": []
+        },
+        {
+          "index": 11,
+          "yaw_rmse": 0.04865965993522408,
+          "mean_yaw_error": -0.0007457447854866242,
+          "both_contact_time_fraction": 0.4124137931034483,
+          "both_contact_error_energy_fraction": 0.8020832005349326,
+          "failures": []
+        },
+        {
+          "index": 12,
+          "yaw_rmse": 0.04323490947171974,
+          "mean_yaw_error": -0.005499260710102731,
+          "both_contact_time_fraction": 0.40758620689655173,
+          "both_contact_error_energy_fraction": 0.7261868685446091,
+          "failures": []
+        },
+        {
+          "index": 13,
+          "yaw_rmse": 0.040371134979960824,
+          "mean_yaw_error": 0.0014203139764642151,
+          "both_contact_time_fraction": 0.41517241379310343,
+          "both_contact_error_energy_fraction": 0.748073511662467,
+          "failures": []
+        },
+        {
+          "index": 14,
+          "yaw_rmse": 0.04797957838601945,
+          "mean_yaw_error": 0.0008613347613798647,
+          "both_contact_time_fraction": 0.39379310344827584,
+          "both_contact_error_energy_fraction": 0.7708263423183837,
+          "failures": []
+        },
+        {
+          "index": 15,
+          "yaw_rmse": 0.05023209721551812,
+          "mean_yaw_error": 0.0010904826515289988,
+          "both_contact_time_fraction": 0.43448275862068964,
+          "both_contact_error_energy_fraction": 0.727392549491129,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "name": "model51_feedback_q1_qd1_trace",
+      "passed": 16,
+      "attempts": 16,
+      "historical_passed": 15,
+      "report_sha256": "40b9000fe951a003c599fc1709429df8b5962afdc7d97ad6dbf42eba7ecc6f2c",
+      "trace_sha256": "106200a96a4cc6d543c9a69686f092b54bcd5ba898822b28bdd8a9e34371af5b",
+      "all_first_episodes_survived": true,
+      "per_environment": [
+        {
+          "index": 0,
+          "yaw_rmse": 0.05839064458119515,
+          "mean_yaw_error": -0.00043190503894383536,
+          "both_contact_time_fraction": 0.42344827586206896,
+          "both_contact_error_energy_fraction": 0.8912665781930685,
+          "failures": []
+        },
+        {
+          "index": 1,
+          "yaw_rmse": 0.049281136264332,
+          "mean_yaw_error": -0.001832318895432199,
+          "both_contact_time_fraction": 0.4103448275862069,
+          "both_contact_error_energy_fraction": 0.7802707586823352,
+          "failures": []
+        },
+        {
+          "index": 2,
+          "yaw_rmse": 0.05040091089453538,
+          "mean_yaw_error": -0.004804045025516173,
+          "both_contact_time_fraction": 0.40827586206896554,
+          "both_contact_error_energy_fraction": 0.7970057163378732,
+          "failures": []
+        },
+        {
+          "index": 3,
+          "yaw_rmse": 0.04705547585504372,
+          "mean_yaw_error": 0.0006561275292187929,
+          "both_contact_time_fraction": 0.4144827586206897,
+          "both_contact_error_energy_fraction": 0.788611398533269,
+          "failures": []
+        },
+        {
+          "index": 4,
+          "yaw_rmse": 0.04664012574888336,
+          "mean_yaw_error": -0.004573370002386771,
+          "both_contact_time_fraction": 0.41586206896551725,
+          "both_contact_error_energy_fraction": 0.7519935210943893,
+          "failures": []
+        },
+        {
+          "index": 5,
+          "yaw_rmse": 0.05889744397271052,
+          "mean_yaw_error": -0.0021766086970455944,
+          "both_contact_time_fraction": 0.416551724137931,
+          "both_contact_error_energy_fraction": 0.8561263046752288,
+          "failures": []
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.04774826572340861,
+          "mean_yaw_error": -0.000535586159034022,
+          "both_contact_time_fraction": 0.4103448275862069,
+          "both_contact_error_energy_fraction": 0.7971517144121631,
+          "failures": []
+        },
+        {
+          "index": 7,
+          "yaw_rmse": 0.04552300198964936,
+          "mean_yaw_error": -0.004087841190751,
+          "both_contact_time_fraction": 0.41586206896551725,
+          "both_contact_error_energy_fraction": 0.7906580604512806,
+          "failures": []
+        },
+        {
+          "index": 8,
+          "yaw_rmse": 0.04759713776200833,
+          "mean_yaw_error": -0.0006409877956973324,
+          "both_contact_time_fraction": 0.42344827586206896,
+          "both_contact_error_energy_fraction": 0.7834029941600791,
+          "failures": []
+        },
+        {
+          "index": 9,
+          "yaw_rmse": 0.046924757392852685,
+          "mean_yaw_error": 0.000016770849630622002,
+          "both_contact_time_fraction": 0.4241379310344828,
+          "both_contact_error_energy_fraction": 0.6805649609244477,
+          "failures": []
+        },
+        {
+          "index": 10,
+          "yaw_rmse": 0.04679179818001688,
+          "mean_yaw_error": -0.005740054464047967,
+          "both_contact_time_fraction": 0.4027586206896552,
+          "both_contact_error_energy_fraction": 0.7626743621471345,
+          "failures": []
+        },
+        {
+          "index": 11,
+          "yaw_rmse": 0.05093187647003138,
+          "mean_yaw_error": -0.006258324938344544,
+          "both_contact_time_fraction": 0.40827586206896554,
+          "both_contact_error_energy_fraction": 0.8161928483664418,
+          "failures": []
+        },
+        {
+          "index": 12,
+          "yaw_rmse": 0.04799522953707418,
+          "mean_yaw_error": -0.008357255317206526,
+          "both_contact_time_fraction": 0.4324137931034483,
+          "both_contact_error_energy_fraction": 0.808958545925242,
+          "failures": []
+        },
+        {
+          "index": 13,
+          "yaw_rmse": 0.0365789891190186,
+          "mean_yaw_error": -0.002393621673871731,
+          "both_contact_time_fraction": 0.42758620689655175,
+          "both_contact_error_energy_fraction": 0.7278523796956331,
+          "failures": []
+        },
+        {
+          "index": 14,
+          "yaw_rmse": 0.04668545488061339,
+          "mean_yaw_error": -0.001605946197543807,
+          "both_contact_time_fraction": 0.4,
+          "both_contact_error_energy_fraction": 0.7720773342969899,
+          "failures": []
+        },
+        {
+          "index": 15,
+          "yaw_rmse": 0.05078577174588892,
+          "mean_yaw_error": -0.0014088560859191006,
+          "both_contact_time_fraction": 0.43310344827586206,
+          "both_contact_error_energy_fraction": 0.7466454805791443,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "name": "model54_mixed_line_1_trace",
+      "passed": 7,
+      "attempts": 8,
+      "historical_passed": 7,
+      "report_sha256": "ce2c935006c18ac7b36efcee67d4809f134f0ec0824c4c19d9f510ce7c1f1820",
+      "trace_sha256": "6f89d2e46faec75bcdbdaf35bf6cb9bc6e9c23fb0558cbc7ba1e16ffa98b973e",
+      "all_first_episodes_survived": true,
+      "per_environment": [
+        {
+          "index": 0,
+          "yaw_rmse": 0.04830868649839741,
+          "mean_yaw_error": -0.000019971445912257736,
+          "both_contact_time_fraction": 0.41194630872483223,
+          "both_contact_error_energy_fraction": 0.579501435283345,
+          "failures": []
+        },
+        {
+          "index": 1,
+          "yaw_rmse": 0.06322811259334278,
+          "mean_yaw_error": 0.004487856627354436,
+          "both_contact_time_fraction": 0.42375838926174497,
+          "both_contact_error_energy_fraction": 0.8490348717697869,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "index": 2,
+          "yaw_rmse": 0.048139073980463305,
+          "mean_yaw_error": -0.0032507071964405225,
+          "both_contact_time_fraction": 0.4140939597315436,
+          "both_contact_error_energy_fraction": 0.7363046452707745,
+          "failures": []
+        },
+        {
+          "index": 3,
+          "yaw_rmse": 0.05076434554039637,
+          "mean_yaw_error": -0.00289393377129376,
+          "both_contact_time_fraction": 0.4104697986577181,
+          "both_contact_error_energy_fraction": 0.7473327285691392,
+          "failures": []
+        },
+        {
+          "index": 4,
+          "yaw_rmse": 0.04956560318497992,
+          "mean_yaw_error": -0.01077576700508932,
+          "both_contact_time_fraction": 0.4025503355704698,
+          "both_contact_error_energy_fraction": 0.7314790406254349,
+          "failures": []
+        },
+        {
+          "index": 5,
+          "yaw_rmse": 0.04904099669428505,
+          "mean_yaw_error": -0.003689832239218006,
+          "both_contact_time_fraction": 0.39691275167785234,
+          "both_contact_error_energy_fraction": 0.6735167507842941,
+          "failures": []
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.052405096973229225,
+          "mean_yaw_error": -0.00009687244040491497,
+          "both_contact_time_fraction": 0.4212080536912752,
+          "both_contact_error_energy_fraction": 0.8034919561247975,
+          "failures": []
+        },
+        {
+          "index": 7,
+          "yaw_rmse": 0.048166835212908765,
+          "mean_yaw_error": -0.008428420436001326,
+          "both_contact_time_fraction": 0.4079194630872483,
+          "both_contact_error_energy_fraction": 0.6391973455554415,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "name": "model51_mixed_line_1_trace",
+      "passed": 7,
+      "attempts": 8,
+      "historical_passed": 7,
+      "report_sha256": "8a8c3efb16e57626d9e91775d3f6e5c562f0827846b0159de2abc81ef92fde7e",
+      "trace_sha256": "56ca8580e802cd54f5ec3e59b6d84efa48b52881e49929bb1275c44d6dc86d89",
+      "all_first_episodes_survived": true,
+      "per_environment": [
+        {
+          "index": 0,
+          "yaw_rmse": 0.04732134721411012,
+          "mean_yaw_error": -0.0020907871519768575,
+          "both_contact_time_fraction": 0.42590604026845635,
+          "both_contact_error_energy_fraction": 0.6331827109108632,
+          "failures": []
+        },
+        {
+          "index": 1,
+          "yaw_rmse": 0.06308969997418402,
+          "mean_yaw_error": 0.0012056763611746413,
+          "both_contact_time_fraction": 0.4323489932885906,
+          "both_contact_error_energy_fraction": 0.8612978075319537,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "index": 2,
+          "yaw_rmse": 0.05168616899144583,
+          "mean_yaw_error": -0.006606758211719048,
+          "both_contact_time_fraction": 0.41758389261744966,
+          "both_contact_error_energy_fraction": 0.7624631340567344,
+          "failures": []
+        },
+        {
+          "index": 3,
+          "yaw_rmse": 0.05206941496335881,
+          "mean_yaw_error": -0.005585829499458907,
+          "both_contact_time_fraction": 0.4285906040268456,
+          "both_contact_error_energy_fraction": 0.7981512651776617,
+          "failures": []
+        },
+        {
+          "index": 4,
+          "yaw_rmse": 0.0530513303899016,
+          "mean_yaw_error": -0.01289646185982985,
+          "both_contact_time_fraction": 0.40993288590604027,
+          "both_contact_error_energy_fraction": 0.758527792756404,
+          "failures": []
+        },
+        {
+          "index": 5,
+          "yaw_rmse": 0.05068960904656315,
+          "mean_yaw_error": -0.0054905888526044135,
+          "both_contact_time_fraction": 0.4091275167785235,
+          "both_contact_error_energy_fraction": 0.7005236818725027,
+          "failures": []
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.05303365238883383,
+          "mean_yaw_error": -0.0026144211783367616,
+          "both_contact_time_fraction": 0.4214765100671141,
+          "both_contact_error_energy_fraction": 0.7879506679074473,
+          "failures": []
+        },
+        {
+          "index": 7,
+          "yaw_rmse": 0.04625939730600115,
+          "mean_yaw_error": -0.011348414632613652,
+          "both_contact_time_fraction": 0.41248322147651006,
+          "both_contact_error_energy_fraction": 0.6906793099700994,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "name": "model54_mixed_line_7_trace",
+      "passed": 7,
+      "attempts": 8,
+      "historical_passed": 7,
+      "report_sha256": "41f18a8230e95377bcce493cc22b6591582d905d957ad06bb91c06b2960689b6",
+      "trace_sha256": "f389aa404eea9d5ec4d2a1c650598d1f12a7afaf8849c69d7b33ce853895f302",
+      "all_first_episodes_survived": true,
+      "per_environment": [
+        {
+          "index": 0,
+          "yaw_rmse": 0.046363703602104615,
+          "mean_yaw_error": 0.0005521191255073844,
+          "both_contact_time_fraction": 0.3983892617449664,
+          "both_contact_error_energy_fraction": 0.7918983248325512,
+          "failures": []
+        },
+        {
+          "index": 1,
+          "yaw_rmse": 0.051584423959221797,
+          "mean_yaw_error": -0.004526515435927466,
+          "both_contact_time_fraction": 0.4061744966442953,
+          "both_contact_error_energy_fraction": 0.8316950805177695,
+          "failures": []
+        },
+        {
+          "index": 2,
+          "yaw_rmse": 0.04807905355249345,
+          "mean_yaw_error": 0.00435746667487078,
+          "both_contact_time_fraction": 0.4306040268456376,
+          "both_contact_error_energy_fraction": 0.8083798627578664,
+          "failures": []
+        },
+        {
+          "index": 3,
+          "yaw_rmse": 0.06082976429959919,
+          "mean_yaw_error": 0.0006291466720727266,
+          "both_contact_time_fraction": 0.396510067114094,
+          "both_contact_error_energy_fraction": 0.800243531360797,
+          "failures": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "index": 4,
+          "yaw_rmse": 0.04459336282452175,
+          "mean_yaw_error": -0.009084449435159214,
+          "both_contact_time_fraction": 0.40053691275167785,
+          "both_contact_error_energy_fraction": 0.6119288478423565,
+          "failures": []
+        },
+        {
+          "index": 5,
+          "yaw_rmse": 0.049640119114153905,
+          "mean_yaw_error": -0.005427591510651471,
+          "both_contact_time_fraction": 0.41503355704697986,
+          "both_contact_error_energy_fraction": 0.8058927339815631,
+          "failures": []
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.04821806839485414,
+          "mean_yaw_error": -0.0020206629698971074,
+          "both_contact_time_fraction": 0.40187919463087246,
+          "both_contact_error_energy_fraction": 0.7326279106833018,
+          "failures": []
+        },
+        {
+          "index": 7,
+          "yaw_rmse": 0.04983737967874875,
+          "mean_yaw_error": -0.0009553127543963242,
+          "both_contact_time_fraction": 0.4174496644295302,
+          "both_contact_error_energy_fraction": 0.7718931883210409,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "name": "model51_mixed_line_7_trace",
+      "passed": 8,
+      "attempts": 8,
+      "historical_passed": 8,
+      "report_sha256": "e1a11581b1cbf56066fefa0779222386cc1bef10f204406e4d7a3a4b8e90bf9c",
+      "trace_sha256": "038a4610f851c45704cedad979affee2afc61db656a1b49430ace2f700f50781",
+      "all_first_episodes_survived": true,
+      "per_environment": [
+        {
+          "index": 0,
+          "yaw_rmse": 0.043837623586714496,
+          "mean_yaw_error": -0.005141106338049566,
+          "both_contact_time_fraction": 0.41006711409395974,
+          "both_contact_error_energy_fraction": 0.8191424240883644,
+          "failures": []
+        },
+        {
+          "index": 1,
+          "yaw_rmse": 0.04973440837007425,
+          "mean_yaw_error": -0.007058217343811771,
+          "both_contact_time_fraction": 0.4260402684563758,
+          "both_contact_error_energy_fraction": 0.8094156169600228,
+          "failures": []
+        },
+        {
+          "index": 2,
+          "yaw_rmse": 0.05062782413640603,
+          "mean_yaw_error": 0.002565022119502193,
+          "both_contact_time_fraction": 0.4336912751677852,
+          "both_contact_error_energy_fraction": 0.8268465121605131,
+          "failures": []
+        },
+        {
+          "index": 3,
+          "yaw_rmse": 0.05927361615716551,
+          "mean_yaw_error": 0.0003526231817019816,
+          "both_contact_time_fraction": 0.40456375838926173,
+          "both_contact_error_energy_fraction": 0.7792719890370511,
+          "failures": []
+        },
+        {
+          "index": 4,
+          "yaw_rmse": 0.04729107765007451,
+          "mean_yaw_error": -0.013526512518768893,
+          "both_contact_time_fraction": 0.4134228187919463,
+          "both_contact_error_energy_fraction": 0.6676002168061895,
+          "failures": []
+        },
+        {
+          "index": 5,
+          "yaw_rmse": 0.04981050651235993,
+          "mean_yaw_error": -0.007987264587322013,
+          "both_contact_time_fraction": 0.42013422818791946,
+          "both_contact_error_energy_fraction": 0.8155912288789059,
+          "failures": []
+        },
+        {
+          "index": 6,
+          "yaw_rmse": 0.04819949534191187,
+          "mean_yaw_error": -0.004400288470811367,
+          "both_contact_time_fraction": 0.41583892617449664,
+          "both_contact_error_energy_fraction": 0.7622768564895275,
+          "failures": []
+        },
+        {
+          "index": 7,
+          "yaw_rmse": 0.051887417753770475,
+          "mean_yaw_error": -0.0004325735433677199,
+          "both_contact_time_fraction": 0.4249664429530201,
+          "both_contact_error_energy_fraction": 0.8005132925521854,
+          "failures": []
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "All64 starts were reviewed, not only failures. Both-contact error-energy fractions ranged approximately0.58..0.89 while occupying approximately0.39..0.43 of quality samples.",
+    "The four current yaw failures have both-contact energy fractions0.8002..0.8613, low mean bias, and are not explained solely by push windows. This is association, not proof of contact-caused instability.",
+    "Fixed old/new evaluator repeatability audit produced15/15/15/16 with identical recorded initial conditions. Favorable repeats cannot erase original failures or establish logging causality.",
+    "Round54 is not qualified. Keep original509/512 and auxiliary508/512 records. No new independent3600 block was used."
+  ],
+  "archive": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/motion54_observational_20261027.tar.gz",
+    "sha256": "b92bde7a13f5a88c820f85c069428e6d062b3909367a8fbabce76a39cb695ffd",
+    "files": 360,
+    "bytes": 99010862,
+    "name": "motion54_observational_20261027.tar.gz",
+    "remote_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_verified": true,
+    "github_asset_id": 680163891
+  },
+  "next": "One bounded training55 support-conditioned yaw experiment, preregistered separately; no automatic acceptance or unbounded seed search.",
+  "payload_limit": "1kg point mass at old base COM; dimensions/intrinsic inertia still unknown; user dimension question pending.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

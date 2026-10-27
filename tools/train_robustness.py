@@ -14,17 +14,22 @@ from tools.refine_payload import overrides, policy_noise_overrides
 from tools.train_payload import passed_starts, sha
 
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
-FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step")
+FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
+                     "support_yaw_small_step")
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
 
 
 def auxiliary_evaluation_size(profile):
     """Match512 training cohorts for fractional focus and the new full-gyro rehearsal."""
-    return 512 if profile in (*FRACTIONAL_GYRO_PROFILES, "upper_gyro_rehearsal_small_step") else 16
+    return 512 if profile in (*FRACTIONAL_GYRO_PROFILES, "upper_gyro_rehearsal_small_step",
+                             "support_yaw_small_step") else 16
 
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "support_yaw_small_step":
+        _, settings = training_setup("upper_gyro_rehearsal_small_step", usd)
+        return 114, settings  # Only the explicitly selected v7 training task changes its reward.
     if profile == "upper_gyro_rehearsal_small_step":
         _, settings = training_setup("upper_gyro_small_step", usd)
         return 113, settings
@@ -249,6 +254,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "support_yaw_small_step" and (
+            args.checkpoint_sha256 != (
+                "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "8b511bad490e0796690db0477bc81e89674e6b0ab81dca6767a4eb1c2831c752")):
+        parser.error("Support yaw trial requires the exact reviewed round54 parent")
     if args.profile in ("three_quarter_gyro_small_step", "upper_gyro_rehearsal_small_step") and (
             args.checkpoint_sha256 != (
                 "598282fb62e463b182da780bf2d72be85f9187368ab6dcd5d45dd4bc09d07799")
@@ -431,6 +443,8 @@ def main():
         *FULL_GYRO_PROFILES, "half_gyro_small_step", "three_quarter_gyro_small_step",
     ):
         training_task = "DoubleFeet-AlignedMemoryWalk-v6"
+    if args.profile == "support_yaw_small_step":
+        training_task = "DoubleFeet-SupportYawMemoryWalk-v7"
     baseline = frozen / "outputs/robust_inputs/baseline_10687.pt"
     assert sha(usd) == PAYLOAD_SHA and sha(baseline) == MODEL_SHA
     resume = baseline
@@ -591,6 +605,7 @@ def main():
                 "--checkpoint-sha256", sha(training_resume),
                 "--output", str(output / "probe_learning_rate.json"),
                 *(["--unchanged"] if args.profile in UNCHANGED_SMALL_STEP_PROFILES else []),
+                *(["--task", training_task] if args.profile == "support_yaw_small_step" else []),
                 *[arg for item in [*setup, *noise] for arg in ("--override", item)],
             ])
             lr_path = output / "probe_learning_rate.json"
