@@ -1,0 +1,82 @@
+{
+  "date_utc": "2026-10-27",
+  "scope": "Diagnostic motion evidence only; not qualification or replacement of historical scores",
+  "run": "motion_aux61_all_cohorts_20261027",
+  "source_commit": "f0c722be6ab7e522c85bcae250a1ac5abfa8a33f",
+  "source_files_verified": 411,
+  "manifest_sha256": "87e520df16ee3cd01a0aaffcce0cb0c5294733e3f4caf95e144cade14af11ed7",
+  "analysis_sha256": "35d901365120fa30ea6379c1e983c4e394a34b469a1c47a2482e716b514db7ca",
+  "archive": {
+    "name": "motion_aux61_all_cohorts_20261027.tar.gz",
+    "bytes": 1515876749,
+    "files_verified": 464,
+    "sha256": "8834a0cde0e4316ef854192cec31416cc085a6947fd8e25505cb6223dccb5fbd",
+    "remote_full_inventory_verified": true,
+    "local_full_stream_inventory_verified": true,
+    "local_all4096_semantic_review_exit_code": 0,
+    "github_asset_id": 681661865,
+    "github_digest_and_size_verified": true,
+    "all_three_copies_verified": true,
+    "transfer": "Workstation direct GitHub release upload, then GitHub to local; interrupted slow SCP partial retained and never used"
+  },
+  "raw_contact_analysis": {
+    "name": "doublefeet_motionaux61_contact_windows.json",
+    "bytes": 6779313,
+    "sha256": "134a1677b29bb7db46f8ecbd398beca4db2369cd4d09ce3d08c5979fbe0706df",
+    "github_asset_id": 681650402,
+    "all_three_copies_verified": true
+  },
+  "raw_contact_source": {
+    "name": "doublefeet_motionaux61_contact_windows.py",
+    "bytes": 5391,
+    "sha256": "b7936884cb6401fd02299f300ab7ed357680e36b10eb0c6e8a479c87f02a6463",
+    "github_asset_id": 681671021,
+    "all_three_copies_verified": true
+  },
+  "clean_contact_source": {
+    "path": "releases/analysis/motion_aux61_contact_windows.py",
+    "sha256": "4059ca540ed853458a22feaf8318de3a5ceeb4d4e9a78a3f60ab91e3b43b6357",
+    "reanalysis_sha256": "39d8ea6c4bc0ec0b2985ad6f3048102eff900dde6ac2e9b042cc20c1870ba86d",
+    "all4096_exact_except_source_hash": true
+  },
+  "all4096_survived": true,
+  "seed_order": [
+    217,
+    216,
+    215,
+    214
+  ],
+  "fresh61_passed": [
+    510,
+    511,
+    510,
+    509
+  ],
+  "historical61_passed": [
+    510,
+    512,
+    510,
+    509
+  ],
+  "fresh59_passed": [
+    510,
+    511,
+    509,
+    509
+  ],
+  "historical59_passed": [
+    510,
+    511,
+    510,
+    509
+  ],
+  "all_original_scores_retained": true,
+  "all_eight_initial_pairing_and_postexport_nonmutation_proofs_verified": true,
+  "historical_trajectory_equality_claimed": false,
+  "sampling_hz": 50,
+  "auxiliary_observation_corruption": false,
+  "impact_causality_claimed": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

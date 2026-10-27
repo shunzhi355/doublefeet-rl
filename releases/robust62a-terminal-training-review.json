@@ -1,0 +1,236 @@
+{
+  "status": "terminal600_and_basic48_reviewed_NOT_QUALIFIED",
+  "review_sha256": "3aeab64fc4768a8652e1a4f084c0554540f7a7fa8834b423042cc8fbc89dc772",
+  "review_bytes": 1268146,
+  "manifest_sha256": "1598730ceb67e61ee6ecc95b31bf76a117f0179d917d3d0d8709894feb874f5c",
+  "candidate_sha256": "8ef462e6e8c9e06b8b98db0faa0e1a5da4685070cf995b4a45bbcb6dd8ddf2be",
+  "train_log_sha256": "bd924b173e9dddae28be0a4f92df0d2a91801aae5445972f40357d8a0b3f953d",
+  "inner_manifest_sha256": "e01509c67f916f929ee8fffc9b63360185fce0fb4ae554ebdfae9b57d5c9374a",
+  "native_lr_probe_sha256": "48482db8ef572533cc8f59c2d758bfa7355877bf32d959a26338ad0335f62027",
+  "soft_landing_probe_sha256": "ac61f80deadcd2d98533b4b94ce6e43fa9e2669eb6c6c94768e4d5502d851dff",
+  "formal48": [
+    {
+      "name": "mixed_walk",
+      "passed": 16,
+      "attempts": 16,
+      "survivors": 16,
+      "full_laps": null,
+      "minimum_clear": 0.6498673558235168,
+      "minimum_stance": 0.9091954231262207,
+      "max_yaw": 0.049876,
+      "failures": []
+    },
+    {
+      "name": "nominal_walk",
+      "passed": 16,
+      "attempts": 16,
+      "survivors": 16,
+      "full_laps": null,
+      "minimum_clear": 0.6816976070404053,
+      "minimum_stance": 0.9354838132858276,
+      "max_yaw": 0.026289,
+      "failures": []
+    },
+    {
+      "name": "mixed_line",
+      "passed": 8,
+      "attempts": 8,
+      "survivors": 8,
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "minimum_clear": 0.6164171099662781,
+      "minimum_stance": 0.9736018180847168,
+      "max_yaw": 0.057411,
+      "failures": []
+    },
+    {
+      "name": "nominal_line",
+      "passed": 8,
+      "attempts": 8,
+      "survivors": 8,
+      "full_laps": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "minimum_clear": 0.7294785380363464,
+      "minimum_stance": 0.9404922127723694,
+      "max_yaw": 0.031286,
+      "failures": []
+    }
+  ],
+  "auxiliary218_passed": 510,
+  "auxiliary218_survivors": 512,
+  "auxiliary218_report_sha256": "3db63f926d3e7a85dc06a357c82aeb6fbc577a1d6b8ad117877e8360be8273ba",
+  "auxiliary218_failures": [
+    {
+      "env": 158,
+      "metrics": {
+        "index": 158,
+        "mean_speed_m_s": 0.058612,
+        "mean_command_speed_m_s": 0.06,
+        "speed_rmse_m_s": 0.008959,
+        "yaw_rate_rmse_rad_s": 0.066415,
+        "mean_yaw_rate_rad_s": 0.051378,
+        "mean_command_yaw_rate_rad_s": 0.06206,
+        "feet_phase": [
+          {
+            "swing_samples": 377,
+            "stance_samples": 870,
+            "swing_unloaded_fraction": 1,
+            "stance_loaded_fraction": 1,
+            "swing_reference_height_mean_m": 0.013410692103207111,
+            "swing_reference_height_p95_m": 0.017919909209012985,
+            "swing_minimum_clearance_mean_m": 0.002596823964267969,
+            "swing_clear_fraction": 0.7692307829856873
+          },
+          {
+            "swing_samples": 377,
+            "stance_samples": 870,
+            "swing_unloaded_fraction": 1,
+            "stance_loaded_fraction": 1,
+            "swing_reference_height_mean_m": 0.013051196932792664,
+            "swing_reference_height_p95_m": 0.016946686431765556,
+            "swing_minimum_clearance_mean_m": 0.003100057365372777,
+            "swing_clear_fraction": 0.8965517282485962
+          }
+        ],
+        "cross_track_mean_m": 0,
+        "cross_track_signed_mean_m": 0,
+        "cross_track_p95_m": 0,
+        "raw_clip_fraction": 0,
+        "joint_clip_fractions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_reference_slip_m_s": 0.007947,
+        "foot_contact_slip_m_s": [
+          0.0074399737641215324,
+          0.00846301019191742
+        ],
+        "contact_phase_agreement": 0.962759,
+        "target_rate_pass": true,
+        "stage_failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "line_failures": [
+          "not_line_task"
+        ]
+      },
+      "mu": 0.6499999761581421,
+      "mass": 1.3635059595108032,
+      "action_delay": 1,
+      "measurement_delays": {
+        "base_ang_vel": 1,
+        "projected_gravity": 1,
+        "joint_pos": 1,
+        "joint_vel": 0
+      }
+    },
+    {
+      "env": 294,
+      "metrics": {
+        "index": 294,
+        "mean_speed_m_s": 0.060597,
+        "mean_command_speed_m_s": 0.06,
+        "speed_rmse_m_s": 0.01161,
+        "yaw_rate_rmse_rad_s": 0.06067,
+        "mean_yaw_rate_rad_s": 0.013871,
+        "mean_command_yaw_rate_rad_s": 0.020185,
+        "feet_phase": [
+          {
+            "swing_samples": 377,
+            "stance_samples": 870,
+            "swing_unloaded_fraction": 0.9575596451759338,
+            "stance_loaded_fraction": 0.9931034445762634,
+            "swing_reference_height_mean_m": 0.012724167667329311,
+            "swing_reference_height_p95_m": 0.017548395320773125,
+            "swing_minimum_clearance_mean_m": 0.002657459583133459,
+            "swing_clear_fraction": 0.7984084486961365
+          },
+          {
+            "swing_samples": 377,
+            "stance_samples": 870,
+            "swing_unloaded_fraction": 1,
+            "stance_loaded_fraction": 0.9816091656684875,
+            "swing_reference_height_mean_m": 0.012974761426448822,
+            "swing_reference_height_p95_m": 0.017371350899338722,
+            "swing_minimum_clearance_mean_m": 0.003995573613792658,
+            "swing_clear_fraction": 0.9230769276618958
+          }
+        ],
+        "cross_track_mean_m": 0,
+        "cross_track_signed_mean_m": 0,
+        "cross_track_p95_m": 0,
+        "raw_clip_fraction": 0,
+        "joint_clip_fractions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "contact_reference_slip_m_s": 0.009389,
+        "foot_contact_slip_m_s": [
+          0.010263309814035892,
+          0.008476014249026775
+        ],
+        "contact_phase_agreement": 0.924138,
+        "target_rate_pass": true,
+        "stage_failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "line_failures": [
+          "not_line_task"
+        ]
+      },
+      "mu": 0.6499999761581421,
+      "mass": 1.233350157737732,
+      "action_delay": 1,
+      "measurement_delays": {
+        "base_ang_vel": 0,
+        "projected_gravity": 0,
+        "joint_pos": 1,
+        "joint_vel": 1
+      }
+    }
+  ],
+  "minimum_aux_clear": 0.5702917575836182,
+  "minimum_aux_stance": 0.9011493921279907,
+  "all600_updates_and16_adam_steps_verified": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "review_scope": "All420 frozen sources; all600 logs and16 Adam counters; all48 basic pairs versus61; all512 new218 gates recomputed; no simulation or checkpoint mutation",
+  "full_review_file": "doublefeet-round62a-terminal-review.json",
+  "full_review_sha256": "3aeab64fc4768a8652e1a4f084c0554540f7a7fa8834b423042cc8fbc89dc772",
+  "full_review_local_and_workstation_verified": true,
+  "full_review_github_archived": false,
+  "review_source_sha256": "3aa32ac7ffca0c33a4367b52776b128e1b86ed7b1688c066c5037581ded7a37b",
+  "decision": "Retain62a unchanged continuation control. Two218yaw failures158(.066415) and294(.060670) retained, bothmu.65 but heavier/lighter masses respectively. Do not infer universal heavy-load cause. Start preregistered62b single600-update arm from same61, not62a. Extended464 and old2048 auxiliary per-arm plus61seed218 control remain pending; no independent3600, no promotion."
+}
