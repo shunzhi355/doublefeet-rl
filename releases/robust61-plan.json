@@ -1,0 +1,97 @@
+{
+  "status": "preregistered_native_validation_pending_not_launched",
+  "name": "robust61_exploration03_small_step_20261027",
+  "profile": "exploration03_small_step",
+  "training_task": "DoubleFeet-SupportYawMemoryWalk-v7",
+  "parent_round": 57,
+  "parent_role": "Research initializer only, NOT QUALIFIED. Do not continue regressed60.",
+  "parent_checkpoint_sha256": "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4",
+  "parent_manifest_sha256": "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747",
+  "matched_control59_candidate_sha256": "ea73a4a22b79ebd7803383d5885cd85d8f00aca3f10f6162f2625efe7fb8dd1b",
+  "matched_control59_manifest_sha256": "f0955c2ab77f4671a0cdede0e9db5556c1331feb6d58ebd4225fbe1fc62dd1e2",
+  "completed60_proof_commit": "ff877d6299145f6820bbf2484fa2c6f9f0478ff7",
+  "evidence": [
+    "60formal508/512;aux217/216/215/214508/510/509/508. All2048 four-policy comparisons and all464formal contrasts reviewed; allsixarchives3copiesverified.",
+    "60vs59mean minimum-foot clearance fractions fall in allfour cohorts; three new right-foot clearance failures. Actual50Hz yaw-change reward did not give consistent improvement. No further60 continuation.",
+    "Actual59/60 checkpoints keep all10 storedstd parameters at.04; learn_std=False withfixed[.04,.04] range. This is intentional fixedexploration, not a new optimizer bug.",
+    "Installed RSLGaussianDistribution.update clamps scalarstd_param tostd_range; deterministic_output returnsunchangedmean. A narrower fixedrange can change training sampling only without rewritingcheckpoint orresettingAdam."
+  ],
+  "hypothesis": "A modest fixed25% reduction in training action sampling noise may improve fine control of the deterministic mean policy. This is unproven; it could reduce exploration and worsen robustness. Logged training rewards versus deterministic test scores do not establish causality.",
+  "only_training_change_vs59": {
+    "setting": "agent.actor.distribution_cfg.std_range",
+    "before": [
+      0.04,
+      0.04
+    ],
+    "after": [
+      0.03,
+      0.03
+    ],
+    "learn_std": false,
+    "stored_std_parameter": 0.04,
+    "effective_training_std": 0.03,
+    "checkpoint_derivation": false,
+    "optimizer_reset": false,
+    "note": "Storedstd=.04 remains bitwise unchanged; nativeclamp producesactualsamplingstd=.03. Do not mistakecheckpointparameter for effective trainingnoise. Policydeployment usesdeterministicmean, not samples."
+  },
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 117,
+    "auxiliary_seed": 217,
+    "auxiliary_envs": 512,
+    "endpoint_only": true,
+    "expected_iteration_interval": [
+      25167,
+      25766
+    ],
+    "no_noise_or_seed_sweep": true
+  },
+  "unchanged": {
+    "v7_support_yaw_extra_fraction": 0.1,
+    "yaw_weight": -5,
+    "core_clearance_weight": -7,
+    "support_weight": -12,
+    "raw_excess_weight": -1500,
+    "new_v9_yaw_change_term": false,
+    "learning_rate": 0.000015,
+    "weights_adam_rng_resume_preserved": true,
+    "all_other59_ordered_overrides": true,
+    "actor270_critic47": true,
+    "friction_mass_servo_impulses_noise_delays": true,
+    "physical_noise2x": true,
+    "original_friction_range": [
+      0.65,
+      1.1
+    ],
+    "camera_controller": true,
+    "formal_v5_cases_seeds_gates": true
+  },
+  "prerequisites": [
+    "Nativefull852-test suite must pass. ExistingWindowsURDF CRLF/LF failure is recorded, not hidden or fixedbychangingassets.",
+    "NativeLR/inference probe must verifyactual512x10 samplingstd=.03, stored10parameters=.04,learn_std=False, samecheckpoint/MLP/Adam/RNG, intactdistributioncache and noenvstep/optimizerupdate.",
+    "Alloriginalmaterial/actuator/observation/actionmemory/lag probes andstrictbefore16/16count/failures/actualdomain control must pass.",
+    "Fresh immutable output, explicitsourcecommitandlauncherhash, noactiveeval/archive/PPO. Onlyone600-update batch; noauto-nextPPO."
+  ],
+  "evaluation": [
+    "Verifyall600updates, actualtrainingagentYAMLfixedrange.03/learnFalse, actualnoise logs whenpresent, finalstoredparameter.04 andactualLR1.5e-5.",
+    "Alloriginal48 andall464exposeddevelopment starts evenifearlyfailures; nofavorable rerun substitution.",
+    "All512seed217 plusallold512cohorts216/215/214; samev7envsettings as59, fullper-environmentold/new comparisons. Retainnewclearance failures238/225/197 andold163/359 alongwithyawfailures.",
+    "No3600holdout,500Hzqualification/video/export beforefullreadiness. Noactorobservationsorhardwareinterfaceschanged."
+  ],
+  "decision_rule": "Reject if quality orsupport/clearance regressions persist; do notselect only improvedcases oraggregatecounts. All512formal andall2048auxiliary comparisons before selectinganotherchange. Sameparent/seed/budget isnot exactGPUtrajectory replay orstatisticalgenerality.",
+  "local_validation": {
+    "focused": "71passed5skipped",
+    "full_windows_suite": "784passed67skipped1unchangedCRLF/LFURDFfailure",
+    "lint_and_diff_check": "passedafternew-fileformatting"
+  },
+  "risks": [
+    "Less exploration may hurt adaptation/robustness; physicaldomainrandomizationandallgates stayunchanged.",
+    "1kgpoint-payload finiteintrinsicinertia andrealservo/camera/IMU/frictionremainuncalibrated; userpayloadsize andsole/trackmaterial pending.",
+    "50Hzqualitydoesnotqualify500Hzstartupimpact orrealservos; recoverydisabled/unqualified. NoUART/servowrites."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

@@ -22,9 +22,14 @@ def main():
                                  "DoubleFeet-YawChangeMemoryWalk-v9"))
     parser.add_argument("--unchanged", action="store_true",
                         help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
+    parser.add_argument("--audit-exploration03", action="store_true",
+                        help="Opt-in native fixed0.03 sampling audit; checkpoint stays unchanged")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Fresh output required")
+    if args.audit_exploration03 and (
+            not args.unchanged or args.task != "DoubleFeet-SupportYawMemoryWalk-v7"):
+        parser.error("Exploration03 audit requires unchanged v7 research continuation")
     import gymnasium as gym
     import torch
     from isaaclab.app import launch_simulation
@@ -129,6 +134,12 @@ def main():
                 runner.load(str(args.checkpoint))
                 validate_fixed_runner_lr(runner.alg)
                 after = runner.get_inference_policy(device=agent.device)(obs).clone()
+                exploration03_audit = None
+                if args.audit_exploration03:
+                    from tools.exploration_checks import audit_native_exploration03
+
+                    exploration03_audit = audit_native_exploration03(
+                        runner.alg._raw_actor, agent.actor.distribution_cfg, after)
             assert torch.isfinite(after).all() and torch.equal(before, after)
             assert torch.equal(cpu_rng, torch.get_rng_state())
             assert torch.equal(cuda_rng, torch.cuda.get_rng_state())
@@ -159,6 +170,8 @@ def main():
                 report["support_yaw_audit"] = support_yaw_audit
             if yaw_change_audit is not None:
                 report["yaw_change_audit"] = yaw_change_audit
+            if exploration03_audit is not None:
+                report["exploration03_audit"] = exploration03_audit
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             print(json.dumps(report))
         finally:

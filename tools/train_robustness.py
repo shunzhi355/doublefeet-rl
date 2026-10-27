@@ -16,7 +16,8 @@ from tools.train_payload import passed_starts, sha
 FRACTIONAL_GYRO_PROFILES = ("half_gyro_small_step", "three_quarter_gyro_small_step")
 SUPPORT_YAW_PROFILES = ("support_yaw_small_step", "support_clearance_small_step",
                         "support_clearance_continue", "support_yaw15_small_step",
-                        "support_yaw10_matched_control", "yaw_change_small_step")
+                        "support_yaw10_matched_control", "yaw_change_small_step",
+                        "exploration03_small_step")
 FULL_GYRO_PROFILES = ("upper_gyro_small_step", "upper_gyro_rehearsal_small_step",
                      *SUPPORT_YAW_PROFILES)
 UNCHANGED_SMALL_STEP_PROFILES = (*FULL_GYRO_PROFILES, *FRACTIONAL_GYRO_PROFILES)
@@ -30,6 +31,16 @@ def auxiliary_evaluation_size(profile):
 
 def training_setup(profile, usd):
     """Keep the training seed separate from evaluation case seeds."""
+    if profile == "exploration03_small_step":
+        # Round61: same57parent/117seed/v7/settings/budget as59; sampling only.
+        # Preserve stored std_param=.04 and all weights/Adam. Native range
+        # clamps effective training std to.03; learn_std remains False.
+        seed, settings = training_setup("support_yaw10_matched_control", usd)
+        original = "agent.actor.distribution_cfg.std_range=[0.04,0.04]"
+        if settings.count(original) != 1:
+            raise ValueError("Require exactly one fixed0.04 exploration range")
+        return seed, ["agent.actor.distribution_cfg.std_range=[0.03,0.03]"
+                      if item == original else item for item in settings]
     if profile == "yaw_change_small_step":
         # Round60: same57parent/117seed/settings/budget as59, one v9 reward addition.
         return training_setup("support_yaw10_matched_control", usd)
@@ -277,6 +288,13 @@ def main():
         parser.error("Use at most1000 updates and a unique safe name")
     if bool(args.checkpoint) != bool(args.checkpoint_sha256):
         parser.error("Explicit resume requires both checkpoint and SHA256")
+    if args.profile == "exploration03_small_step" and (
+            args.checkpoint_sha256 != (
+                "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4")
+            or not args.parent_manifest
+            or sha(args.parent_manifest) != (
+                "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747")):
+        parser.error("Exploration03 trial requires the exact reviewed round57 research parent")
     if args.profile == "yaw_change_small_step" and (
             args.checkpoint_sha256 != (
                 "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4")
@@ -668,12 +686,19 @@ def main():
                 "--output", str(output / "probe_learning_rate.json"),
                 *(["--unchanged"] if args.profile in UNCHANGED_SMALL_STEP_PROFILES else []),
                 *(["--task", training_task] if args.profile in SUPPORT_YAW_PROFILES else []),
+                *(["--audit-exploration03"] if args.profile == "exploration03_small_step" else []),
                 *[arg for item in [*setup, *noise] for arg in ("--override", item)],
             ])
             lr_path = output / "probe_learning_rate.json"
             lr_report = json.loads(lr_path.read_text())
             assert lr_report["accepted_preflight"]
             assert lr_report["checkpoint_sha256"] == sha(training_resume)
+            if args.profile == "exploration03_small_step":
+                audit = lr_report["exploration03_audit"]
+                assert audit["effective_training_std"] == .03
+                assert audit["stored_std_parameter"] == .04
+                assert audit["mean_parameters_unchanged"] and audit["cache_restored"]
+                manifest["training_exploration"] = audit
             manifest["learning_rate_probe_sha256"] = sha(lr_path)
             save()
         if args.profile == "yaw_change_small_step":
