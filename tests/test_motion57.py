@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import json
 import math
 import sys
 from pathlib import Path
@@ -118,3 +119,31 @@ def test_unsafe_run_rejected_before_reference_io(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["trace", "--name", "../escape"])
     with pytest.raises(SystemExit):
         main()
+
+
+def test_analysis_canonicalizes_relative_run_before_receipt_verification(tmp_path, monkeypatch):
+    import tools.analyze_motion57 as module
+
+    run = tmp_path / "run"
+    run.mkdir()
+    names = ["model" + v + "_" + n + "_trace" for v, n in JOBS]
+    payload = json.dumps({"num_envs": 8, "motion_trace": {}})
+    rows = [dict(name=n, trace={}, report_sha256=hashlib.sha256(payload.encode()).hexdigest())
+            for n in names]
+    manifest = dict(status="awaiting_analysis", design=DESIGN, model_hashes=MODELS,
+                    reference_manifest_hashes=REFERENCES, jobs=JOBS, results=rows,
+                    no_training=True, accepted=False, hardware_qualified=False)
+    (run / "manifest.json").write_text(json.dumps(manifest))
+    (run / (names[0] + ".json")).write_text(payload)
+
+    def verify_absolute(receipt, path):
+        assert path.is_absolute() and path.parent == run
+        raise RuntimeError("canonical receipt path reached")
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(module, "verify_receipt", verify_absolute)
+    monkeypatch.setattr(sys, "argv", ["analyze", "--run", "run",
+                                    "--output", "run/analysis.json"])
+    with pytest.raises(RuntimeError, match="canonical receipt path reached"):
+        module.main()
+    assert not (run / "analysis.json").exists()

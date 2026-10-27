@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    args.run = args.run.resolve()
     if args.output.exists() or args.output.resolve().parent != args.run.resolve():
         parser.error("Fresh analysis output must be a direct child of its completed run")
     mp = args.run / "manifest.json"
