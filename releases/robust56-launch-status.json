@@ -1,0 +1,109 @@
+{
+  "status": "training_not_qualified",
+  "date_asia_shanghai": "2026-10-27",
+  "run": "robust56_support_clearance_small_step_20261027",
+  "source_commit": "daba9c0d757c580f26b58faf5fbd5855574aa352",
+  "source_files": 331,
+  "native_tests": "519 passed50warnings14.79s",
+  "initial_native_preflight": "519 passed50warnings14.82s on5e0d183 before receipt-onlycommit",
+  "launcher_sha256": "c5430b076be2f71dda16f583bedc84efeb8771247710cec37eb18912b92f2543",
+  "starter_sha256": "9acff20400afdee2b01e291d26578cf437de5c4c88a73cb8b07bf1efdef5f593",
+  "sync_bundle_sha256": "669367dbdf5475adf6da55f34cb6792168a452d3d9ca754317b328ef6b232410",
+  "preflight": {
+    "status": "training",
+    "current_job": "train",
+    "source_files_verified": 331,
+    "native_learning_rate_probe_sha256": "ed6d955a9344aeaefdae1ace25b8bfb61c161500309729ade855dea480b54a26",
+    "learning_rate_probe": {
+      "accepted_preflight": true,
+      "source_sha256": "a4ed8aa044e0a2e0c1e19b291031c9bb19c7b72fac6691724544e3cee313c62e",
+      "unchanged_checkpoint": true,
+      "checkpoint_sha256": "a4ed8aa044e0a2e0c1e19b291031c9bb19c7b72fac6691724544e3cee313c62e",
+      "checkpoint_comparison": {
+        "groups": 1,
+        "before": 0.000015,
+        "after": 0.000015,
+        "all_checkpoint_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true
+      },
+      "native_optimizer_comparison": {
+        "groups": 1,
+        "before": 0.000015,
+        "after": 0.000015,
+        "all_checkpoint_fields_equal": true,
+        "optimizer_moments_and_steps_preserved": true
+      },
+      "configured_lr": 0.000015,
+      "loaded_group_lrs": [
+        0.000015
+      ],
+      "schedule": "fixed",
+      "actor_shape": [
+        512,
+        270
+      ],
+      "critic_shape": [
+        512,
+        47
+      ],
+      "same_observation_actor_outputs_exact": true,
+      "native_actor_and_critic_weights_exact": true,
+      "load_and_inference_rng_unchanged": true,
+      "no_environment_step_or_optimizer_update": true,
+      "hardware_qualified": false,
+      "support_yaw_audit": {
+        "native_term_and_formula_verified": true,
+        "extra_fraction": 0.1,
+        "lead_steps": 1,
+        "input_state_unchanged": true,
+        "gate_min": 0,
+        "gate_max": 0.9272270798683167,
+        "adds_actor_inputs": false,
+        "changes_acceptance_gates": false,
+        "native_core_clearance_weight": -7
+      }
+    },
+    "full_gyro_probe_comparison": {
+      "accepted_preflight": true,
+      "extra_gyro_focus_envs": 96,
+      "domain_and_rng_equal": true,
+      "original_delay_draws_equal": true,
+      "action_gravity_q_qd_preserved": true,
+      "old_upper96_and_low_endpoint32_focus_preserved": true,
+      "nonselected_gyro_samples_preserved": true,
+      "hardware_qualified": false,
+      "off_sha256": "9d715d4328ef2e1a6c07f5349f8e71b4f6f0270887ed377cb33c6f6108b7aa15",
+      "on_sha256": "5e801fba1075e829e5bcddd7a557252c7e0382b5d2ae5980bd2cc67fed6a5c6e"
+    },
+    "override_list_differs55_only_core_clearance_weight": true,
+    "upper_actual_gyro0_count": 0,
+    "selected_extra_gyro_envs": 96,
+    "before_control": {
+      "name": "before_mixed_walk",
+      "passed": 16,
+      "attempts": 16,
+      "report_sha256": "dc98bd98ad2bbdffaec7db9b17ae927f46abcd414fc46c14fef8473c6dd178e1",
+      "strict_comparison_recomputed": true
+    },
+    "error": null
+  },
+  "observed_training": {
+    "last_iteration": 24004,
+    "completed_updates": 36,
+    "planned_updates": 600,
+    "iteration_interval": [
+      23969,
+      24568
+    ],
+    "seed": 115,
+    "num_envs": 512,
+    "not_final_result": true
+  },
+  "round55_all6_archives_verified_three_copies": true,
+  "all_original_gates_unchanged": true,
+  "additional_known_seed214_all512_regression_required": true,
+  "independent3600_used": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
