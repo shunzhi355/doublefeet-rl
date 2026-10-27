@@ -3880,7 +3880,7 @@
   "next_training_decision": "pending separate review/plan; no58PPO launched",
   "training_archive_three_copies_verified": true,
   "extended_archives_remote_created": true,
-  "extended_archives_three_copies_verified": false,
+  "extended_archives_three_copies_verified": true,
   "extended_archives": [
     {
       "name": "aux57_three_seed_controls_20261027.tar.gz",

@@ -1,0 +1,44 @@
+{
+  "status": "preregistered_not_launched",
+  "name": "motion57_line_support_diagnostic_20261027",
+  "reason": "57 continuation: formal510/512 vs56 511/512, new line4env0 .060864 and residual line7env3 .060697. Three complete auxiliary controls show mixed outcomes. Determine whether previous54 support-phase association persists before selecting new training objective.",
+  "jobs": [
+    [
+      "57",
+      "mixed_line_4"
+    ],
+    [
+      "56",
+      "mixed_line_4"
+    ],
+    [
+      "57",
+      "mixed_line_7"
+    ],
+    [
+      "56",
+      "mixed_line_7"
+    ]
+  ],
+  "per_job": {
+    "num_envs": 8,
+    "seconds": 150,
+    "noise": true,
+    "first_episode_only": true,
+    "original_overrides_gates_and_camera_controller": true
+  },
+  "total_starts": 32,
+  "source_rule": "All339 original57 source files unchanged. Add tools/tests/review documents only; do not modify policy, physics, actor, controller, exporter or evaluator.",
+  "design": "Post-evaluation serialization of existing50Hz metric buffers. Same-run RNG/history/quality-mask/historical-fields nonmutation receipts; new56/57 initial pairing checked. Known native replay variability: do not claim exact old trajectories and never replace original scores.",
+  "reporting": "Retain all32 fresh scores and historical comparisons; allenv phase/command/impulse/spectrum summaries. Investigate original failed env0/3 regardless new pass/fail. Association not causation; not500Hz force or hardware audit.",
+  "prerequisites": [
+    "Allsix57archives preserved workstation/local/GitHub",
+    "Native test suite on frozen new code",
+    "No active training/evaluation and no3600claim"
+  ],
+  "next_training": "No58profile selected or PPO authorized by this diagnostic script. Review complete evidence first.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

@@ -1,0 +1,170 @@
+{
+  "date": "2026-10-27",
+  "all_six_three_copies_verified": true,
+  "transfer_exit_codes_all_zero": true,
+  "local_full_inventory_source_candidate_report_validation_all_passed": true,
+  "github_digest_and_size_all_match": true,
+  "archives": [
+    {
+      "name": "robust57_support_clearance_continue_20261027.tar.gz",
+      "sha256": "5ceafefcd907e0947efdc180697500abef78670e09a85e241fc8979dca90c12f",
+      "bytes": 32478912,
+      "files": 396,
+      "source_files": 339,
+      "github_asset": {
+        "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680622309",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-10-27T05:57:30Z",
+        "digest": "sha256:5ceafefcd907e0947efdc180697500abef78670e09a85e241fc8979dca90c12f",
+        "downloadCount": 0,
+        "id": "RA_kwDOVUZcH84okXjl",
+        "label": "",
+        "name": "robust57_support_clearance_continue_20261027.tar.gz",
+        "size": 32478912,
+        "state": "uploaded",
+        "updatedAt": "2026-10-27T05:57:33Z",
+        "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/robust57_support_clearance_continue_20261027.tar.gz"
+      }
+    },
+    {
+      "name": "aux57_three_seed_controls_20261027.tar.gz",
+      "sha256": "0e6823cb8cf7b897e5b6d0a1cdfb5b61c1cf9fac92624a9bdb1d1115e4c98587",
+      "bytes": 34404938,
+      "files": 371,
+      "source_files": 343,
+      "github_asset": {
+        "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680699228",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-10-27T06:36:09Z",
+        "digest": "sha256:0e6823cb8cf7b897e5b6d0a1cdfb5b61c1cf9fac92624a9bdb1d1115e4c98587",
+        "downloadCount": 0,
+        "id": "RA_kwDOVUZcH84okqVc",
+        "label": "",
+        "name": "aux57_three_seed_controls_20261027.tar.gz",
+        "size": 34404938,
+        "state": "uploaded",
+        "updatedAt": "2026-10-27T06:36:12Z",
+        "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/aux57_three_seed_controls_20261027.tar.gz"
+      }
+    },
+    {
+      "name": "diag57_factors_turns_20261027.tar.gz",
+      "sha256": "9716b1e5a3ac600cbb2580ba29d971967fc36ac9ca6cfb5d8e370fbd95d85e17",
+      "bytes": 28252039,
+      "files": 379,
+      "source_files": 339,
+      "github_asset": {
+        "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680698134",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-10-27T06:35:40Z",
+        "digest": "sha256:9716b1e5a3ac600cbb2580ba29d971967fc36ac9ca6cfb5d8e370fbd95d85e17",
+        "downloadCount": 0,
+        "id": "RA_kwDOVUZcH84okqEW",
+        "label": "",
+        "name": "diag57_factors_turns_20261027.tar.gz",
+        "size": 28252039,
+        "state": "uploaded",
+        "updatedAt": "2026-10-27T06:35:45Z",
+        "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag57_factors_turns_20261027.tar.gz"
+      }
+    },
+    {
+      "name": "diag57_interactions_20261027.tar.gz",
+      "sha256": "5475fa7e3cdde920b67f51cc12f4db43ba6e9b009d35c484c116197847c7029f",
+      "bytes": 28179943,
+      "files": 369,
+      "source_files": 339,
+      "github_asset": {
+        "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680698087",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-10-27T06:35:38Z",
+        "digest": "sha256:5475fa7e3cdde920b67f51cc12f4db43ba6e9b009d35c484c116197847c7029f",
+        "downloadCount": 0,
+        "id": "RA_kwDOVUZcH84okqDn",
+        "label": "",
+        "name": "diag57_interactions_20261027.tar.gz",
+        "size": 28179943,
+        "state": "uploaded",
+        "updatedAt": "2026-10-27T06:35:41Z",
+        "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag57_interactions_20261027.tar.gz"
+      }
+    },
+    {
+      "name": "diag57_feedback_delays_20261027.tar.gz",
+      "sha256": "426b6ac0f86fb809a0bbec396de5200178afda429c9e818424d6810d236b3334",
+      "bytes": 28049562,
+      "files": 361,
+      "source_files": 339,
+      "github_asset": {
+        "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680703571",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-10-27T06:37:54Z",
+        "digest": "sha256:426b6ac0f86fb809a0bbec396de5200178afda429c9e818424d6810d236b3334",
+        "downloadCount": 0,
+        "id": "RA_kwDOVUZcH84okrZT",
+        "label": "",
+        "name": "diag57_feedback_delays_20261027.tar.gz",
+        "size": 28049562,
+        "state": "uploaded",
+        "updatedAt": "2026-10-27T06:37:56Z",
+        "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag57_feedback_delays_20261027.tar.gz"
+      }
+    },
+    {
+      "name": "diag57_exposed_mixed_lines_20261027.tar.gz",
+      "sha256": "5e9c3d613d123bb87b4195032d6b5972fbd2d61af6c29a6a0de43d09a047e6f1",
+      "bytes": 28452747,
+      "files": 369,
+      "source_files": 339,
+      "github_asset": {
+        "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680704174",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-10-27T06:38:11Z",
+        "digest": "sha256:5e9c3d613d123bb87b4195032d6b5972fbd2d61af6c29a6a0de43d09a047e6f1",
+        "downloadCount": 0,
+        "id": "RA_kwDOVUZcH84okriu",
+        "label": "",
+        "name": "diag57_exposed_mixed_lines_20261027.tar.gz",
+        "size": 28452747,
+        "state": "uploaded",
+        "updatedAt": "2026-10-27T06:38:15Z",
+        "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/diag57_exposed_mixed_lines_20261027.tar.gz"
+      }
+    }
+  ],
+  "checksum_sidecar": {
+    "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680707471",
+    "contentType": "application/octet-stream",
+    "createdAt": "2026-10-27T06:39:44Z",
+    "digest": "sha256:bc60978e59b0e412d9912e87d0f658d0b5da5db6502272ac9905c0ea567e8612",
+    "downloadCount": 0,
+    "id": "RA_kwDOVUZcH84oksWP",
+    "label": "",
+    "name": "round57-research.sha256",
+    "size": 645,
+    "state": "uploaded",
+    "updatedAt": "2026-10-27T06:39:44Z",
+    "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/round57-research.sha256"
+  },
+  "training_checksum_sidecar": {
+    "apiUrl": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680624125",
+    "contentType": "application/octet-stream",
+    "createdAt": "2026-10-27T05:58:38Z",
+    "digest": "sha256:094233944997dea4ae0aabdf4907ef6c8d23e77d34fe35077b41cda71aa60166",
+    "downloadCount": 0,
+    "id": "RA_kwDOVUZcH84okX_9",
+    "label": "",
+    "name": "round57-training.sha256",
+    "size": 118,
+    "state": "uploaded",
+    "updatedAt": "2026-10-27T05:58:38Z",
+    "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/round57-training.sha256"
+  },
+  "no_overwrites": true,
+  "not_a_promotion": true,
+  "formal_passed": 510,
+  "formal_attempts": 512,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
