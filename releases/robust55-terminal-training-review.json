@@ -1,0 +1,175 @@
+{
+  "status": "initial_formal_pass_extended_evaluation_pending_not_qualified",
+  "date_asia_shanghai": "2026-10-27",
+  "run": "robust55_support_yaw_small_step_20261027",
+  "source_commit": "7220e08b81f725ae2bf78059b017159be75d25c4",
+  "source_files_verified": 323,
+  "manifest_sha256": "ec7173b8a1108c1ef35de7f31a42117f61f1622cb96967de5dfec5d8f25c95db",
+  "candidate_sha256": "a4ed8aa044e0a2e0c1e19b291031c9bb19c7b72fac6691724544e3cee313c62e",
+  "parent54_sha256": "bff67e8cce865c1ae51559caa28099ed7829303b7d49499cde6d323c06aa06e1",
+  "training": {
+    "updates_verified": 600,
+    "num_envs": 512,
+    "seed": 114,
+    "iteration_interval": [
+      23370,
+      23969
+    ],
+    "task": "DoubleFeet-SupportYawMemoryWalk-v7",
+    "lr": 0.000015,
+    "std": 0.04,
+    "all_weights_finite": true,
+    "inner_manifest_sha256": "23ec42730193c2acb49088a8d238bceab6bebc363b6ca1d42d4045c6a8ee1853",
+    "log_sha256": "3092571b59048d41c2345da4ef745825e16cb5f6d8c9c14efe3b42f5e1800263",
+    "native_tests": "495 passed,50 warnings in17.01s",
+    "no_restart_after_connection_loss": true
+  },
+  "preflight": {
+    "all_probes_verified": true,
+    "checkpoint_and_native_optimizer_preserved": true,
+    "source_before_control_strictly_equal_parent": true,
+    "before_control_passed": 16,
+    "before_control_attempts": 16,
+    "before_control_sha256": "3d560c4b8677c9efd0ab522dd338c0d351f00d5ef3f0d107ade03f7e01a60115"
+  },
+  "formal_initial": {
+    "passed": 48,
+    "attempts": 48,
+    "first_episode_survivors": 48,
+    "line_first_episodes_with_at_least_one_full_lap": 16,
+    "minimum_individual_clear_fraction": 0.6566855907440186,
+    "minimum_individual_stance_fraction": 0.9143492579460144,
+    "max_joint_speed_sampled_50Hz_rad_s": 5.052633,
+    "not_a_500Hz_peak_audit": true,
+    "formal_v5_plan_exactly_unchanged_from54": true,
+    "reports": [
+      {
+        "name": "mixed_walk",
+        "passed": 16,
+        "attempts": 16,
+        "sha256": "d495c9390aa859515c45f91b845e2629f8499a8cab145721dc76fc55fe1211fc"
+      },
+      {
+        "name": "nominal_walk",
+        "passed": 16,
+        "attempts": 16,
+        "sha256": "9afca10a12ad42a3788b907f862293e0f897989af5bae78095591ff1f4ca1a6b"
+      },
+      {
+        "name": "mixed_line",
+        "passed": 8,
+        "attempts": 8,
+        "sha256": "85c266f429ef9a8bc2ef9c1a0c09b6155d681cd2a1abda000c42b6f352e680bd"
+      },
+      {
+        "name": "nominal_line",
+        "passed": 8,
+        "attempts": 8,
+        "sha256": "fb1f444d253a52984dee9a9827d0de36d82017af0d6f8993f3520eeba1608c93"
+      }
+    ]
+  },
+  "auxiliary": {
+    "scope": "Exposed training-domain diagnostic, not formal or independent qualification. Different seed than54 auxiliary; raw count difference is not a paired comparison.",
+    "passed": 506,
+    "attempts": 512,
+    "survivors": 512,
+    "seed": 214,
+    "seconds": 30,
+    "task": "DoubleFeet-SupportYawMemoryWalk-v7",
+    "observation_corruption": false,
+    "sha256": "871d65281f6f587b11fba22b4918eb592d56d3b849150f5706aa5b4a188a3771",
+    "failures": [
+      {
+        "env": 162,
+        "failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rate_rmse_rad_s": 0.060652,
+        "mu": 0.6499999761581421,
+        "mass": 1.3549014329910278
+      },
+      {
+        "env": 176,
+        "failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rate_rmse_rad_s": 0.071248,
+        "mu": 0.6499999761581421,
+        "mass": 1.3904807567596436
+      },
+      {
+        "env": 190,
+        "failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rate_rmse_rad_s": 0.060455,
+        "mu": 0.6499999761581421,
+        "mass": 1.30879545211792
+      },
+      {
+        "env": 196,
+        "failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rate_rmse_rad_s": 0.062199,
+        "mu": 0.6499999761581421,
+        "mass": 1.3915168046951294
+      },
+      {
+        "env": 274,
+        "failures": [
+          "yaw_rate_rmse_rad_s"
+        ],
+        "yaw_rate_rmse_rad_s": 0.070208,
+        "mu": 0.6499999761581421,
+        "mass": 1.3950681686401367
+      },
+      {
+        "env": 359,
+        "failures": [
+          "swing_clear_fraction"
+        ],
+        "right_swing_clear_fraction": 0.4535808861255646,
+        "left_swing_clear_fraction": 0.7692307829856873,
+        "mu": 1.048528790473938,
+        "mass": 1.254025936126709
+      }
+    ]
+  },
+  "next": {
+    "extended_prespecified_attempts": 464,
+    "extended_source_same_as_training": true,
+    "run_prefix": "diag55_",
+    "native_tests_before_evaluation_required": true,
+    "original_quality_gates_unchanged": true,
+    "parent54_auxiliary_control": {
+      "run": "aux55_parent54_20261027",
+      "planned_envs": 512,
+      "seed": 214,
+      "seconds": 30,
+      "noise": false,
+      "new_ppo": false,
+      "require_all_recorded_initial_domains_identical": true,
+      "claim_exact_full_state_rng_pairing": false,
+      "all_outcomes_retained": true,
+      "do_not_sync_source_until_all_four_diag_runs_finish": true
+    }
+  },
+  "archive_workstation_and_local_verified": {
+    "name": "robust55_support_yaw_small_step_20261027.tar.gz",
+    "sha256": "8c1d15425f1961dc321f1135ada4b0327457cb64fae4ef4a7fd4e66c1f7dac3e",
+    "files": 380,
+    "bytes": 32408040,
+    "source_files": 323
+  },
+  "archive_github_verification_pending": false,
+  "archive_github_asset_id": 680313636,
+  "archive_three_copies_size_digest_verified": true,
+  "independent3600_consumed": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "payload_inertia_note": "Still1kg point mass at original COM; physical dimensions unanswered. No hardware match claim.",
+  "test_note": "Initial local compare_auxiliary55 adaptation changed512 to542 unintentionally; scope-preservation test failed before any remote execution. Corrected all occurrences; 46passed1native-onlyskip and Ruffpassed. Native full suite required before control."
+}
