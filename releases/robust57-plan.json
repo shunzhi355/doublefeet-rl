@@ -51,7 +51,10 @@
   },
   "implementation_checks": {
     "local": "61 passed,3 native-only skipped; Ruff passed",
-    "native_pending": true
+    "native_pending": false,
+    "native_preflight_source": "56288b6535420661050d12cb12ce320c38895f6a",
+    "native": "560 passed,50 warnings in14.72s; no PPO launched",
+    "native_test_will_repeat_under_final_archive_receipt_commit": true
   },
   "preflight": [
     "All56training/diagnostic/dual-control archives must be verified workstation/local/GitHub before newPPO. Native-only preflight may run while transfers finish; no training yet.",

@@ -4314,7 +4314,8 @@
     },
     "interpretation": "Both complete512-env comparisons improve pass counts, but not uniformly. seed21555=505 versus56=509 with no newfailedstarts; seed21455=506 versus56=508 repairs162,190,359 but newlyfails198 yaw.359rightclear .45358->.53846 passes with limited margin. Keep56 research-only and retain allfailures."
   },
-  "extended_archives_pending": true,
+  "extended_archives_pending": false,
+  "all_six_archives_three_copies_verified": true,
   "training_archive_three_copies_verified": true,
   "cache_observation": {
     "checked_utc": "2026-10-27 04:42:43 UTC",
@@ -4336,7 +4337,8 @@
   ],
   "remaining_decision": "Complete bothauxiliary controls and allarchives, review regressions before any nexttraining. Preserve full56 failure; no gate relaxation.",
   "payload_geometry_limitation": "1kg point mass atoriginalCOM; dimensions and intrinsicinertia stillunknown.",
-  "next_training_decision_pending": true,
+  "next_training_decision_pending": false,
+  "next_training_decision": "Preregister57 as one bounded continuation of56 with identical settings, seed116/600updates. NoPPO until560native tests and archive receipt checks complete. Keep56 unqualified and allfailures intact.",
   "extended_archive_remote_metadata": [
     {
       "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/aux56_dual_controls_20261027.tar.gz",
