@@ -1,0 +1,72 @@
+{
+  "status": "preregistered_not_launched_native_validation_pending",
+  "name": "robust59_support_yaw10_matched_control_20261027",
+  "profile": "support_yaw10_matched_control",
+  "purpose": "Missing same-parent/same-seed control for58r2. Do not attribute58r2 regression to15%weight alone without this contrast.",
+  "parent_round": 57,
+  "parent_role": "Research initializer;57 NOT QUALIFIED. Never resume58r2.",
+  "parent_checkpoint_sha256": "f483583154f2c384c9a403ec250fe7eddb84f8e20668725a7babbca756daa7e4",
+  "parent_manifest_sha256": "24748505b20ae4d3c5e60b18d8f61089750d65e0b68e9a84775a5e05f9c53747",
+  "comparison58r2_manifest_sha256": "dc87fffdda63324783f1390b81d376c163b5baa8ee72a47d5a5e52440799976d",
+  "comparison58r2_checkpoint_sha256": "8bee1189151df0dead87d17b4b1e4f05b58f8a2b18d6feb1e42416dbf54350ad",
+  "evidence": [
+    "58r2 formal510/512 withline4env0/3fail; oldline7env3passesonly.000096margin.",
+    "58r2aux216newrightfootclearfailureenv163 .506631->.482759;aux214env359 .599469->.509284near.5gate.",
+    "Allfour512auxiliarycontrols reviewed,includingnew215env248 and217env181. No overall robustupgrade.",
+    "Existingmotion57all32read-onlysignal split:actualbodyyawdominates4–10Hzerror comparedwithcommand;notcausalactuator/contact/controllerisolation. Sourceandall32recordspreservedadditively."
+  ],
+  "budget": {
+    "num_envs": 512,
+    "updates": 600,
+    "training_seed": 117,
+    "auxiliary_seed": 217,
+    "auxiliary_envs": 512,
+    "endpoint_only": true,
+    "expected_iteration_interval": [
+      25167,
+      25766
+    ]
+  },
+  "training_task": "DoubleFeet-SupportYawMemoryWalk-v7",
+  "only_controlled_objective_difference_vs58r2": "Existingv7supportextra10%instead offixedv8supportextra15%; sameparentweights/Adam,trainingseed117,budget512x600,orderedoverrides. No new reward function.",
+  "unchanged": {
+    "core_clearance_weight": -7,
+    "support_weight": -12,
+    "raw_excess_weight": -1500,
+    "yaw_weight": -5,
+    "learning_rate": 0.000015,
+    "optimizer_and_weights_preserved": true,
+    "actor270_critic47": true,
+    "physics_materials_servo_mass_observations_noise_delays": true,
+    "camera_controller": true,
+    "formal_v5_cases_seeds_gates": true
+  },
+  "prerequisites": [
+    "Allsix58r2archives fullvalidatedlocal/workstation/GitHub; original58failedpreflight retained.",
+    "Nativefullsuite plusv7controlconfigidentical57 andv8differenceonlyyawcost; oldguardsnotrelaxed.",
+    "Exact57parent,strictbefore16/16domain/failures; nativeLR/Adam/RNG/actor270/critic47probe andmaterial/actuator/observation/action-memory/delayprobes.",
+    "No concurrenttraining/evaluation/archive job; freshimmutableoutput, endpointonly, nohiddenstep/reset modifications."
+  ],
+  "evaluation": [
+    "Original48 plusall464exposeddevelopmentstarts,evenwhen failures remain; preserveallreports.",
+    "Full512seed217auxiliarynoiseOFF. Compare59nativev7reportagainst57on217and58r2on217 onlyaftercase/domain validation; taskrewarddifferent butphysics/observationsunchanged, noexacttrajectoryclaim.",
+    "Allthreeold512cohorts216/215/214for59comparedagainstboth57and58r2records; do notdrop163/359 ornew248/181 orold161/176/274.",
+    "Nointermediatecheckpointselection,noautomaticnextPPO,noholdout3600,500Hzimpact/video/exportbeforereadiness."
+  ],
+  "decision_rule": "Review59vs58r2and57acrossall512formal+four512auxiliarycohorts. Reject anyregressionhiddenbyaggregatecounts. A single seedmatchedcontrol doesnot establishstatisticalgenerality orGPUdeterminism; no gatechange orautomaticpromotion.",
+  "local_validation": {
+    "focused_tests": "34 passed,3 skipped(native-only)",
+    "full_windows_suite": "675 passed,62 skipped,1 failed: unchanged test_model reproducible URDF bytes sees Windows CRLF versus tracked LF. No simulator/asset/test change made; native Linux full suite must pass before PPO.",
+    "ruff": "passed",
+    "diff_check": "passed"
+  },
+  "risks": [
+    "Singletrainingseedcomparison cannot quantifytrainingvariance.",
+    "Upperactualgyro0traininggap remains; no physicalinertia calibration for1kgpayload; nohardwarequalification.",
+    "Recoveryremainsdisabled/unqualified; noUART/servowrites."
+  ],
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

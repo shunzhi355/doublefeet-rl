@@ -1,0 +1,2227 @@
+{
+  "archive_sha256": "c7a4ff06d7724d57c9da90f164e21b57a5c50228a8a1900d715b4aed0bd9d891",
+  "manifest_sha256": "6af11cfaa063d6a54e8303cdd89fad1302a4ca2360251f7682f62e6cf46117d6",
+  "analysis_source_sha256": "fb0f9c7866093d8586433ca192727da842a7009a47d599d8d7c976540a6b7df1",
+  "synthetic_self_tests_passed": true,
+  "starts": 32,
+  "records": [
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 0,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.06081254627358697,
+      "actual_std": 0.074600695878474,
+      "command_std": 0.043778006527472026,
+      "error_std": 0.06061173560199625,
+      "actual_mean": -0.04182881664248783,
+      "command_mean": -0.036890872577306874,
+      "error_mean": -0.004937944065180964,
+      "actual_command_covariance": 0.0019039975941928255,
+      "actual_command_correlation": 0.5829986310809924,
+      "actual_increment_rms": 0.07115423433875986,
+      "command_increment_rms": 0.004555134179928883,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 9
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.0051463892500379525,
+          "command_rms": 0.0013496422238542913,
+          "error_rms": 0.0051297164234011695,
+          "cross_covariance": 9.964329304024367e-7,
+          "error_power_fraction": 0.00697656972605314
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.03437226320110547,
+          "command_rms": 0.023626195977230324,
+          "error_rms": 0.021756386791384846,
+          "cross_covariance": 0.0006331546238521093,
+          "error_power_fraction": 0.12549567723139554
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.014598071201787209,
+          "command_rms": 0.0031885788956986195,
+          "error_rms": 0.01588237908628641,
+          "cross_covariance": -0.000014489623626982228,
+          "error_power_fraction": 0.06687847161144893
+        },
+        "high_4_10": {
+          "actual_rms": 0.03930036372706646,
+          "command_rms": 0.0011235257517657222,
+          "error_rms": 0.039285475810790234,
+          "cross_covariance": 0.0000012161447572087874,
+          "error_power_fraction": 0.4091845800605614
+        },
+        "upper_10_25": {
+          "actual_rms": 0.03824502243340042,
+          "command_rms": 0.0019432666178176778,
+          "error_rms": 0.03842542606649313,
+          "cross_covariance": -0.000005027671156151942,
+          "error_power_fraction": 0.39146470137054096
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.02907374163488888,
+          "command_rms": 0.00029719610481449525,
+          "error_rms": 0.029077812037317217,
+          "cross_covariance": -7.418735028088465e-8,
+          "error_power_fraction": 0.22417061014818626
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 1,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.0394904755920239,
+      "actual_std": 0.05514371627966995,
+      "command_std": 0.043348654785228126,
+      "error_std": 0.03949041815924521,
+      "actual_mean": -0.04827822194648,
+      "command_mean": -0.04834557246386336,
+      "error_mean": 0.00006735051738335782,
+      "actual_command_covariance": 0.0016802210952147872,
+      "actual_command_correlation": 0.7029019969987835,
+      "actual_increment_rms": 0.049285383483161596,
+      "command_increment_rms": 0.004691630746692729,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 8
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005623801453502471,
+          "command_rms": 0.0015104635336465923,
+          "error_rms": 0.005646996378228926,
+          "cross_covariance": 0.0000010100373895810246,
+          "error_power_fraction": 0.02116299304804575
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.02287719036990318,
+          "command_rms": 0.025695701202107672,
+          "error_rms": 0.008434168491215428,
+          "cross_covariance": 0.0005562498506752887,
+          "error_power_fraction": 0.047209197325855275
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.013743518010111538,
+          "command_rms": 0.002876208784159243,
+          "error_rms": 0.01372007541112398,
+          "cross_covariance": 0.000004458197488703059,
+          "error_power_fraction": 0.12492664239174499
+        },
+        "high_4_10": {
+          "actual_rms": 0.02281408429099405,
+          "command_rms": 0.0009056339233514342,
+          "error_rms": 0.022875109472522533,
+          "cross_covariance": -9.840092700919475e-7,
+          "error_power_fraction": 0.3472709324301002
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02612097898930454,
+          "command_rms": 0.0019354395875308902,
+          "error_rms": 0.02631108458552305,
+          "cross_covariance": -0.0000031108511549387943,
+          "error_power_fraction": 0.4594302348042538
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.006783440807664882,
+          "command_rms": 0.0002692786299909421,
+          "error_rms": 0.006826334723917759,
+          "cross_covariance": -2.5563279565118214e-7,
+          "error_power_fraction": 0.030925535632960115
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 2,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04668110425894532,
+      "actual_std": 0.05816461922235692,
+      "command_std": 0.04234676323892315,
+      "error_std": 0.046638423831833434,
+      "actual_mean": -0.04553789997474531,
+      "command_mean": -0.04753362473452404,
+      "error_mean": 0.001995724759778733,
+      "actual_command_covariance": 0.0015006143542887276,
+      "actual_command_correlation": 0.609242212103762,
+      "actual_increment_rms": 0.053961574640204936,
+      "command_increment_rms": 0.004630106440638253,
+      "peaks_0p1_10Hz": {
+        "actual": 3,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005550852413149581,
+          "command_rms": 0.001469310108971737,
+          "error_rms": 0.005427426771140301,
+          "cross_covariance": 0.000001756936676402314,
+          "error_power_fraction": 0.013690440733513982
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.01899523123309091,
+          "command_rms": 0.02431789787341151,
+          "error_rms": 0.013213401200623314,
+          "cross_covariance": 0.0003887924976458154,
+          "error_power_fraction": 0.08114443263380514
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.024941909845972242,
+          "command_rms": 0.0032429125724666315,
+          "error_rms": 0.025462455007909838,
+          "cross_covariance": -0.000007860633156281669,
+          "error_power_fraction": 0.3013214396466532
+        },
+        "high_4_10": {
+          "actual_rms": 0.02233634838590368,
+          "command_rms": 0.001158852761350999,
+          "error_rms": 0.022085139346803992,
+          "cross_covariance": 0.000006251009485601523,
+          "error_power_fraction": 0.22668864789880896
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02844615546701512,
+          "command_rms": 0.0019736112746335873,
+          "error_rms": 0.028486901575044882,
+          "cross_covariance": 7.876704853301623e-7,
+          "error_power_fraction": 0.37715503908721865
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.007668894050265231,
+          "command_rms": 0.0003375328827805902,
+          "error_rms": 0.007689162299872471,
+          "cross_covariance": -9.867623631422973e-8,
+          "error_power_fraction": 0.02747815318764461
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 3,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.058479097032946105,
+      "actual_std": 0.06918384367891009,
+      "command_std": 0.04082507281414078,
+      "error_std": 0.05787372138579874,
+      "actual_mean": -0.0486006785874316,
+      "command_mean": -0.056993363661212604,
+      "error_mean": 0.008392685073781008,
+      "actual_command_covariance": 0.001551861584713352,
+      "actual_command_correlation": 0.549441334037946,
+      "actual_increment_rms": 0.06983246312564961,
+      "command_increment_rms": 0.004509816069606171,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 9
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005270331019164654,
+          "command_rms": 0.0017592968759979949,
+          "error_rms": 0.0049203557025368026,
+          "cross_covariance": 0.0000033308071549895063,
+          "error_power_fraction": 0.007265007980993907
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.02988931368640741,
+          "command_rms": 0.023771138992867594,
+          "error_rms": 0.020520696225463056,
+          "cross_covariance": 0.0005186695740424792,
+          "error_power_fraction": 0.12636513878900127
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.014807394522874044,
+          "command_rms": 0.0029671196301839188,
+          "error_rms": 0.015044422753957213,
+          "cross_covariance": 8.640377280387261e-7,
+          "error_power_fraction": 0.06791944890099365
+        },
+        "high_4_10": {
+          "actual_rms": 0.03494728633754246,
+          "command_rms": 0.001195674355010042,
+          "error_rms": 0.034890641378594815,
+          "cross_covariance": 0.0000026928018558490425,
+          "error_power_fraction": 0.36530952980758025
+        },
+        "upper_10_25": {
+          "actual_rms": 0.03790960485247531,
+          "command_rms": 0.0019417082612558623,
+          "error_rms": 0.03799207698410435,
+          "cross_covariance": -0.0000012447712617311997,
+          "error_power_fraction": 0.433140874521431
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.023253257671639556,
+          "command_rms": 0.0003407163609016011,
+          "error_rms": 0.023286096225758883,
+          "cross_covariance": -7.060987265260719e-7,
+          "error_power_fraction": 0.16271832738800865
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 4,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04510235899373058,
+      "actual_std": 0.0630709326189012,
+      "command_std": 0.04453185822449887,
+      "error_std": 0.04493981500225039,
+      "actual_mean": -0.03914968688121837,
+      "command_mean": -0.03532400859327246,
+      "error_mean": -0.0038256782879459127,
+      "actual_command_covariance": 0.0019707209829541773,
+      "actual_command_correlation": 0.7016573357624291,
+      "actual_increment_rms": 0.05220005053302494,
+      "command_increment_rms": 0.004754818586894115,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.00518835285038507,
+          "command_rms": 0.001441762578111661,
+          "error_rms": 0.005065670636858955,
+          "cross_covariance": 0.0000016683328153035297,
+          "error_power_fraction": 0.013231288576037939
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.03231148022161149,
+          "command_rms": 0.02553447543336366,
+          "error_rms": 0.016740153109222666,
+          "cross_covariance": 0.0007079042318242128,
+          "error_power_fraction": 0.14449309544497818
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.01786717416177079,
+          "command_rms": 0.003424803950746934,
+          "error_rms": 0.016061445419775312,
+          "cross_covariance": 0.000036497582827840135,
+          "error_power_fraction": 0.13301404348564655
+        },
+        "high_4_10": {
+          "actual_rms": 0.02513870549032092,
+          "command_rms": 0.001340974753686806,
+          "error_rms": 0.024996975748780896,
+          "cross_covariance": 0.000004451965216988108,
+          "error_power_fraction": 0.32218341538355666
+        },
+        "upper_10_25": {
+          "actual_rms": 0.027424431028182678,
+          "command_rms": 0.0019598304905856265,
+          "error_rms": 0.027399031438659235,
+          "cross_covariance": 0.0000026167144973703332,
+          "error_power_fraction": 0.38707815710978066
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.008880983477279092,
+          "command_rms": 0.0003037965252335416,
+          "error_rms": 0.008897591712989608,
+          "cross_covariance": -1.0148921930657922e-7,
+          "error_power_fraction": 0.040820017802948694
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 5,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.046231566486334884,
+      "actual_std": 0.060232704824913365,
+      "command_std": 0.046156550710314374,
+      "error_std": 0.04515934726538629,
+      "actual_mean": -0.044820084388937406,
+      "command_mean": -0.03492103926606567,
+      "error_mean": -0.009899045122871738,
+      "actual_command_covariance": 0.0018595196292816064,
+      "actual_command_correlation": 0.6688597383191819,
+      "actual_increment_rms": 0.0527841174688133,
+      "command_increment_rms": 0.004817405222256948,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005520692399072702,
+          "command_rms": 0.0013848385428549494,
+          "error_rms": 0.005445523248537667,
+          "cross_covariance": 0.0000013710494522957474,
+          "error_power_fraction": 0.014860456600983802
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.024634589960363714,
+          "command_rms": 0.02597979562743491,
+          "error_rms": 0.01512963643237234,
+          "cross_covariance": 0.0005264534523913853,
+          "error_power_fraction": 0.11471227811199626
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.014789346802944171,
+          "command_rms": 0.003503087424839003,
+          "error_rms": 0.014223251410903213,
+          "cross_covariance": 0.000014347759833029934,
+          "error_power_fraction": 0.10137962819346867
+        },
+        "high_4_10": {
+          "actual_rms": 0.028110329602843362,
+          "command_rms": 0.001218923413658952,
+          "error_rms": 0.028008645876246473,
+          "cross_covariance": 0.0000035960804239396492,
+          "error_power_fraction": 0.3931308686738987
+        },
+        "upper_10_25": {
+          "actual_rms": 0.027261766020305084,
+          "command_rms": 0.0019802743060503584,
+          "error_rms": 0.02738857197406094,
+          "cross_covariance": -0.0000015042509526261343,
+          "error_power_fraction": 0.3759167684196526
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.00894738613926665,
+          "command_rms": 0.0003143431253656784,
+          "error_rms": 0.008956137853667686,
+          "cross_covariance": -2.893746414679277e-8,
+          "error_power_fraction": 0.04019707572748183
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 6,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.046276275309774365,
+      "actual_std": 0.060648852588278464,
+      "command_std": 0.04333266521695243,
+      "error_std": 0.04622945616044215,
+      "actual_mean": -0.037619767757988185,
+      "command_mean": -0.035538652754969265,
+      "error_mean": -0.002081115003018921,
+      "actual_command_covariance": 0.0017094202890944842,
+      "actual_command_correlation": 0.6504454257240155,
+      "actual_increment_rms": 0.05742347637579597,
+      "command_increment_rms": 0.004706618936564422,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005713887897282979,
+          "command_rms": 0.0011645454588990883,
+          "error_rms": 0.005710300255256112,
+          "cross_covariance": 6.985760116906871e-7,
+          "error_power_fraction": 0.0162801333364852
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.020779207354090615,
+          "command_rms": 0.02536758288376427,
+          "error_rms": 0.007247665222316177,
+          "cross_covariance": 0.0005113805342270858,
+          "error_power_fraction": 0.026226257284788376
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.021758509479326386,
+          "command_rms": 0.003048271519492924,
+          "error_rms": 0.02173813801128192,
+          "cross_covariance": 0.000005089024910474096,
+          "error_power_fraction": 0.23593086044707415
+        },
+        "high_4_10": {
+          "actual_rms": 0.02365306390784195,
+          "command_rms": 0.0010235996368098336,
+          "error_rms": 0.023812784415488765,
+          "cross_covariance": -0.0000032667565868060044,
+          "error_power_fraction": 0.28311340209694363
+        },
+        "upper_10_25": {
+          "actual_rms": 0.029720061438942513,
+          "command_rms": 0.0019354473946727113,
+          "error_rms": 0.029633959267809616,
+          "cross_covariance": 0.000004428233332931884,
+          "error_power_fraction": 0.4384493468347087
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.007716063219863268,
+          "command_rms": 0.00026639121692982875,
+          "error_rms": 0.007732948363739363,
+          "cross_covariance": -9.494725143762012e-8,
+          "error_power_fraction": 0.029855908333840213
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_4_trace",
+      "env": 7,
+      "report_sha256": "2dc1b94ea45d0f5b7e45bcf3311933a7cd73dc0a45504a75dfdc428301a87458",
+      "trace_sha256": "e936303ed6685f50081025fb518e9642e48a1eef10fe21d09c9bc370036474ed",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.03800202419035671,
+      "actual_std": 0.057565256925634134,
+      "command_std": 0.04266757188484662,
+      "error_std": 0.03799887523671283,
+      "actual_mean": -0.045423366169391695,
+      "command_mean": -0.04591257298576775,
+      "error_mean": 0.0004892068163760557,
+      "actual_command_covariance": 0.0018451829881037775,
+      "actual_command_correlation": 0.7512440852920103,
+      "actual_increment_rms": 0.04464985139002914,
+      "command_increment_rms": 0.00469417831443316,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.006005121829178171,
+          "command_rms": 0.001899114497233672,
+          "error_rms": 0.006004150169068694,
+          "cross_covariance": 0.0000018091524020738254,
+          "error_power_fraction": 0.024709965651536443
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.026401439503054906,
+          "command_rms": 0.024904323621791947,
+          "error_rms": 0.008356746662742814,
+          "cross_covariance": 0.0006237130640535746,
+          "error_power_fraction": 0.04786780611891577
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.019371781729942573,
+          "command_rms": 0.002949983254353626,
+          "error_rms": 0.019294816684079404,
+          "cross_covariance": 0.0000058391888606373565,
+          "error_power_fraction": 0.2551821920097124
+        },
+        "high_4_10": {
+          "actual_rms": 0.01990649878283594,
+          "command_rms": 0.0010606437344354794,
+          "error_rms": 0.01972561419068545,
+          "cross_covariance": 0.0000041469018613374,
+          "error_power_fraction": 0.2667043623603378
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02418682888137276,
+          "command_rms": 0.0019757628956515905,
+          "error_rms": 0.024323720642299606,
+          "cross_covariance": -0.0000013685277639954597,
+          "error_power_fraction": 0.40553567385949735
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.006030785473184304,
+          "command_rms": 0.00031837818466534803,
+          "error_rms": 0.006024222408430104,
+          "cross_covariance": 9.024123290511814e-8,
+          "error_power_fraction": 0.0248754556489893
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 0,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.056987316060921916,
+      "actual_std": 0.06996788988639921,
+      "command_std": 0.043352118831715164,
+      "error_std": 0.05692452306148065,
+      "actual_mean": -0.04217142117662307,
+      "command_mean": -0.039496936917860895,
+      "error_mean": -0.002674484258762173,
+      "actual_command_covariance": 0.0017672552482886977,
+      "actual_command_correlation": 0.5826264209289547,
+      "actual_increment_rms": 0.06978131663132596,
+      "command_increment_rms": 0.004290818905017126,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 9
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005382018603762101,
+          "command_rms": 0.0014043945197142243,
+          "error_rms": 0.005333797922382714,
+          "cross_covariance": 0.0000012445239707152757,
+          "error_power_fraction": 0.008392920113169826
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.029444483167338283,
+          "command_rms": 0.021516692048389886,
+          "error_rms": 0.01824388315553582,
+          "cross_covariance": 0.0004985531765520343,
+          "error_power_fraction": 0.09819164545531554
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.016327763341082886,
+          "command_rms": 0.0032348343263446924,
+          "error_rms": 0.0173953289624546,
+          "cross_covariance": -0.000012768730435351822,
+          "error_power_fraction": 0.08926994470987284
+        },
+        "high_4_10": {
+          "actual_rms": 0.03444647208859737,
+          "command_rms": 0.0010792396462984428,
+          "error_rms": 0.03441057242345859,
+          "cross_covariance": 0.0000018183515272858277,
+          "error_power_fraction": 0.3493202546180164
+        },
+        "upper_10_25": {
+          "actual_rms": 0.039239031733799154,
+          "command_rms": 0.0019164826214456867,
+          "error_rms": 0.03926470053683522,
+          "cross_covariance": 8.289043985265774e-7,
+          "error_power_fraction": 0.4548252351036254
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.025100767253007385,
+          "command_rms": 0.00030349229745177067,
+          "error_rms": 0.025123871198922607,
+          "cross_covariance": -5.3413987789615e-7,
+          "error_power_fraction": 0.18621432629914944
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 1,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04103330628771221,
+      "actual_std": 0.05428848007081351,
+      "command_std": 0.04140622725169736,
+      "error_std": 0.040881666111777334,
+      "actual_mean": -0.04869007533234888,
+      "command_mean": -0.0522145044813542,
+      "error_mean": 0.0035244291490053245,
+      "actual_command_covariance": 0.0014952020497717388,
+      "actual_command_correlation": 0.6651606355850145,
+      "actual_increment_rms": 0.048538792233521644,
+      "command_increment_rms": 0.004282148412646163,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 4
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005525903108789989,
+          "command_rms": 0.0013564544701193313,
+          "error_rms": 0.005685665091308299,
+          "cross_covariance": 2.439318335988862e-8,
+          "error_power_fraction": 0.020300544230236257
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.017851353727178422,
+          "command_rms": 0.022289535231441646,
+          "error_rms": 0.007908742426574862,
+          "cross_covariance": 0.00037647300197831015,
+          "error_power_fraction": 0.03927896135227045
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.01462089257994681,
+          "command_rms": 0.002586606721418162,
+          "error_rms": 0.014454859284273579,
+          "cross_covariance": 0.000005759038618739598,
+          "error_power_fraction": 0.1312117925330947
+        },
+        "high_4_10": {
+          "actual_rms": 0.02511405660113204,
+          "command_rms": 0.0008639687451298706,
+          "error_rms": 0.02527822739288931,
+          "cross_covariance": -0.00000376324958459734,
+          "error_power_fraction": 0.40127154550502797
+        },
+        "upper_10_25": {
+          "actual_rms": 0.025277062891584694,
+          "command_rms": 0.0018617356944669308,
+          "error_rms": 0.025487313802108627,
+          "cross_covariance": -0.0000036035983129883184,
+          "error_power_fraction": 0.4079371563793706
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.00822154338135674,
+          "command_rms": 0.00024781603467403625,
+          "error_rms": 0.008259864215100105,
+          "cross_covariance": -2.8508424665945126e-7,
+          "error_power_fraction": 0.042844092475560466
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 2,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.0448031603116703,
+      "actual_std": 0.05562684381614205,
+      "command_std": 0.04123752457597355,
+      "error_std": 0.044799307010189304,
+      "actual_mean": -0.04784882541491584,
+      "command_mean": -0.04843641823314321,
+      "error_mean": 0.0005875928182273653,
+      "actual_command_covariance": 0.0013939506387531436,
+      "actual_command_correlation": 0.6076736270211438,
+      "actual_increment_rms": 0.051213310399034734,
+      "command_increment_rms": 0.004295185700960615,
+      "peaks_0p1_10Hz": {
+        "actual": 3,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005516315213665134,
+          "command_rms": 0.0013224854870353836,
+          "error_rms": 0.005480809052401088,
+          "cross_covariance": 0.000001069716765525463,
+          "error_power_fraction": 0.014684556606817348
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.015779619054336044,
+          "command_rms": 0.02161993684081588,
+          "error_rms": 0.013590594769590967,
+          "cross_covariance": 0.0002658568901547998,
+          "error_power_fraction": 0.0902918228315262
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.023932885361681783,
+          "command_rms": 0.003172016397534335,
+          "error_rms": 0.0238414165279431,
+          "cross_covariance": 0.000007215773851375249,
+          "error_power_fraction": 0.2778661250019754
+        },
+        "high_4_10": {
+          "actual_rms": 0.022689250738408814,
+          "command_rms": 0.0010681563343675805,
+          "error_rms": 0.02251008808295939,
+          "cross_covariance": 0.000004619495761222159,
+          "error_power_fraction": 0.24769992948081365
+        },
+        "upper_10_25": {
+          "actual_rms": 0.027320521227490263,
+          "command_rms": 0.0019222279528522456,
+          "error_rms": 0.02749137964934576,
+          "cross_covariance": -0.0000028350572899948687,
+          "error_power_fraction": 0.3694575660788672
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.006708619379536247,
+          "command_rms": 0.00032627367798503354,
+          "error_rms": 0.0066757721026203375,
+          "cross_covariance": 2.730476631556151e-7,
+          "error_power_fraction": 0.02178584948108953
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 3,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.05233640952296959,
+      "actual_std": 0.06282914420447795,
+      "command_std": 0.04022813452430177,
+      "error_std": 0.05174814846478573,
+      "actual_mean": -0.05141859107793796,
+      "command_mean": -0.05924348035654609,
+      "error_mean": 0.007824889278608131,
+      "actual_command_covariance": 0.00144396664961945,
+      "actual_command_correlation": 0.5713025002837152,
+      "actual_increment_rms": 0.06328390176615031,
+      "command_increment_rms": 0.004201726356155144,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.0055133415344224635,
+          "command_rms": 0.0016877806717609,
+          "error_rms": 0.005268369243982335,
+          "cross_covariance": 0.0000027449119901092603,
+          "error_power_fraction": 0.010653544630561911
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.025276587447306386,
+          "command_rms": 0.021467191195209425,
+          "error_rms": 0.018067276064478784,
+          "cross_covariance": 0.00038665985320145813,
+          "error_power_fraction": 0.1252930782276064
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.015599533707888786,
+          "command_rms": 0.002790761398206776,
+          "error_rms": 0.015304090053008586,
+          "cross_covariance": 0.000008459314367341584,
+          "error_power_fraction": 0.08989938964123609
+        },
+        "high_4_10": {
+          "actual_rms": 0.028837982706009044,
+          "command_rms": 0.001070529047526335,
+          "error_rms": 0.028788765059909436,
+          "cross_covariance": 0.0000019911426595059837,
+          "error_power_fraction": 0.31811766728226337
+        },
+        "upper_10_25": {
+          "actual_rms": 0.034354059495025735,
+          "command_rms": 0.0018823705620768004,
+          "error_rms": 0.03446901375053129,
+          "cross_covariance": -0.0000021840931067870166,
+          "error_power_fraction": 0.45603632021833224
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.016878240149877387,
+          "command_rms": 0.0003160884859458558,
+          "error_rms": 0.016843062384646855,
+          "cross_covariance": 6.430759973874643e-7,
+          "error_power_fraction": 0.10888895566184349
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 4,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04784047645127537,
+      "actual_std": 0.06353200299025061,
+      "command_std": 0.043151397447488485,
+      "error_std": 0.04782804442952684,
+      "actual_mean": -0.03795265273770572,
+      "command_mean": -0.03686207805789699,
+      "error_mean": -0.0010905746798087286,
+      "actual_command_covariance": 0.0018054183358357672,
+      "actual_command_correlation": 0.6585525509687168,
+      "actual_increment_rms": 0.055551836391824844,
+      "command_increment_rms": 0.004504002101865201,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.00667390739618651,
+          "command_rms": 0.00146777605520891,
+          "error_rms": 0.006584381256923447,
+          "cross_covariance": 0.000001670664972296418,
+          "error_power_fraction": 0.019502509540691968
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.028964999309395105,
+          "command_rms": 0.02341725429458205,
+          "error_rms": 0.016424634212188906,
+          "cross_covariance": 0.0005587851873430871,
+          "error_power_fraction": 0.12135340644267503
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.02000976165367543,
+          "command_rms": 0.003483147066636288,
+          "error_rms": 0.01852908242678698,
+          "cross_covariance": 0.00003459798967302533,
+          "error_power_fraction": 0.15444305568262048
+        },
+        "high_4_10": {
+          "actual_rms": 0.02723179904698754,
+          "command_rms": 0.001326391654475619,
+          "error_rms": 0.02711860786030206,
+          "cross_covariance": 0.000003955650937868626,
+          "error_power_fraction": 0.3308227301538508
+        },
+        "upper_10_25": {
+          "actual_rms": 0.028594321956022944,
+          "command_rms": 0.0019320957074179656,
+          "error_rms": 0.02882934989220635,
+          "cross_covariance": -0.0000048815866299698185,
+          "error_power_fraction": 0.3738782981801617
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.010522562246493155,
+          "command_rms": 0.00034914426894346056,
+          "error_rms": 0.010576508472785413,
+          "cross_covariance": -5.081567615212468e-7,
+          "error_power_fraction": 0.050320529500778956
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 5,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04875023088726791,
+      "actual_std": 0.061502775723951866,
+      "command_std": 0.044980433524169944,
+      "error_std": 0.04827876032519451,
+      "actual_mean": -0.043138845673115336,
+      "command_mean": -0.03637524359845463,
+      "error_mean": -0.00676360207466071,
+      "actual_command_covariance": 0.00173749606161771,
+      "actual_command_correlation": 0.6280662770278272,
+      "actual_increment_rms": 0.057257375148974894,
+      "command_increment_rms": 0.004533454101535507,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.006022808622448638,
+          "command_rms": 0.0011391510954055898,
+          "error_rms": 0.0059515130873070594,
+          "cross_covariance": 0.000001075690446209103,
+          "error_power_fraction": 0.015520314901067004
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.021377778407275495,
+          "command_rms": 0.023556207710985513,
+          "error_rms": 0.015329377273386957,
+          "cross_covariance": 0.00038845726188191756,
+          "error_power_fraction": 0.10296621972255234
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.016789627625937716,
+          "command_rms": 0.003499976364929268,
+          "error_rms": 0.016128853496825038,
+          "cross_covariance": 0.000017000757625334607,
+          "error_power_fraction": 0.11398632108255564
+        },
+        "high_4_10": {
+          "actual_rms": 0.03002420771895673,
+          "command_rms": 0.0010850354424138035,
+          "error_rms": 0.0298571993342922,
+          "cross_covariance": 0.000005588999487348328,
+          "error_power_fraction": 0.3906104681674518
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02939874043501165,
+          "command_rms": 0.0019455143928338201,
+          "error_rms": 0.02932917216473572,
+          "cross_covariance": 0.0000039353127746020424,
+          "error_power_fraction": 0.37691667612637303
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.010067842014947268,
+          "command_rms": 0.00033322971256912907,
+          "error_rms": 0.010042641034679455,
+          "cross_covariance": 3.089229639243629e-7,
+          "error_power_fraction": 0.0441917929157056
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 6,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.0480070942377152,
+      "actual_std": 0.0618537460279648,
+      "command_std": 0.04255006254776445,
+      "error_std": 0.04793425221140571,
+      "actual_mean": -0.038779842854575516,
+      "command_mean": -0.03613625399050914,
+      "error_mean": -0.002643588864066382,
+      "actual_command_covariance": 0.0016693505927219932,
+      "actual_command_correlation": 0.634280479812074,
+      "actual_increment_rms": 0.05901617712853505,
+      "command_increment_rms": 0.004380731463678972,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005597318094503059,
+          "command_rms": 0.0011467267081398031,
+          "error_rms": 0.0056871354610459725,
+          "cross_covariance": 1.5072112096294798e-7,
+          "error_power_fraction": 0.01478728677745002
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.01981667951307702,
+          "command_rms": 0.02266253026075045,
+          "error_rms": 0.007355416445608705,
+          "cross_covariance": 0.00042609445682755253,
+          "error_power_fraction": 0.02473522600198084
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.02040092238294673,
+          "command_rms": 0.0029814792220402473,
+          "error_rms": 0.020375391052436992,
+          "cross_covariance": 0.000004965145943372653,
+          "error_power_fraction": 0.1898074502507186
+        },
+        "high_4_10": {
+          "actual_rms": 0.0258715054723458,
+          "command_rms": 0.0010164315848507,
+          "error_rms": 0.026115647293862856,
+          "cross_covariance": -0.0000058295525025727534,
+          "error_power_fraction": 0.31181926181558667
+        },
+        "upper_10_25": {
+          "actual_rms": 0.0315061675029931,
+          "command_rms": 0.00188686586130239,
+          "error_rms": 0.031679991755958946,
+          "cross_covariance": -0.0000037115120762097026,
+          "error_power_fraction": 0.4588507751542636
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.008264175769519289,
+          "command_rms": 0.0002624610096120804,
+          "error_rms": 0.00826197770913406,
+          "cross_covariance": 5.260563242411707e-8,
+          "error_power_fraction": 0.031208247945724184
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_4_trace",
+      "env": 7,
+      "report_sha256": "66ccdd9540f3fc81a7f52d786ccb0cb7ca727e8fab30a2a66a4aa8b92b80c23c",
+      "trace_sha256": "5681629ec19d576c47ede6919dc8e5cd96fe2093bfdadaa03a5050562f95a74d",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.0384274456338262,
+      "actual_std": 0.05575363505923563,
+      "command_std": 0.04079975009484357,
+      "error_std": 0.038166038428867795,
+      "actual_mean": -0.0454120095484365,
+      "command_mean": -0.04988661440103018,
+      "error_mean": 0.004474604852593679,
+      "actual_command_covariance": 0.0016582204703831523,
+      "actual_command_correlation": 0.7289732317468871,
+      "actual_increment_rms": 0.04530438561187966,
+      "command_increment_rms": 0.004276109492093077,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 2
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.006820275362448514,
+          "command_rms": 0.001792146690742492,
+          "error_rms": 0.0067106065357195365,
+          "cross_covariance": 0.000002347852851759854,
+          "error_power_fraction": 0.030062239498082236
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.02154947026034338,
+          "command_rms": 0.02169069072504093,
+          "error_rms": 0.009617508198577124,
+          "cross_covariance": 0.00042118463434055096,
+          "error_power_fraction": 0.06174800203614193
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.017964917353192212,
+          "command_rms": 0.002785953849084471,
+          "error_rms": 0.017799095030089883,
+          "cross_covariance": 0.0000068460052330424965,
+          "error_power_fraction": 0.2114918435731151
+        },
+        "high_4_10": {
+          "actual_rms": 0.020478512196879354,
+          "command_rms": 0.00095287972234476,
+          "error_rms": 0.020374924607161275,
+          "cross_covariance": 0.000002569944407743082,
+          "error_power_fraction": 0.2771339936440416
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02499857611435656,
+          "command_rms": 0.0018905566592990863,
+          "error_rms": 0.02506976010292015,
+          "cross_covariance": 5.070304665756484e-9,
+          "error_power_fraction": 0.4195639212486192
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.006691683392921611,
+          "command_rms": 0.00030482828993468535,
+          "error_rms": 0.006695319012796456,
+          "cross_covariance": 2.21251171668459e-8,
+          "error_power_fraction": 0.029925425131591476
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 0,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.040101936117196604,
+      "actual_std": 0.06152073059845305,
+      "command_std": 0.044585445174076116,
+      "error_std": 0.04002126140662891,
+      "actual_mean": -0.04064349665312759,
+      "command_mean": -0.043185919861406116,
+      "error_mean": 0.0025424232082785227,
+      "actual_command_covariance": 0.0020854804250801297,
+      "actual_command_correlation": 0.7603114417265069,
+      "actual_increment_rms": 0.047551087428361796,
+      "command_increment_rms": 0.004674361034279947,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.004508520616417141,
+          "command_rms": 0.0012674643250286802,
+          "error_rms": 0.004495055050397442,
+          "cross_covariance": 8.638520288876281e-7,
+          "error_power_fraction": 0.013232788879179412
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.03200211642969743,
+          "command_rms": 0.02523622061825978,
+          "error_rms": 0.0077296522211818645,
+          "cross_covariance": 0.0008006273818064843,
+          "error_power_fraction": 0.03912922645295321
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.01918142312512473,
+          "command_rms": 0.0028044590580246754,
+          "error_rms": 0.019107071516866202,
+          "cross_covariance": 0.00000535590088128321,
+          "error_power_fraction": 0.23909451447799154
+        },
+        "high_4_10": {
+          "actual_rms": 0.020582236642260568,
+          "command_rms": 0.0009586190611750785,
+          "error_rms": 0.02078179115206059,
+          "cross_covariance": -0.0000036677138927011134,
+          "error_power_fraction": 0.2828442185587233
+        },
+        "upper_10_25": {
+          "actual_rms": 0.025332934528542888,
+          "command_rms": 0.0019427646043410558,
+          "error_rms": 0.025495337556731442,
+          "cross_covariance": -0.000002240165498179977,
+          "error_power_fraction": 0.4256992516311525
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.007597628050869444,
+          "command_rms": 0.0002584168909753095,
+          "error_rms": 0.007629289997105047,
+          "cross_covariance": -2.0766728551379023e-7,
+          "error_power_fraction": 0.03811971107852377
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 1,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04313032487268608,
+      "actual_std": 0.05983029409108742,
+      "command_std": 0.04195262853682957,
+      "error_std": 0.04306500055207784,
+      "actual_mean": -0.055024744414661125,
+      "command_mean": -0.0526518451178137,
+      "error_mean": -0.002372899296847422,
+      "actual_command_covariance": 0.0017425464298123764,
+      "actual_command_correlation": 0.6942310666735615,
+      "actual_increment_rms": 0.051361659558801974,
+      "command_increment_rms": 0.004619819975603477,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 7
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.006032742673952177,
+          "command_rms": 0.0016262888724984598,
+          "error_rms": 0.005957158929768684,
+          "cross_covariance": 0.0000017755285762066005,
+          "error_power_fraction": 0.019513301591530852
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.029846597122516742,
+          "command_rms": 0.025032894569635082,
+          "error_rms": 0.012096503329644305,
+          "cross_covariance": 0.0006855698887620974,
+          "error_power_fraction": 0.08045852787387246
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.01828556211171018,
+          "command_rms": 0.002749031810753605,
+          "error_rms": 0.018843128774716146,
+          "cross_covariance": -0.000006572272191394742,
+          "error_power_fraction": 0.19523533220622522
+        },
+        "high_4_10": {
+          "actual_rms": 0.023857465529116148,
+          "command_rms": 0.0010421711581274102,
+          "error_rms": 0.023779916520126378,
+          "cross_covariance": 0.0000023901762458092164,
+          "error_power_fraction": 0.31093745164592557
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02643930493918617,
+          "command_rms": 0.0019509864889611908,
+          "error_rms": 0.02676345657400144,
+          "cross_covariance": -0.000006719706920538805,
+          "error_power_fraction": 0.393855386682446
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.008684270669953684,
+          "command_rms": 0.0002976870632343009,
+          "error_rms": 0.008673060785092161,
+          "cross_covariance": 1.4159563736572286e-7,
+          "error_power_fraction": 0.04136158414256751
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 2,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.049512223662740516,
+      "actual_std": 0.06343717559777766,
+      "command_std": 0.04206164669034027,
+      "error_std": 0.04910573881043029,
+      "actual_mean": -0.0446648731204367,
+      "command_mean": -0.05099627959222811,
+      "error_mean": 0.006331406471791408,
+      "actual_command_covariance": 0.001691041893004045,
+      "actual_command_correlation": 0.6337591709260513,
+      "actual_increment_rms": 0.05599616424000067,
+      "command_increment_rms": 0.004594124336131835,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.004852686445765514,
+          "command_rms": 0.0013391448059003584,
+          "error_rms": 0.004679456206351646,
+          "cross_covariance": 0.0000017222820824616565,
+          "error_power_fraction": 0.008864638142044867
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.030892513623864037,
+          "command_rms": 0.024398032751748087,
+          "error_rms": 0.018766199578963947,
+          "cross_covariance": 0.0005987205767592455,
+          "error_power_fraction": 0.1425682764521778
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.017431105370924235,
+          "command_rms": 0.0026986568939688744,
+          "error_rms": 0.017010713308047258,
+          "cross_covariance": 0.000010880908117526648,
+          "error_power_fraction": 0.11714271577226101
+        },
+        "high_4_10": {
+          "actual_rms": 0.02804547871618269,
+          "command_rms": 0.001133897562444456,
+          "error_rms": 0.02798124753276399,
+          "cross_covariance": 0.000002442193306081526,
+          "error_power_fraction": 0.3169599463636769
+        },
+        "upper_10_25": {
+          "actual_rms": 0.031830755245922375,
+          "command_rms": 0.0019583964959457383,
+          "error_rms": 0.03199694463798974,
+          "cross_covariance": -0.000003386084902716606,
+          "error_power_fraction": 0.41446442326983945
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.016141758267431076,
+          "command_rms": 0.0003065253900110981,
+          "error_rms": 0.01615376006829743,
+          "cross_covariance": -1.4682328260973898e-7,
+          "error_power_fraction": 0.10563734898772591
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 3,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.060986335712107854,
+      "actual_std": 0.08174277132204283,
+      "command_std": 0.04219283165577161,
+      "error_std": 0.06094521142904979,
+      "actual_mean": -0.053480180869583706,
+      "command_mean": -0.05571945473812708,
+      "error_mean": 0.0022392738685433774,
+      "actual_command_covariance": 0.0023738984552042447,
+      "actual_command_correlation": 0.6882941961484369,
+      "actual_increment_rms": 0.06323917372318229,
+      "command_increment_rms": 0.004611707456120022,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005770883059693152,
+          "command_rms": 0.0013547967497207335,
+          "error_rms": 0.00594637925214766,
+          "cross_covariance": -1.1043034433245141e-7,
+          "error_power_fraction": 0.009494308021496764
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.05024918973927188,
+          "command_rms": 0.024977730335150113,
+          "error_rms": 0.025980884417560874,
+          "cross_covariance": 0.0012369308635150835,
+          "error_power_fraction": 0.18124497308964982
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.021398921516912493,
+          "command_rms": 0.002430408193621156,
+          "error_rms": 0.02116489958745283,
+          "cross_covariance": 0.000007933875763820156,
+          "error_power_fraction": 0.12027920063496367
+        },
+        "high_4_10": {
+          "actual_rms": 0.0375462287259987,
+          "command_rms": 0.001088069963071678,
+          "error_rms": 0.03762620043394645,
+          "cross_covariance": -0.0000024138856529813494,
+          "error_power_fraction": 0.38013585744440026
+        },
+        "upper_10_25": {
+          "actual_rms": 0.033830873467694665,
+          "command_rms": 0.0019396011219436663,
+          "error_rms": 0.03391499034924526,
+          "cross_covariance": -9.68259144993344e-7,
+          "error_power_fraction": 0.30884566080948966
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.013209707092276321,
+          "command_rms": 0.0003055628472007071,
+          "error_rms": 0.013242027169058824,
+          "cross_covariance": -3.807767143836495e-7,
+          "error_power_fraction": 0.04708331769996481
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 4,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.044066746034074865,
+      "actual_std": 0.06710037693121836,
+      "command_std": 0.043095701494139015,
+      "error_std": 0.043111810466345546,
+      "actual_mean": -0.04858055981791785,
+      "command_mean": -0.03945642126430351,
+      "error_mean": -0.009124138553614334,
+      "actual_command_covariance": 0.0022505359349487076,
+      "actual_command_correlation": 0.7782641717252156,
+      "actual_increment_rms": 0.048131289255885785,
+      "command_increment_rms": 0.0048085630515894975,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.006344220769212289,
+          "command_rms": 0.0018202685723587163,
+          "error_rms": 0.0062176704834669095,
+          "cross_covariance": 0.0000024515443015228834,
+          "error_power_fraction": 0.02114125094380777
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.0413671730568285,
+          "command_rms": 0.026495175416910082,
+          "error_rms": 0.016535225829442442,
+          "cross_covariance": 0.0010699118169278873,
+          "error_power_fraction": 0.14951870894390165
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.0156473279700654,
+          "command_rms": 0.0029606431320166075,
+          "error_rms": 0.015046509278247983,
+          "cross_covariance": 0.000013603419448772663,
+          "error_power_fraction": 0.12380745366255107
+        },
+        "high_4_10": {
+          "actual_rms": 0.025016810480575222,
+          "command_rms": 0.0011316126653908298,
+          "error_rms": 0.024908618208721107,
+          "cross_covariance": 0.0000033410463888292173,
+          "error_power_fraction": 0.3392927259671272
+        },
+        "upper_10_25": {
+          "actual_rms": 0.025634771805609725,
+          "command_rms": 0.0019513916921204508,
+          "error_rms": 0.02587886150639223,
+          "cross_covariance": -0.0000043830089026348585,
+          "error_power_fraction": 0.36623986048261226
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.009879300058487143,
+          "command_rms": 0.00033556985677063114,
+          "error_rms": 0.00984362546769057,
+          "cross_covariance": 4.0810721311535077e-7,
+          "error_power_fraction": 0.052988965328306444
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 5,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.0403821586878717,
+      "actual_std": 0.057493766590410195,
+      "command_std": 0.0419455394581308,
+      "error_std": 0.04028558531548265,
+      "actual_mean": -0.04933453977330358,
+      "command_mean": -0.04654341883693767,
+      "error_mean": -0.002791120936365911,
+      "actual_command_covariance": 0.0017210165464875717,
+      "actual_command_correlation": 0.7136388753041609,
+      "actual_increment_rms": 0.04607455239525815,
+      "command_increment_rms": 0.004647163298790115,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005155274869818084,
+          "command_rms": 0.0015374589136518163,
+          "error_rms": 0.005090839637385128,
+          "cross_covariance": 0.0000015119953404868761,
+          "error_power_fraction": 0.0155303106968156
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.03029990943062669,
+          "command_rms": 0.024903908274326335,
+          "error_rms": 0.017696259899988753,
+          "cross_covariance": 0.0006125657721961448,
+          "error_power_fraction": 0.1876567914713393
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.011791967106389405,
+          "command_rms": 0.003064273387868367,
+          "error_rms": 0.011876018532410042,
+          "cross_covariance": 0.00000370022172581062,
+          "error_power_fraction": 0.08451679969879272
+        },
+        "high_4_10": {
+          "actual_rms": 0.024351585795754124,
+          "command_rms": 0.0011690000094743457,
+          "error_rms": 0.0243033754530691,
+          "cross_covariance": 0.0000018561166886416072,
+          "error_power_fraction": 0.35394395779477916
+        },
+        "upper_10_25": {
+          "actual_rms": 0.024328452364261916,
+          "command_rms": 0.001965115359592252,
+          "error_rms": 0.02445424990791764,
+          "cross_covariance": -0.0000011375328711117059,
+          "error_power_fraction": 0.3583521403382733
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.01280320204998472,
+          "command_rms": 0.00031680341776390273,
+          "error_rms": 0.012817646409372142,
+          "cross_covariance": -1.3485616872536344e-7,
+          "error_power_fraction": 0.0984504904974964
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 6,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.044465550112668305,
+      "actual_std": 0.0591082846209549,
+      "command_std": 0.0424312876586179,
+      "error_std": 0.04446260067501902,
+      "actual_mean": -0.04995314847818582,
+      "command_mean": -0.05046528911904038,
+      "error_mean": 0.0005121406408545605,
+      "actual_command_covariance": 0.0016586403122069962,
+      "actual_command_correlation": 0.661329124356691,
+      "actual_increment_rms": 0.054525947971689304,
+      "command_increment_rms": 0.004900546112793337,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005201227961491977,
+          "command_rms": 0.0012153029010807841,
+          "error_rms": 0.00527799787571086,
+          "cross_covariance": 3.3623593638650465e-7,
+          "error_power_fraction": 0.014369155773355045
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.024669333575250176,
+          "command_rms": 0.027155420693232353,
+          "error_rms": 0.011148533590846154,
+          "cross_covariance": 0.000610851545423586,
+          "error_power_fraction": 0.06411037603197423
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.020890696199174226,
+          "command_rms": 0.00307356616844735,
+          "error_rms": 0.019597810120427297,
+          "cross_covariance": 0.000030896917580846954,
+          "error_power_fraction": 0.19811069513385932
+        },
+        "high_4_10": {
+          "actual_rms": 0.02312317366427878,
+          "command_rms": 0.0011354832208666662,
+          "error_rms": 0.022963606095851623,
+          "cross_covariance": 0.000004321638763915908,
+          "error_power_fraction": 0.2720025703325866
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02954277246448051,
+          "command_rms": 0.001981561589985073,
+          "error_rms": 0.029582701194301765,
+          "cross_covariance": 7.828906358144933e-7,
+          "error_power_fraction": 0.45140720272822493
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.007928695781156866,
+          "command_rms": 0.00029915900544752303,
+          "error_rms": 0.007918852418892302,
+          "cross_covariance": 1.227446342392933e-7,
+          "error_power_fraction": 0.03234575771860658
+        }
+      }
+    },
+    {
+      "name": "model57_mixed_line_7_trace",
+      "env": 7,
+      "report_sha256": "cc33ddb6b3b842af4d4b552e0cc268e7d2d0967eafbecd061a6788652173a6c9",
+      "trace_sha256": "01707cbb86d69965a3c972b69296f541e98582c6b52f989de936ae159466aad5",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04824618613110552,
+      "actual_std": 0.06704890021814122,
+      "command_std": 0.04047197351815618,
+      "error_std": 0.048241116417780304,
+      "actual_mean": -0.05693665117256643,
+      "command_mean": -0.056237249311369114,
+      "error_mean": -0.0006994018611973215,
+      "actual_command_covariance": 0.0019031651738413808,
+      "actual_command_correlation": 0.7013429585206334,
+      "actual_increment_rms": 0.05866925080591989,
+      "command_increment_rms": 0.0046888846572748525,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 7
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005751691585868696,
+          "command_rms": 0.0016178002255712546,
+          "error_rms": 0.005780704762583428,
+          "cross_covariance": 0.0000011413430583282114,
+          "error_power_fraction": 0.014376125355644432
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.03595785270665675,
+          "command_rms": 0.025916811558152193,
+          "error_rms": 0.011582627275426964,
+          "cross_covariance": 0.0009152455190064642,
+          "error_power_fraction": 0.057715762123828396
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.020025940258497275,
+          "command_rms": 0.0023234129148113876,
+          "error_rms": 0.019963218411964453,
+          "cross_covariance": 0.000003953220722908803,
+          "error_power_fraction": 0.17145153950293968
+        },
+        "high_4_10": {
+          "actual_rms": 0.028557251134277796,
+          "command_rms": 0.0010469221892988399,
+          "error_rms": 0.02855153582466129,
+          "cross_covariance": 7.112202348699128e-7,
+          "error_power_fraction": 0.35070279046890385
+        },
+        "upper_10_25": {
+          "actual_rms": 0.030685300060416622,
+          "command_rms": 0.001925859101501897,
+          "error_rms": 0.030710801596238846,
+          "cross_covariance": 0.00000107161919654771,
+          "error_power_fraction": 0.40575378254868355
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.01127902111748373,
+          "command_rms": 0.000292577502912331,
+          "error_rms": 0.011300720835330973,
+          "cross_covariance": -2.021862171146246e-7,
+          "error_power_fraction": 0.05494049470484343
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 0,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04207854123385928,
+      "actual_std": 0.06137136136304599,
+      "command_std": 0.04356148648002263,
+      "error_std": 0.04190876664964448,
+      "actual_mean": -0.04104690939667924,
+      "command_mean": -0.04482300662467039,
+      "error_mean": 0.0037760972279911524,
+      "actual_command_covariance": 0.0019538511889042073,
+      "actual_command_correlation": 0.7308412223896218,
+      "actual_increment_rms": 0.050602975735376296,
+      "command_increment_rms": 0.004345690197612191,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.004763325571140512,
+          "command_rms": 0.0012078707470303143,
+          "error_rms": 0.004793810486589684,
+          "cross_covariance": 5.838016284377154e-7,
+          "error_power_fraction": 0.01404089109822876
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.028698675492901712,
+          "command_rms": 0.022364424541238798,
+          "error_rms": 0.00840578061513157,
+          "cross_covariance": 0.0006265621561789598,
+          "error_power_fraction": 0.04317069604047595
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.017956418694653947,
+          "command_rms": 0.002633751051783468,
+          "error_rms": 0.01783669458860593,
+          "cross_covariance": 0.0000056109715466421315,
+          "error_power_fraction": 0.19438453095067407
+        },
+        "high_4_10": {
+          "actual_rms": 0.022618315032772923,
+          "command_rms": 0.0009494597921703459,
+          "error_rms": 0.022851203124162122,
+          "cross_covariance": -0.000004843917701503375,
+          "error_power_fraction": 0.31904437368977934
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02622132589707425,
+          "command_rms": 0.0018856636301579795,
+          "error_rms": 0.026509044126050558,
+          "cross_covariance": -0.000005807880675109075,
+          "error_power_fraction": 0.4293595082208419
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.009301376910561909,
+          "command_rms": 0.00025966664505827245,
+          "error_rms": 0.009354771855716626,
+          "cross_covariance": -4.6435863680893837e-7,
+          "error_power_fraction": 0.053468666072183375
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 1,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04618565451990959,
+      "actual_std": 0.060458089343342215,
+      "command_std": 0.0407814937837521,
+      "error_std": 0.046145332913649945,
+      "actual_mean": -0.0559989065345183,
+      "command_mean": -0.054069416000501525,
+      "error_mean": -0.001929490534016775,
+      "actual_command_covariance": 0.001594459526285088,
+      "actual_command_correlation": 0.6466897121815736,
+      "actual_increment_rms": 0.05351714268871732,
+      "command_increment_rms": 0.004325419810894223,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.0065186209963186414,
+          "command_rms": 0.0016041370288238995,
+          "error_rms": 0.006383056240167594,
+          "cross_covariance": 0.0000021611341678738745,
+          "error_power_fraction": 0.01874958148099444
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.026583453354609255,
+          "command_rms": 0.022575241180394875,
+          "error_rms": 0.012788001912843803,
+          "cross_covariance": 0.0005263942568433928,
+          "error_power_fraction": 0.07525573838883846
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.023045404935037633,
+          "command_rms": 0.00277215735862762,
+          "error_rms": 0.02330226012453296,
+          "cross_covariance": -0.0000021098909352742487,
+          "error_power_fraction": 0.24987932733349136
+        },
+        "high_4_10": {
+          "actual_rms": 0.023679700231513362,
+          "command_rms": 0.0009591087695456389,
+          "error_rms": 0.023732878063462935,
+          "cross_covariance": -8.007042445234445e-7,
+          "error_power_fraction": 0.25920003266906383
+        },
+        "upper_10_25": {
+          "actual_rms": 0.029086113605064013,
+          "command_rms": 0.001913048102732088,
+          "error_rms": 0.02936850321466646,
+          "cross_covariance": -0.00000642361168990871,
+          "error_power_fraction": 0.396915320127612
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.009224242997587685,
+          "command_rms": 0.0002724201218970561,
+          "error_rms": 0.00922365320017136,
+          "cross_covariance": 4.254662216421025e-8,
+          "error_power_fraction": 0.0391507573171012
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 2,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.046486038535351416,
+      "actual_std": 0.059229509192817095,
+      "command_std": 0.0411464332589477,
+      "error_std": 0.045913768749418056,
+      "actual_mean": -0.04547530160561726,
+      "command_mean": -0.052747001402441804,
+      "error_mean": 0.007271699796824547,
+      "actual_command_covariance": 0.001546544784190002,
+      "actual_command_correlation": 0.6345884626777815,
+      "actual_increment_rms": 0.05434974504097872,
+      "command_increment_rms": 0.004292190128094897,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.00555699124746746,
+          "command_rms": 0.0011527171292810758,
+          "error_rms": 0.005432692090996757,
+          "cross_covariance": 0.0000013473825744946292,
+          "error_power_fraction": 0.013508374158190856
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.026033480679281375,
+          "command_rms": 0.02190756774568941,
+          "error_rms": 0.015815888153763086,
+          "cross_covariance": 0.00045377066135907204,
+          "error_power_fraction": 0.11448802646511083
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.018288389889304313,
+          "command_rms": 0.002680007854211623,
+          "error_rms": 0.017595851317400605,
+          "cross_covariance": 0.000016016831628887754,
+          "error_power_fraction": 0.14170770550489362
+        },
+        "high_4_10": {
+          "actual_rms": 0.025290129808970045,
+          "command_rms": 0.0010804317807768917,
+          "error_rms": 0.02520145062097932,
+          "cross_covariance": 0.00000282244259290446,
+          "error_power_fraction": 0.29068590828611857
+        },
+        "upper_10_25": {
+          "actual_rms": 0.030936509360461904,
+          "command_rms": 0.0019031029995396258,
+          "error_rms": 0.030991837403900598,
+          "cross_covariance": 9.771338349576403e-8,
+          "error_power_fraction": 0.43960998558568604
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.012519109057939909,
+          "command_rms": 0.00030953522271961125,
+          "error_rms": 0.012532107568640934,
+          "cross_covariance": -1.1490822664510303e-7,
+          "error_power_fraction": 0.0718821613302051
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 3,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [
+        "yaw_rate_rmse_rad_s"
+      ],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.06370731188732837,
+      "actual_std": 0.08055541228837833,
+      "command_std": 0.04101555464582238,
+      "error_std": 0.06345513806013053,
+      "actual_mean": -0.052041408478488656,
+      "command_mean": -0.057704185330802765,
+      "error_mean": 0.005662776852314104,
+      "actual_command_covariance": 0.0020724478128124153,
+      "actual_command_correlation": 0.6272494506843971,
+      "actual_increment_rms": 0.07163053709107793,
+      "command_increment_rms": 0.004263014380659274,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 7
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005891976963058943,
+          "command_rms": 0.001265433239936729,
+          "error_rms": 0.006125228309653052,
+          "cross_covariance": -6.008540137105679e-7,
+          "error_power_fraction": 0.009242894557371059
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.042442679637686116,
+          "command_rms": 0.022113571811808216,
+          "error_rms": 0.02148851616315884,
+          "cross_covariance": 0.0009143173931044578,
+          "error_power_fraction": 0.11375651828514843
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.022779579455349416,
+          "command_rms": 0.0023114682670521683,
+          "error_rms": 0.022687780975167007,
+          "cross_covariance": 0.000004758360067508014,
+          "error_power_fraction": 0.1268082409836673
+        },
+        "high_4_10": {
+          "actual_rms": 0.0396657413162291,
+          "command_rms": 0.0009595012205959911,
+          "error_rms": 0.039761274192374976,
+          "cross_covariance": -0.0000033336243214475868,
+          "error_power_fraction": 0.3894789793462339
+        },
+        "upper_10_25": {
+          "actual_rms": 0.03837245065389242,
+          "command_rms": 0.0018816527125354696,
+          "error_rms": 0.038264795778325505,
+          "cross_covariance": 0.0000058954950795215565,
+          "error_power_fraction": 0.36071336682757915
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.017010829867375045,
+          "command_rms": 0.0002676540163103481,
+          "error_rms": 0.017041164689482764,
+          "cross_covariance": -4.806612624241158e-7,
+          "error_power_fraction": 0.07154214936301623
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 4,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.042919739795911065,
+      "actual_std": 0.0642614287735599,
+      "command_std": 0.041760198710037506,
+      "error_std": 0.04251878428545372,
+      "actual_mean": -0.05042133374195921,
+      "command_mean": -0.0445683817486685,
+      "error_mean": -0.0058529519932907096,
+      "actual_command_covariance": 0.002032799203604093,
+      "actual_command_correlation": 0.7574981003330489,
+      "actual_increment_rms": 0.04847874395198873,
+      "command_increment_rms": 0.004433619584528726,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.00626114801607746,
+          "command_rms": 0.0015671060629275418,
+          "error_rms": 0.006386142979882334,
+          "cross_covariance": 4.3748686609727617e-7,
+          "error_power_fraction": 0.023633526612365296
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.03539070634979555,
+          "command_rms": 0.023293584955733568,
+          "error_rms": 0.013663486085739434,
+          "cross_covariance": 0.0008042011720061205,
+          "error_power_fraction": 0.10818680478095466
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.016497549697271893,
+          "command_rms": 0.002797339996486351,
+          "error_rms": 0.015885299264508154,
+          "cross_covariance": 0.000013825762173457418,
+          "error_power_fraction": 0.14623187836098156
+        },
+        "high_4_10": {
+          "actual_rms": 0.024336692957275682,
+          "command_rms": 0.0010176142205807813,
+          "error_rms": 0.024225783926788275,
+          "cross_covariance": 0.0000032107779656034502,
+          "error_power_fraction": 0.34010023766009484
+        },
+        "upper_10_25": {
+          "actual_rms": 0.025479411570959416,
+          "command_rms": 0.0018833656063283626,
+          "error_rms": 0.025669616318045995,
+          "cross_covariance": -0.0000030908609531260796,
+          "error_power_fraction": 0.3818475525856037
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.009688054636053165,
+          "command_rms": 0.0003547877959836827,
+          "error_rms": 0.009630647374772748,
+          "cross_covariance": 6.174540770564796e-7,
+          "error_power_fraction": 0.053747989008565936
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 5,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04265662759313955,
+      "actual_std": 0.05801183209223451,
+      "command_std": 0.040822951032865054,
+      "error_std": 0.04256392204300114,
+      "actual_mean": -0.05159896105144254,
+      "command_mean": -0.04878819284023836,
+      "error_mean": -0.0028107682112041834,
+      "actual_command_covariance": 0.0016100992670233147,
+      "actual_command_correlation": 0.6798790751520292,
+      "actual_increment_rms": 0.049300583669089425,
+      "command_increment_rms": 0.004359752617631683,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 1
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.0051009154769512755,
+          "command_rms": 0.0013869235522165242,
+          "error_rms": 0.0050201334173258115,
+          "cross_covariance": 0.000001370578057471311,
+          "error_power_fraction": 0.013789674238067906
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.02886850829408334,
+          "command_rms": 0.022441757429222397,
+          "error_rms": 0.01892344775701656,
+          "cross_covariance": 0.0004894631863125411,
+          "error_power_fraction": 0.19594041302805193
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.013006181145277766,
+          "command_rms": 0.003123583239210736,
+          "error_rms": 0.012775623413161094,
+          "cross_covariance": 0.000007850483320573602,
+          "error_power_fraction": 0.08930745045815422
+        },
+        "high_4_10": {
+          "actual_rms": 0.023625988250368223,
+          "command_rms": 0.0011077763727404067,
+          "error_rms": 0.02360169937764112,
+          "cross_covariance": 0.0000011871378929969796,
+          "error_power_fraction": 0.3047965428490871
+        },
+        "upper_10_25": {
+          "actual_rms": 0.02676112155458938,
+          "command_rms": 0.0019207031831533835,
+          "error_rms": 0.026907714563748117,
+          "cross_covariance": -0.00000208918773342934,
+          "error_power_fraction": 0.3961659194266388
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.013095672633500439,
+          "command_rms": 0.0003243444567742884,
+          "error_rms": 0.013100645500041636,
+          "cross_covariance": -1.2535733654324605e-8,
+          "error_power_fraction": 0.09390935937176859
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 6,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.04599764085223236,
+      "actual_std": 0.05913349769334494,
+      "command_std": 0.04118166886708693,
+      "error_std": 0.045997585412909284,
+      "actual_mean": -0.050479310858846174,
+      "command_mean": -0.050550726214831525,
+      "error_mean": 0.00007141535598534666,
+      "actual_command_covariance": 0.001538461268154672,
+      "actual_command_correlation": 0.6317555369780481,
+      "actual_increment_rms": 0.05226535434784277,
+      "command_increment_rms": 0.004627642326964062,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 3
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.005663837505303639,
+          "command_rms": 0.0011196947824348821,
+          "error_rms": 0.00569757429450132,
+          "cross_covariance": 4.352094254669119e-7,
+          "error_power_fraction": 0.015392778353231756
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.021918361942209072,
+          "command_rms": 0.024858993139842592,
+          "error_rms": 0.013953307630741816,
+          "cross_covariance": 0.00045184466815915113,
+          "error_power_fraction": 0.09231905717751235
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.02460511359045451,
+          "command_rms": 0.00298133978239897,
+          "error_rms": 0.023364714639022455,
+          "cross_covariance": 0.0000341950557671669,
+          "error_power_fraction": 0.25885585007284295
+        },
+        "high_4_10": {
+          "actual_rms": 0.022563353266113893,
+          "command_rms": 0.0010375086551370697,
+          "error_rms": 0.0225317197656933,
+          "cross_covariance": 0.000001251469610601351,
+          "error_power_fraction": 0.24072749921669237
+        },
+        "upper_10_25": {
+          "actual_rms": 0.0287302493995735,
+          "command_rms": 0.0019427012069198953,
+          "error_rms": 0.02877826465823997,
+          "cross_covariance": 5.064009006789115e-7,
+          "error_power_fraction": 0.39270481517972056
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.0074012860805716795,
+          "command_rms": 0.0003011246115672652,
+          "error_rms": 0.007406953000252677,
+          "cross_covariance": 3.3794651017365575e-9,
+          "error_power_fraction": 0.026014542925460262
+        }
+      }
+    },
+    {
+      "name": "model56_mixed_line_7_trace",
+      "env": 7,
+      "report_sha256": "ad052260528b63ac98f1d516c422fd4b618b7d5a467a55223f3b4405b6015344",
+      "trace_sha256": "df57353cdf011be367fcea371368a9f4343c2b8857f980be041198b7a91b219b",
+      "original_failures": [],
+      "samples": 7450,
+      "dt": 0.02,
+      "error_rmse": 0.05246196145769984,
+      "actual_std": 0.0675281111022449,
+      "command_std": 0.038912618344092445,
+      "error_std": 0.052389399354328875,
+      "actual_mean": -0.056228059526511796,
+      "command_mean": -0.058986362497874645,
+      "error_mean": 0.002758302971362855,
+      "actual_command_covariance": 0.0016647942453613877,
+      "actual_command_correlation": 0.6335567315988313,
+      "actual_increment_rms": 0.06370766424288943,
+      "command_increment_rms": 0.004356698884858668,
+      "peaks_0p1_10Hz": {
+        "actual": 1,
+        "command": 1,
+        "error": 7
+      },
+      "bands": {
+        "slow_0p1_0p8": {
+          "actual_rms": 0.006218861140081626,
+          "command_rms": 0.0013278242784482528,
+          "error_rms": 0.006170323718801474,
+          "cross_covariance": 0.0000011822281996249523,
+          "error_power_fraction": 0.01399504142240675
+        },
+        "gait_0p8_1p2": {
+          "actual_rms": 0.030089696771608287,
+          "command_rms": 0.02305581395217412,
+          "error_rms": 0.010236727429224409,
+          "cross_covariance": 0.0006660849101721825,
+          "error_power_fraction": 0.0385194935684144
+        },
+        "mid_1p2_4": {
+          "actual_rms": 0.021117791637365615,
+          "command_rms": 0.002309304371358238,
+          "error_rms": 0.02108892209004146,
+          "cross_covariance": 0.000003275687699462333,
+          "error_power_fraction": 0.16348091290560082
+        },
+        "high_4_10": {
+          "actual_rms": 0.032264521720286134,
+          "command_rms": 0.0009876838598048203,
+          "error_rms": 0.03232016533210982,
+          "cross_covariance": -0.0000013091029245894823,
+          "error_power_fraction": 0.3839771995863099
+        },
+        "upper_10_25": {
+          "actual_rms": 0.03291545476471281,
+          "command_rms": 0.001879558894971785,
+          "error_rms": 0.03298873781126902,
+          "cross_covariance": -6.484591865638683e-7,
+          "error_power_fraction": 0.4000273525172681
+        },
+        "nine_8p5_9p5": {
+          "actual_rms": 0.014250411134879352,
+          "command_rms": 0.0002778368029485068,
+          "error_rms": 0.014317077814181197,
+          "cross_covariance": -9.136531675767731e-7,
+          "error_power_fraction": 0.0753471899762159
+        }
+      }
+    }
+  ],
+  "scope": "Existing50Hz buffers only, all32 preserved. Command reconstructed as actual-error. Demeaned Hann one-sided window-normalized powers satisfy error=actual+command-2cross identity. Overlapping9Hzband is diagnostic; other fivebands partition. This is NOT a causal controller/policy ablation,58r2 replay,500Hz audit, sensor-noise estimate or new acceptance gate.",
+  "simulation_rerun": false,
+  "accepted": false,
+  "hardware_qualified": false
+}
