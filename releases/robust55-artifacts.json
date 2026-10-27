@@ -1,0 +1,114 @@
+{
+  "status": "all_six_archives_three_copies_verified_not_qualified",
+  "date_asia_shanghai": "2026-10-27",
+  "archives": [
+    {
+      "name": "robust55_support_yaw_small_step_20261027.tar.gz",
+      "sha256": "8c1d15425f1961dc321f1135ada4b0327457cb64fae4ef4a7fd4e66c1f7dac3e",
+      "files": 380,
+      "bytes": 32408040,
+      "source_files": 323,
+      "local_full_inventory_verified": true,
+      "github_digest_and_size_verified": true,
+      "github_asset_api": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680313636",
+      "copies": [
+        "workstation",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "aux55_parent54_20261027.tar.gz",
+      "sha256": "3f76765f5edf87bcedda51874151e9ea4b7c56102438a89e6a7863a677460d01",
+      "files": 347,
+      "bytes": 29616950,
+      "local_full_inventory_verified": true,
+      "github_digest_and_size_verified": true,
+      "github_asset_api": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680386965",
+      "copies": [
+        "workstation",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "diag55_factors_turns_20261027.tar.gz",
+      "sha256": "937825a7de2aa3a0dcbab76c3259561ac5582bf7450ef6fd00c714105b438969",
+      "files": 363,
+      "bytes": 28202326,
+      "local_full_inventory_verified": true,
+      "github_digest_and_size_verified": true,
+      "github_asset_api": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680386961",
+      "copies": [
+        "workstation",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "diag55_interactions_20261027.tar.gz",
+      "sha256": "b847c7781c6d39c5c99d40c300a4fd3d8913760ac07686429795bd327683ad43",
+      "files": 353,
+      "bytes": 28130411,
+      "local_full_inventory_verified": true,
+      "github_digest_and_size_verified": true,
+      "github_asset_api": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680401509",
+      "copies": [
+        "workstation",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "diag55_feedback_delays_20261027.tar.gz",
+      "sha256": "dd1e245e013809ae0d6c0a2a1266b2fb38cf10020d9bc9e78e45bbceebae85d5",
+      "files": 345,
+      "bytes": 27999761,
+      "local_full_inventory_verified": true,
+      "github_digest_and_size_verified": true,
+      "github_asset_api": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680401508",
+      "copies": [
+        "workstation",
+        "local",
+        "github"
+      ]
+    },
+    {
+      "name": "diag55_exposed_mixed_lines_20261027.tar.gz",
+      "sha256": "99ee5daf2e014fc4cf87fb8c23b19123433e8c0c96c659826ce9bc759bf184ef",
+      "files": 353,
+      "bytes": 28403174,
+      "local_full_inventory_verified": true,
+      "github_digest_and_size_verified": true,
+      "github_asset_api": "https://api.github.com/repos/shunzhi355/doublefeet-rl/releases/assets/680401513",
+      "copies": [
+        "workstation",
+        "local",
+        "github"
+      ]
+    }
+  ],
+  "training": {
+    "formal_initial_passed": 48,
+    "formal_initial_attempts": 48,
+    "auxiliary_passed": 506,
+    "auxiliary_attempts": 512
+  },
+  "development": {
+    "passed": 510,
+    "attempts": 512,
+    "survivors": 512,
+    "line_starts_with_laps": 80
+  },
+  "auxiliary_parent_control": {
+    "parent54_passed": 507,
+    "candidate55_passed": 506,
+    "attempts": 512,
+    "all_recorded_domains_equal": true
+  },
+  "transfer_integrity": "Every download EXIT0, exact size/SHA256, full archive inventory/source/candidate/report readback before upload. Two initial GitHub API EOF uploads produced no assets; verified absence, then retry exit0 and server size/digest. Remaining3 uploaded exit0 and server digests verified. No partial archive uploaded.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_used": false
+}

@@ -1,5 +1,11 @@
 {
   "status": "preregistered_not_launched",
+  "implementation_checks": {
+    "local": "62 passed,3 native-only skipped; Ruff passed",
+    "native_preflight_source": "5e0d1830690c4f1d0d0676a9ada86a531a02fdd4",
+    "native": "519 passed,50 warnings in14.82s; no PPO launched",
+    "native_test_will_repeat_under_final_archive_receipt_commit": true
+  },
   "date_asia_shanghai": "2026-10-27",
   "name": "robust56_support_clearance_small_step_20261027",
   "profile": "support_clearance_small_step",

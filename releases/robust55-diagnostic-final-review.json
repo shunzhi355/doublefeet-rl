@@ -3483,7 +3483,7 @@
       "bytes": 28403174
     }
   ],
-  "extended_archive_local_github_verification_pending": true,
+  "extended_archive_local_github_verification_pending": false,
   "accepted": false,
   "hardware_qualified": false,
   "recovery_enabled": false,
