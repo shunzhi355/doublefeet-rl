@@ -15,7 +15,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--override", action="append", default=[])
     args = parser.parse_args()
-    if args.output.exists():
+    state_path = args.output.with_suffix(".npz")
+    if args.output.exists() or state_path.exists():
         parser.error("Fresh output required")
 
     import gymnasium as gym
@@ -66,7 +67,7 @@ def main():
                 runner.alg._raw_actor, agent.actor.distribution_cfg, policy(obs)
             )
             term = env.reward_manager.get_term_cfg("cycle_lateral_drift")
-            errors, rows = [], []
+            errors, rows, state_history = [], [], []
             max_mean = max_cost = max_state = 0.
 
             def compute(dt):
@@ -110,6 +111,7 @@ def main():
                     expected[:, 50-recent.shape[1]:50] = recent
                     expected[:, 50] = min(len(errors), 50)/50
                     actual = obs["critic"][:, 47:].cpu().numpy().copy()
+                    state_history.append(actual)
                     np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-7)
                     max_state = max(max_state, float(np.abs(actual-expected).max()))
                     assert torch.isfinite(obs["policy"]).all()
@@ -122,6 +124,8 @@ def main():
             assert_exact_tree(source["actor_state_dict"], runner.alg._raw_actor.state_dict())
             assert sha(args.source_checkpoint) == args.source_sha256
             assert sha(args.checkpoint) == args.checkpoint_sha256
+            with state_path.open("xb") as stream:
+                np.savez_compressed(stream, critic_state=np.stack(state_history))
             report = dict(accepted_preflight=True, task=task, source_sha256=args.source_sha256,
                 checkpoint_sha256=args.checkpoint_sha256, actor_dimension=270, critic_dimension=98,
                 actor_parameters_exact=True, native_adam_moments_steps_and_lr_preserved=True,
@@ -133,6 +137,8 @@ def main():
                 mirror_negates_only_error_history_preserves_fill=True,
                 maximum_mean_error=max_mean, maximum_cost_error=max_cost,
                 maximum_critic_state_error=max_state, per_tick=rows,
+                critic_state_trace=dict(path=str(state_path), sha256=sha(state_path),
+                                        shape=[200, 512, 51], dtype="float32"),
                 accepted=False, hardware_qualified=False)
             with args.output.open("x") as stream:
                 json.dump(report, stream, indent=2, allow_nan=False)

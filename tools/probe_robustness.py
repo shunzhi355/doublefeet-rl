@@ -37,6 +37,7 @@ def main():
             "DoubleFeet-SoftLandingMemoryWalk-v10",
             "DoubleFeet-InertiaMixtureMemoryWalk-v11",
             "DoubleFeet-CycleDriftMemoryWalk-v12",
+            "DoubleFeet-CycleStateMemoryWalk-v13",
             "DoubleFeet-MemoryRobustWalk-v5",
             "DoubleFeet-MemoryRobustLineFollow-v5",
         ),
@@ -96,7 +97,8 @@ def main():
         parser.error("Use a fresh output")
     if bool(args.distribution_metadata_directory) != (
         args.task in (
-            "DoubleFeet-InertiaMixtureMemoryWalk-v11", "DoubleFeet-CycleDriftMemoryWalk-v12"
+            "DoubleFeet-InertiaMixtureMemoryWalk-v11", "DoubleFeet-CycleDriftMemoryWalk-v12",
+            "DoubleFeet-CycleStateMemoryWalk-v13",
         )
     ):
         parser.error("The opt-in mixture task requires its three reviewed metadata files")

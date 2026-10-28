@@ -1,5 +1,8 @@
 {
-  "status": "native_test_comparison_fix_before_preflight_no_training_started",
+  "status": "native_reward_memory_preflight_passed_physical_probe_cli_fix_no_training_started",
+  "next_run": "robust72r3_cycle_state_critic_20261029",
+  "native_preflight_failure": "The e5f9c12 source passed1032 tests and the512x200 reward/critic-state and optimizer-load audit, then the physical-probe CLI rejected the new task name. Both its task allowlist and required-mixture task set now include v13, with a regression test. Preserve the error run unchanged and use a fresh run name; no PPO update occurred.",
+  "training_rng_scope": "A wider critic can consume a different temporary network-initialization RNG stream before checkpoint loading. Same seed/domain ranges are not a promise of identical training draws or causal seed replication; only the unchanged v5 control has explicit initial-state/actor/domain/RNG pairing.",
   "first_native_suite": {"source_commit": "5e1751063f7c0807dcd28cec8ff536707adece30", "passed": 1031, "failed": 1, "warnings": 50, "seconds": 37.66, "reason": "New test required subclass runner config to have the same Python type as its base. Compare all declared fields instead; planned mirror adapter is the only parameter change. Original log/launcher retained; no simulation or training run started."},
   "run": "robust72_cycle_state_critic_20261029",
   "hypothesis": "The v12 reward depends on a50-sample queue that the old47-input critic cannot observe. Expose that queue only to the critic to test whether value estimation and credit assignment improve. This does not assert that missing history caused the observed drift.",

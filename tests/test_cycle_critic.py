@@ -184,6 +184,36 @@ def test_new_training_option_requires_complete_review_before_file_access(monkeyp
         main()
 
 
+def test_new_physical_probe_task_requires_distribution_metadata_before_simulation(
+    monkeypatch, tmp_path, capsys,
+):
+    import sys
+
+    from tools.probe_robustness import main
+
+    monkeypatch.setattr(sys, "argv", ["probe", "--task", "DoubleFeet-CycleStateMemoryWalk-v13",
+                                     "--output", str(tmp_path/"unused.json")])
+    with pytest.raises(SystemExit):
+        main()
+    assert "requires its three reviewed metadata files" in capsys.readouterr().err
+    assert not (tmp_path/"unused.json").exists()
+
+
+def test_native_probe_rejects_existing_state_sidecar_before_simulator_import(monkeypatch, tmp_path):
+    import sys
+
+    from tools.probe_cycle_critic import main
+
+    output = tmp_path/"probe.json"
+    output.with_suffix(".npz").touch()
+    monkeypatch.setattr(sys, "argv", ["probe", "--source-checkpoint", "unused",
+        "--source-sha256", "unused", "--checkpoint", "unused", "--checkpoint-sha256", "unused",
+        "--output", str(output)])
+    with pytest.raises(SystemExit):
+        main()
+    assert not output.exists()
+
+
 @pytest.mark.skipif(importlib.util.find_spec("isaaclab") is None, reason="Native stack required")
 def test_v13_changes_only_critic_terms_and_corresponding_mirror_adapter():
     from isaaclab_tasks.utils import resolve_task_config
