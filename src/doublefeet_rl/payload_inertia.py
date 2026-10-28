@@ -93,6 +93,19 @@ def tensor_from_principal(diagonal, axes_xyzw):
     return physical_inertia(r @ np.diag(values) @ r.T)
 
 
+def compact_inertia(tensor):
+    value = physical_inertia(tensor)
+    return value[[0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2]].tolist()
+
+
+def expand_compact_inertia(compact):
+    value = np.asarray(compact, dtype=float)
+    if value.shape != (6,) or not np.isfinite(value).all():
+        raise ValueError("Expected finite xx,yy,zz,xy,xz,yz inertia")
+    xx, yy, zz, xy, xz, yz = value
+    return physical_inertia([[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]])
+
+
 def combine_payload(base_mass, base_center, base_inertia, added_mass, center, dimensions):
     """Combine about the NEW combined CoM, applying both parallel-axis terms."""
     base_mass, added_mass = positive_mass(base_mass), positive_mass(added_mass)

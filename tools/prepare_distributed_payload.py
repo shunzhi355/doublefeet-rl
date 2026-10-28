@@ -13,7 +13,13 @@ from pathlib import Path
 
 import numpy as np
 
-from doublefeet_rl.payload_inertia import combine_payload, tensor_from_principal, vector3
+from doublefeet_rl.payload_inertia import (
+    combine_payload,
+    compact_inertia,
+    expand_compact_inertia,
+    tensor_from_principal,
+    vector3,
+)
 from tools.model_io import mesh_path, origin, read_robot, read_stl, transform, vector
 from tools.prepare_payload import ROOT, SOURCE, body_properties
 
@@ -118,6 +124,14 @@ def prepare(output, *, scale, center_mode, offset=(0, 0, 0)):
     if not np.isclose(base["mass_kg"], 0.297231804589582, rtol=1e-6):
         raise ValueError("Expected ORIGINAL unloaded base; refusing double addition")
     old_tensor = tensor_from_principal(base["diagonal_inertia_kg_m2"], base["principal_axes_xyzw"])
+    prim = stage.GetPrimAtPath(base["path"])
+    native_inertia = prim.GetAttribute("newton:inertia")
+    if not native_inertia or str(native_inertia.GetTypeName()) != "double[]":
+        raise ValueError("Pinned Newton asset must expose its authoritative full inertia")
+    native_before = list(native_inertia.Get())
+    native_tensor = expand_compact_inertia(native_before)
+    np.testing.assert_allclose(old_tensor, native_tensor, rtol=1e-4, atol=1e-9)
+    old_tensor = native_tensor
     inertial = read_robot(URDF).find("link[@name='base_link']/inertial")
     values = {k: float(v) for k, v in inertial.find("inertia").attrib.items()}
     urdf_tensor = np.array(
@@ -146,7 +160,7 @@ def prepare(output, *, scale, center_mode, offset=(0, 0, 0)):
         api.GetDiagonalInertiaAttr(),
         api.GetPrincipalAxesAttr(),
     ]
-    ignored = {str(attr.GetPath()) for attr in attrs}
+    ignored = {str(attr.GetPath()) for attr in [*attrs, native_inertia]}
     unchanged = attribute_snapshot(stage, ignored)
     q = combined["principal_axes_xyzw"]
     for attr, value in zip(
@@ -160,6 +174,9 @@ def prepare(output, *, scale, center_mode, offset=(0, 0, 0)):
         strict=True,
     ):
         attr.Set(value)
+    # Newton1.5 import_usd gives this tensor precedence over the standard MassAPI.
+    # Update BOTH representations; leaving this alias stale silently keeps old dynamics.
+    native_inertia.Set(compact_inertia(combined["inertia_body_kg_m2"]))
     stage.GetDefaultPrim().SetCustomDataByKey("distributed_payload_estimate", json.dumps(report))
     output.parent.mkdir(parents=True, exist_ok=True)
     if not layer.Export(str(output)):
@@ -173,6 +190,10 @@ def prepare(output, *, scale, center_mode, offset=(0, 0, 0)):
     loaded = after["base_link"]
     actual_tensor = tensor_from_principal(
         loaded["diagonal_inertia_kg_m2"], loaded["principal_axes_xyzw"]
+    )
+    native_after = list(reopened.GetPrimAtPath(base["path"]).GetAttribute("newton:inertia").Get())
+    np.testing.assert_allclose(
+        expand_compact_inertia(native_after), combined["inertia_body_kg_m2"], rtol=0, atol=1e-12
     )
     np.testing.assert_allclose(actual_tensor, combined["inertia_body_kg_m2"], rtol=2e-5, atol=1e-9)
     np.testing.assert_allclose(loaded["com_m"], combined["com_m"], rtol=1e-6, atol=1e-9)
@@ -190,6 +211,9 @@ def prepare(output, *, scale, center_mode, offset=(0, 0, 0)):
         loaded_total_mass_kg=sum(row["mass_kg"] for row in after.values()),
         combined_analytic=combined,
         original_base_inertia_body_kg_m2=old_tensor.tolist(),
+        newton_inertia_before_compact=native_before,
+        newton_inertia_after_compact=native_after,
+        newton_and_standard_usd_inertia_synchronized=True,
         all_other_usd_attribute_values_unchanged=True,
         source_sha256s={
             str(Path(__file__).relative_to(ROOT)): sha(__file__),

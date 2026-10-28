@@ -11,6 +11,8 @@ from tools.probe_distributed_payload import verify_body
 from doublefeet_rl.payload_inertia import (
     box_inertia,
     combine_payload,
+    compact_inertia,
+    expand_compact_inertia,
     matrix_quaternion_xyzw,
     physical_inertia,
     quaternion_matrix_xyzw,
@@ -28,6 +30,15 @@ def test_runtime_probe_rejects_rotated_tensor_with_same_eigenvalues():
     assert verify_body(1, [0, 0, 0], np.diag([0.01, 0.02, 0.025]), expected) == 0
     with pytest.raises(AssertionError):
         verify_body(1, [0, 0, 0], np.diag([0.02, 0.01, 0.025]), expected)
+
+
+def test_newton_compact_tensor_order_preserves_off_diagonal_signs():
+    tensor = np.array([[0.02, 0.001, -0.002], [0.001, 0.025, 0.003], [-0.002, 0.003, 0.03]])
+    compact = compact_inertia(tensor)
+    assert compact == [0.02, 0.025, 0.03, 0.001, -0.002, 0.003]
+    np.testing.assert_array_equal(expand_compact_inertia(compact), tensor)
+    with pytest.raises(ValueError):
+        expand_compact_inertia([1, 1, 1])
 
 
 def test_preflight_separates_center_from_inertia_and_keeps_exact_control():
@@ -122,6 +133,15 @@ def test_new_usd_changes_only_mass_properties_and_preserves_old_assets(tmp_path,
     target = tmp_path / "estimated.usd"
     row = prepare(target, scale=scale, center_mode=mode)
     assert row["all_other_usd_attribute_values_unchanged"]
+    assert row["newton_and_standard_usd_inertia_synchronized"]
+    np.testing.assert_allclose(
+        expand_compact_inertia(row["newton_inertia_after_compact"]),
+        row["combined_analytic"]["inertia_body_kg_m2"],
+        rtol=0,
+        atol=1e-12,
+    )
+    if scale or mode != "existing-com":
+        assert row["newton_inertia_after_compact"] != row["newton_inertia_before_compact"]
     assert row["loaded_total_mass_kg"] == pytest.approx(row["original_total_mass_kg"] + 1)
     assert len(row["bodies_after"]) == 11
     with pytest.raises(ValueError, match="overwrite"):
