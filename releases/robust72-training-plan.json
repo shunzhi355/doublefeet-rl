@@ -1,5 +1,12 @@
 {
-  "status": "native_reward_memory_preflight_passed_physical_probe_cli_fix_no_training_started",
+  "status": "running600_update_training_after_complete_native_preflight_and_control",
+  "frozen_source_commit": "eadc705179494ddc4689a49d783080d608c1aea0",
+  "frozen_source_files": 498,
+  "native_tests": {"passed": 1034, "warnings": 50, "seconds": 38.87},
+  "local_related_tests": {"passed": 24, "skipped_native_only": 2},
+  "resumed_critic98_checkpoint_sha256": "2e34b5937258476bb88fc5170ec8207cf5f1bc748b5f51312240e6d8348d94c3",
+  "independent_native_preflight_review": {"actual512x200x51_critic_state_values_recomputed_from_saved_npz": true, "reward_windows_recomputed": true, "full512_worlds11_bodies3_backends_two_property_snapshots_recomputed": true, "old_actor_weights_and_adam_state_preserved": true, "original16_start_control_pairing_verified": true, "maximum_critic_state_error": 0.00000004768371586472142, "source_sha256": "1355f1c59796c0545ac3df3e3fefbd82cd4945c3760b008752cccf7143f737ba", "final_manifest_not_pinned_while_training": true},
+  "failed_preflight_archive": {"run": "robust72_cycle_state_critic_20261029", "bytes": 47464164, "inventory_files": 537, "sha256": "ae081dcbb28bd293077e491559b8333f90415947466aa55c3e9835497c3c5914", "manifest_sha256": "7a031bf748660744aba59f8ca219f4e7d33dfda712809a3f0464eeedd9d45a6d", "review_sha256": "aecf82c6df86edb93d7686bce0248560bdb6650a98bc876cd3d29565f6055b2d", "github_asset_id": 686367737, "native_local_full_inventory_and_github_digest_size_verified": true, "no_ppo_update": true, "raw51_state_sidecar_available": false, "scope": "Both pre-training technical failures retained. Native assertions checked51-state observations, but that failed source stored only their aggregate state residual. The fixed training source also saves the actual states."},
   "next_run": "robust72r3_cycle_state_critic_20261029",
   "native_preflight_failure": "The e5f9c12 source passed1032 tests and the512x200 reward/critic-state and optimizer-load audit, then the physical-probe CLI rejected the new task name. Both its task allowlist and required-mixture task set now include v13, with a regression test. Preserve the error run unchanged and use a fresh run name; no PPO update occurred.",
   "training_rng_scope": "A wider critic can consume a different temporary network-initialization RNG stream before checkpoint loading. Same seed/domain ranges are not a promise of identical training draws or causal seed replication; only the unchanged v5 control has explicit initial-state/actor/domain/RNG pairing.",
