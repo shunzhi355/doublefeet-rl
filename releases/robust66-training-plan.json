@@ -1,5 +1,5 @@
 {
-  "status": "bounded_mixture_continuation_plan_requires_independent_preflight_recheck",
+  "status": "balanced_mixture_continuation_started_after_verified_preflights",
   "previous_review": "releases/robust65-complete-review.json",
   "parent_policy": "61",
   "parent_policy_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
@@ -18,7 +18,8 @@
     "all512_worlds11_bodies3_backends_full_properties_checked": true,
     "native_tests": {"passed": 1001, "warnings": 50, "seconds": 34.24},
     "no_training": true,
-    "independent_matrix_and_domain_recheck_still_required": true
+    "independent_matrix_and_domain_recheck_still_required": false,
+    "independent_review": "releases/robust66-mixture-preflight-review.json"
   },
   "native_api_source_sha256": "52a0bc7853944636f7d982ffd1c695e4ee3022ed25fd891d36c62e69fe1cff4e",
   "native_methods": "Articulation.set_coms_index and set_inertias_index; body-frame tensor/inverse inertia/BODY_INERTIAL_PROPERTIES handled by installed backend.",
