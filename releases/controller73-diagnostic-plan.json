@@ -1,0 +1,23 @@
+{
+  "status": "implementation_local_tests_passed_native_preflight_pending",
+  "run": "diag73_visual_controller_policy68_20261029",
+  "no_training": true,
+  "fixed_policy": "68",
+  "fixed_policy_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "case": {"seed": 3311, "seconds": 150, "num_envs": 8, "payload": "centered_full_box", "same_exposed_case_as70_71": true},
+  "common_sensor_settings": "Verified lazy updates; camera and AHRS update_period0. Existing scheduled reads remain25Hz camera /50Hz AHRS. Verify capture and state evidence in each run. Default task/controller settings remain opt-in.",
+  "arms": [
+    {"name": "control", "pursuit_body_yaw_compensation": false, "visual_integral": false},
+    {"name": "heading_body", "pursuit_body_yaw_compensation": true, "visual_integral": false},
+    {"name": "visual_integral", "pursuit_body_yaw_compensation": false, "visual_integral": true},
+    {"name": "combined", "pursuit_body_yaw_compensation": true, "visual_integral": true}
+  ],
+  "heading_mapping": "Ground-plane pursuit computes a heading rate, while the locomotion reward/gates track body gyro-z. Optional conversion uses only AHRS body gravity and IMU body pitch rate: omega_z=-(cos(pitch)^2*heading_rate+g_y*omega_y)/g_z. Tests verify against world-forward-axis derivative; original BODY-z gates remain unchanged.",
+  "integral": {"gain_rad_s2_per_m": 0.05, "yaw_bias_limit_rad_s": 0.03, "error_filter_s": 0.7, "error_clip_m": 0.08, "warmup_s": 1, "geometry": "Three ROI ground points; circle nearest distance with low-residual line fallback. Require current ROI/ray validity, forward separated points, plausible radius/orientation and bounded offset. No map, global pose or true track feedback."},
+  "timing": "Integrate at50Hz with held25Hz image estimates. Freeze invalid measurements, stop saturation windup and reset only requested worlds. Same original command acceleration/yaw bounds.",
+  "data": "Original first-episode scores/raw trace, cached root-frame trace and0.4s RGB/ROI/camera-pose snapshots; optional controller buffers record estimated error/bias and heading-body formula inputs. All four outcomes retained, no favourable reruns or independent seeds.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

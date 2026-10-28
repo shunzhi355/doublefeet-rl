@@ -354,6 +354,22 @@ def main():
                                     key: value[i].cpu().tolist()
                                     for key, value in camera_cache.items()
                                 }
+                            if line.visual_integrator is not None:
+                                camera_trace[-1]["visual_integral"] = {
+                                    "error_m": float(line.visual_error[i]),
+                                    "valid": bool(line.visual_error_valid[i]),
+                                    "filtered_error_m": float(
+                                        line.visual_integrator.filtered_error[i]),
+                                    "yaw_bias_rad_s": float(line.visual_integrator.bias[i]),
+                                }
+                            if line.cfg.pursuit_body_yaw_compensation:
+                                camera_trace[-1]["heading_body_conversion"] = {
+                                    "heading_yaw_rate": float(line.heading_yaw_rate[i]),
+                                    "body_yaw_target": float(line.body_yaw_target[i]),
+                                    "pitch_rate": float(line.heading_pitch_rate[i]),
+                                    "gravity_body": line.heading_gravity[i].cpu().tolist(),
+                                    "valid": bool(line.heading_conversion_valid[i]),
+                                }
                         next_trace_time = time_s + 0.4 - 1e-6
                     previous_target.copy_(action.processed_actions)
                     if policy:

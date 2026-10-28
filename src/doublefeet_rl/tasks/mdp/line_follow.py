@@ -8,7 +8,8 @@ from doublefeet_rl.arena import SPEC
 from doublefeet_rl.navigation import sample_centerline, track_projection
 from doublefeet_rl.parameters import model_metadata
 from doublefeet_rl.vision import LineTracker, steering_from_image
-from doublefeet_rl.visual_servo import ground_target, pursuit_yaw
+from doublefeet_rl.visual_integral import VisualIntegral, circle_line_error
+from doublefeet_rl.visual_servo import ground_target, heading_to_body_yaw, pursuit_yaw
 
 
 class CameraVelocityCommand(CommandTerm):
@@ -31,6 +32,23 @@ class CameraVelocityCommand(CommandTerm):
         self.ground_target_xy = torch.zeros(self.num_envs, 2, device=self.device)
         self.ground_target_valid = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         self.pursuit_image_far = torch.zeros_like(self.far)
+        self.visual_error = torch.zeros_like(self.far)
+        self.visual_error_valid = torch.zeros_like(self.far, dtype=torch.bool)
+        self.visual_integrator = None
+        self.heading_yaw_rate = torch.zeros_like(self.far)
+        self.body_yaw_target = torch.zeros_like(self.far)
+        self.heading_pitch_rate = torch.zeros_like(self.far)
+        self.heading_gravity = torch.zeros(self.num_envs, 3, device=self.device)
+        self.heading_conversion_valid = torch.zeros_like(self.far, dtype=torch.bool)
+        if cfg.pursuit_body_yaw_compensation and cfg.steering_mode != "ground_pursuit":
+            raise ValueError("Heading/body conversion requires ground pursuit")
+        if cfg.visual_integral:
+            if cfg.steering_mode != "ground_pursuit" or cfg.visual_integral_limit > cfg.yaw_limit:
+                raise ValueError("Visual integral requires ground pursuit with bounded correction")
+            self.visual_integrator = VisualIntegral(
+                self.num_envs, self.device, cfg.visual_integral_gain,
+                cfg.visual_integral_limit, cfg.visual_error_filter_s,
+            )
         self.metrics = {
             name: torch.zeros_like(self.near)
             for name in ("cross_track_m", "forward_speed_m_s", "camera_confidence", "lost_time_s")
@@ -58,6 +76,15 @@ class CameraVelocityCommand(CommandTerm):
         self.ground_target_xy[env_ids] = 0
         self.ground_target_valid[env_ids] = False
         self.pursuit_image_far[env_ids] = 0
+        self.visual_error[env_ids] = 0
+        self.visual_error_valid[env_ids] = False
+        self.heading_yaw_rate[env_ids] = 0
+        self.body_yaw_target[env_ids] = 0
+        self.heading_pitch_rate[env_ids] = 0
+        self.heading_gravity[env_ids] = 0
+        self.heading_conversion_valid[env_ids] = False
+        if self.visual_integrator is not None:
+            self.visual_integrator.reset(env_ids)
 
     def _update_command(self):
         # Camera captures at 25 Hz, policy acts at 50 Hz. No map pose is read here.
@@ -91,6 +118,24 @@ class CameraVelocityCommand(CommandTerm):
                 )
                 self.ground_target_xy.copy_(point)
                 self.ground_target_valid.copy_(valid_ray)
+                if self.visual_integrator is not None:
+                    points, rays_valid = [], []
+                    for i, fraction in enumerate(self.tracker.rows[:-1]):
+                        p, good = ground_target(
+                            centers[:, i], round(fraction*(image.shape[1]-1)), image.shape[2],
+                            camera.data.intrinsic_matrices.torch, gravity,
+                            camera.cfg.offset.pos, camera.cfg.offset.rot,
+                            self.cfg.nominal_base_height_m,
+                        )
+                        points.append(p)
+                        rays_valid.append(good)
+                    points.append(point)
+                    rays_valid.append(valid_ray)
+                    error, good = circle_line_error(
+                        torch.stack(points, 1), roi_valid & torch.stack(rays_valid, 1)
+                    )
+                    self.visual_error.copy_(error)
+                    self.visual_error_valid.copy_(good)
         dt = self._env.step_dt
         valid = self.confidence >= 2.0 / 3.0 - 1e-5
         if self.cfg.steering_mode == "ground_pursuit":
@@ -104,6 +149,22 @@ class CameraVelocityCommand(CommandTerm):
             yaw = pursuit_yaw(
                 self.ground_target_xy, speed, self.cfg.yaw_limit, self.cfg.pursuit_yaw_gain
             )
+            if self.visual_integrator is not None:
+                correction = self.visual_integrator.update(
+                    self.visual_error, self.visual_error_valid & valid & (self.age > 1.)
+                    & (speed > .03), yaw, self.cfg.yaw_limit, dt,
+                )
+                yaw = (yaw+correction).clamp(-self.cfg.yaw_limit, self.cfg.yaw_limit)
+            if self.cfg.pursuit_body_yaw_compensation:
+                gravity = self._env.scene["ahrs_reference"].data.projected_gravity_b.torch
+                pitch_rate = self._env.scene["imu"].data.ang_vel_b.torch[:, 1]
+                self.heading_yaw_rate.copy_(yaw)
+                self.heading_pitch_rate.copy_(pitch_rate)
+                self.heading_gravity.copy_(gravity)
+                yaw, good = heading_to_body_yaw(yaw, gravity, pitch_rate)
+                yaw = yaw.clamp(-self.cfg.yaw_limit, self.cfg.yaw_limit)
+                self.body_yaw_target.copy_(yaw)
+                self.heading_conversion_valid.copy_(good)
         yaw = torch.where(valid, yaw, 0.0)
         self._command[:, 0] += (speed - self._command[:, 0]).clamp(
             -self.cfg.linear_accel * dt, self.cfg.linear_accel * dt
@@ -138,7 +199,12 @@ class CameraVelocityCommandCfg(CommandTermCfg):
     tracker_direction_filter: bool = False
     pursuit_use_raw_far: bool = False
     pursuit_yaw_gain: float = 1.0
+    pursuit_body_yaw_compensation: bool = False
     nominal_base_height_m: float = model_metadata()["nominal_root_height_m"]
+    visual_integral: bool = False
+    visual_integral_gain: float = .05
+    visual_integral_limit: float = .03
+    visual_error_filter_s: float = .7
     debug_vis: bool = False
 
 

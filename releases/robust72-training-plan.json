@@ -1,5 +1,5 @@
 {
-  "status": "running600_update_training_after_complete_native_preflight_and_control",
+  "status": "complete_rejected_native_local_verified_see_robust72_complete_review",
   "frozen_source_commit": "eadc705179494ddc4689a49d783080d608c1aea0",
   "frozen_source_files": 498,
   "native_tests": {"passed": 1034, "warnings": 50, "seconds": 38.87},

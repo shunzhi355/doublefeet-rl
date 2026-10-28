@@ -81,3 +81,18 @@ def pursuit_yaw(target_xy, forward_speed, yaw_limit, gain=1.0):
         raise ValueError("Yaw limit and gain must be positive")
     curvature = 2 * target_xy[:, 1] / target_xy.square().sum(-1).clamp_min(1e-6)
     return (gain * forward_speed * curvature).clamp(-yaw_limit, yaw_limit)
+
+
+def heading_to_body_yaw(heading_rate, gravity_body, pitch_rate):
+    """Convert ground-heading rate to the body-z gyro target used by the actor.
+
+    Euler kinematics: yaw_dot=(omega_y*sin(roll)+omega_z*cos(roll))/cos(pitch).
+    Use normalized body gravity directly; no world heading or robot pose is read.
+    """
+    length = gravity_body.norm(dim=-1)
+    g = gravity_body/length[:, None].clamp_min(1e-6)
+    value = -((g[:, 1].square()+g[:, 2].square())*heading_rate+g[:, 1]*pitch_rate)
+    value = value/g[:, 2].clamp_max(-1e-6)
+    valid = ((length > 1e-6) & (g[:, 2] < -.5) & torch.isfinite(g).all(-1)
+             & torch.isfinite(heading_rate) & torch.isfinite(pitch_rate))
+    return torch.where(valid, value, heading_rate), valid

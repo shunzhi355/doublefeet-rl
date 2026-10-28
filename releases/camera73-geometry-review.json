@@ -1,0 +1,21 @@
+{
+  "status": "offline_geometry_only_not_a_controller_or_training_result",
+  "input": "Archived71 model68 exposed3311/full-box RGB-derived ROI centers, calibration and AHRS snapshots. Select time>1s and all3 current ROIs valid; retain the original complete archive and report the selection.",
+  "source_archive_sha256": "959e2e2962fc7c3891c7dcd82fabcf5540eff6ebb073c437610af4868a47583b",
+  "camera_index_sha256": "32e316421f4221fbed02c82e4b3abaee261a9c32941984e7f79ea5988d21a348",
+  "analysis_source_sha256": "368d8ab4e086a9181c8408489862ee4980bf2bb30cd951e68cad095a79e90808",
+  "release_supplements": {"json_asset_id": 686460239, "json_bytes": 4362, "json_sha256": "eb08df6a5cceda1437971d0e7374fca57cec2b5e0747a0c0f0a0898fdaedc3a8", "source_asset_id": 686460240, "source_bytes": 4815, "digests_and_sizes_verified": true},
+  "selected_snapshots": 2522,
+  "snapshot_rate_hz": 2.5,
+  "not_every25hz_camera_capture": true,
+  "circle_valid_fraction": 0.9270420301348137,
+  "estimator": "Project three raw ROI centers to the AHRS-level ground plane. Compare quadratic intercept and a3-point circle's signed nearest distance, using a finite line fallback for rejected circles. Positive estimate means the observed line is to the robot's left.",
+  "circle_estimate_plus_true_signed_cross_track_m": {"mean_signed": 0.0005904790256728674, "mean_absolute": 0.008315918247090468, "p95_absolute": 0.03303557972710535, "maximum_absolute": 0.10294716605732745},
+  "quadratic_estimate_plus_true_signed_cross_track_m": {"mean_signed": -0.008821256503933145, "mean_absolute": 0.015108442758923516, "p95_absolute": 0.037986165399207295, "maximum_absolute": 0.0964374761310614},
+  "scope": "Map/root truth is offline comparison only. Circle mean bias is small on this exposed data, but instantaneous errors and outliers remain. No runtime controller, integral gains, training or qualification selected by this file.",
+  "possible_next_check": "Bounded visual integral correction with filtering, confidence/geometry rejection and anti-windup, using only RGB+AHRS. Validate synthetic straight/curved geometry, default controller preservation and actual closed-loop exposed runs before broader use. Independently address delay-related low-level yaw failures.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "no_training": true,
+  "independent3600_unconsumed": true
+}
