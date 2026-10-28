@@ -1,5 +1,5 @@
 {
-  "status": "native_review_complete_local_archive_verification_pending_github_pending",
+  "status": "complete_rejected_native_and_local_verified_github_pending",
   "run": "diag75_frozen_controller68_line_matrix_20261029",
   "source_commit": "afbfabaa44ff3e3ab471b110fb6639104fe12934",
   "source_files": 510,
@@ -161,7 +161,7 @@
     "bytes": 153079427,
     "inventory_files": 12553,
     "native_verified": true,
-    "local_verified": false,
+    "local_verified": true,
     "github_digest_and_size_verified": false
   },
   "conclusion": "Reject promotion. Frozen74 combination reaches15/32 line passes but all32 complete. Spatial concentration after curve entry motivates one predeclared middle-ROI pursuit comparison on all32 canonical starts, with integral geometry unchanged. Fixed-command yaw failures remain independent low-level-policy work.",

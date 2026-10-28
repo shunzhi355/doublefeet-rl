@@ -1,5 +1,11 @@
 {
-  "status": "implementation_local33_tests_passed_native_preflight_pending_no_launch",
+  "status": "native1056_tests_passed_running32_fresh_middle_roi_starts",
+  "frozen_source_commit": "f156826134a2114f966cd0c14bde4eb9d09a1482",
+  "frozen_source_files": 513,
+  "native_tests": {"passed": 1056, "warnings": 50, "seconds": 38.16},
+  "local_related_tests": {"passed": 33, "native_only_skipped": 1},
+  "orchestrator_pid": 1563775,
+  "live_progress": "SSH verified live. All4 effective native configs validated before physics. First mixed-line arm7/8 pass,8 complete150s,3000 images; nominal arm running. All outcomes and baseline75 references retained, no PPO.",
   "run": "diag76_middle_roi_controller68_line_matrix_20261029",
   "no_training": true,
   "requires_complete75_review_sha256": "edd7e83e458b18094f122ca30e53055e71208c9b470260ddc26d26e6b0843038",
