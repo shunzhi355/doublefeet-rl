@@ -1,5 +1,7 @@
 """Joint cohort stratification must prevent hidden material/delay/inertia confounding."""
 
+import importlib.util
+
 import pytest
 import torch
 
@@ -45,3 +47,25 @@ def test_bad_group_shape_or_dtype_rejected():
     ):
         with pytest.raises(ValueError):
             stratified_cases(groups)
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(importlib.util.find_spec("isaaclab") is None, reason="Isaac Lab unavailable")
+def test_mixture_task_preserves_v7_rewards_actions_observations_and_existing_events():
+    from dataclasses import fields
+
+    from doublefeet_rl.tasks.inertia_mixture_env_cfg import InertiaMixtureMemoryWalkEnvCfg
+    from doublefeet_rl.tasks.support_yaw_env_cfg import SupportYawMemoryWalkEnvCfg
+
+    old, new = SupportYawMemoryWalkEnvCfg(), InertiaMixtureMemoryWalkEnvCfg()
+    assert old.rewards.to_dict() == new.rewards.to_dict()
+    assert old.actions.to_dict() == new.actions.to_dict()
+    assert old.observations.to_dict() == new.observations.to_dict()
+    for field in fields(old.events):
+        if field.init:
+            left, right = getattr(old.events, field.name), getattr(new.events, field.name)
+            if left is None:
+                assert right is None
+            else:
+                assert left.to_dict() == right.to_dict()
+    assert new.events.payload_distribution.mode == "startup"

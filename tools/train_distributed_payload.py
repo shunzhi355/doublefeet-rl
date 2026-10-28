@@ -12,6 +12,7 @@ from tools.audit_feedback_timing import compare_initial
 from tools.audit_loading62 import POLICIES
 from tools.diagnose_payload63 import diagnostic_cases
 from tools.diagnose_robustness import evaluation_command
+from tools.mixture_checks import verify_mixture_preflight
 from tools.refine_payload import assess, overrides, policy_noise_overrides
 from tools.train_payload import sha
 from tools.train_robustness import freeze_source, training_setup
@@ -81,10 +82,27 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--contrast-review", type=Path, required=True)
     parser.add_argument("--native-test-log", type=Path, required=True)
+    parser.add_argument("--mixture-preflight", type=Path)
+    parser.add_argument("--mixture-preflight-sha256")
+    parser.add_argument("--previous-fullbox-review", type=Path)
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Fresh safe run name required")
     assert sha(args.contrast_review) == CONTRAST_SHA
+    mixture_review = None
+    if any((args.mixture_preflight, args.mixture_preflight_sha256, args.previous_fullbox_review)):
+        assert all(
+            (args.mixture_preflight, args.mixture_preflight_sha256, args.previous_fullbox_review)
+        )
+        assert sha(args.mixture_preflight) == args.mixture_preflight_sha256
+        assert (
+            sha(args.previous_fullbox_review)
+            == "df7068acdf3cef56c1a6d57a95df2b32ced9bb5501d1dfa92ce73ecbb86679a4"
+        )
+        mixture_review = verify_mixture_preflight(
+            args.mixture_preflight,
+            args.previous_fullbox_review.parent / "probe_payload_curriculum.json",
+        )
     review = json.loads(args.contrast_review.read_text())
     validate_review(review)
     contrast = args.contrast_review.resolve().parent
@@ -135,6 +153,18 @@ def main():
     shutil.copy2(reference_path, output / "control_reference64.json")
     reference = json.loads(reference_path.read_text())
     seed, settings = setup(usd)
+    training_task = "DoubleFeet-SupportYawMemoryWalk-v7"
+    if mixture_review is not None:
+        training_task = "DoubleFeet-InertiaMixtureMemoryWalk-v11"
+        settings += ["env.events.payload_distribution.params.metadata_directory=" + str(assets)]
+        for source, name in (
+            (args.previous_fullbox_review, "previous_fullbox_review.json"),
+            (args.mixture_preflight, "mixture_preflight_manifest.json"),
+        ):
+            shutil.copy2(source, output / name)
+        with (output / "mixture_preflight_review.json").open("x") as stream:
+            json.dump(mixture_review, stream, indent=2, allow_nan=False)
+            stream.write("\n")
     basic, extended = development_cases(assets)
     manifest = dict(
         status="preflight",
@@ -149,7 +179,7 @@ def main():
         contrast_review_sha256=CONTRAST_SHA,
         payload_sha256=FULL_SHA,
         observation_contract="v5_requested_action_memory_270",
-        training_task="DoubleFeet-SupportYawMemoryWalk-v7",
+        training_task=training_task,
         training_seed=seed,
         training_num_envs=512,
         iterations=600,
@@ -166,6 +196,15 @@ def main():
         "All192 predeclared development starts retained, no intermediate checkpoint selection. "
         "This is a sensitivity adaptation, not measured real payload calibration.",
     )
+    if mixture_review is not None:
+        manifest.update(
+            inertia_mixture=True,
+            mixture_preflight_sha256=args.mixture_preflight_sha256,
+            scope="Same61parent/seed119/v7 reward/600update budget as65; "
+            "only startup physical distribution is mixed within existing joint domain strata. "
+            "No changes to192 original development starts, gates or nominal/random ranges. "
+            "Three estimates, not calibrated real inertia bounds.",
+        )
 
     def save():
         (output / "manifest.json").write_text(
@@ -261,6 +300,11 @@ def main():
                 str(usd.with_suffix(".json")),
                 "--metadata-sha256",
                 sha(usd.with_suffix(".json")),
+                *(
+                    ["--distribution-metadata-directory", str(assets)]
+                    if mixture_review is not None
+                    else []
+                ),
                 "--output",
                 str(output / "probe_payload_curriculum.json"),
             ],

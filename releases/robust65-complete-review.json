@@ -1,0 +1,55 @@
+{
+  "status": "complete_rejected_as_cross_distribution_upgrade_all_three_copies_verified",
+  "run": "robust65_fullbox_small_step_20261029",
+  "source_commit": "2175128c58a58c965eff7de8d1814313a41be66c",
+  "candidate_sha256": "93571ade94759d2281249dfe6d99de2345f53eb84fa295955333cdf8245e92f9",
+  "manifest_sha256": "28d3653eed5297142354e528e173c898b4d4aaed671c64546436197a4a1b9d2d",
+  "full_native_review_sha256": "df7068acdf3cef56c1a6d57a95df2b32ced9bb5501d1dfa92ce73ecbb86679a4",
+  "training_updates": 600,
+  "training_environments": 512,
+  "training_seed": 119,
+  "training_task": "DoubleFeet-SupportYawMemoryWalk-v7",
+  "training_payload": "centered_full_box_estimate",
+  "terminal_checkpoint_only": true,
+  "passed": 140,
+  "attempts": 192,
+  "survivors": 192,
+  "distribution_results": {
+    "full_box_nominal_and_mixed": {"passed": 80, "attempts": 80},
+    "half_box_mixed": {"passed": 55, "attempts": 56},
+    "original_point_mixed": {"passed": 5, "attempts": 56}
+  },
+  "matched168_start_comparison": {
+    "policy61": 150,
+    "policy65": 116,
+    "full_box": {"policy61": 43, "policy65": 56, "attempts": 56},
+    "half_box": {"policy61": 52, "policy65": 55, "attempts": 56},
+    "point": {"policy61": 55, "policy65": 5, "attempts": 56},
+    "scope": "Same declared scenarios/commands/seeds and actual domain; not independent qualification or multiple training-seed statistical replication."
+  },
+  "auxiliary_training_domain": {"passed": 512, "attempts": 512, "observations_corruption": false, "all_reported_gates_recomputed_locally": true, "raw_trace_available": false},
+  "native_tests": {"passed": 998, "warnings": 50, "seconds": 34.47},
+  "local_verification": {
+    "all540_inventory_files_and455_frozen_sources_verified": true,
+    "all208_raw_metric_records_and_original_gate_decisions_recomputed": true,
+    "all600_logged_updates_and16_adam_step_increments12000_verified": true,
+    "all512_worlds11_bodies3_backends_mass_com_full_inertia_recomputed": true,
+    "maximum_display_roundtrip_error": 0.0000010000000000287557,
+    "original_gate_flags_exact": true
+  },
+  "archive": {
+    "name": "robust65_fullbox_small_step_20261029.tar.gz",
+    "sha256": "1f3b7c0b21ea0c48d27a9a9a67b16213d9e25431016026a198c99d3d6889ec83",
+    "bytes": 168312778,
+    "inventory_files": 540,
+    "github_asset_id": 685802270,
+    "native_full_inventory_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_and_size_verified": true
+  },
+  "conclusion": "Full-box adaptation improves that case but loses most old-point performance. Reject promotion; retain gates, rollback and failures. Investigate balanced startup mixtures from61 instead of continuing the specialized65 model.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
