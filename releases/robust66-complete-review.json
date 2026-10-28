@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_upload_pending",
+  "status": "complete_rejected_all_three_copies_verified",
   "run": "robust66_inertia_mixture_small_step_20261029",
   "source_commit": "60a3e5b3b08255ca8df3d40f44b08494af36d73a",
   "candidate_sha256": "41797771479ec871b52c20e3dd0f0c3b9c2d57304ebc8bd46724a9536f366419",
@@ -51,7 +51,7 @@
     "github_asset_id": 685924805,
     "native_full_inventory_verified": true,
     "local_full_inventory_verified": true,
-    "github_digest_and_size_verified": false
+    "github_digest_and_size_verified": true
   },
   "conclusion": "Reject promotion. All32 line starts fail cross-track checks, with9 additional fixed-command failures. Retain failures, baseline and all old gates. No independent qualification consumed.",
   "accepted": false,
