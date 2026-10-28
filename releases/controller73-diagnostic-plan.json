@@ -1,5 +1,12 @@
 {
-  "status": "implementation_local_tests_passed_native_preflight_pending",
+  "status": "native_preflight_passed_four_arm_diagnosis_running",
+  "frozen_source_commit": "a398004119ab0cfe49ca64222995f5fcfe99d76e",
+  "frozen_source_files": 504,
+  "native_tests": {"passed": 1043, "warnings": 50, "seconds": 37.50},
+  "local_related_tests": {"passed": 20, "native_only_skipped": 1},
+  "orchestrator_pid": 1141228,
+  "orchestrator_log_first_write_utc": "2026-10-28T22:13:51Z",
+  "progress_at_resume": "Read-only SSH verification: control0/8 with8 survivors and3000 saved images; heading_body running. All four numerical outcomes remain required; no relaunch on observation timeout.",
   "run": "diag73_visual_controller_policy68_20261029",
   "no_training": true,
   "fixed_policy": "68",
