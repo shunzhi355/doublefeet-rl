@@ -35,7 +35,23 @@ def verify_body(actual_mass, actual_com, actual_tensor, expected):
     return float(np.max(np.abs(np.asarray(actual_tensor) - tensor)))
 
 
-def read_runtime(env, expected):
+class ActivePropertyObserver:
+    """Inspect after real physics updates; reset updates must not count as samples."""
+
+    def __init__(self, observer, read):
+        self.observer, self.read = observer, read
+        self.snapshots = []
+
+    def update(self, dt):
+        before = self.observer.counter
+        result = self.observer.update(dt)
+        if self.observer.counter != before and len(self.snapshots) < 10:
+            assert self.observer.counter == self.observer.start_counter + len(self.snapshots) + 1
+            self.snapshots.append(self.read())
+        return result
+
+
+def read_runtime(env, expected, *, staged_solver=False):
     robot = env.scene["robot"]
     names = list(robot.body_names)
     assert set(names) == set(expected) and env.num_envs == 1
@@ -68,7 +84,11 @@ def read_runtime(env, expected):
         errors = {
             "articulation": verify_body(masses[i], centers[i], tensors[i], expected[name]),
             "newton": verify_body(nmass[ni], ncom[ni], ntensor[ni], expected[name]),
-            "mjwarp": verify_body(smass[si], scom[si], stensor, expected[name]),
+            # Manager queues changes until step(), BEFORE the solver physics call.
+            # Keep the uncommitted solver values as evidence; require them from substep1.
+            "mjwarp": None
+            if staged_solver
+            else verify_body(smass[si], scom[si], stensor, expected[name]),
         }
         rows[name] = dict(
             mass_kg=float(masses[i]),
@@ -84,9 +104,15 @@ def read_runtime(env, expected):
             solver_inertia_body_kg_m2=stensor.tolist(),
             full_tensor_max_absolute_error=errors,
         )
-    positive = smass[smass > 0]
-    np.testing.assert_allclose(np.sort(positive), np.sort(masses), rtol=1e-5, atol=1e-7)
-    return dict(bodies=rows, total_mass_kg=float(masses.sum()))
+    if not staged_solver:
+        positive = smass[smass > 0]
+        np.testing.assert_allclose(np.sort(positive), np.sort(masses), rtol=1e-5, atol=1e-7)
+    return dict(
+        bodies=rows,
+        total_mass_kg=float(masses.sum()),
+        solver_properties_verified=not staged_solver,
+        phase="configured_before_physics" if staged_solver else "active_properties_verified",
+    )
 
 
 def main():
@@ -143,9 +169,12 @@ def main():
         env = gym.make(task, cfg=cfg).unwrapped
         try:
             env.reset()
-            initial = read_runtime(env, expected)
+            configured = read_runtime(env, expected, staged_solver=args.mass_delta is not None)
             observer = PhysicsObserver(env)
-            env.scene.update = observer.update
+            property_observer = ActivePropertyObserver(
+                observer, lambda: read_runtime(env, expected)
+            )
+            env.scene.update = property_observer.update
             failures = []
             first_failure_tick = None
             for tick in range(150):
@@ -164,6 +193,8 @@ def main():
                     break  # retain the failing step; no later-reset episodes
             env.scene.update = observer.original
             final = read_runtime(env, expected)
+            assert len(property_observer.snapshots) == 10
+            initial = property_observer.snapshots[0]
             trace = {k: torch.stack(v).cpu() for k, v in observer.records.items()}
             foot_ids = list(
                 env.reward_manager.get_term_cfg("support").params["sensor_cfg"].body_ids
@@ -188,6 +219,10 @@ def main():
                 probe_sha256=sha(__file__),
                 source_commit=metadata.get("source_commit"),
                 full_inertia_orientation_verified=True,
+                configured_before_physics=configured,
+                initial_physics_tick=1,
+                first_ten_physics_properties=property_observer.snapshots,
+                first_active_step_solver_properties_verified=True,
                 initial=initial,
                 final=final,
                 summary=summary,

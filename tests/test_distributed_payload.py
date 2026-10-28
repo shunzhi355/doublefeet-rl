@@ -6,7 +6,11 @@ import numpy as np
 import pytest
 from tools.preflight_payload63 import distribution_cases
 from tools.prepare_distributed_payload import base_envelope, estimated_spec, prepare
-from tools.probe_distributed_payload import expected_mass_contrast, verify_body
+from tools.probe_distributed_payload import (
+    ActivePropertyObserver,
+    expected_mass_contrast,
+    verify_body,
+)
 
 from doublefeet_rl.payload_inertia import (
     box_inertia,
@@ -30,6 +34,27 @@ def test_runtime_probe_rejects_rotated_tensor_with_same_eigenvalues():
     assert verify_body(1, [0, 0, 0], np.diag([0.01, 0.02, 0.025]), expected) == 0
     with pytest.raises(AssertionError):
         verify_body(1, [0, 0, 0], np.diag([0.02, 0.01, 0.025]), expected)
+
+
+def test_active_properties_checked_from_first_real_substep_without_warmup_or_reset_samples():
+    class Observer:
+        counter = start_counter = 100
+        calls = 0
+
+        def update(self, dt):
+            self.calls += 1
+            if dt:
+                self.counter += 1
+            return self.counter
+
+    observer = Observer()
+    wrapper = ActivePropertyObserver(observer, lambda: observer.counter)
+    assert wrapper.update(0) == 100 and not wrapper.snapshots
+    for tick in range(1, 13):
+        assert wrapper.update(0.002) == 100 + tick
+        wrapper.update(0)
+    assert wrapper.snapshots == list(range(101, 111))
+    assert observer.calls == 25 and observer.counter == 112
 
 
 def test_existing_mass_endpoints_keep_full_inertia_com_and_metadata_unmodified():

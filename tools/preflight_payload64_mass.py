@@ -63,9 +63,18 @@ def verify_mass_preflight(path, construction_review):
             report["mass_variation_inertia_held_fixed"]
             and report["full_inertia_orientation_verified"]
         )
-        for phase in ("initial", "final"):
-            assert set(report[phase]["bodies"]) == set(expected)
-            for name, actual in report[phase]["bodies"].items():
+        assert report["initial_physics_tick"] == 1
+        assert report["first_active_step_solver_properties_verified"]
+        assert len(report["first_ten_physics_properties"]) == 10
+        assert report["initial"] == report["first_ten_physics_properties"][0]
+        for snapshot in [
+            report["initial"],
+            report["final"],
+            *report["first_ten_physics_properties"],
+        ]:
+            assert snapshot["solver_properties_verified"]
+            assert set(snapshot["bodies"]) == set(expected)
+            for name, actual in snapshot["bodies"].items():
                 for prefix in ("", "newton_", "solver_"):
                     verify_body(
                         actual[prefix + "mass_kg"],
@@ -95,6 +104,7 @@ def verify_mass_preflight(path, construction_review):
         manifest_sha256=sha(path),
         results=rows,
         all6000_physics_samples_recomputed=True,
+        all_four_first_ten_active_solver_properties_recomputed=True,
         no_training=True,
         accepted=False,
         hardware_qualified=False,
