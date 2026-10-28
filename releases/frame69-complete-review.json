@@ -1,0 +1,60 @@
+{
+  "status": "complete_descriptive_native_local_github_verified",
+  "run": "diag69_frame_camera_61_67_68_20261029",
+  "source_commit": "59b28f60be87507a71da9f4cbeb7e8a12c451fa1",
+  "source_files": 483,
+  "no_training": true,
+  "case": {"seed": 3311, "seconds": 150, "num_envs_per_model": 8, "payload": "centered_full_box", "exposed_not_independent": true},
+  "models": [
+    {"version": "61", "sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872", "fresh_passed": 7, "historical_passed": 8, "survivors": 8},
+    {"version": "67", "sha256": "431be65da17454b262cd797733da6781b3eca1cb1fef036af864d0eeb3c4ecbb", "fresh_passed": 0, "historical_passed": 0, "survivors": 8},
+    {"version": "68", "sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed", "fresh_passed": 0, "historical_passed": 0, "survivors": 8}
+  ],
+  "manifest_sha256": "2b5f16173bb362ebca0d7204aa74dd5d6fe6b1455346dd9f92ff73605bc3a5f9",
+  "native_review_sha256": "cbaa01e815e3bfe4e0c74885579cb6d868205331b9f051e94256ea288f0652a9",
+  "analysis_sha256": "5a7b9c15979e313fbbb812ac50cd47b28e0dbf36caf3f2cb76665a7a10afc24c",
+  "local_review_supplement": {
+    "separate_from_immutable_native_archive": true,
+    "json_sha256": "51cce1c9be465e42435f75908086a4145bdb001ed0ce7da15d161c804d80b7dd",
+    "json_github_asset_id": 686247612,
+    "source_sha256": "04f0876aa9f4b79a1a25b4a5bcee1f9c95e5541ddf64de1b6c17c7f6e9e19eb7",
+    "source_github_asset_id": 686247611,
+    "github_digests_and_sizes_verified": true
+  },
+  "verification": {
+    "all24_original_raw_score_records_and_gate_decisions_recomputed_natively_and_locally": true,
+    "all9000_rgb_images_fully_decoded_natively_and_locally": true,
+    "frame_and_camera_analysis_recomputed_natively_and_locally": true,
+    "all9533_inventory_files_and483_source_hashes_verified": true,
+    "three_models_and_initial_state_actor_domain_rng_pairing_verified": true,
+    "maximum_display_roundtrip_error": 0.0000010000000000287557,
+    "seven_installed_runtime_sources_and_licenses_preserved": true
+  },
+  "failure_history": "Initial launcher completed61 then strict assessment rejected a missing camera_trace_directory in the case declaration. Preserve the error manifest and original launcher/log; declare the exact directory already in the planned CLI, reuse completed61 without repeating simulation, run only unstarted67/68. Same assess function, reports, gates and frozen sources. Fresh61 differs from historical61 and is retained; no favorable replacement or claim of identical future solver trajectories.",
+  "descriptive_results": {
+    "mean_body_lateral_velocity_m_s_61_67_68": [-0.001100976995, -0.004697547469, -0.004313514684],
+    "mean_gravity_level_lateral_velocity_m_s_61_67_68": [-0.001077700559, -0.004642921722, -0.004173321715],
+    "mean_absolute_cross_track_m_61_67_68": [0.021061302861, 0.047325593652, 0.049653567607],
+    "mean_roll_rad_61_67_68": [0.001873781, -0.009258938, -0.021909983],
+    "raw_far_roi_valid_fraction_61_67_68": [0.9989919355, 0.9193548387, 0.8625672043],
+    "linear_coordinate_algebra": "World-to-body and projected-gravity residuals are below1e-6. Body-y versus gravity-level-y mean differs only0.02-0.14mm/s, too small to account for the observed4-5mm/s drift.",
+    "angular_coordinate_scope": "Body gyro-z and heading yaw rate differ during rocking. Extra heading statistics are descriptive; original BODY-z gates remain unchanged.",
+    "camera_projection": "Reprojection formula agrees to below2e-7m. Known-track target error is smaller with a pose40ms earlier, but this does not measure exposure timestamps or confirm a timing defect.",
+    "saved_pixel_audit": "Separate independent local audit confirms every valid selected ROI center matches an original segmentation candidate in its saved PNG:26238/26238 across three ROIs and three models, maximum distance below0.00001pixels. On all8344 valid far snapshots the pursuit pixel equals the stored raw center exactly. This excludes a PNG/centroid mismatch in these snapshots; it does not establish pose timing."
+  },
+  "archive": {
+    "name": "diag69_frame_camera_61_67_68_20261029.tar.gz",
+    "sha256": "7c1ec796c55000a7510c2526787eaefcd51ebbd4548178bf91fe0a0077c15384",
+    "bytes": 108911840,
+    "inventory_files": 9533,
+    "github_asset_id": 686243656,
+    "native_full_inventory_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_and_size_verified": true
+  },
+  "next": "Read-only capture-pose/cache-timestamp diagnostic before another policy update. Keep existing models, domains, input contract, controller and acceptance gates fixed.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

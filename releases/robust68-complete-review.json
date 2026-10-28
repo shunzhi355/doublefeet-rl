@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_upload_in_progress",
+  "status": "complete_rejected_native_local_github_verified",
   "run": "robust68_cycle_lateral_drift_weight1_20261029",
   "source_commit": "af595860a47eabab38fd73b74e0ef44a2067d81c",
   "source_files": 476,
@@ -47,9 +47,10 @@
     "sha256": "758261617cc19a02d0c6f80f4fd14b78682f78fab475e4e08e95a28169ebd6ca",
     "bytes": 171992912,
     "inventory_files": 572,
+    "github_asset_id": 686143179,
     "native_full_inventory_verified": true,
     "local_full_inventory_verified": true,
-    "github_digest_and_size_verified": false
+    "github_digest_and_size_verified": true
   },
   "conclusion": "Reject promotion. Only1 additional development pass over67, auxiliary2 fewer passes and line error slightly worse. Stop increasing this coefficient without a frame/vision diagnostic. All failures and original gates retained.",
   "accepted": false,

@@ -1,0 +1,18 @@
+{
+  "status": "local24_related_tests_passed_native_preflight_not_started",
+  "run": "diag70_camera_pose_policy68_20261029",
+  "purpose": "Check recorded render/camera pose against current and historical root poses before changing controller timing or training another policy.",
+  "reference69_manifest_sha256": "2b5f16173bb362ebca0d7204aa74dd5d6fe6b1455346dd9f92ff73605bc3a5f9",
+  "reference69_review_sha256": "cbaa01e815e3bfe4e0c74885579cb6d868205331b9f051e94256ea288f0652a9",
+  "policy68_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "case": {"seed": 3311, "num_envs": 8, "seconds": 150, "task": "DoubleFeet-MemoryRobustLineFollow-v5", "same_exposed_case_as69": true},
+  "data": "Existing50Hz frame trace and0.4s PNG/ROI snapshots, additionally clone cached CameraData world-convention pose, renderer OpenGL transform, frame counter and SDK internal update clocks. Never call camera.data or force render/FK in this added snapshot.",
+  "clock_limit": "Internal SDK update clocks are not measured exposure timestamps. Pose lag comparisons are diagnostic only, not actor/controller feedback.",
+  "no_training": true,
+  "models_controller_domains_actor_and_original_gates_unchanged": true,
+  "fresh_scores_and_future_solver_path_differences_retained": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

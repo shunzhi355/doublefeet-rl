@@ -29,6 +29,8 @@ def main():
                         help="Export existing metric buffers after evaluation; never feedback")
     parser.add_argument("--frame-state-trace", action="store_true",
                         help="Opt-in cached root frame buffers in --motion-trace; diagnostic only")
+    parser.add_argument("--camera-capture-pose-trace", action="store_true",
+                        help="Copy camera/renderer pose caches and SDK clocks; diagnostic only")
     parser.add_argument("--weight-transfer-probe", action="store_true")
     parser.add_argument("--probe-roll", type=float, default=0.10)
     args = parser.parse_args()
@@ -42,6 +44,8 @@ def main():
         validate_destination(args.motion_trace, args.output)
     if args.frame_state_trace and not args.motion_trace:
         parser.error("Frame-state diagnostics require an explicit --motion-trace")
+    if args.camera_capture_pose_trace and not (args.camera_trace_dir and args.frame_state_trace):
+        parser.error("Camera pose diagnostics require --camera-trace-dir and --frame-state-trace")
     if args.camera_trace_dir:
         if "LineFollow" not in args.task:
             parser.error("Camera trace requires a line-follow task")
@@ -302,6 +306,10 @@ def main():
                         line = env.command_manager.get_term("base_velocity")
                         rgb = camera.data.output["rgb"].torch
                         gravity = env.scene["ahrs_reference"].data.projected_gravity_b.torch
+                        if args.camera_capture_pose_trace:
+                            from tools.camera_pose_trace import snapshot_camera_cache
+
+                            camera_cache = snapshot_camera_cache(camera, env.scene.env_origins)
                         for i in active.nonzero(as_tuple=True)[0].cpu().tolist():
                             name = f"env{i:02d}_step{step + 1:05d}.png"
                             pixels = rgb[i, ..., :3]
@@ -338,6 +346,11 @@ def main():
                                 "image_size": [int(rgb.shape[2]), int(rgb.shape[1])],
                                 "far_pixel_row": round(line.tracker.rows[-1]*(rgb.shape[1]-1)),
                             })
+                            if args.camera_capture_pose_trace:
+                                camera_trace[-1]["camera_cache"] = {
+                                    key: value[i].cpu().tolist()
+                                    for key, value in camera_cache.items()
+                                }
                         next_trace_time = time_s + 0.4 - 1e-6
                     previous_target.copy_(action.processed_actions)
                     if policy:
@@ -535,6 +548,12 @@ def main():
                 report["initial_domain"] = initial_domain
             if initial_audit is not None:
                 report["initial_state_audit"] = initial_audit
+            if args.camera_capture_pose_trace:
+                report["camera_capture_pose_trace"] = {
+                    "enabled": True,
+                    "source": "Existing camera/renderer caches only; no added sensor update",
+                    "clock_scope": "SDK internal clocks, not measured exposure timestamps",
+                }
             if args.motion_trace:
                 from tools.motion_trace import export_motion_trace
 
