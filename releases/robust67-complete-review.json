@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_upload_in_progress",
+  "status": "complete_rejected_all_three_copies_verified",
   "run": "robust67_cycle_lateral_drift_20261029",
   "source_commit": "149fc0592e4af5803b70f9dbb6df4f16a1d32215",
   "source_files": 473,
@@ -51,9 +51,10 @@
     "sha256": "f3d8fb3669b48e71ce4ea8062106dbd3f1989daf3757335d7ede48a6c0406df8",
     "bytes": 171712951,
     "inventory_files": 570,
+    "github_asset_id": 686035516,
     "native_full_inventory_verified": true,
     "local_full_inventory_verified": true,
-    "github_digest_and_size_verified": false
+    "github_digest_and_size_verified": true
   },
   "conclusion": "Reject promotion.153/192 is only2 more than66;32 line starts still fail and7 fixed-command yaw failures remain. Next bounded experiment changes only the additional cycle-mean penalty weight, with all gates/starts retained.",
   "accepted": false,

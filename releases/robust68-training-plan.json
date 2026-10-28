@@ -1,5 +1,11 @@
 {
-  "status": "implemented_pending_native_tests_and_reward_preflight",
+  "status": "training_after_native_and_independent_local_preflights",
+  "run": "robust68_cycle_lateral_drift_weight1_20261029",
+  "frozen_source_commit": "af595860a47eabab38fd73b74e0ef44a2067d81c",
+  "frozen_source_files": 476,
+  "native_tests": {"passed": 1009, "warnings": 50, "seconds": 37.99},
+  "local_preflight": "releases/robust68-preflight-review.json",
+  "baseline_control": {"passed": 11, "attempts": 16, "original_failures_and_initial_state_actor_domain_rng_exact": true},
   "previous_review": "releases/robust67-complete-review.json",
   "previous_full_review_sha256": "31cfa88001391dbc17a4db12617edd67a271f0ef11a9f1184cf991d2b0025a43",
   "parent_policy": "61",

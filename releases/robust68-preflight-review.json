@@ -1,0 +1,16 @@
+{
+  "source_commit": "af595860a47eabab38fd73b74e0ef44a2067d81c",
+  "source_files_verified": 476,
+  "cycle_drift_weight": -1,
+  "checkpoint_and_optimizer_inference_identity_verified": true,
+  "all512_worlds11_bodies3_backends_two_snapshots_verified": true,
+  "all20_original_domains_and_inertia_assignment_equal66": true,
+  "all512x200_reward_windows_recomputed": true,
+  "maximum_mean_error": 6.752088665962219e-9,
+  "maximum_cost_error": 0.000024186877336518364,
+  "payload_probe_sha256": "640f92b3c9530ec1269e35a0fc70245750e87a83b324bb2052e134d755b851a1",
+  "reward_probe_sha256": "6bb20dcab4023160c248343447c780a4c354dc936d13cb2fb2d8b86910b31a47",
+  "analysis_source_sha256": "a9bbd29f7113b3ada3a8ac169c8b524c651cc2229ba4e77f9c0b881a98059c1d",
+  "accepted": false,
+  "hardware_qualified": false
+}
