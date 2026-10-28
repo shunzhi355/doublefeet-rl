@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "status": "complete_rejected_native_local_github_verified",
   "run": "diag74_slow_visual_controller_policy68_20261029",
   "source_commit": "7a92f4819369805b7237a7af0de576711633259b",
   "source_files": 508,
@@ -227,7 +227,8 @@
     "inventory_files": 12545,
     "native_verified": true,
     "local_verified": true,
-    "github_digest_and_size_verified": false
+    "github_asset_id": 686612793,
+    "github_digest_and_size_verified": true
   },
   "conclusion": "All four arms rejected for promotion. Combined slow compensation reduces pooled mean path error4.970cm to2.765cm, all starts complete, but4/8 retain original cross-track failures. Assess unchanged frozen combination across remaining canonical inertia/nominal line cases, with74's8 full-box mixed starts retained as an explicit reused reference. Existing fixed-command yaw failures remain separate low-level training work.",
   "accepted": false,

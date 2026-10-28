@@ -38,6 +38,7 @@ def controller_snapshot(line):
 def controller_parameters(cfg):
     return {name: getattr(cfg, name) for name in (
         "steering_mode", "target_speed", "ramp_time_s", "yaw_limit", "pursuit_yaw_gain",
+        "pursuit_target_roi",
         "linear_accel", "yaw_accel", "visual_integral", "visual_integral_gain",
         "visual_integral_limit", "visual_error_filter_s", "pursuit_body_yaw_compensation",
         "pursuit_body_filter_s", "pursuit_body_filter_limit",

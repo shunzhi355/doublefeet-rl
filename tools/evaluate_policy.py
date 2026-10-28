@@ -382,6 +382,13 @@ def main():
                                         line.visual_integrator.filtered_error[i]),
                                     "yaw_bias_rad_s": float(line.visual_integrator.bias[i]),
                                 }
+                            if args.visual_controller_trace:
+                                camera_trace[-1].update(
+                                    pursuit_target_pixel=float(line.pursuit_target_pixel[i]),
+                                    pursuit_target_roi=line.cfg.pursuit_target_roi,
+                                    pursuit_pixel_row=round(line.tracker.rows[
+                                        line.cfg.pursuit_target_roi]*(rgb.shape[1]-1)),
+                                )
                             if line.cfg.pursuit_body_yaw_compensation:
                                 camera_trace[-1]["heading_body_conversion"] = {
                                     "heading_yaw_rate": float(line.heading_yaw_rate[i]),

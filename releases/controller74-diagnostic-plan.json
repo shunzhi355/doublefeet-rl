@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "status": "complete_rejected_native_local_github_verified",
   "frozen_source_commit": "7a92f4819369805b7237a7af0de576711633259b",
   "frozen_source_files": 508,
   "native_tests": {"passed": 1046, "warnings": 50, "seconds": 38.17},

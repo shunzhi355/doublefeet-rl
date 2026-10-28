@@ -102,6 +102,7 @@ def test_command_preserves_legacy_math_and_visual_branch_has_no_map_or_robot_acc
         need_image=torch.ones(count, dtype=torch.bool), ground_target_xy=torch.zeros(count, 2),
         ground_target_valid=torch.zeros(count, dtype=torch.bool),
         pursuit_image_far=torch.zeros(count),
+        pursuit_target_pixel=torch.zeros(count),
         visual_error=torch.zeros(count), visual_error_valid=torch.zeros(count, dtype=torch.bool),
         visual_integrator=None)
     rng = torch.get_rng_state().clone()
@@ -141,3 +142,26 @@ def test_command_preserves_legacy_math_and_visual_branch_has_no_map_or_robot_acc
     assert state.heading_filter.correction.abs().max() <= .03
     assert state.body_yaw_target.abs().max() <= .12
     assert torch.equal(rng, torch.get_rng_state())
+    # A shorter pursuit ray must not replace the far ray in the three-ROI
+    # integral geometry. The fake scene still has no world/map/robot object.
+    for index in (0, 1):
+        cfg.pursuit_target_roi = index
+        env.common_step_counter = 200+index*2
+        CameraVelocityCommand._update_command(state)
+        expected_point, expected_valid = ground_target(
+            centers[:, index], round(tracker.rows[index]*119), 160, k, gravity,
+            (.05, 0., .07), q, .18127281,
+        )
+        torch.testing.assert_close(state.ground_target_xy, expected_point, rtol=0, atol=0)
+        assert torch.equal(state.ground_target_valid, expected_valid)
+        all_points, all_valid = [], []
+        for j, fraction in enumerate(tracker.rows):
+            p, good = ground_target(centers[:, j], round(fraction*119), 160, k, gravity,
+                                    (.05, 0., .07), q, .18127281)
+            all_points.append(p)
+            all_valid.append(good)
+        error, good = circle_line_error(torch.stack(all_points, 1),
+                                       rois & torch.stack(all_valid, 1))
+        torch.testing.assert_close(state.visual_error, error, rtol=0, atol=0)
+        assert torch.equal(state.visual_error_valid, good)
+        assert torch.equal(rng, torch.get_rng_state())

@@ -1,0 +1,172 @@
+{
+  "status": "native_review_complete_local_archive_verification_pending_github_pending",
+  "run": "diag75_frozen_controller68_line_matrix_20261029",
+  "source_commit": "afbfabaa44ff3e3ab471b110fb6639104fe12934",
+  "source_files": 510,
+  "candidate_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "manifest_sha256": "63ba8f8c63d980afc0a816101b31328d1a2d6ada4cb8bf9c43e91e3574cfcf94",
+  "review_sha256": "edd7e83e458b18094f122ca30e53055e71208c9b470260ddc26d26e6b0843038",
+  "review_source_sha256": "b6b5b25f5722fe705c8b1527307ff33a6f316e9647d17dc68ed4f923c856d6f7",
+  "no_training": true,
+  "passed": 15,
+  "attempts": 32,
+  "survivors": 32,
+  "fresh": {
+    "passed": 11,
+    "attempts": 24
+  },
+  "reused74": {
+    "passed": 4,
+    "attempts": 8,
+    "provenance_unmodified": true,
+    "pixels_match_verified74_archive": true
+  },
+  "results": [
+    {
+      "name": "mixed_line",
+      "passed": 4,
+      "attempts": 8,
+      "survivors": 8,
+      "fresh": false,
+      "mean_absolute_cross_track_m": 0.0276520736515522,
+      "failures": [
+        [],
+        [],
+        [],
+        [
+          "cross_track_mean_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ]
+      ]
+    },
+    {
+      "name": "nominal_line",
+      "passed": 1,
+      "attempts": 8,
+      "survivors": 8,
+      "fresh": true,
+      "mean_absolute_cross_track_m": 0.027957521378993988,
+      "failures": [
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [],
+        [
+          "cross_track_p95_m"
+        ]
+      ]
+    },
+    {
+      "name": "original_point_line",
+      "passed": 6,
+      "attempts": 8,
+      "survivors": 8,
+      "fresh": true,
+      "mean_absolute_cross_track_m": 0.024653587490320206,
+      "failures": [
+        [],
+        [],
+        [],
+        [
+          "yaw_rate_rmse_rad_s"
+        ],
+        [
+          "cross_track_mean_m"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "name": "centered_half_box_line",
+      "passed": 4,
+      "attempts": 8,
+      "survivors": 8,
+      "fresh": true,
+      "mean_absolute_cross_track_m": 0.028020333498716354,
+      "failures": [
+        [],
+        [],
+        [],
+        [
+          "yaw_rate_rmse_rad_s",
+          "cross_track_mean_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ]
+      ]
+    }
+  ],
+  "native_review": {
+    "all12553_inventory_files510_sources32_original_scores_verified": true,
+    "all12000_images_and240000_controller_states_recomputed": true,
+    "all_geometry_validity_matches": true,
+    "all11904_quality_camera_poses_match_current_root": true
+  },
+  "spatial_analysis": {
+    "scope": "Native descriptive offline map/root-pose analysis only; no map feedback or causal proof.",
+    "source_sha256": "0c03fd2259ebf385e95b2b575ada9b44708967eacfbed3f67b279ea1f4218c74",
+    "share_of_above7cm_samples_just_after_curve_entry": [
+      0.6685761047463176,
+      0.5882689556509298,
+      0.6731160896130346,
+      0.6722054380664653
+    ],
+    "region": "first0.4m after straight-to-curve junction",
+    "actual_mean_pursuit_lookahead_m": [
+      0.529118001461029,
+      0.5309202671051025,
+      0.48609909415245056,
+      0.5318969488143921
+    ]
+  },
+  "archive": {
+    "name": "diag75_frozen_controller68_line_matrix_20261029.tar.gz",
+    "sha256": "1e2094ababeebbfb6c2b462d5ed7de6025756b46988d0894a0084a5bd0a5d97d",
+    "bytes": 153079427,
+    "inventory_files": 12553,
+    "native_verified": true,
+    "local_verified": false,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "Reject promotion. Frozen74 combination reaches15/32 line passes but all32 complete. Spatial concentration after curve entry motivates one predeclared middle-ROI pursuit comparison on all32 canonical starts, with integral geometry unchanged. Fixed-command yaw failures remain independent low-level-policy work.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

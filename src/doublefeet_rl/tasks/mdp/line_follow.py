@@ -15,6 +15,7 @@ from doublefeet_rl.visual_servo import (
     BodyYawCorrection,
     ground_target,
     heading_to_body_yaw,
+    pursuit_image_target,
     pursuit_yaw,
 )
 
@@ -39,6 +40,9 @@ class CameraVelocityCommand(CommandTerm):
         self.ground_target_xy = torch.zeros(self.num_envs, 2, device=self.device)
         self.ground_target_valid = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         self.pursuit_image_far = torch.zeros_like(self.far)
+        self.pursuit_target_pixel = torch.zeros_like(self.far)
+        if type(cfg.pursuit_target_roi) is not int or cfg.pursuit_target_roi not in (0, 1, 2):
+            raise ValueError("Pursuit target ROI must be0,1 or2")
         self.visual_error = torch.zeros_like(self.far)
         self.visual_error_valid = torch.zeros_like(self.far, dtype=torch.bool)
         self.visual_integrator = None
@@ -91,6 +95,7 @@ class CameraVelocityCommand(CommandTerm):
         self.ground_target_xy[env_ids] = 0
         self.ground_target_valid[env_ids] = False
         self.pursuit_image_far[env_ids] = 0
+        self.pursuit_target_pixel[env_ids] = 0
         self.visual_error[env_ids] = 0
         self.visual_error_valid[env_ids] = False
         self.heading_yaw_rate[env_ids] = 0
@@ -117,15 +122,18 @@ class CameraVelocityCommand(CommandTerm):
                 if camera.cfg.offset.convention != "world":
                     raise ValueError("Ground pursuit requires world-convention camera mount")
                 gravity = self._env.scene["ahrs_reference"].data.projected_gravity_b.torch
-                target_pixel = far
-                if self.cfg.pursuit_use_raw_far:
-                    # A line fit across three rows biases the far point on a
-                    # curve. Prefer its actual observed centre when available.
-                    target_pixel = torch.where(roi_valid[:, -1], centers[:, -1], far)
-                self.pursuit_image_far.copy_(target_pixel)
+                far_pixel = pursuit_image_target(
+                    near, far, centers, roi_valid, 2, self.cfg.pursuit_use_raw_far
+                )
+                self.pursuit_image_far.copy_(far_pixel)
+                target_roi = getattr(self.cfg, "pursuit_target_roi", 2)
+                target_pixel = far_pixel if target_roi == 2 else pursuit_image_target(
+                    near, far, centers, roi_valid, target_roi, self.cfg.pursuit_use_raw_far
+                )
+                self.pursuit_target_pixel.copy_(target_pixel)
                 point, valid_ray = ground_target(
                     target_pixel,
-                    round(self.tracker.rows[-1] * (image.shape[1] - 1)),
+                    round(self.tracker.rows[target_roi] * (image.shape[1] - 1)),
                     image.shape[2],
                     camera.data.intrinsic_matrices.torch,
                     gravity,
@@ -137,17 +145,21 @@ class CameraVelocityCommand(CommandTerm):
                 self.ground_target_valid.copy_(valid_ray)
                 if self.visual_integrator is not None:
                     points, rays_valid = [], []
-                    for i, fraction in enumerate(self.tracker.rows[:-1]):
-                        p, good = ground_target(
-                            centers[:, i], round(fraction*(image.shape[1]-1)), image.shape[2],
-                            camera.data.intrinsic_matrices.torch, gravity,
-                            camera.cfg.offset.pos, camera.cfg.offset.rot,
-                            self.cfg.nominal_base_height_m,
-                        )
+                    for i, fraction in enumerate(self.tracker.rows):
+                        if i == target_roi:
+                            p, good = point, valid_ray
+                        else:
+                            # Keep the integral's three original ROI rays. The
+                            # pursuit lookahead alone changes in the new variant.
+                            pixel = far_pixel if i == 2 else centers[:, i]
+                            p, good = ground_target(
+                                pixel, round(fraction*(image.shape[1]-1)), image.shape[2],
+                                camera.data.intrinsic_matrices.torch, gravity,
+                                camera.cfg.offset.pos, camera.cfg.offset.rot,
+                                self.cfg.nominal_base_height_m,
+                            )
                         points.append(p)
                         rays_valid.append(good)
-                    points.append(point)
-                    rays_valid.append(valid_ray)
                     error, good = circle_line_error(
                         torch.stack(points, 1), roi_valid & torch.stack(rays_valid, 1)
                     )
@@ -217,6 +229,7 @@ class CameraVelocityCommandCfg(CommandTermCfg):
     tracker_far_consistency_gate: float | None = None
     tracker_direction_filter: bool = False
     pursuit_use_raw_far: bool = False
+    pursuit_target_roi: int = 2
     pursuit_yaw_gain: float = 1.0
     pursuit_body_yaw_compensation: bool = False
     pursuit_body_filter_s: float = 0.0

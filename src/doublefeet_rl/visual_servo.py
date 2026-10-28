@@ -10,6 +10,16 @@ import math
 import torch
 
 
+def pursuit_image_target(near, far, centers, roi_valid, index=2, use_raw=True):
+    """Choose a measured ROI, falling back to the existing three-row line fit."""
+    if type(index) is not int or index not in (0, 1, 2):
+        raise ValueError("Pursuit ROI must be an integer0,1 or2")
+    if centers.shape != (*near.shape, 3) or roi_valid.shape != centers.shape:
+        raise ValueError("Need three image ROI centres per robot")
+    fitted = near if index == 0 else far if index == 2 else (near+far)/2
+    return torch.where(roi_valid[:, index], centers[:, index], fitted) if use_raw else fitted
+
+
 def ground_target(
     image_left,
     pixel_row,

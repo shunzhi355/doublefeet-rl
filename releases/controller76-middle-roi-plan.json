@@ -1,0 +1,18 @@
+{
+  "status": "implementation_local33_tests_passed_native_preflight_pending_no_launch",
+  "run": "diag76_middle_roi_controller68_line_matrix_20261029",
+  "no_training": true,
+  "requires_complete75_review_sha256": "edd7e83e458b18094f122ca30e53055e71208c9b470260ddc26d26e6b0843038",
+  "fixed_policy_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "single_change": "Pursuit uses current middle ROI1 at image row0.58 instead of far ROI2 at0.38, reducing measured lookahead. Default remains ROI2. Original near/middle/far tracking, all3 integral rays and slow compensation settings remain. Diagnostics preserve historical far pixel and separately label selected target pixel/ROI/row.",
+  "case_matrix": "All4 original canonical cases,8x150s each,minimum1lap: full-box mixed3311,full-box nominal3312,original-point mixed3311,half-box mixed3311. All32 are fresh under the new lookahead; compare against75's explicit24fresh+8reused reference. No new independent seeds.",
+  "controller": {"pursuit_target_roi": 1, "body_yaw_compensation": true, "body_filter_s": 1.0, "body_correction_limit_rad_s": 0.03, "visual_integral": true, "integral_gain": 0.01, "integral_limit_rad_s": 0.015, "visual_error_filter_s": 1.0},
+  "evidence": "Across75's4 conditions,59-67percent of samples beyond7cm occur in first0.4m after curve entry, only10-12percent of samples. Actual far-point mean lookahead0.486-0.532m. This association supports testing a shorter visual target, not a claim of causal correction or stability.",
+  "guards": "All original numerical gates, first-episode handling, physics, assets, noise/domains and actor270 inputs. Retain all outcomes, no favourable reruns/checkpoint choice. Native full tests and all4 effective configs required before physics. Check initial physical/domain/RNG pairing and explicitly report any intended initial command-history differences.",
+  "recording": "Original raw scores, read-only initial audit, full50Hz existing command/frame/filter buffers,0.4s RGB/ROI/camera caches plus correctly labelled selected pixel. Independently verify selected ray, unchanged3-ROI integral geometry and every recorded controller update.",
+  "next": "Review all32 results and fixed-command yaw limitation before further PPO; even a passing line matrix alone does not qualify the192-start development suite, expanded force/sensor domains or deployment.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
