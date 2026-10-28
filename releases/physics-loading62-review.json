@@ -420,8 +420,16 @@
     "description_zh": "用户补充：重心大概在身体中心，可能偏高。尚无尺寸或高度偏移数值。",
     "applied_to_archived_runs": false,
     "status": "approximate_center_with_possible_positive_vertical_offset_unquantified",
-    "still_needed": ["payload envelope dimensions or mass distribution", "vertical CoM offset relative to a measurable body reference", "foot sole and track materials"],
+    "still_needed": ["payload envelope dimensions or mass distribution", "vertical CoM offset relative to a measurable body reference", "track material confirmation and measured contact behavior"],
     "no_assumed_offset_implemented": true
+  },
+  "latest_contact_user_update": {
+    "foot_sole": "PLA printed part, reported by user",
+    "track": "possibly PVC according to user; competition rule text not provided",
+    "track_material_confirmed": false,
+    "friction_coefficient_measured": false,
+    "applied_to_archived_runs": false,
+    "no_material_based_coefficient_guessed": true
   },
   "formal_evaluation": {
     "reference61": {
