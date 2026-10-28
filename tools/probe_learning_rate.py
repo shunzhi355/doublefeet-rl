@@ -15,22 +15,40 @@ def main():
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--override", action="append", default=[])
-    parser.add_argument("--task", default="DoubleFeet-AlignedMemoryWalk-v6",
-                        choices=("DoubleFeet-AlignedMemoryWalk-v6",
-                                 "DoubleFeet-SupportYawMemoryWalk-v7",
-                                 "DoubleFeet-SupportYaw15MemoryWalk-v8",
-                                 "DoubleFeet-YawChangeMemoryWalk-v9",
-                                 "DoubleFeet-SoftLandingMemoryWalk-v10"))
-    parser.add_argument("--unchanged", action="store_true",
-                        help="Verify an unchanged1.5e-5 continuation, not an LR derivation")
-    parser.add_argument("--audit-exploration03", action="store_true",
-                        help="Opt-in native fixed0.03 sampling audit; checkpoint stays unchanged")
+    parser.add_argument(
+        "--task",
+        default="DoubleFeet-AlignedMemoryWalk-v6",
+        choices=(
+            "DoubleFeet-AlignedMemoryWalk-v6",
+            "DoubleFeet-SupportYawMemoryWalk-v7",
+            "DoubleFeet-SupportYaw15MemoryWalk-v8",
+            "DoubleFeet-YawChangeMemoryWalk-v9",
+            "DoubleFeet-SoftLandingMemoryWalk-v10",
+            "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+        ),
+    )
+    parser.add_argument(
+        "--unchanged",
+        action="store_true",
+        help="Verify an unchanged1.5e-5 continuation, not an LR derivation",
+    )
+    parser.add_argument(
+        "--audit-exploration03",
+        action="store_true",
+        help="Opt-in native fixed0.03 sampling audit; checkpoint stays unchanged",
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Fresh output required")
     if args.audit_exploration03 and (
-            not args.unchanged or args.task not in (
-                "DoubleFeet-SupportYawMemoryWalk-v7", "DoubleFeet-SoftLandingMemoryWalk-v10")):
+        not args.unchanged
+        or args.task
+        not in (
+            "DoubleFeet-SupportYawMemoryWalk-v7",
+            "DoubleFeet-SoftLandingMemoryWalk-v10",
+            "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+        )
+    ):
         parser.error("Exploration03 audit requires unchanged v7/v10 research continuation")
     import gymnasium as gym
     import torch
@@ -59,7 +77,8 @@ def main():
     if args.unchanged:
         assert args.source_sha256 == args.checkpoint_sha256
     cfg, agent = resolve_task_config(
-        args.task, "rsl_rl_cfg_entry_point",
+        args.task,
+        "rsl_rl_cfg_entry_point",
         overrides=["physics=newton_mjwarp", *args.override],
     )
     agent = handle_deprecated_rsl_rl_cfg(agent, importlib.metadata.version("rsl-rl-lib"))
@@ -67,9 +86,7 @@ def main():
     assert agent.algorithm.learning_rate == NEW_LR and agent.algorithm.schedule == "fixed"
     cfg.validate()
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
-        wrapped = RslRlVecEnvWrapper(
-            gym.make(args.task, cfg=cfg), clip_actions=agent.clip_actions
-        )
+        wrapped = RslRlVecEnvWrapper(gym.make(args.task, cfg=cfg), clip_actions=agent.clip_actions)
         try:
             runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
             runner.load(str(args.source_checkpoint))
@@ -82,10 +99,13 @@ def main():
             support_yaw_audit = None
             yaw_change_audit = None
             soft_landing_audit = None
-            if args.task in ("DoubleFeet-SupportYawMemoryWalk-v7",
-                             "DoubleFeet-SupportYaw15MemoryWalk-v8",
-                             "DoubleFeet-YawChangeMemoryWalk-v9",
-                             "DoubleFeet-SoftLandingMemoryWalk-v10"):
+            if args.task in (
+                "DoubleFeet-SupportYawMemoryWalk-v7",
+                "DoubleFeet-SupportYaw15MemoryWalk-v8",
+                "DoubleFeet-YawChangeMemoryWalk-v9",
+                "DoubleFeet-SoftLandingMemoryWalk-v10",
+                "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+            ):
                 from doublefeet_rl.gait_math import yaw_tracking_cost
                 from doublefeet_rl.reward_timing import forecast_gait
                 from doublefeet_rl.tasks.mdp.support_yaw_reward import support_yaw_error
@@ -109,8 +129,14 @@ def main():
                 force = env.scene.sensors[sensor.name].data.net_normal_forces_w.torch
                 velocity = env.scene["robot"].data.root_link_ang_vel_b.torch
                 command = env.command_manager.get_command("base_velocity")
-                protected = (force, velocity, command, gait.phase, gait.command,
-                             env.episode_length_buf)
+                protected = (
+                    force,
+                    velocity,
+                    command,
+                    gait.phase,
+                    gait.command,
+                    env.episode_length_buf,
+                )
                 snapshots = [v.clone() for v in protected]
                 _, desired = forecast_gait(gait.phase, gait.command, gait.moving, env.step_dt, 1)
                 loaded = 1 - torch.exp(-(force[:, sensor.body_ids].norm(dim=-1) / 0.5).square())
@@ -124,11 +150,17 @@ def main():
                 assert all(torch.equal(a, b) for a, b in zip(protected, snapshots, strict=True))
                 clearance_weight = env.reward_manager.get_term_cfg("core_clearance").weight
                 assert clearance_weight == cfg.rewards.core_clearance.weight
-                support_yaw_audit = dict(native_term_and_formula_verified=True,
-                    extra_fraction=extra_fraction, lead_steps=1, input_state_unchanged=True,
-                    gate_min=float(gate.min()), gate_max=float(gate.max()),
-                    adds_actor_inputs=False, changes_acceptance_gates=False,
-                    native_core_clearance_weight=clearance_weight)
+                support_yaw_audit = dict(
+                    native_term_and_formula_verified=True,
+                    extra_fraction=extra_fraction,
+                    lead_steps=1,
+                    input_state_unchanged=True,
+                    gate_min=float(gate.min()),
+                    gate_max=float(gate.max()),
+                    adds_actor_inputs=False,
+                    changes_acceptance_gates=False,
+                    native_core_clearance_weight=clearance_weight,
+                )
             if args.task == "DoubleFeet-YawChangeMemoryWalk-v9":
                 from tools.yaw_change_checks import audit_native_yaw_change
 
@@ -147,7 +179,8 @@ def main():
                     from tools.exploration_checks import audit_native_exploration03
 
                     exploration03_audit = audit_native_exploration03(
-                        runner.alg._raw_actor, agent.actor.distribution_cfg, after)
+                        runner.alg._raw_actor, agent.actor.distribution_cfg, after
+                    )
             assert torch.isfinite(after).all() and torch.equal(before, after)
             assert torch.equal(cpu_rng, torch.get_rng_state())
             assert torch.equal(cuda_rng, torch.cuda.get_rng_state())
@@ -155,20 +188,26 @@ def main():
                 {"optimizer_state_dict": old_optimizer},
                 {"optimizer_state_dict": runner.alg.optimizer.state_dict()},
             )
-            for key, model in (("actor_state_dict", runner.alg._raw_actor),
-                               ("critic_state_dict", runner.alg._raw_critic)):
+            for key, model in (
+                ("actor_state_dict", runner.alg._raw_actor),
+                ("critic_state_dict", runner.alg._raw_critic),
+            ):
                 assert_exact_tree(original[key], model.state_dict())
             assert sha(args.source_checkpoint) == args.source_sha256
             assert sha(args.checkpoint) == args.checkpoint_sha256
             report = {
-                "accepted_preflight": True, "source_sha256": args.source_sha256,
+                "accepted_preflight": True,
+                "source_sha256": args.source_sha256,
                 "unchanged_checkpoint": args.unchanged,
-                "checkpoint_sha256": args.checkpoint_sha256, "checkpoint_comparison": comparison,
+                "checkpoint_sha256": args.checkpoint_sha256,
+                "checkpoint_comparison": comparison,
                 "native_optimizer_comparison": native,
                 "configured_lr": runner.alg.learning_rate,
                 "loaded_group_lrs": [g["lr"] for g in runner.alg.optimizer.param_groups],
-                "schedule": runner.alg.schedule, "actor_shape": [512, 270],
-                "critic_shape": [512, 47], "same_observation_actor_outputs_exact": True,
+                "schedule": runner.alg.schedule,
+                "actor_shape": [512, 270],
+                "critic_shape": [512, 47],
+                "same_observation_actor_outputs_exact": True,
                 "native_actor_and_critic_weights_exact": True,
                 "load_and_inference_rng_unchanged": True,
                 "no_environment_step_or_optimizer_update": True,

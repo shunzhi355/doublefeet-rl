@@ -35,6 +35,7 @@ def main():
             "DoubleFeet-SupportYaw15MemoryWalk-v8",
             "DoubleFeet-YawChangeMemoryWalk-v9",
             "DoubleFeet-SoftLandingMemoryWalk-v10",
+            "DoubleFeet-InertiaMixtureMemoryWalk-v11",
             "DoubleFeet-MemoryRobustWalk-v5",
             "DoubleFeet-MemoryRobustLineFollow-v5",
         ),
@@ -88,9 +89,14 @@ def main():
     parser.add_argument("--usd-sha256")
     parser.add_argument("--payload-metadata", type=Path)
     parser.add_argument("--metadata-sha256")
+    parser.add_argument("--distribution-metadata-directory", type=Path)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a fresh output")
+    if bool(args.distribution_metadata_directory) != (
+        args.task == "DoubleFeet-InertiaMixtureMemoryWalk-v11"
+    ):
+        parser.error("The opt-in mixture task requires its three reviewed metadata files")
     payload_metadata = None
     if any((args.usd, args.usd_sha256, args.payload_metadata, args.metadata_sha256)):
         from tools.train_payload import sha
@@ -149,6 +155,14 @@ def main():
             "physics=newton_mjwarp",
             f"env.events.physics_material.params.static_friction_range=[{low_mu},{high_mu}]",
             *(["env.scene.robot.spawn.usd_path=" + str(args.usd.resolve())] if args.usd else []),
+            *(
+                [
+                    "env.events.payload_distribution.params.metadata_directory="
+                    + str(args.distribution_metadata_directory.resolve())
+                ]
+                if args.distribution_metadata_directory
+                else []
+            ),
         ],
     )
     count_envs = args.num_envs
@@ -188,9 +202,36 @@ def main():
             base_id = robot.body_names.index("base_link")
             masses = robot.data.body_mass.torch[:, base_id].cpu().tolist()
             assert all(1.19723 <= v <= 1.39724 for v in masses), masses
+            first_runtime = []
+            original_update = env.scene.update
+            start_counter = env._sim_step_counter
+            properties_by_world = None
+            mixture = None
+            if args.distribution_metadata_directory:
+                from tools.batched_payload_properties import read_batched_properties
+
+                assert payload_metadata is not None
+                mixture = env.event_manager.get_term_cfg("payload_distribution").func
+                properties_by_world = [
+                    mixture.specs[i]["bodies_after"] for i in mixture.case_index.cpu().tolist()
+                ]
+
+                def update(dt):
+                    value = original_update(dt)
+                    if env._sim_step_counter != start_counter and not first_runtime:
+                        assert env._sim_step_counter == start_counter + 1
+                        first_runtime.append(
+                            read_batched_properties(
+                                env, payload_metadata, properties_by_world=properties_by_world
+                            )
+                        )
+                    return value
+
+                env.scene.update = update
             for _ in range(25):
                 obs, _, _, _, _ = wrapped.step(torch.zeros(count_envs, 10, device=env.device))
                 assert torch.isfinite(obs["policy"]).all()
+            env.scene.update = original_update
             solver = env.sim.physics_manager._solver
             data = solver.mjw_data
             solver_masses = solver.mjw_model.body_mass.numpy()
@@ -433,9 +474,25 @@ def main():
             if payload_metadata is not None:
                 from tools.batched_payload_properties import read_batched_properties
 
-                report["payload_runtime"] = read_batched_properties(env, payload_metadata)
+                report["payload_runtime"] = read_batched_properties(
+                    env, payload_metadata, properties_by_world=properties_by_world
+                )
                 report["payload_sha256"] = args.usd_sha256
                 report["payload_metadata_sha256"] = args.metadata_sha256
+                if mixture is not None:
+                    assert (
+                        len(first_runtime) == 1 and mixture.mass_unchanged and mixture.rng_unchanged
+                    )
+                    report["payload_initial_runtime"] = first_runtime[0]
+                    report["payload_first_physics_tick"] = 1
+                    report["payload_distribution"] = dict(
+                        case_index=mixture.case_index.cpu().tolist(),
+                        stratum_key=mixture.stratum_key.cpu().tolist(),
+                        case_names=list(mixture.case_names),
+                        metadata_sha256=list(mixture.metadata_sha256),
+                        mass_unchanged=True,
+                        rng_unchanged=True,
+                    )
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
             print(

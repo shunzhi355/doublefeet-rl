@@ -38,12 +38,14 @@ def body_indices(labels, names, count, mapping, solver_shape):
     return newton, solver
 
 
-def read_batched_properties(env, metadata):
+def read_batched_properties(env, metadata, *, properties_by_world=None):
     robot = env.scene["robot"]
     model, solver = env.sim.physics_manager.get_model(), env.sim.physics_manager._solver
     names, count = list(robot.body_names), env.num_envs
     expected = metadata["bodies_after"]
     assert set(names) == set(expected)
+    by_world = [expected] * count if properties_by_world is None else properties_by_world
+    assert len(by_world) == count and all(set(row) == set(expected) for row in by_world)
     smass = solver.mjw_model.body_mass.numpy()
     ni, si = body_indices(
         model.body_label, names, count, solver.mjc_body_to_newton.numpy(), smass.shape
@@ -66,15 +68,20 @@ def read_batched_properties(env, metadata):
     )
     bodies = {}
     for i, name in enumerate(names):
-        target = expected[name]
-        tensor = tensor_from_principal(
-            target["diagonal_inertia_kg_m2"], target["principal_axes_xyzw"]
+        targets = [row[name] for row in by_world]
+        target_mass = np.array([t["mass_kg"] for t in targets])
+        target_com = np.array([t["com_m"] for t in targets])
+        tensors = np.stack(
+            [
+                tensor_from_principal(t["diagonal_inertia_kg_m2"], t["principal_axes_xyzw"])
+                for t in targets
+            ]
         )
         mass = public["mass"][:, i]
         if name == "base_link":
-            assert (np.abs(mass - target["mass_kg"]) <= 0.100001).all()
+            assert (np.abs(mass - target_mass) <= 0.100001).all()
         else:
-            np.testing.assert_allclose(mass, target["mass_kg"], rtol=1e-5, atol=1e-7)
+            np.testing.assert_allclose(mass, target_mass, rtol=1e-5, atol=1e-7)
         actual = {
             "articulation": {k: v[:, i] for k, v in public.items()},
             "newton": {k: v[ni[name]] for k, v in newton.items()},
@@ -94,17 +101,14 @@ def read_batched_properties(env, metadata):
         bodies[name] = {}
         for backend, values in actual.items():
             np.testing.assert_allclose(values["mass"], mass, rtol=1e-5, atol=1e-7)
-            np.testing.assert_allclose(
-                values["com"], np.broadcast_to(target["com_m"], (count, 3)), rtol=1e-5, atol=1e-7
-            )
-            np.testing.assert_allclose(
-                values["inertia"], np.broadcast_to(tensor, (count, 3, 3)), rtol=2e-4, atol=2e-9
-            )
+            np.testing.assert_allclose(values["com"], target_com, rtol=1e-5, atol=1e-7)
+            np.testing.assert_allclose(values["inertia"], tensors, rtol=2e-4, atol=2e-9)
             bodies[name][backend] = {k: v.tolist() for k, v in values.items()}
     return dict(
         num_envs=count,
         bodies=bodies,
         all_full_tensors_and_com_verified=True,
         mass_variation_inertia_held_fixed=True,
+        varying_payload_distribution=properties_by_world is not None,
         hardware_qualified=False,
     )

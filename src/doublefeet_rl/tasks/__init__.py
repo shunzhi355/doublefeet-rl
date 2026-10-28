@@ -3,12 +3,27 @@
 import gymnasium as gym
 
 gym.register(
+    id="DoubleFeet-InertiaMixtureMemoryWalk-v11",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": (
+            "doublefeet_rl.tasks.inertia_mixture_env_cfg:InertiaMixtureMemoryWalkEnvCfg"
+        ),
+        "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.action_memory_env_cfg:MemoryPPORunnerCfg",
+    },
+)
+
+gym.register(
     id="DoubleFeet-SoftLandingMemoryWalk-v10",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,
     kwargs={
         "default_agent": "rsl_rl",
-        "env_cfg_entry_point": "doublefeet_rl.tasks.soft_landing_env_cfg:SoftLandingMemoryWalkEnvCfg",
+        "env_cfg_entry_point": (
+            "doublefeet_rl.tasks.soft_landing_env_cfg:SoftLandingMemoryWalkEnvCfg"
+        ),
         "rsl_rl_cfg_entry_point": "doublefeet_rl.tasks.action_memory_env_cfg:MemoryPPORunnerCfg",
     },
 )
