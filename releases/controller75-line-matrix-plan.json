@@ -1,0 +1,23 @@
+{
+  "status": "predeclared_scope_no_launch_yet",
+  "run": "diag75_frozen_controller68_line_matrix_20261029",
+  "no_training": true,
+  "candidate_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "requires_complete74_review_sha256": "3367c531bf898df1b85030617b561a84091fb636bddb797ee4ceb2f23926db2c",
+  "frozen_controller": {"body_yaw_compensation": true, "body_correction_filter_s": 1.0, "body_correction_limit_rad_s": 0.03, "visual_integral": true, "integral_gain": 0.01, "integral_limit_rad_s": 0.015, "visual_error_filter_s": 1.0},
+  "scope": "Characterize the same exposed canonical32-start line matrix. Reuse74's8 full-box mixed first episodes without resimulation or rewriting their provenance; run the remaining24 starts exactly once. All original gates retained, including known4/8 reference failures. No independent seed consumption or acceptance claim.",
+  "reused_reference": {"source_run": "diag74_slow_visual_controller_policy68_20261029", "source_case": "combined", "canonical_case": "mixed_line", "attempts": 8, "passed": 4, "seconds": 150, "seed": 3311, "distribution": "centered_full_box"},
+  "fresh_cases": [
+    {"canonical_case": "nominal_line", "distribution": "centered_full_box", "seed": 3312, "attempts": 8, "seconds": 150},
+    {"canonical_case": "original_point_line", "distribution": "original_point", "seed": 3311, "attempts": 8, "seconds": 150},
+    {"canonical_case": "centered_half_box_line", "distribution": "centered_half_box", "seed": 3311, "attempts": 8, "seconds": 150}
+  ],
+  "construction": "Copy all3 previously verified USD+metadata payload estimates unchanged, including Newton compact tensor consistency. Preserve canonical tasks, gates, all domains/noise and default controller flags. Only line-case overrides enable frozen74 combination and lazy camera/AHRS demand refresh.",
+  "recording": "Original raw first-episode metrics, initial actor/domain/state/RNG audit, all50Hz controller and cached frame buffers,0.4s RGB/ROI/camera caches. Preserve reference74 report/motion/images, exact original case/checkpoint strings and SHA receipts; label reference as reused rather than fresh.",
+  "native_tests": "Reuse1046-test preflight only after proving every non-release runtime/source file is byte-identical to the tested7a92f48 source. Metadata-only additions do not justify another full test run. Resolve and audit all3 fresh native configurations before physics.",
+  "next": "Analyze all32 outcomes including the known4 reference failures before choosing further low-level PPO work. This controller does not address68's6 fixed-command yaw failures and cannot by itself qualify the full192-start development suite.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

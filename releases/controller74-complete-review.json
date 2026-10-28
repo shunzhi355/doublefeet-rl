@@ -1,0 +1,237 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "run": "diag74_slow_visual_controller_policy68_20261029",
+  "source_commit": "7a92f4819369805b7237a7af0de576711633259b",
+  "source_files": 508,
+  "no_training": true,
+  "candidate_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "manifest_sha256": "25126953a85b36e8ee4fa5052fb76edb80753f23988c13813e2cd58a16a423a2",
+  "review_sha256": "3367c531bf898df1b85030617b561a84091fb636bddb797ee4ceb2f23926db2c",
+  "review_source_sha256": "f1c66c75edd97dcbac5cd99e84f190c9899b2ec64b066ab4bb5b5d81dc785f1b",
+  "results": [
+    {
+      "name": "control",
+      "passed": 0,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.04970167204737663,
+      "per_environment_gate_failures": [
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ]
+      ],
+      "full50Hz_controller_replay": {
+        "first_active_samples_replayed": 60000,
+        "policy_ticks": 7500,
+        "initial_state_from_report": true,
+        "all_recorded_controller_states_and_command_slew_reconstructed": true,
+        "maximum_absolute_errors": {
+          "integral_filtered_error_m": 0,
+          "integral_bias_rad_s": 0,
+          "heading_rate_rad_s": 0,
+          "body_filter_rad_s": 0,
+          "body_target_rad_s": 0,
+          "final_command": 1.840298592681311e-8
+        },
+        "numerical_tolerance": 0.000001,
+        "world_pose_map_and_reward_unused": true,
+        "first_episode_termination_sample_excluded": true
+      }
+    },
+    {
+      "name": "filtered_heading",
+      "passed": 3,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.03201646730303764,
+      "per_environment_gate_failures": [
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [],
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ]
+      ],
+      "full50Hz_controller_replay": {
+        "first_active_samples_replayed": 60000,
+        "policy_ticks": 7500,
+        "initial_state_from_report": true,
+        "all_recorded_controller_states_and_command_slew_reconstructed": true,
+        "maximum_absolute_errors": {
+          "integral_filtered_error_m": 0,
+          "integral_bias_rad_s": 0,
+          "heading_rate_rad_s": 1.9245486357344355e-8,
+          "body_filter_rad_s": 1.0706337625482343e-8,
+          "body_target_rad_s": 2.066579946058411e-8,
+          "final_command": 2.0118610513653046e-8
+        },
+        "numerical_tolerance": 0.000001,
+        "world_pose_map_and_reward_unused": true,
+        "first_episode_termination_sample_excluded": true
+      }
+    },
+    {
+      "name": "slow_integral",
+      "passed": 2,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.0344284325838089,
+      "per_environment_gate_failures": [
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ]
+      ],
+      "full50Hz_controller_replay": {
+        "first_active_samples_replayed": 60000,
+        "policy_ticks": 7500,
+        "initial_state_from_report": true,
+        "all_recorded_controller_states_and_command_slew_reconstructed": true,
+        "maximum_absolute_errors": {
+          "integral_filtered_error_m": 4.2192249749550825e-8,
+          "integral_bias_rad_s": 3.1414495827580824e-8,
+          "heading_rate_rad_s": 0,
+          "body_filter_rad_s": 0,
+          "body_target_rad_s": 0,
+          "final_command": 4.7179773962624516e-8
+        },
+        "numerical_tolerance": 0.000001,
+        "world_pose_map_and_reward_unused": true,
+        "first_episode_termination_sample_excluded": true
+      }
+    },
+    {
+      "name": "combined",
+      "passed": 4,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.0276520736515522,
+      "per_environment_gate_failures": [
+        [],
+        [],
+        [],
+        [
+          "cross_track_mean_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [
+          "cross_track_p95_m"
+        ],
+        [],
+        [
+          "cross_track_mean_m",
+          "cross_track_p95_m"
+        ]
+      ],
+      "full50Hz_controller_replay": {
+        "first_active_samples_replayed": 60000,
+        "policy_ticks": 7500,
+        "initial_state_from_report": true,
+        "all_recorded_controller_states_and_command_slew_reconstructed": true,
+        "maximum_absolute_errors": {
+          "integral_filtered_error_m": 3.177835131151774e-8,
+          "integral_bias_rad_s": 3.147526447203758e-8,
+          "heading_rate_rad_s": 3.6231843345002623e-8,
+          "body_filter_rad_s": 9.985437126464047e-9,
+          "body_target_rad_s": 4.101427736324936e-8,
+          "final_command": 4.101427736324936e-8
+        },
+        "numerical_tolerance": 0.000001,
+        "world_pose_map_and_reward_unused": true,
+        "first_episode_termination_sample_excluded": true
+      }
+    }
+  ],
+  "native_review": {
+    "all12545_inventory_files508_sources32_raw_original_scores_verified": true,
+    "all12000_images_decoded_and_valid_roi_centers_matched": true,
+    "all240000_first_active_controller_states_and_slew_updates_reconstructed": true,
+    "initial_state_actor_domain_rng_pairs_equal": true,
+    "all32_complete150s": true,
+    "scope": "50Hz nonterminal state/commands and0.4s camera snapshots; not full500Hz contact/failing-step coverage. Same exposed8 starts reused across4 variants, not independent replication."
+  },
+  "archive": {
+    "name": "diag74_slow_visual_controller_policy68_20261029.tar.gz",
+    "sha256": "5b2e7b8ccbb133ff859f8331085028e16c1b3dda5a0d2f3ad50c987d9af79256",
+    "bytes": 139061519,
+    "inventory_files": 12545,
+    "native_verified": true,
+    "local_verified": true,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "All four arms rejected for promotion. Combined slow compensation reduces pooled mean path error4.970cm to2.765cm, all starts complete, but4/8 retain original cross-track failures. Assess unchanged frozen combination across remaining canonical inertia/nominal line cases, with74's8 full-box mixed starts retained as an explicit reused reference. Existing fixed-command yaw failures remain separate low-level training work.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
