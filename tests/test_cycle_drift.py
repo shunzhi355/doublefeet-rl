@@ -29,6 +29,16 @@ def test_native_reward_probe_rejects_existing_output_before_simulator_import(tmp
         main()
 
 
+def test_stronger_weight_requires_complete67_review_before_file_access(monkeypatch):
+    from tools.train_distributed_payload import main
+
+    monkeypatch.setattr(sys, "argv", ["train", "--name", "unused", "--contrast-review", "unused",
+                                     "--native-test-log", "unused", "--cycle-drift",
+                                     "--cycle-drift-weight=-1"])
+    with pytest.raises(SystemExit):
+        main()
+
+
 def test_cycle_mean_rejects_bias_but_preserves_periodic_weight_transfer():
     window = CycleMeanError(4, dtype=torch.float64)
     bias = torch.tensor([0., .003, -.006, .03], dtype=torch.float64)
@@ -107,6 +117,16 @@ def test_v12_only_adds_one_reward_preserves_all_settings_and_old_tasks():
     assert new.rewards.cycle_lateral_drift.func is CycleLateralDrift
     assert new.rewards.cycle_lateral_drift.weight == -.25
     assert not new.rewards.cycle_lateral_drift.params
+    from copy import deepcopy
+
+    expected = deepcopy(new)
+    expected.rewards.cycle_lateral_drift.weight = -1.
+    strong, _ = resolve_task_config("DoubleFeet-CycleDriftMemoryWalk-v12",
+                                   "rsl_rl_cfg_entry_point", overrides=[
+                                       *settings, "env.rewards.cycle_lateral_drift.weight=-1.0"
+                                   ])
+    assert_cfg_equal(expected, strong)
+    assert new.rewards.cycle_lateral_drift.weight == -.25
     for task in ("DoubleFeet-MemoryRobustWalk-v5", "DoubleFeet-SupportYawMemoryWalk-v7",
                  "DoubleFeet-InertiaMixtureMemoryWalk-v11"):
         cfg, _ = resolve_task_config(task, "rsl_rl_cfg_entry_point",

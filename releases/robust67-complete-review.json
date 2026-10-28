@@ -1,0 +1,63 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_upload_in_progress",
+  "run": "robust67_cycle_lateral_drift_20261029",
+  "source_commit": "149fc0592e4af5803b70f9dbb6df4f16a1d32215",
+  "source_files": 473,
+  "candidate_sha256": "431be65da17454b262cd797733da6781b3eca1cb1fef036af864d0eeb3c4ecbb",
+  "manifest_sha256": "7cbb4e4ffdbe1dbb54b6c51ce234fd55048eaaf576dd33191495f9c8ea316e3e",
+  "full_native_review_sha256": "31cfa88001391dbc17a4db12617edd67a271f0ef11a9f1184cf991d2b0025a43",
+  "training_updates": 600,
+  "training_environments": 512,
+  "training_seed": 119,
+  "training_task": "DoubleFeet-CycleDriftMemoryWalk-v12",
+  "cycle_lateral_drift_weight": -0.25,
+  "parent_policy": "61",
+  "terminal_checkpoint_only": true,
+  "passed": 153,
+  "attempts": 192,
+  "survivors": 192,
+  "fixed_commands": {"passed": 153, "attempts": 160, "survivors": 160, "failed": 7, "failure_scope": "Yaw tracking gates"},
+  "line": {"passed": 0, "attempts": 32, "survivors": 32, "all_failed_cross_track_gates": true},
+  "matched168_mixed_starts": {
+    "policy61": 150,
+    "policy66": 135,
+    "policy67": 137,
+    "policy67_point": {"passed": 45, "attempts": 56},
+    "policy67_half_box": {"passed": 45, "attempts": 56},
+    "policy67_full_box": {"passed": 47, "attempts": 56},
+    "not_independent_qualification_or_training_seed_replication": true
+  },
+  "auxiliary_training_domain": {"passed": 497, "attempts": 512, "survivors": 512, "yaw_rmse_failures": 15, "raw_trace_available": false},
+  "native_tests": {"passed": 1008, "warnings": 50, "seconds": 36.32},
+  "verification": {
+    "all208_raw_metric_records_and_original_gate_decisions_recomputed_natively": true,
+    "all600_logged_updates_and16_adam_step_increments12000_verified_natively": true,
+    "all512_worlds11_bodies3_backends_two_property_snapshots_verified_natively": true,
+    "all512x200_reward_windows_recomputed_natively_and_locally": true,
+    "all570_archive_inventory_files_and473_sources_verified_locally": true,
+    "all208_raw_records_and_original_gates_recomputed_locally": true,
+    "all600_updates_and16_adam_increments12000_verified_locally": true,
+    "current_and_historical_mean_lateral_and_cross_track_comparison_recomputed_locally": true,
+    "original_failed_native_test_log_preserved": true,
+    "maximum_display_roundtrip_error": 0.0000010000000000287557
+  },
+  "full_box_mixed_line_comparison": {
+    "policy66": {"mean_body_lateral_velocity_m_s": -0.005720792047213763, "mean_absolute_cross_track_m": 0.05264082085341215, "mean_environment_p95_cross_track_m": 0.09952562116086483},
+    "policy67": {"mean_body_lateral_velocity_m_s": -0.004698094562627375, "mean_absolute_cross_track_m": 0.047326366417109966, "mean_environment_p95_cross_track_m": 0.09068981185555458},
+    "scope": "Existing exposed8-start traces. Same parent/seed/update/mixture comparison changes one added reward. Partial improvement remains below original acceptance. Full comparison source, hashes and data are included in archive; no new gate or hardware claim."
+  },
+  "archive": {
+    "name": "robust67_cycle_lateral_drift_20261029.tar.gz",
+    "sha256": "f3d8fb3669b48e71ce4ea8062106dbd3f1989daf3757335d7ede48a6c0406df8",
+    "bytes": 171712951,
+    "inventory_files": 570,
+    "native_full_inventory_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "Reject promotion.153/192 is only2 more than66;32 line starts still fail and7 fixed-command yaw failures remain. Next bounded experiment changes only the additional cycle-mean penalty weight, with all gates/starts retained.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

@@ -11,6 +11,7 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--expected-weight", type=float, choices=(-.25, -1.), default=-.25)
     parser.add_argument("--override", action="append", default=[])
     args = parser.parse_args()
     if args.output.exists():
@@ -46,7 +47,7 @@ def main():
             obs, _ = wrapped.reset()
             assert obs["policy"].shape == (512, 270) and obs["critic"].shape == (512, 47)
             term = env.reward_manager.get_term_cfg("cycle_lateral_drift")
-            assert isinstance(term.func, CycleLateralDrift) and term.weight == -.25
+            assert isinstance(term.func, CycleLateralDrift) and term.weight == args.expected_weight
             assert not term.func.window.count.any()
             errors, rows = [], []
             maximum_mean_error = maximum_cost_error = 0.
@@ -99,7 +100,7 @@ def main():
             report = dict(accepted_preflight=True, checkpoint_sha256=args.checkpoint_sha256,
                           task=task, seed=3295, num_envs=512, policy_ticks=200,
                           window_samples=50, policy_dt_s=env.step_dt, gait_frequency_hz=1.,
-                          tolerance_m_s=.003, weight=-.25, cost_cap=25.,
+                          tolerance_m_s=.003, weight=args.expected_weight, cost_cap=25.,
                           all512x200_cpu_window_recomputations_passed=True,
                           duplicate_calls_read_only_and_rng_unchanged=True,
                           maximum_mean_roundtrip_error=maximum_mean_error,

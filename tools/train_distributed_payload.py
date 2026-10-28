@@ -87,9 +87,28 @@ def main():
     parser.add_argument("--previous-fullbox-review", type=Path)
     parser.add_argument("--cycle-drift", action="store_true")
     parser.add_argument("--previous-mixture-review", type=Path)
+    parser.add_argument("--cycle-drift-weight", type=float, choices=(-.25, -1.), default=-.25)
+    parser.add_argument("--previous-cycle-review", type=Path)
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Fresh safe run name required")
+    if (args.cycle_drift_weight == -1.) != bool(args.previous_cycle_review) or (
+        args.cycle_drift_weight != -.25 and not args.cycle_drift
+    ):
+        parser.error("Stronger cycle-drift weight requires the complete reviewed67 continuation")
+    if args.previous_cycle_review:
+        assert sha(args.previous_cycle_review) == (
+            "31cfa88001391dbc17a4db12617edd67a271f0ef11a9f1184cf991d2b0025a43"
+        )
+        previous_cycle = json.loads(args.previous_cycle_review.read_text())
+        assert previous_cycle["cycle_lateral_drift"]
+        assert previous_cycle["passed"] == 153
+        assert previous_cycle["attempts"] == previous_cycle["survivors"] == 192
+        assert previous_cycle["all208_raw_metric_records_recomputed"]
+        assert previous_cycle["original_gate_decisions_exact"] and not previous_cycle["accepted"]
+        assert sha(args.previous_cycle_review.parent / "manifest.json") == (
+            previous_cycle["manifest_sha256"]
+        )
     if args.cycle_drift != bool(args.previous_mixture_review) or (
         args.cycle_drift and not args.mixture_preflight
     ):
@@ -184,6 +203,9 @@ def main():
     if args.cycle_drift:
         training_task = "DoubleFeet-CycleDriftMemoryWalk-v12"
         shutil.copy2(args.previous_mixture_review, output / "previous_mixture_review.json")
+        if args.cycle_drift_weight != -.25:
+            settings += [f"env.rewards.cycle_lateral_drift.weight={args.cycle_drift_weight}"]
+            shutil.copy2(args.previous_cycle_review, output / "previous_cycle_review.json")
     basic, extended = development_cases(assets)
     manifest = dict(
         status="preflight",
@@ -227,10 +249,12 @@ def main():
     if args.cycle_drift:
         manifest.update(
             cycle_lateral_drift=True,
+            cycle_lateral_drift_weight=args.cycle_drift_weight,
             previous_mixture_review_sha256=sha(args.previous_mixture_review),
             scope="Same61 parent/seed119/600 updates/512 worlds/startup mixtures as66. "
             "Only additional reward:50sample mean body-lateral velocity error, scale.003m/s, "
-            "weight-.25, cap25, after a full1Hz cycle. No new actor/critic inputs, "
+            f"weight{args.cycle_drift_weight}, unweighted cap25, after a full1Hz cycle. "
+            "No new actor/critic inputs, "
             "camera/control/domain changes or gate changes. All192 development starts retained.",
         )
 
@@ -346,6 +370,7 @@ def main():
                 "probe_cycle_drift",
                 [sys.executable, "-u", "-m", "tools.probe_cycle_drift",
                  "--checkpoint", str(resume), "--checkpoint-sha256", policy_sha,
+                 "--expected-weight", str(args.cycle_drift_weight),
                  "--output", str(output / "probe_cycle_drift.json"),
                  *[arg for item in settings for arg in ("--override", item)]],
             )
