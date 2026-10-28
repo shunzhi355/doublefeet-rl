@@ -1,5 +1,5 @@
 {
-  "status": "running_after_native1023_tests_and_complete69_review",
+  "status": "complete_native_local_verified_see_camera70_complete_review",
   "frozen_source_commit": "aeebb124c388716400a0c2c49345b9cff424bfb8",
   "frozen_source_files": 488,
   "native_tests": {"passed": 1023, "warnings": 50, "seconds": 37.19},
