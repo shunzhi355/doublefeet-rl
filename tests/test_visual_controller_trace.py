@@ -8,7 +8,8 @@ from doublefeet_rl.visual_servo import BodyYawCorrection
 
 
 def test_snapshot_reads_existing_buffers_without_sensors_updates_or_rng():
-    line = SimpleNamespace(age=torch.ones(2), ground_target_xy=torch.ones(2, 2),
+    line = SimpleNamespace(command=torch.zeros(2, 3), confidence=torch.ones(2),
+        age=torch.ones(2), ground_target_xy=torch.ones(2, 2),
         ground_target_valid=torch.ones(2, dtype=torch.bool), visual_error=torch.full((2,), .02),
         visual_error_valid=torch.ones(2, dtype=torch.bool), heading_yaw_rate=torch.zeros(2),
         body_yaw_target=torch.zeros(2), heading_pitch_rate=torch.zeros(2),

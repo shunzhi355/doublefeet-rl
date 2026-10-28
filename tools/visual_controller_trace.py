@@ -3,6 +3,7 @@
 import torch
 
 CONTROLLER_WIDTHS = {
+    "control_command": 3, "control_confidence": 0,
     "control_age": 0, "control_ground_target": 2, "control_ground_valid": 0,
     "control_error": 0, "control_error_valid": 0, "control_integral_state": 2,
     "control_heading_rate": 0, "control_body_target": 0, "control_pitch_rate": 0,
@@ -15,6 +16,7 @@ def controller_snapshot(line):
     integral = line.visual_integrator
     heading = line.heading_filter
     values = dict(
+        control_command=line.command, control_confidence=line.confidence,
         control_age=line.age, control_ground_target=line.ground_target_xy,
         control_ground_valid=line.ground_target_valid,
         control_error=line.visual_error, control_error_valid=line.visual_error_valid,
