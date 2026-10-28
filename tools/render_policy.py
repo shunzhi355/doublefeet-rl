@@ -92,7 +92,9 @@ def main():
         try:
             env = wrapped.unwrapped
             runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
-            runner.load(args.checkpoint)
+            from tools.inference_loading import load_inference_checkpoint
+
+            load_inference_checkpoint(runner, args.checkpoint)
             policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
             env.command_manager.get_term("base_velocity").set_debug_vis(False)

@@ -89,13 +89,18 @@ def main():
     parser.add_argument("--previous-mixture-review", type=Path)
     parser.add_argument("--cycle-drift-weight", type=float, choices=(-.25, -1.), default=-.25)
     parser.add_argument("--previous-cycle-review", type=Path)
+    parser.add_argument("--cycle-state-critic", action="store_true")
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Fresh safe run name required")
-    if (args.cycle_drift_weight == -1.) != bool(args.previous_cycle_review) or (
+    if (args.cycle_drift_weight == -1. or args.cycle_state_critic) != bool(
+        args.previous_cycle_review
+    ) or (
         args.cycle_drift_weight != -.25 and not args.cycle_drift
     ):
         parser.error("Stronger cycle-drift weight requires the complete reviewed67 continuation")
+    if args.cycle_state_critic and (not args.cycle_drift or args.cycle_drift_weight != -.25):
+        parser.error("Cycle-state critic requires the original-.25 reward and complete67 review")
     if args.previous_cycle_review:
         assert sha(args.previous_cycle_review) == (
             "31cfa88001391dbc17a4db12617edd67a271f0ef11a9f1184cf991d2b0025a43"
@@ -206,6 +211,20 @@ def main():
         if args.cycle_drift_weight != -.25:
             settings += [f"env.rewards.cycle_lateral_drift.weight={args.cycle_drift_weight}"]
             shutil.copy2(args.previous_cycle_review, output / "previous_cycle_review.json")
+    source_resume, resume_sha = resume, policy_sha
+    if args.cycle_state_critic:
+        import torch
+
+        from tools.cycle_critic_checkpoint import expand_cycle_checkpoint
+
+        training_task = "DoubleFeet-CycleStateMemoryWalk-v13"
+        resume = frozen / "outputs/robust_inputs/payload72_parent61_critic98.pt"
+        assert not resume.exists()
+        torch.save(expand_cycle_checkpoint(
+            torch.load(source_resume, map_location="cpu", weights_only=False)
+        ), resume)
+        resume_sha = sha(resume)
+        shutil.copy2(args.previous_cycle_review, output / "previous_cycle_review.json")
     basic, extended = development_cases(assets)
     manifest = dict(
         status="preflight",
@@ -216,7 +235,7 @@ def main():
         source_hashes=hashes,
         parent_manifest_sha256=parent_sha,
         resume_checkpoint=str(resume),
-        resume_sha256=policy_sha,
+        resume_sha256=resume_sha,
         contrast_review_sha256=CONTRAST_SHA,
         payload_sha256=FULL_SHA,
         observation_contract="v5_requested_action_memory_270",
@@ -257,6 +276,19 @@ def main():
             "No new actor/critic inputs, "
             "camera/control/domain changes or gate changes. All192 development starts retained.",
         )
+    if args.cycle_state_critic:
+        manifest.update(
+            cycle_state_critic=True,
+            source_resume_checkpoint=str(source_resume), source_resume_sha256=policy_sha,
+            previous_cycle_review_sha256=sha(args.previous_cycle_review),
+            training_critic_dimension=98, actor_dimension=270,
+            scope="Same61 parent/seed119/600 updates/512 worlds/v12-.25 reward and mixture as67. "
+            "Only critic receives ordered50-error reward queue plus fill fraction; actor270, "
+            "all physical/controller/domain settings and192 development gates unchanged. "
+            "New critic columns and corresponding Adam moments initialized0; existing weights, "
+            "moments and steps preserved. Full98-input checkpoint retained; v5 inference "
+            "loads its deterministic actor only, with no critic or optimizer evaluation use.",
+        )
 
     def save():
         (output / "manifest.json").write_text(
@@ -293,8 +325,13 @@ def main():
 
     save()
     try:
-        run(
-            "probe_learning_rate",
+        probe_command = (
+            [sys.executable, "-u", "-m", "tools.probe_cycle_critic",
+             "--source-checkpoint", str(source_resume), "--source-sha256", policy_sha,
+             "--checkpoint", str(resume), "--checkpoint-sha256", resume_sha,
+             "--output", str(output / "probe_learning_rate.json"),
+             *[arg for item in settings for arg in ("--override", item)]]
+            if args.cycle_state_critic else
             [
                 sys.executable,
                 "-u",
@@ -315,11 +352,17 @@ def main():
                 "--output",
                 str(output / "probe_learning_rate.json"),
                 *[arg for item in settings for arg in ("--override", item)],
-            ],
+            ]
         )
+        run("probe_learning_rate", probe_command)
         lr = json.loads((output / "probe_learning_rate.json").read_text())
-        assert lr["accepted_preflight"] and lr["same_observation_actor_outputs_exact"]
-        assert lr["checkpoint_sha256"] == policy_sha
+        assert lr["accepted_preflight"]
+        if args.cycle_state_critic:
+            assert lr["actor_parameters_exact"]
+            assert lr["all512x200_reward_windows_and_ordered_critic_states_recomputed"]
+        else:
+            assert lr["same_observation_actor_outputs_exact"]
+        assert lr["checkpoint_sha256"] == resume_sha
         assert lr["exploration03_audit"]["effective_training_std"] == 0.03
         manifest["learning_rate_probe_sha256"] = sha(output / "probe_learning_rate.json")
         run(
@@ -365,7 +408,7 @@ def main():
         assert probe["accepted_preflight"] and probe["payload_runtime"]["num_envs"] == 512
         assert probe["payload_runtime"]["all_full_tensors_and_com_verified"]
         manifest["payload_probe_sha256"] = sha(output / "probe_payload_curriculum.json")
-        if args.cycle_drift:
+        if args.cycle_drift and not args.cycle_state_critic:
             run(
                 "probe_cycle_drift",
                 [sys.executable, "-u", "-m", "tools.probe_cycle_drift",
@@ -432,7 +475,8 @@ def main():
         )
         evaluate("after", candidate, basic)
         evaluate("after_extended", candidate, extended)
-        assert all(sha(frozen / n) == h for n, h in hashes.items()) and sha(resume) == policy_sha
+        assert all(sha(frozen / n) == h for n, h in hashes.items())
+        assert sha(resume) == resume_sha and sha(source_resume) == policy_sha
         manifest["status"] = "awaiting_analysis"
         save()
     except Exception as exc:

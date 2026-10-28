@@ -233,7 +233,9 @@ def main():
         try:
             env = wrapped.unwrapped
             runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
-            runner.load(str(args.checkpoint))
+            from tools.inference_loading import load_inference_checkpoint
+
+            load_inference_checkpoint(runner, args.checkpoint)
             policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
             initial_domain, initial_state, initial_observation = snapshot_initial_state(env, obs)

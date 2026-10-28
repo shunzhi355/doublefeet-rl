@@ -99,9 +99,12 @@ def main():
         try:
             env = wrapped.unwrapped
             policy = None
+            policy_loading = None
             if args.checkpoint:
+                from tools.inference_loading import load_inference_checkpoint
+
                 runner = OnPolicyRunner(wrapped, agent.to_dict(), log_dir=None, device=agent.device)
-                runner.load(args.checkpoint)
+                policy_loading = load_inference_checkpoint(runner, args.checkpoint)
                 policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
             initial_audit = None
@@ -548,6 +551,8 @@ def main():
                 report["initial_domain"] = initial_domain
             if initial_audit is not None:
                 report["initial_state_audit"] = initial_audit
+            if policy_loading is not None:
+                report["policy_loading"] = policy_loading
             if args.camera_capture_pose_trace:
                 report["camera_capture_pose_trace"] = {
                     "enabled": True,

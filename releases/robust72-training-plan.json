@@ -1,0 +1,18 @@
+{
+  "status": "implementation_and_local_tests_native_preflight_pending",
+  "run": "robust72_cycle_state_critic_20261029",
+  "hypothesis": "The v12 reward depends on a50-sample queue that the old47-input critic cannot observe. Expose that queue only to the critic to test whether value estimation and credit assignment improve. This does not assert that missing history caused the observed drift.",
+  "comparison": "Round67: same61 parent, training seed119,600 updates,512 environments, v12-.25 reward,48-step rollouts, startup inertia mixture, domains/noise and original192 development starts/gates.",
+  "training_task": "DoubleFeet-CycleStateMemoryWalk-v13",
+  "single_change": "Critic47 ->98: unchanged47-value prefix,50 ordered past lateral-error samples and fill fraction. Actor270, physical settings, rewards, hyperparameters and controller unchanged.",
+  "checkpoint_initialization": "Zero-pad first critic-layer weights and corresponding Adam moments; preserve all old columns, other tensors, parameter groups and16 optimizer step counters. No optimizer reset. Actor weights unchanged.",
+  "inference": "Keep the full98-input training checkpoint. Native RSL load_cfg loads its actor only into existing v5 evaluators whose47-input critic is unused. Legacy matching-width checkpoints retain ordinary full loading. Rendering and500Hz loading observer use the same helper; no deployment sensors or actor inputs added.",
+  "preflight": ["native config invariants and full existing suite", "native load with exact actor, critic and optimizer state", "512x200 independent CPU reward-window and ordered-critic-state checks", "read-only duplicate observations and unchanged RNG", "full512-world physical inertia/material/delay probe", "original16-start full-box control and initial-state pairing"],
+  "training": {"parent_policy": "61", "seed": 119, "updates": 600, "num_envs": 512, "rollout_steps": 48, "learning_rate": 0.000015, "effective_action_std": 0.03, "cycle_reward_weight": -0.25},
+  "selection": "Terminal checkpoint only; retain all192 original development starts and512 auxiliary outcomes. No favorable intermediate selection, automatic promotion or independent seed consumption.",
+  "evidence_before_experiment": "Round68 stronger penalty worsens posture/path metrics;70/71 camera-cache lag removal does not change line failures.67 logged cycle cost does not improve monotonically over600 updates, so extending identical training is not assumed sufficient.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
