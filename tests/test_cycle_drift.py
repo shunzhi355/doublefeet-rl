@@ -109,5 +109,6 @@ def test_v12_only_adds_one_reward_preserves_all_settings_and_old_tasks():
     assert not new.rewards.cycle_lateral_drift.params
     for task in ("DoubleFeet-MemoryRobustWalk-v5", "DoubleFeet-SupportYawMemoryWalk-v7",
                  "DoubleFeet-InertiaMixtureMemoryWalk-v11"):
-        cfg, _ = resolve_task_config(task, "rsl_rl_cfg_entry_point", overrides=settings)
+        cfg, _ = resolve_task_config(task, "rsl_rl_cfg_entry_point",
+                                    overrides=["physics=newton_mjwarp"])
         assert not hasattr(cfg.rewards, "cycle_lateral_drift")
