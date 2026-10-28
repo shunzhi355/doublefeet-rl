@@ -5,6 +5,7 @@ not a walking, recovery, robustness or hardware acceptance test.
 """
 
 import argparse
+import copy
 import json
 from pathlib import Path
 
@@ -12,6 +13,15 @@ import numpy as np
 
 from doublefeet_rl.payload_inertia import tensor_from_principal
 from tools.prepare_distributed_payload import sha
+
+
+def expected_mass_contrast(metadata, delta):
+    expected = copy.deepcopy(metadata["bodies_after"])
+    if delta is not None:
+        if isinstance(delta, bool) or delta not in (-0.1, 0.0, 0.1):
+            raise ValueError("Only fixed endpoints of the existing mass domain are allowed")
+        expected["base_link"]["mass_kg"] += delta
+    return expected
 
 
 def verify_body(actual_mass, actual_com, actual_tensor, expected):
@@ -64,8 +74,13 @@ def read_runtime(env, expected):
             mass_kg=float(masses[i]),
             com_m=centers[i].tolist(),
             inertia_body_kg_m2=tensors[i].tolist(),
+            newton_mass_kg=float(nmass[ni]),
+            newton_com_m=ncom[ni].tolist(),
+            newton_inertia_body_kg_m2=ntensor[ni].tolist(),
             newton_index=ni,
             solver_index=si,
+            solver_mass_kg=float(smass[si]),
+            solver_com_m=scom[si].tolist(),
             solver_inertia_body_kg_m2=stensor.tolist(),
             full_tensor_max_absolute_error=errors,
         )
@@ -79,6 +94,12 @@ def main():
     parser.add_argument("--usd", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--mass-delta",
+        type=float,
+        choices=(-0.1, 0.0, 0.1),
+        help="Use mixed v5 task with fixed existing mass endpoint; keep inertia",
+    )
     args = parser.parse_args()
     if args.output.exists() or args.output.with_suffix(".pt").exists():
         parser.error("Refusing overwrite of preflight evidence")
@@ -94,13 +115,27 @@ def main():
     from doublefeet_rl.parameters import NO_LOAD_SPEED
     from tools.probe_physics_impacts import PhysicsObserver, trace_summary
 
-    task = "DoubleFeet-MemoryCommandWalk-v5"
+    task = (
+        "DoubleFeet-MemoryCommandWalk-v5"
+        if args.mass_delta is None
+        else "DoubleFeet-MemoryRobustWalk-v5"
+    )
+    expected = expected_mass_contrast(metadata, args.mass_delta)
+    mass_override = (
+        []
+        if args.mass_delta is None
+        else [
+            "env.events.payload_mass.params.mass_distribution_params="
+            f"[{args.mass_delta},{args.mass_delta}]",
+        ]
+    )
     cfg, _ = resolve_task_config(
         task,
         "rsl_rl_cfg_entry_point",
         overrides=[
             "physics=newton_mjwarp",
             "env.scene.robot.spawn.usd_path=" + str(args.usd.resolve()),
+            *mass_override,
         ],
     )
     cfg.scene.num_envs, cfg.seed, cfg.episode_length_s = 1, 2000, 10
@@ -108,7 +143,7 @@ def main():
         env = gym.make(task, cfg=cfg).unwrapped
         try:
             env.reset()
-            initial = read_runtime(env, metadata["bodies_after"])
+            initial = read_runtime(env, expected)
             observer = PhysicsObserver(env)
             env.scene.update = observer.update
             failures = []
@@ -128,7 +163,7 @@ def main():
                     observer.active[:] = False
                     break  # retain the failing step; no later-reset episodes
             env.scene.update = observer.original
-            final = read_runtime(env, metadata["bodies_after"])
+            final = read_runtime(env, expected)
             trace = {k: torch.stack(v).cpu() for k, v in observer.records.items()}
             foot_ids = list(
                 env.reward_manager.get_term_cfg("support").params["sensor_cfg"].body_ids
@@ -144,6 +179,10 @@ def main():
             torch.save(trace, trace_path)
             report = dict(
                 status="preflight_pass" if passed else "preflight_failed",
+                task=task,
+                mass_delta_kg=args.mass_delta,
+                expected_runtime_bodies=expected,
+                mass_variation_inertia_held_fixed=args.mass_delta is not None,
                 payload_sha256=sha(args.usd),
                 metadata_sha256=sha(args.metadata),
                 probe_sha256=sha(__file__),

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from tools.preflight_payload63 import distribution_cases
 from tools.prepare_distributed_payload import base_envelope, estimated_spec, prepare
-from tools.probe_distributed_payload import verify_body
+from tools.probe_distributed_payload import expected_mass_contrast, verify_body
 
 from doublefeet_rl.payload_inertia import (
     box_inertia,
@@ -30,6 +30,29 @@ def test_runtime_probe_rejects_rotated_tensor_with_same_eigenvalues():
     assert verify_body(1, [0, 0, 0], np.diag([0.01, 0.02, 0.025]), expected) == 0
     with pytest.raises(AssertionError):
         verify_body(1, [0, 0, 0], np.diag([0.02, 0.01, 0.025]), expected)
+
+
+def test_existing_mass_endpoints_keep_full_inertia_com_and_metadata_unmodified():
+    meta = dict(
+        bodies_after={
+            "base_link": dict(
+                mass_kg=1.3,
+                com_m=[0, 0, 0.004],
+                diagonal_inertia_kg_m2=[0.001, 0.002, 0.0025],
+                principal_axes_xyzw=[0, 0, 0, 1],
+            ),
+            "foot": dict(mass_kg=0.1),
+        }
+    )
+    for delta in (-0.1, 0.1):
+        expected = expected_mass_contrast(meta, delta)
+        assert expected["base_link"]["mass_kg"] == pytest.approx(1.3 + delta)
+        assert expected["foot"] == meta["bodies_after"]["foot"]
+        for key in ("com_m", "diagonal_inertia_kg_m2", "principal_axes_xyzw"):
+            assert expected["base_link"][key] == meta["bodies_after"]["base_link"][key]
+    assert meta["bodies_after"]["base_link"]["mass_kg"] == 1.3
+    with pytest.raises(ValueError):
+        expected_mass_contrast(meta, 0.2)
 
 
 def test_newton_compact_tensor_order_preserves_off_diagonal_signs():
