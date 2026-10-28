@@ -1,0 +1,174 @@
+"""Same fixed policy on four payload distributions; nominal diagnostic, never training."""
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from tools.audit_feedback_timing import compare_initial
+from tools.audit_loading62 import POLICIES
+from tools.diagnose_robustness import evaluation_command
+from tools.preflight_payload63 import distribution_cases
+from tools.refine_payload import assess, overrides
+from tools.train_payload import sha
+from tools.train_robustness import freeze_source
+
+
+def diagnostic_cases(asset_directory):
+    cases = []
+    for spec in distribution_cases():
+        usd = Path(asset_directory) / (spec["name"] + ".usd")
+        for label, seed, seconds, yaw in [
+            ("straight", 3347, 30, 0.0),
+            ("positive_turn", 3349, 30, 0.08),
+            ("negative_turn", 3350, 30, -0.08),
+            ("line", 2011, 150, None),
+        ]:
+            line = label == "line"
+            cases.append(
+                dict(
+                    name=spec["name"] + "_" + label,
+                    distribution=spec["name"],
+                    condition=label,
+                    group="nominal_payload_distribution",
+                    seed=seed,
+                    seconds=seconds,
+                    num_envs=8,
+                    minimum_laps=1 if line else 0,
+                    task="DoubleFeet-MemoryLineFollow-v5"
+                    if line
+                    else "DoubleFeet-MemoryCommandWalk-v5",
+                    overrides=overrides(
+                        usd,
+                        2.5,
+                        line=line,
+                        yaw=yaw,
+                        overflow_weight=200,
+                        far_consistency_gate=0.35 if line else None,
+                        direction_filter=line,
+                    ),
+                )
+            )
+    return cases
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--preflight-review", type=Path, required=True)
+    parser.add_argument("--review-sha256", required=True)
+    parser.add_argument("--native-test-log", type=Path, required=True)
+    args = parser.parse_args()
+    if not args.name.replace("_", "").isalnum():
+        parser.error("New explicit safe run name required")
+    assert sha(args.preflight_review) == args.review_sha256
+    review = json.loads(args.preflight_review.read_text())
+    assert review["status"] == "all_four_construction_preflights_reviewed"
+    assert review["all_four_initial_and_final_full_inertia_tensors_verified"]
+    assert review["all6000_physics_samples_recomputed"] and not review["accepted"]
+    assert review["next_step"] == "bounded_nominal_policy61_distribution_contrast_not_training"
+    preflight = args.preflight_review.resolve().parent
+    original_manifest = json.loads((preflight / "manifest.json").read_text())
+    assert sha(preflight / "manifest.json") == review["manifest_sha256"]
+    assert original_manifest["status"] == "awaiting_analysis"
+    root = Path(__file__).resolve().parents[1]
+    assert not (root / "outputs/robust_holdout_3600_claim.json").exists()
+    assert [c["name"] for c in review["cases"]] == [c["name"] for c in distribution_cases()]
+    reference_run, reference_manifest_sha, policy_sha = POLICIES["61"]
+    parent_path = root / "outputs" / reference_run / "manifest.json"
+    assert sha(parent_path) == reference_manifest_sha
+    parent = json.loads(parent_path.read_text())
+    assert parent["status"] == "awaiting_analysis" and sha(parent["candidate"]) == policy_sha
+    test_log = args.native_test_log.read_text()
+    assert " passed" in test_log and " failed" not in test_log and "ERROR " not in test_log
+    output = root / "outputs" / args.name
+    output.mkdir(parents=True, exist_ok=False)
+    frozen, hashes, environment = freeze_source(root, output)
+    asset_dir = frozen / "outputs/payload63_estimates"
+    asset_dir.mkdir()
+    for row in review["cases"]:
+        for suffix, key in ((".usd", "payload_sha256"), (".json", "metadata_sha256")):
+            source = preflight / "frozen/outputs/payload63_estimates" / (row["name"] + suffix)
+            assert sha(source) == row[key]
+            shutil.copy2(source, asset_dir / source.name)
+    model = frozen / "outputs/robust_inputs/payload63_reference61.pt"
+    shutil.copy2(parent["candidate"], model)
+    assert sha(model) == policy_sha
+    shutil.copy2(parent_path, output / "reference61_manifest.json")
+    shutil.copy2(args.preflight_review, output / "preflight_review.json")
+    shutil.copy2(args.native_test_log, output / "native_tests.log")
+    manifest = dict(
+        status="evaluating",
+        source_commit=subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True
+        ).strip(),
+        source_hashes=hashes,
+        preflight_review_sha256=args.review_sha256,
+        reference_policy=str(model),
+        reference_policy_sha256=policy_sha,
+        cases=diagnostic_cases(asset_dir),
+        results=[],
+        no_training=True,
+        no_policy_selection=True,
+        accepted=False,
+        hardware_qualified=False,
+        recovery_enabled=False,
+        independent3600_unconsumed=True,
+        scope="Four predeclared estimated mass distributions x four nominal conditions. "
+        "All128 original starts retained; noise ON1x, no physical-domain randomization. "
+        "Same policy, command/control and original gates. Full recorded initial actor/state/RNG "
+        "comparison does not imply same future trajectory or equal intended CoM/inertia. "
+        "No simulated or hardware qualification, no friction calibration, no automatic retraining.",
+    )
+
+    def save():
+        (output / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
+
+    save()
+    controls = {}
+    try:
+        for case in manifest["cases"]:
+            manifest["current_job"] = case["name"]
+            save()
+            report_path = output / (case["name"] + ".json")
+            motion_path = output / (case["name"] + "_motion.npz")
+            command = evaluation_command(sys.executable, case, model, report_path)
+            command += ["--initial-state-audit", "--motion-trace", str(motion_path)]
+            with (output / (case["name"] + ".log")).open("x") as log:
+                subprocess.run(
+                    command,
+                    cwd=frozen,
+                    env=environment,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    check=True,
+                )
+            report = json.loads(report_path.read_text())
+            result = assess(case, report, model)
+            controls.setdefault(case["condition"], report)
+            paired = compare_initial(controls[case["condition"]], report, {})
+            # Save any unexpected initial difference; stop for review, never relabel it as paired.
+            result.update(
+                report_sha256=sha(report_path),
+                motion_sha256=sha(motion_path),
+                recorded_initial_pairing=paired,
+            )
+            manifest["results"].append(result)
+            save()
+            assert all(paired.values()), paired
+        assert all(sha(frozen / n) == h for n, h in hashes.items()) and sha(model) == policy_sha
+        manifest["status"] = "awaiting_analysis"
+        save()
+    except Exception as exc:
+        manifest.update(status="error", error=repr(exc))
+        save()
+        raise
+    print(json.dumps({k: manifest[k] for k in ("status", "source_commit", "results")}))
+
+
+if __name__ == "__main__":
+    main()

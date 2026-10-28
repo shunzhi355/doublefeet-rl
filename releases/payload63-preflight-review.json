@@ -1,0 +1,120 @@
+{
+  "status": "four_construction_preflights_passed_nominal_policy_contrast_approved",
+  "scope": "Estimated distributed payload only, not calibrated hardware or a qualified gait",
+  "user_intent": {
+    "added_mass_kg": 1,
+    "components": [
+      "controller",
+      "battery",
+      "camera",
+      "IMU"
+    ],
+    "placement": "distributed inside body cavities, aim near geometric center",
+    "actual_distribution_measured": false,
+    "sole": "PLA printed",
+    "track": "possibly PVC, unconfirmed"
+  },
+  "geometry": {
+    "definition": "runtime base visual AABB, not cavity/electronics geometry",
+    "dimensions_m": [
+      0.1052122414112091,
+      0.22090235352516174,
+      0.060399994254112244
+    ],
+    "center_m": [
+      -0.004478940011592908,
+      0.0001253380461719994,
+      0.005527185041177218
+    ],
+    "case_scales": [
+      0,
+      0.5,
+      1
+    ],
+    "not_strict_inertia_bounds": true
+  },
+  "failed_preflight": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/payload63_distribution_preflight_20261028.tar.gz",
+    "sha256": "e6dcdebd34e0ba0bbec65d431e9b4f38bb7da329ca38cd921aea83505fc9c140",
+    "files": 470,
+    "bytes": 37205325,
+    "accepted": false,
+    "manifest_sha256": "d8e27fbc997ffe97d9d28a443aba8c2f7f0aa788150f4e244b2d093d3324448b"
+  },
+  "fixed_preflight": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/payload63_distribution_preflight_r2_20261028.tar.gz",
+    "sha256": "d310254781e5d2f61cfcff523b49145038c50b6b78da6a5d4ec043f04985a46a",
+    "files": 482,
+    "bytes": 47238196,
+    "accepted": false,
+    "review_sha256": "ef98377d2d60bdc24c3942992f570f4f681368957c998c0b4113b085ec680452",
+    "manifest_sha256": "b95107fc63179af193e24090e702b97a8f4762e921da85bc0f4b42ed1f0c5732",
+    "cases": [
+      {
+        "name": "original_point",
+        "max_rechecked_full_tensor_error": 5.8139123073133736e-11,
+        "normal_force_peak_N": 98.61544799804688,
+        "actual_joint_speed_peak_rad_s": 1.2497726678848267
+      },
+      {
+        "name": "centered_point",
+        "max_rechecked_full_tensor_error": 5.848704127345977e-11,
+        "normal_force_peak_N": 99.83515167236328,
+        "actual_joint_speed_peak_rad_s": 0.49583354592323303
+      },
+      {
+        "name": "centered_half_box",
+        "max_rechecked_full_tensor_error": 2.3254309545681084e-10,
+        "normal_force_peak_N": 100.0596694946289,
+        "actual_joint_speed_peak_rad_s": 0.43945029377937317
+      },
+      {
+        "name": "centered_full_box",
+        "max_rechecked_full_tensor_error": 2.437786370556774e-10,
+        "normal_force_peak_N": 100.51045227050781,
+        "actual_joint_speed_peak_rad_s": 0.32696211338043213
+      }
+    ]
+  },
+  "native_full_suite": {
+    "passed": 987,
+    "warnings": 50,
+    "seconds": 34.86
+  },
+  "reviewed_source_commit": "044c55042d99377fd1018e5e54c416115ae1730f",
+  "native_full_inventory_verified": true,
+  "local_archive_inventory_verified": false,
+  "github_archive_digest_verified": false,
+  "construction": {
+    "all_four_passed": true,
+    "original_point_asset_and_raw_neutral_trace_unchanged": true,
+    "full_mass_COM_and_inertia_orientation_verified_in_Newton_and_MJWarp": true,
+    "raw_500Hz_samples_recomputed": 6000,
+    "nonfoot_contact_peak_N": 0
+  },
+  "defect_fix": "Synchronize newton:inertia with standard USD inertia; the Newton-specific full tensor overrides standard diagonal/principal axes. Initial failed run and launch import-path error retained.",
+  "next_step": {
+    "approved": true,
+    "name": "diag63_nominal_distributions_policy61_20261028",
+    "cases": 16,
+    "starts": 128,
+    "policy": "61",
+    "policy_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+    "conditions": [
+      "30s straight",
+      "30s +0.08rad/s turn",
+      "30s -0.08rad/s turn",
+      "150s line >=1 lap"
+    ],
+    "noise_scale": 1,
+    "physical_domain_randomization": false,
+    "minimum_laps": 1,
+    "all_gates_unchanged": true,
+    "no_training": true,
+    "no_auto_retraining": true
+  },
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
