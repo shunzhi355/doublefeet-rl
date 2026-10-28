@@ -1,5 +1,11 @@
 {
-  "status": "implementation_local26_tests_passed_native_preflight_pending",
+  "status": "native_preflight_passed_four_arm_diagnosis_running",
+  "frozen_source_commit": "7a92f4819369805b7237a7af0de576711633259b",
+  "frozen_source_files": 508,
+  "native_tests": {"passed": 1046, "warnings": 50, "seconds": 38.17},
+  "local_related_tests": {"passed": 26, "native_only_skipped": 1},
+  "orchestrator_pid": 1256858,
+  "live_resume_verification": "Control arm EVAL6000/7500 with8 first episodes active; no process restart, no PPO. Full controller recurrence review pending actual recorded files.",
   "run": "diag74_slow_visual_controller_policy68_20261029",
   "no_training": true,
   "fixed_policy_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
