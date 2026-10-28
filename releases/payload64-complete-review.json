@@ -1,0 +1,54 @@
+{
+  "status": "all168_mixed_starts_and_mass_preflights_reviewed_all_three_copies_verified",
+  "mixed_run": "diag64_mixed_distributions_policy61_20261028",
+  "source_commit": "620c3c31aaadbc21fd798bb2b62a4ae1abaff88b",
+  "review_sha256": "5aba53b4523ff5e1b8ca62ccd9917bb7864b7dcb72d00400169822f724293f57",
+  "manifest_sha256": "8446a2ab6484574e3e171a5ea7f2c71d68d66334e30277f6ee7d9a92eb3dcd6a",
+  "reference_policy_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+  "passed": 150,
+  "attempts": 168,
+  "survivors": 168,
+  "line_starts_completed_one_lap": 24,
+  "distribution_results": {
+    "original_point": {"passed": 55, "attempts": 56, "clearance_failures": 1, "yaw_failures": 0},
+    "centered_half_box": {"passed": 52, "attempts": 56, "clearance_failures": 0, "yaw_failures": 4},
+    "centered_full_box": {"passed": 43, "attempts": 56, "clearance_failures": 0, "yaw_failures": 13}
+  },
+  "all514_inventory_files_and448_frozen_sources_verified_locally": true,
+  "all168_original_raw_metrics_and_gate_decisions_recomputed_locally": true,
+  "maximum_metric_display_roundtrip_error": 0.0000010000000000287557,
+  "metric_display_roundtrip_tolerance": 0.0000011,
+  "gates_relaxed": false,
+  "mixed_archive": {
+    "name": "diag64_mixed_distributions_policy61_20261028.tar.gz",
+    "sha256": "4f8b2c569ea40ef92987121a698d338d2688ba44ce74027e4ff638b37ff3f297",
+    "bytes": 143592833,
+    "inventory_files": 514,
+    "github_asset_id": 685697807,
+    "native_full_inventory_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_and_size_verified": true
+  },
+  "mass_preflight": {
+    "cases": "half/full box x fixed existing +/-0.1kg endpoints; inertia and CoM held fixed",
+    "passed": 4,
+    "raw_500Hz_samples_recomputed": 6000,
+    "all_first10_active_steps_full11_body3_backend_properties_recomputed_locally": true,
+    "corrected_manifest_sha256": "9c02dabe9e917824f31d4b67f559d0d6ab16d49741246aeb984b6977ecda1cac",
+    "corrected_review_sha256": "c98ff020f8ac28655a50bce7ea75a21a957a5ad4688a83714f44408a3c0a8a05",
+    "initial_probe_timing_failure_preserved": true,
+    "diagnosis": "NewtonManager queues changed mass until step(), commits it before integration. Reading MJWarp before step falsely reported a mass mismatch; first10 active steps already had correct mass/CoM/inertia. Probe timing corrected without simulation changes or dropped startup samples.",
+    "installed_newton_manager_source_sha256": "0124330dfac3ba1d6b8f480cf5b3894968776b1d8b22a179181cc326939ba7bf",
+    "native_tests_after_probe_correction": {"passed": 993, "warnings": 50, "seconds": 36.34},
+    "archives": [
+      {"name": "payload64_mass_endpoints_preflight_20261028.tar.gz", "sha256": "1911a2c3373775dd875edf6f4d3fb1cef66769436410a87e4ef0c69bbf3b7d1e", "bytes": 37139640, "inventory_files": 472, "github_asset_id": 685680707, "all_three_copies_verified": true},
+      {"name": "payload64_mass_endpoints_preflight_r2_20261028.tar.gz", "sha256": "52f1f622327a6ddbc1059ee77c19a4ec1e5164f6c0175f065136b3fd99202095", "bytes": 37663498, "inventory_files": 484, "github_asset_id": 685680703, "all_three_copies_verified": true}
+    ]
+  },
+  "next_experiment_plan": "releases/payload65-training-plan.json",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true,
+  "scope": "Exposed mixed development on three estimated distributions. Existing friction/servo/delay/push/noise ranges only; no real friction or electronics geometry calibration. All50Hz score traces checked; laps checked against recorded progress rather than world trajectories. No candidate was promoted."
+}
