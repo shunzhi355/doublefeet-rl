@@ -157,13 +157,30 @@ def main():
     p.add_argument("--development-manifest", type=Path, required=True)
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--name", required=True)
+    p.add_argument("--distributed-payload-set", type=Path)
+    p.add_argument("--distributed-development-review", type=Path)
+    p.add_argument("--distributed-development-review-sha256")
     p.add_argument("--seed-block", type=int, choices=(3500, 3600), default=3500,
                    help="Single-use reviewed block;3500 already exposed,3600 requires new review")
     args = p.parse_args()
+    distributed_args = (
+        args.distributed_payload_set, args.distributed_development_review,
+        args.distributed_development_review_sha256,
+    )
+    if any(distributed_args) and (not all(distributed_args) or args.seed_block != 3600):
+        p.error("Distributed payloads require all asset/review arguments and explicit3600 block")
     if not args.name.replace("_", "").replace("-", "").isalnum():
         p.error("Unique safe output name required")
     development = json.loads(args.development_manifest.read_text())
     validate_selection(development, args.checkpoint)
+    distributed = None
+    if args.distributed_payload_set:
+        from tools.distributed_qualification import verify_readiness
+
+        distributed = verify_readiness(
+            args.development_manifest, args.distributed_development_review,
+            args.distributed_development_review_sha256, args.distributed_payload_set,
+        )
     # Verify original reports, not just the mutable summary counters.
     rows = {r["name"]: r for r in development["results"]}
     for case in development["cases"]:
@@ -189,6 +206,24 @@ def main():
     memory = development.get("observation_contract") == "v5_requested_action_memory_270"
     cases = holdout_plan(frozen / "outputs/robust_inputs/base_plus1kg.usd", memory=memory,
                         seed_block=args.seed_block)
+    if distributed is not None:
+        from tools.distributed_qualification import CASE_NAMES, distributed_plan
+
+        assets = frozen / "outputs/distributed_qualification_assets"
+        assets.mkdir()
+        for asset_name, digest, metadata_digest in zip(
+            CASE_NAMES, distributed["payload_sha256"], distributed["metadata_sha256"], strict=True
+        ):
+            for suffix in (".usd", ".json"):
+                source = args.distributed_payload_set / (asset_name + suffix)
+                shutil.copy2(source, assets / source.name)
+            assert sha(assets / (asset_name + ".usd")) == digest
+            assert sha(assets / (asset_name + ".json")) == metadata_digest
+        cases = distributed_plan(assets, holdout_plan, seed_block=args.seed_block)
+        shutil.copy2(args.distributed_development_review, output / "development_raw_review.json")
+        with (output / "distributed_readiness.json").open("x") as stream:
+            json.dump(distributed, stream, indent=2, allow_nan=False)
+            stream.write("\n")
     claim = claim_holdout(root, args.name, sha(model), args.seed_block)
     manifest = {
         "status": "evaluating",
@@ -209,6 +244,14 @@ def main():
         "recovery_qualified": False,
         "hardware_qualified": False,
     }
+    if distributed is not None:
+        manifest.update(
+            distributed_payloads=distributed,
+            scope="One frozen candidate, all3 predeclared inertia/CoM estimates. "
+            "Each retains all38 original cases/416 starts, including two600s runs. "
+            "1248 starts use paired seeds across assets, not1248 statistically independent trials. "
+            "One3600 seed claim covers the complete set. No hardware or recovery qualification.",
+        )
 
     def save():
         (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -239,6 +282,9 @@ def main():
             ]
             for setting in case["overrides"]:
                 command += ["--override", setting]
+            motion = output / (case["name"] + "_motion.npz")
+            if distributed is not None:
+                command += ["--initial-state-audit", "--motion-trace", str(motion)]
             manifest["current_command"] = command
             save()
             with report.with_suffix(".log").open("x", encoding="utf-8") as log:
@@ -251,7 +297,10 @@ def main():
                     check=True,
                 )
             row = assess(case, json.loads(report.read_text()), model)
-            manifest["results"].append({**row, "report_sha256": sha(report)})
+            receipt = {**row, "report_sha256": sha(report)}
+            if distributed is not None:
+                receipt["motion_sha256"] = sha(motion)
+            manifest["results"].append(receipt)
             save()
         assert all(sha(frozen / name) == digest for name, digest in hashes.items())
         manifest.update(
