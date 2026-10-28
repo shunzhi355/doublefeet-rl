@@ -83,8 +83,10 @@
   },
   "reviewed_source_commit": "044c55042d99377fd1018e5e54c416115ae1730f",
   "native_full_inventory_verified": true,
-  "local_archive_inventory_verified": false,
-  "github_archive_digest_verified": false,
+  "local_archive_inventory_verified": true,
+  "github_archive_digest_verified": true,
+  "github_archive_assets": [{"digest":"sha256:e6dcdebd34e0ba0bbec65d431e9b4f38bb7da329ca38cd921aea83505fc9c140","id":683828311,"name":"payload63_distribution_preflight_20261028.tar.gz","size":37205325},{"digest":"sha256:d310254781e5d2f61cfcff523b49145038c50b6b78da6a5d4ec043f04985a46a","id":683834287,"name":"payload63_distribution_preflight_r2_20261028.tar.gz","size":47238196}],
+  "local_verification_scope": "All470 failed-run and482 fixed-run inventory entries,444 source hashes in each,all5 recorded neutral traces including all channel peaks/p95,and all recorded articulation/MJWarp full tensors at start/end recomputed. Failed centered-point construction preserved; no unrecorded Newton matrix recomputation claimed.",
   "construction": {
     "all_four_passed": true,
     "original_point_asset_and_raw_neutral_trace_unchanged": true,
