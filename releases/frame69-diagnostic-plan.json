@@ -1,0 +1,19 @@
+{
+  "status": "implemented_pending_native_checks_and_complete68_review",
+  "models": ["61", "67", "68"],
+  "jobs": "Each frozen model runs the same exposed full-box mixed150s line case,8 original starts, seed3311. No training between runs, no new holdout seeds or physics ranges.",
+  "total_starts": 24,
+  "payload_sha256": "5c9333069beac0611df20ecf7e6b9db22b76991b102fff7a98eb67aa9d73aca0",
+  "data": "Optional50Hz cached root pose, world/link-body and legacy velocities, true gravity and existing command in motion trace; existing0.4s RGB/ROI/AHRS/target snapshots plus calibration constants.",
+  "additional_imu_or_camera_samples_requested_by_frame_trace": false,
+  "new_actor_input_or_controller_feedback": false,
+  "old_evaluator_defaults_or_acceptance_gates_changed": false,
+  "analysis": ["world/body frame algebra consistency", "full-cycle and long-run gravity-level lateral velocity versus body-y mean", "legacy versus link-frame velocity", "root angular rate about world vertical versus body-z", "ROI validity and projected image target relative to known track, diagnostic truth only", "descriptive pose/vision timing hypotheses, without claiming measured camera timestamps"],
+  "integrity": "Initial state/actor/domain/RNG pairing checked. Export verifies protected metric buffers/mask and Torch RNG unchanged. All fresh and historical scores retained; no identical future solver trajectory claim and no favorable replacement.",
+  "prerequisites": ["complete68 original192-start raw review and archive", "native tests and explicit snapshot APIs verified", "exact frozen model/asset/reference hashes", "one serial GPU worker"],
+  "not_a_full_simulator_state_or500Hz_trace": true,
+  "independent3600_unconsumed": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}

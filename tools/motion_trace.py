@@ -16,6 +16,12 @@ REQUIRED = {
     "contact", "desired_contact", "first_active", "push_count", "push_delta",
     "tilt", "minimum_clearance", "speed_error",
 }
+FRAME_WIDTHS = {
+    "frame_root_position": 3, "frame_root_quaternion_xyzw": 4,
+    "frame_linear_velocity_w": 3, "frame_linear_velocity_b": 3,
+    "frame_legacy_linear_velocity_b": 3, "frame_angular_velocity_w": 3,
+    "frame_angular_velocity_b": 3, "frame_gravity_b": 3, "frame_command": 3,
+}
 
 
 def validate_destination(path, report_path):
@@ -51,6 +57,12 @@ def export_motion_trace(path, history, quality_mask, step_dt, metadata):
             raise ValueError("Invalid trace shape or dtype: " + name)
         if not np.isfinite(value).all():
             raise ValueError("Nonfinite trace buffer: " + name)
+    frame_names = FRAME_WIDTHS.keys() & arrays.keys()
+    if frame_names:
+        if frame_names != FRAME_WIDTHS.keys() or any(
+            arrays[name].shape != mask.shape + (width,) for name, width in FRAME_WIDTHS.items()
+        ):
+            raise ValueError("Frame-state traces require all cached buffers and exact widths")
     if arrays["first_active"].dtype != np.bool_ or arrays["first_active"].shape != mask.shape:
         raise ValueError("First-episode mask must be boolean time-by-environment")
     if np.any(mask & ~arrays["first_active"]):
@@ -67,6 +79,12 @@ def export_motion_trace(path, history, quality_mask, step_dt, metadata):
         arrays={name: {"shape": list(value.shape), "dtype": str(value.dtype)}
                 for name, value in arrays.items()},
     )
+    if frame_names:
+        description["frame_state_trace"] = True
+        description["frame_scope"] = (
+            "Cached root pose/link and legacy velocities/gravity/command at policy rate. "
+            "Not a full simulator state, online estimator or new acceptance gate."
+        )
     arrays["metadata_utf8"] = np.frombuffer(
         json.dumps(description, sort_keys=True, allow_nan=False).encode("utf-8"), dtype=np.uint8
     )

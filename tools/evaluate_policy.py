@@ -27,6 +27,8 @@ def main():
                         help="Optional first-episode RGB/diagnostic snapshots every 0.4 s")
     parser.add_argument("--motion-trace", type=Path,
                         help="Export existing metric buffers after evaluation; never feedback")
+    parser.add_argument("--frame-state-trace", action="store_true",
+                        help="Opt-in cached root frame buffers in --motion-trace; diagnostic only")
     parser.add_argument("--weight-transfer-probe", action="store_true")
     parser.add_argument("--probe-roll", type=float, default=0.10)
     args = parser.parse_args()
@@ -35,9 +37,11 @@ def main():
     if args.output.exists():
         parser.error("Refusing to overwrite an existing evaluation")
     if args.motion_trace:
-        from tools.motion_trace import validate_destination
+        from tools.motion_trace import FRAME_WIDTHS, validate_destination
 
         validate_destination(args.motion_trace, args.output)
+    if args.frame_state_trace and not args.motion_trace:
+        parser.error("Frame-state diagnostics require an explicit --motion-trace")
     if args.camera_trace_dir:
         if "LineFollow" not in args.task:
             parser.error("Camera trace requires a line-follow task")
@@ -178,6 +182,8 @@ def main():
                 "push_count",
                 "push_delta",
             )
+            if args.frame_state_trace:
+                names += tuple(FRAME_WIDTHS)
             history = {name: [] for name in names}
             camera_trace, next_trace_time = [], 0.0
             max_applied_target_step = 0.0
@@ -269,6 +275,21 @@ def main():
                         "push_delta": push_term.last_delta if push_term else
                         torch.zeros(args.num_envs, 6, device=env.device),
                     }
+                    if args.frame_state_trace:
+                        # These robot buffers/commands were already read by rewards,
+                        # observations and metrics. Never fetch an extra IMU/camera sample.
+                        values.update(
+                            frame_root_position=robot.data.root_link_pos_w.torch
+                            - env.scene.env_origins,
+                            frame_root_quaternion_xyzw=robot.data.root_link_quat_w.torch,
+                            frame_linear_velocity_w=robot.data.root_link_lin_vel_w.torch,
+                            frame_linear_velocity_b=robot.data.root_link_lin_vel_b.torch,
+                            frame_legacy_linear_velocity_b=robot.data.root_lin_vel_b.torch,
+                            frame_angular_velocity_w=robot.data.root_link_ang_vel_w.torch,
+                            frame_angular_velocity_b=robot.data.root_link_ang_vel_b.torch,
+                            frame_gravity_b=robot.data.projected_gravity_b.torch,
+                            frame_command=command,
+                        )
                     for name, value in values.items():
                         history[name].append(value.clone())
                     time_s = (step + 1) * env.step_dt
@@ -309,6 +330,13 @@ def main():
                                 "command": line.command[i].cpu().tolist(),
                                 "ground_target_xy": line.ground_target_xy[i].cpu().tolist(),
                                 "ground_target_valid": bool(line.ground_target_valid[i]),
+                                "camera_intrinsic": camera.data.intrinsic_matrices.torch[i]
+                                .cpu().tolist(),
+                                "camera_position_body_m": list(camera.cfg.offset.pos),
+                                "camera_quaternion_xyzw": list(camera.cfg.offset.rot),
+                                "nominal_base_height_m": line.cfg.nominal_base_height_m,
+                                "image_size": [int(rgb.shape[2]), int(rgb.shape[1])],
+                                "far_pixel_row": round(line.tracker.rows[-1]*(rgb.shape[1]-1)),
                             })
                         next_trace_time = time_s + 0.4 - 1e-6
                     previous_target.copy_(action.processed_actions)

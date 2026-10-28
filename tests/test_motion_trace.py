@@ -2,7 +2,7 @@ import json
 
 import numpy as np
 import pytest
-from tools.motion_trace import REQUIRED, export_motion_trace, validate_destination
+from tools.motion_trace import FRAME_WIDTHS, REQUIRED, export_motion_trace, validate_destination
 
 torch = pytest.importorskip("torch")
 
@@ -96,6 +96,24 @@ def test_mutated_history_is_detected(tmp_path, monkeypatch):
     monkeypatch.setattr(np, "savez_compressed", corrupt)
     with pytest.raises(RuntimeError, match="modified a metric buffer"):
         export_motion_trace(tmp_path / "corrupt.npz", history, mask, 0.02, {})
+
+
+def test_optional_frame_buffers_are_complete_labeled_and_never_change_old_default(tmp_path):
+    history, mask = buffers()
+    original = {k: v.clone() for k, v in history.items()}
+    for name, width in FRAME_WIDTHS.items():
+        history[name] = torch.zeros(6, 2, width)
+    history["frame_root_quaternion_xyzw"][..., 3] = 1
+    path = tmp_path / "frames.npz"
+    export_motion_trace(path, history, mask, .02, {})
+    with np.load(path, allow_pickle=False) as raw:
+        meta = json.loads(raw["metadata_utf8"].tobytes())
+        assert meta["frame_state_trace"] and not meta["full_state_trace"]
+        assert not meta["physics_rate_trace"]
+        assert all(np.array_equal(raw[k], value.numpy()) for k, value in original.items())
+    history.pop("frame_gravity_b")
+    with pytest.raises(ValueError, match="all cached buffers"):
+        export_motion_trace(tmp_path / "missing_frame.npz", history, mask, .02, {})
 
 
 def test_rng_draw_is_detected(tmp_path, monkeypatch):
