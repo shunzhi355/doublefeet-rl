@@ -1,5 +1,6 @@
 {
-  "status": "implementation_and_local_tests_native_preflight_pending",
+  "status": "native_test_comparison_fix_before_preflight_no_training_started",
+  "first_native_suite": {"source_commit": "5e1751063f7c0807dcd28cec8ff536707adece30", "passed": 1031, "failed": 1, "warnings": 50, "seconds": 37.66, "reason": "New test required subclass runner config to have the same Python type as its base. Compare all declared fields instead; planned mirror adapter is the only parameter change. Original log/launcher retained; no simulation or training run started."},
   "run": "robust72_cycle_state_critic_20261029",
   "hypothesis": "The v12 reward depends on a50-sample queue that the old47-input critic cannot observe. Expose that queue only to the critic to test whether value estimation and credit assignment improve. This does not assert that missing history caused the observed drift.",
   "comparison": "Round67: same61 parent, training seed119,600 updates,512 environments, v12-.25 reward,48-step rollouts, startup inertia mixture, domains/noise and original192 development starts/gates.",

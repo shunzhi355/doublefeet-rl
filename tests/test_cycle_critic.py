@@ -208,5 +208,7 @@ def test_v13_changes_only_critic_terms_and_corresponding_mirror_adapter():
     agent.algorithm.symmetry_cfg.data_augmentation_func = (
         old_agent.algorithm.symmetry_cfg.data_augmentation_func
     )
-    assert_cfg_equal(agent, old_agent)
+    assert {f.name for f in fields(agent)} == {f.name for f in fields(old_agent)}
+    for field in fields(old_agent):
+        assert_cfg_equal(getattr(agent, field.name), getattr(old_agent, field.name))
     assert new.rewards.cycle_lateral_drift.weight == -.25
