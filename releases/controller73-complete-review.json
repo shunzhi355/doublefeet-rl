@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "status": "complete_rejected_native_local_github_verified",
   "run": "diag73_visual_controller_policy68_20261029",
   "source_commit": "a398004119ab0cfe49ca64222995f5fcfe99d76e",
   "source_files": 504,
@@ -120,7 +120,8 @@
     "inventory_files": 11199,
     "native_verified": true,
     "local_verified": true,
-    "github_digest_and_size_verified": false
+    "github_asset_id": 686551134,
+    "github_digest_and_size_verified": true
   },
   "conclusion": "Reject all four arms. Large instantaneous heading/body corrections and bounded integral saturation motivate a predeclared slower comparison. Fixed-command yaw failures remain a separate low-level-policy problem; controller changes alone cannot qualify the full goal.",
   "accepted": false,
