@@ -4,7 +4,9 @@ import importlib.util
 
 import numpy as np
 import pytest
+from tools.preflight_payload63 import distribution_cases
 from tools.prepare_distributed_payload import base_envelope, estimated_spec, prepare
+from tools.probe_distributed_payload import verify_body
 
 from doublefeet_rl.payload_inertia import (
     box_inertia,
@@ -14,6 +16,26 @@ from doublefeet_rl.payload_inertia import (
     quaternion_matrix_xyzw,
     tensor_from_principal,
 )
+
+
+def test_runtime_probe_rejects_rotated_tensor_with_same_eigenvalues():
+    expected = dict(
+        mass_kg=1,
+        com_m=[0, 0, 0],
+        diagonal_inertia_kg_m2=[0.01, 0.02, 0.025],
+        principal_axes_xyzw=[0, 0, 0, 1],
+    )
+    assert verify_body(1, [0, 0, 0], np.diag([0.01, 0.02, 0.025]), expected) == 0
+    with pytest.raises(AssertionError):
+        verify_body(1, [0, 0, 0], np.diag([0.02, 0.01, 0.025]), expected)
+
+
+def test_preflight_separates_center_from_inertia_and_keeps_exact_control():
+    cases = distribution_cases()
+    assert len(cases) == 4 and cases[0]["exact_historical_asset"]
+    assert [c["scale"] for c in cases] == [0, 0, 0.5, 1]
+    assert all(c["center_mode"] == "cad-aabb-center" for c in cases[1:])
+    assert all(not c["exact_historical_asset"] for c in cases[1:])
 
 
 def test_centered_point_retains_original_tensor():
