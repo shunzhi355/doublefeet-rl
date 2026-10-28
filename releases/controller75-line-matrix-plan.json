@@ -1,5 +1,9 @@
 {
-  "status": "predeclared_scope_no_launch_yet",
+  "status": "running_fresh24_plus_explicit_reused8",
+  "frozen_source_commit": "afbfabaa44ff3e3ab471b110fb6639104fe12934",
+  "frozen_source_files": 510,
+  "orchestrator_pid": 1373729,
+  "launch_verification": "SSH confirms live process and nominal_line EVAL1000/7500 with8 first episodes active. All510 frozen hashes retained; every non-release source file equals tested74 source7a92f48. All3 native configurations validated before physics. No PPO or process restart.",
   "run": "diag75_frozen_controller68_line_matrix_20261029",
   "no_training": true,
   "candidate_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
