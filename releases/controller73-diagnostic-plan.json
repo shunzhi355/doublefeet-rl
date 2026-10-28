@@ -1,5 +1,5 @@
 {
-  "status": "native_preflight_passed_four_arm_diagnosis_running",
+  "status": "complete_rejected_native_and_local_verified",
   "frozen_source_commit": "a398004119ab0cfe49ca64222995f5fcfe99d76e",
   "frozen_source_files": 504,
   "native_tests": {"passed": 1043, "warnings": 50, "seconds": 37.50},

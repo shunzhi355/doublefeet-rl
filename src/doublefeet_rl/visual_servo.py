@@ -5,6 +5,8 @@ not an online simulator measurement. Gravity is a fused IMU/AHRS estimate.
 Camera mount convention: +X optical forward, +Y image-left, +Z image-up.
 """
 
+import math
+
 import torch
 
 
@@ -96,3 +98,28 @@ def heading_to_body_yaw(heading_rate, gravity_body, pitch_rate):
     valid = ((length > 1e-6) & (g[:, 2] < -.5) & torch.isfinite(g).all(-1)
              & torch.isfinite(heading_rate) & torch.isfinite(pitch_rate))
     return torch.where(valid, value, heading_rate), valid
+
+
+class BodyYawCorrection:
+    """Low-pass only the heading/body coupling; keep pursuit steering immediate."""
+
+    def __init__(self, num_envs, device, filter_s=1., limit=.03):
+        if any(not math.isfinite(v) or v <= 0 for v in (filter_s, limit)):
+            raise ValueError("Body correction requires positive finite filter time and limit")
+        self.filter_s, self.limit = filter_s, limit
+        self.correction = torch.zeros(num_envs, device=device)
+
+    def reset(self, env_ids=None):
+        self.correction[slice(None) if env_ids is None else env_ids] = 0
+
+    def update(self, heading_rate, body_rate, valid, dt):
+        if not math.isfinite(dt) or dt <= 0:
+            raise ValueError("Positive finite timestep required")
+        if heading_rate.shape != self.correction.shape or body_rate.shape != heading_rate.shape:
+            raise ValueError("One heading and body rate per environment required")
+        valid = valid & torch.isfinite(heading_rate) & torch.isfinite(body_rate)
+        alpha = 1-math.exp(-dt/self.filter_s)
+        proposed = self.correction+alpha*(body_rate-heading_rate-self.correction)
+        self.correction.copy_(torch.where(valid, proposed.clamp(-self.limit, self.limit),
+                                         self.correction))
+        return torch.where(valid, heading_rate+self.correction, heading_rate)

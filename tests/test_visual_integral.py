@@ -126,10 +126,18 @@ def test_command_preserves_legacy_math_and_visual_branch_has_no_map_or_robot_acc
     state.heading_pitch_rate = torch.zeros(count)
     state.heading_gravity = torch.zeros(count, 3)
     state.heading_conversion_valid = torch.zeros(count, dtype=torch.bool)
+    state.heading_filter = None
     CameraVelocityCommand._update_command(state)
     expected, good = heading_to_body_yaw(
         state.heading_yaw_rate, state.heading_gravity, state.heading_pitch_rate
     )
     torch.testing.assert_close(state.body_yaw_target, expected.clamp(-.12, .12))
     assert good.all() and state.heading_conversion_valid.all()
+    assert torch.equal(rng, torch.get_rng_state())
+    from doublefeet_rl.visual_servo import BodyYawCorrection
+
+    state.heading_filter = BodyYawCorrection(count, "cpu")
+    CameraVelocityCommand._update_command(state)
+    assert state.heading_filter.correction.abs().max() <= .03
+    assert state.body_yaw_target.abs().max() <= .12
     assert torch.equal(rng, torch.get_rng_state())

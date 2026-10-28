@@ -1,0 +1,130 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "run": "diag73_visual_controller_policy68_20261029",
+  "source_commit": "a398004119ab0cfe49ca64222995f5fcfe99d76e",
+  "source_files": 504,
+  "no_training": true,
+  "fixed_policy_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "manifest_sha256": "67b52a33fca42514fec99e97daccff3f43c2719e40ffdab2368e02026d0b90d1",
+  "review_sha256": "085f02db083648061d24e7bed6df34a4842a22a8d2ae2d50e3d4019237f8c609",
+  "review_source_sha256": "a05bbb967ed42ad09d0a049ac093cdf0d02ec5a1f7c5bd8de174082e0f87af1a",
+  "case": {
+    "seed": 3311,
+    "num_envs": 8,
+    "seconds": 150,
+    "payload": "centered_full_box"
+  },
+  "results": [
+    {
+      "name": "control",
+      "passed": 0,
+      "attempts": 8,
+      "completed_first_episode": 8,
+      "mean_absolute_cross_track_m": 0.049673955887556076,
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "decoded_images": 3000
+    },
+    {
+      "name": "heading_body",
+      "passed": 2,
+      "attempts": 8,
+      "completed_first_episode": 7,
+      "mean_absolute_cross_track_m": 0.03301575407385826,
+      "first_episode_failures": [
+        [],
+        [],
+        [],
+        [
+          "line_lost"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "decoded_images": 2816
+    },
+    {
+      "name": "visual_integral",
+      "passed": 3,
+      "attempts": 8,
+      "completed_first_episode": 6,
+      "mean_absolute_cross_track_m": 0.030113963410258293,
+      "first_episode_failures": [
+        [],
+        [],
+        [
+          "line_lost"
+        ],
+        [
+          "line_lost"
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "decoded_images": 2621
+    },
+    {
+      "name": "combined",
+      "passed": 0,
+      "attempts": 8,
+      "completed_first_episode": 4,
+      "mean_absolute_cross_track_m": 0.047786686569452286,
+      "first_episode_failures": [
+        [],
+        [],
+        [
+          "line_lost"
+        ],
+        [
+          "line_lost"
+        ],
+        [],
+        [
+          "line_lost"
+        ],
+        [],
+        [
+          "line_lost"
+        ]
+      ],
+      "decoded_images": 2221
+    }
+  ],
+  "native_and_local": {
+    "all11199_inventory_files504_sources_and32_original_scores_recomputed": true,
+    "all10658_images_decoded": true,
+    "all_current_valid_roi_centers_matched_saved_rgb": true,
+    "initial_state_actor_domain_rng_pairing_exact": true,
+    "all_quality_cached_camera_poses_match_current_root": true,
+    "all_saved_heading_conversion_formulas_recomputed": true,
+    "all_saved_integral_geometry_validity_matches_and_offset_errors_below_0_000001_m": true,
+    "full50Hz_integrator_trajectory_available": false
+  },
+  "scope": "All7 early first-episode terminations are recorded as line_lost. Nonterminal50Hz tilt/height samples are retained; no claim of full500Hz fall-state/contact coverage. Single exposed seed, not independent replication. No arm qualifies.",
+  "archive": {
+    "name": "diag73_visual_controller_policy68_20261029.tar.gz",
+    "sha256": "ddd4cc46817b8f39a0c30d31835cac77b7a03bac755bba411cef274f0dfaf8d3",
+    "bytes": 131445276,
+    "inventory_files": 11199,
+    "native_verified": true,
+    "local_verified": true,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "Reject all four arms. Large instantaneous heading/body corrections and bounded integral saturation motivate a predeclared slower comparison. Fixed-command yaw failures remain a separate low-level-policy problem; controller changes alone cannot qualify the full goal.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

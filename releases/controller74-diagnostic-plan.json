@@ -1,0 +1,23 @@
+{
+  "status": "implementation_local26_tests_passed_native_preflight_pending",
+  "run": "diag74_slow_visual_controller_policy68_20261029",
+  "no_training": true,
+  "fixed_policy_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "requires_complete73_review_sha256": "085f02db083648061d24e7bed6df34a4842a22a8d2ae2d50e3d4019237f8c609",
+  "case": {"seed": 3311, "seconds": 150, "num_envs": 8, "payload": "centered_full_box", "minimum_laps": 1},
+  "arms": [
+    {"name": "control", "heading_body": false, "visual_integral": false},
+    {"name": "filtered_heading", "heading_body": true, "visual_integral": false},
+    {"name": "slow_integral", "heading_body": false, "visual_integral": true},
+    {"name": "combined", "heading_body": true, "visual_integral": true}
+  ],
+  "heading_filter": {"time_constant_s": 1.0, "correction_limit_rad_s": 0.03, "operation": "Filter only raw body-rate minus requested heading-rate; add to immediate pursuit steering. Invalid conversions hold filter state and return original heading request; reset only selected worlds. Original yaw clamp and0.5rad/s2 acceleration remain."},
+  "integral": {"gain_rad_s2_per_m": 0.01, "yaw_bias_limit_rad_s": 0.015, "error_filter_s": 1.0, "geometry_and_validity_unchanged": true},
+  "common": "Same68 weights, full-box asset, exposed3311 first episodes, all original gates, noise/domains and lazy demand camera/AHRS as73. No map or simulator pose in control; no new actor inputs. Zero filter time preserves73's unfiltered opt-in branch; all controller flags remain false by default.",
+  "recording": "All existing first-episode raw scores/frame/camera evidence plus opt-in50Hz copies of existing command and filter buffers, initial controller state and exact parameters. No sensor fetch or controller update in the new trace helper. Independently reconstruct full first-active integral/body-filter/request-slew trajectories before interpreting results.",
+  "selection": "Retain all4 outcomes, no favourable rerun or checkpoint choice, no new independent seeds. Even a passing exposed8-start controller is insufficient for the192-start development suite and later frozen qualification. The6 fixed-command yaw failures of68 still require low-level work.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

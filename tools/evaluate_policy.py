@@ -29,6 +29,8 @@ def main():
                         help="Export existing metric buffers after evaluation; never feedback")
     parser.add_argument("--frame-state-trace", action="store_true",
                         help="Opt-in cached root frame buffers in --motion-trace; diagnostic only")
+    parser.add_argument("--visual-controller-trace", action="store_true",
+                        help="Opt-in existing command/filter buffers at50Hz; diagnostic only")
     parser.add_argument("--camera-capture-pose-trace", action="store_true",
                         help="Copy camera/renderer pose caches and SDK clocks; diagnostic only")
     parser.add_argument("--weight-transfer-probe", action="store_true")
@@ -44,6 +46,8 @@ def main():
         validate_destination(args.motion_trace, args.output)
     if args.frame_state_trace and not args.motion_trace:
         parser.error("Frame-state diagnostics require an explicit --motion-trace")
+    if args.visual_controller_trace and not (args.motion_trace and "LineFollow" in args.task):
+        parser.error("Visual controller trace requires a line task and --motion-trace")
     if args.camera_capture_pose_trace and not (args.camera_trace_dir and args.frame_state_trace):
         parser.error("Camera pose diagnostics require --camera-trace-dir and --frame-state-trace")
     if args.camera_trace_dir:
@@ -112,6 +116,18 @@ def main():
                 from tools.audit_feedback_timing import snapshot_feedback_initial
 
                 initial_audit = snapshot_feedback_initial(env, obs)
+            initial_controller = controller_config = None
+            if args.visual_controller_trace:
+                from tools.visual_controller_trace import (
+                    CONTROLLER_WIDTHS,
+                    controller_parameters,
+                    controller_snapshot,
+                )
+
+                line_command = env.command_manager.get_term("base_velocity")
+                initial_controller = {k: v.clone().cpu().tolist()
+                                      for k, v in controller_snapshot(line_command).items()}
+                controller_config = controller_parameters(line_command.cfg)
             robot = env.scene["robot"]
             action = env.action_manager.get_term("joint_pos")
             initial_domain = None
@@ -191,6 +207,8 @@ def main():
             )
             if args.frame_state_trace:
                 names += tuple(FRAME_WIDTHS)
+            if args.visual_controller_trace:
+                names += tuple(CONTROLLER_WIDTHS)
             history = {name: [] for name in names}
             camera_trace, next_trace_time = [], 0.0
             max_applied_target_step = 0.0
@@ -297,6 +315,8 @@ def main():
                             frame_gravity_b=robot.data.projected_gravity_b.torch,
                             frame_command=command,
                         )
+                    if args.visual_controller_trace:
+                        values.update(controller_snapshot(line_command))
                     for name, value in values.items():
                         history[name].append(value.clone())
                     time_s = (step + 1) * env.step_dt
@@ -554,6 +574,9 @@ def main():
                     "caveat": "Foot reference speed includes rolling; visual review needed",
                 }
             )
+            if args.visual_controller_trace:
+                report["initial_visual_controller_state"] = initial_controller
+                report["visual_controller_parameters"] = controller_config
             if push_term:
                 from doublefeet_rl.robustness import impulse_metrics
 

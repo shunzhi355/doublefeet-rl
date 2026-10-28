@@ -1,5 +1,7 @@
 """Camera-commanded locomotion. Ground-truth track state is reward/metric only."""
 
+import math
+
 import torch
 from isaaclab.managers import CommandTerm, CommandTermCfg
 from isaaclab.utils import configclass
@@ -9,7 +11,12 @@ from doublefeet_rl.navigation import sample_centerline, track_projection
 from doublefeet_rl.parameters import model_metadata
 from doublefeet_rl.vision import LineTracker, steering_from_image
 from doublefeet_rl.visual_integral import VisualIntegral, circle_line_error
-from doublefeet_rl.visual_servo import ground_target, heading_to_body_yaw, pursuit_yaw
+from doublefeet_rl.visual_servo import (
+    BodyYawCorrection,
+    ground_target,
+    heading_to_body_yaw,
+    pursuit_yaw,
+)
 
 
 class CameraVelocityCommand(CommandTerm):
@@ -40,8 +47,16 @@ class CameraVelocityCommand(CommandTerm):
         self.heading_pitch_rate = torch.zeros_like(self.far)
         self.heading_gravity = torch.zeros(self.num_envs, 3, device=self.device)
         self.heading_conversion_valid = torch.zeros_like(self.far, dtype=torch.bool)
+        self.heading_filter = None
         if cfg.pursuit_body_yaw_compensation and cfg.steering_mode != "ground_pursuit":
             raise ValueError("Heading/body conversion requires ground pursuit")
+        if not math.isfinite(cfg.pursuit_body_filter_s) or cfg.pursuit_body_filter_s < 0:
+            raise ValueError("Body correction filter time cannot be negative")
+        if cfg.pursuit_body_yaw_compensation and cfg.pursuit_body_filter_s > 0:
+            self.heading_filter = BodyYawCorrection(
+                self.num_envs, self.device, cfg.pursuit_body_filter_s,
+                cfg.pursuit_body_filter_limit,
+            )
         if cfg.visual_integral:
             if cfg.steering_mode != "ground_pursuit" or cfg.visual_integral_limit > cfg.yaw_limit:
                 raise ValueError("Visual integral requires ground pursuit with bounded correction")
@@ -83,6 +98,8 @@ class CameraVelocityCommand(CommandTerm):
         self.heading_pitch_rate[env_ids] = 0
         self.heading_gravity[env_ids] = 0
         self.heading_conversion_valid[env_ids] = False
+        if self.heading_filter is not None:
+            self.heading_filter.reset(env_ids)
         if self.visual_integrator is not None:
             self.visual_integrator.reset(env_ids)
 
@@ -162,6 +179,8 @@ class CameraVelocityCommand(CommandTerm):
                 self.heading_pitch_rate.copy_(pitch_rate)
                 self.heading_gravity.copy_(gravity)
                 yaw, good = heading_to_body_yaw(yaw, gravity, pitch_rate)
+                if self.heading_filter is not None:
+                    yaw = self.heading_filter.update(self.heading_yaw_rate, yaw, good, dt)
                 yaw = yaw.clamp(-self.cfg.yaw_limit, self.cfg.yaw_limit)
                 self.body_yaw_target.copy_(yaw)
                 self.heading_conversion_valid.copy_(good)
@@ -200,6 +219,8 @@ class CameraVelocityCommandCfg(CommandTermCfg):
     pursuit_use_raw_far: bool = False
     pursuit_yaw_gain: float = 1.0
     pursuit_body_yaw_compensation: bool = False
+    pursuit_body_filter_s: float = 0.0
+    pursuit_body_filter_limit: float = .03
     nominal_base_height_m: float = model_metadata()["nominal_root_height_m"]
     visual_integral: bool = False
     visual_integral_gain: float = .05
