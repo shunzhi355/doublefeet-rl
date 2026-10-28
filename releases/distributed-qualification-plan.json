@@ -3,6 +3,7 @@
   "native_test_source_commit": "6fa1758bfcd1e9739550c08cdac8f0eb6087f04b",
   "native_tests": {"passed": 1013, "warnings": 50, "seconds": 38.63},
   "native_test_log_sha256": "a10a30ed3f27b8fbed1c17287f3e57444bd8e75c7485fe3aad9e1f5ae7ae8616",
+  "native_test_log_github_asset": {"id": 686103085, "bytes": 4602, "digest_and_size_verified": true},
   "local_focused_checks": {"passed": 16, "skipped_native_config_check": 1},
   "actual_reserved3600_claim_absent_after_native_checks": true,
   "selected_candidate": null,

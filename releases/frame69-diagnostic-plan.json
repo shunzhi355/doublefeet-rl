@@ -1,5 +1,12 @@
 {
-  "status": "implemented_pending_native_checks_and_complete68_review",
+  "status": "running_after_complete68_review_archive_and_input_preflight",
+  "run": "diag69_frame_camera_61_67_68_20261029",
+  "frozen_source_commit": "59b28f60be87507a71da9f4cbeb7e8a12c451fa1",
+  "frozen_source_files": 483,
+  "native_tests": {"passed": 1018, "warnings": 50, "seconds": 38.16},
+  "local_related_tests": {"passed": 19},
+  "complete68_review_sha256": "b23b5fbeeed1f8fd6d262bb85b5e1118f3aa797312fa4725313104f703b42250",
+  "input_preflight": "All3 model/reference hashes and original case fields/nonasset overrides verified; four named steering/history core modules unchanged. No simulation or seed claim in preflight.",
   "models": ["61", "67", "68"],
   "jobs": "Each frozen model runs the same exposed full-box mixed150s line case,8 original starts, seed3311. No training between runs, no new holdout seeds or physics ranges.",
   "total_starts": 24,

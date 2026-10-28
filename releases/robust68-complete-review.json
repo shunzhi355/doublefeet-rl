@@ -1,0 +1,59 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_upload_in_progress",
+  "run": "robust68_cycle_lateral_drift_weight1_20261029",
+  "source_commit": "af595860a47eabab38fd73b74e0ef44a2067d81c",
+  "source_files": 476,
+  "candidate_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "manifest_sha256": "b4f4138ad2f5f8501bc6f931fdb03c13b9a714e13c94c114956403c062eb7d34",
+  "full_native_review_sha256": "b23b5fbeeed1f8fd6d262bb85b5e1118f3aa797312fa4725313104f703b42250",
+  "training_updates": 600,
+  "training_environments": 512,
+  "training_seed": 119,
+  "training_task": "DoubleFeet-CycleDriftMemoryWalk-v12",
+  "cycle_lateral_drift_weight": -1,
+  "parent_policy": "61",
+  "terminal_checkpoint_only": true,
+  "passed": 154,
+  "attempts": 192,
+  "survivors": 192,
+  "fixed_commands": {"passed": 154, "attempts": 160, "survivors": 160, "failure_scope": "6 starts fail yaw tracking gates"},
+  "line": {"passed": 0, "attempts": 32, "survivors": 32, "all_fail_both_cross_track_gates": true, "some_also_fail_yaw": true},
+  "post_failure_gate_counts": {"cross_track_mean_m": 32, "cross_track_p95_m": 32, "yaw_rate_rmse_rad_s": 7, "mean_yaw_tracking": 1},
+  "matched168_mixed_starts": {
+    "policy61": 150, "policy66": 135, "policy67": 137, "policy68": 138,
+    "policy68_point": {"passed": 46, "attempts": 56},
+    "policy68_half_box": {"passed": 45, "attempts": 56},
+    "policy68_full_box": {"passed": 47, "attempts": 56},
+    "not_independent_qualification_or_training_seed_replication": true
+  },
+  "auxiliary_training_domain": {"passed": 495, "attempts": 512, "survivors": 512, "yaw_rmse_failures": 17, "raw_trace_available": false},
+  "native_tests": {"passed": 1009, "warnings": 50, "seconds": 37.99},
+  "native_and_local_verification": {
+    "all572_inventory_files_and476_frozen_sources_verified": true,
+    "all208_raw_metric_records_and_original_gate_decisions_recomputed": true,
+    "all600_logged_updates_and16_adam_step_increments12000_verified": true,
+    "all512_worlds11_bodies3_backends_two_full_property_snapshots_verified": true,
+    "all512x200_reward_windows_recomputed": true,
+    "current_and_historical_mean_lateral_and_cross_track_comparison_recomputed": true,
+    "maximum_display_roundtrip_error": 0.0000010000000000287557
+  },
+  "full_box_mixed_line_comparison": {
+    "policy67": {"mean_body_lateral_velocity_m_s": -0.004698094562627375, "mean_absolute_cross_track_m": 0.047326366417109966, "mean_environment_p95_cross_track_m": 0.09068981185555458, "mean_roll_rad": -0.0092584541416727},
+    "policy68": {"mean_body_lateral_velocity_m_s": -0.004315052850870416, "mean_absolute_cross_track_m": 0.04972014878876507, "mean_environment_p95_cross_track_m": 0.09725663624703884, "mean_roll_rad": -0.021912061609327793},
+    "scope": "Same exposed8 starts. Smaller body-y mean did not improve path error; stronger posture bias appeared. Descriptive evidence for checking coordinate/vision interactions, not proof of a specific cause."
+  },
+  "archive": {
+    "name": "robust68_cycle_lateral_drift_weight1_20261029.tar.gz",
+    "sha256": "758261617cc19a02d0c6f80f4fd14b78682f78fab475e4e08e95a28169ebd6ca",
+    "bytes": 171992912,
+    "inventory_files": 572,
+    "native_full_inventory_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "Reject promotion. Only1 additional development pass over67, auxiliary2 fewer passes and line error slightly worse. Stop increasing this coefficient without a frame/vision diagnostic. All failures and original gates retained.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
