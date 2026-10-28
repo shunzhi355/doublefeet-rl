@@ -1,0 +1,449 @@
+{
+  "status": "complete_archived_all_three_copies_rejected_as_upgrade",
+  "run": "physics62_three_policy_loading_20261028",
+  "source_commit": "dfa1d9404f30f96b2442bb9d0b905cb9e4c7c77b",
+  "source_files": 434,
+  "manifest_sha256": "f398e8a1447d01a1ccc0059c0a9b299a45963821041412a18372da9dad227021",
+  "full_review_sha256": "d36714b6fc69958b7abf572486767e68bee6f350dab9d3bdc7a2da872e81b61d",
+  "full_review_bytes": 948817,
+  "native_full_trace_review": {
+    "jobs": 12,
+    "starts": 144,
+    "physics_environment_samples": 1680000,
+    "survivors": 144,
+    "all_first_episodes_included": true,
+    "observations_corruption": true,
+    "neutral_startup_seconds": 0,
+    "nonfoot_force_peak_all_cases_N": 0
+  },
+  "native_full_suite": {
+    "passed": 964,
+    "warnings": 50,
+    "seconds": 21.63
+  },
+  "reviewer_pure_tests": {
+    "local_passed": 3,
+    "remote_passed": 3,
+    "remote_seconds": 1.29,
+    "source_sha256": "52f6c829febb810c4f47451a64e7e24859abae02b2cdfba3baf1e56f4dee203d",
+    "tests_sha256": "ae8fafd7e0756066ec28fad854b722da907aed541a4f79ed1a8eef9cdbdaa33d"
+  },
+  "cases": [
+    {
+      "name": "nominal_straight_model61",
+      "survivors": 8,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 107.2704849243164,
+          "joint_velocity": 4.883886337280273,
+          "motor_effort": 0.7159157991409302,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 107.2704849243164,
+          "joint_velocity": 3.9018490314483643,
+          "motor_effort": 0.6885665655136108,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 19.219867706298828,
+          "joint_velocity": 4.883886337280273,
+          "motor_effort": 0.7159157991409302,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "nominal_straight_model62a",
+      "survivors": 8,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 124.39646911621094,
+          "joint_velocity": 4.922035217285156,
+          "motor_effort": 0.685294508934021,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 124.39646911621094,
+          "joint_velocity": 4.051713943481445,
+          "motor_effort": 0.685294508934021,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 19.256988525390625,
+          "joint_velocity": 4.922035217285156,
+          "motor_effort": 0.6603212356567383,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "nominal_straight_model62b",
+      "survivors": 8,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 122.18567657470703,
+          "joint_velocity": 4.897894859313965,
+          "motor_effort": 0.6942921876907349,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 122.18567657470703,
+          "joint_velocity": 3.6834704875946045,
+          "motor_effort": 0.6788462400436401,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 19.256006240844727,
+          "joint_velocity": 4.897894859313965,
+          "motor_effort": 0.6942921876907349,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_straight_model61",
+      "survivors": 8,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 147.81564331054688,
+          "joint_velocity": 6.370489597320557,
+          "motor_effort": 1.0009105205535889,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 147.81564331054688,
+          "joint_velocity": 6.370489597320557,
+          "motor_effort": 1.0009105205535889,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 22.74444580078125,
+          "joint_velocity": 4.97477912902832,
+          "motor_effort": 0.7773081064224243,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_straight_model62a",
+      "survivors": 8,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 158.03367614746094,
+          "joint_velocity": 5.117107391357422,
+          "motor_effort": 0.8023480176925659,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 158.03367614746094,
+          "joint_velocity": 4.40244197845459,
+          "motor_effort": 0.7009018063545227,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 23.177244186401367,
+          "joint_velocity": 5.117107391357422,
+          "motor_effort": 0.8023480176925659,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_straight_model62b",
+      "survivors": 8,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 146.91427612304688,
+          "joint_velocity": 5.097267150878906,
+          "motor_effort": 0.8212688565254211,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 146.91427612304688,
+          "joint_velocity": 4.278544902801514,
+          "motor_effort": 0.7013927698135376,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 23.539615631103516,
+          "joint_velocity": 5.097267150878906,
+          "motor_effort": 0.8212688565254211,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_yaw_positive_model61",
+      "survivors": 16,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 152.4186248779297,
+          "joint_velocity": 5.554544925689697,
+          "motor_effort": 0.8622261881828308,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 152.4186248779297,
+          "joint_velocity": 5.554544925689697,
+          "motor_effort": 0.8622261881828308,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 26.950267791748047,
+          "joint_velocity": 5.154351234436035,
+          "motor_effort": 0.81346195936203,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_yaw_positive_model62a",
+      "survivors": 16,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 158.32444763183594,
+          "joint_velocity": 6.230562686920166,
+          "motor_effort": 0.9679911136627197,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 158.32444763183594,
+          "joint_velocity": 6.230562686920166,
+          "motor_effort": 0.9679911136627197,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 30.159820556640625,
+          "joint_velocity": 5.344006538391113,
+          "motor_effort": 0.8377746343612671,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_yaw_positive_model62b",
+      "survivors": 16,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 158.24049377441406,
+          "joint_velocity": 6.051393985748291,
+          "motor_effort": 0.9708132147789001,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 158.24049377441406,
+          "joint_velocity": 6.051393985748291,
+          "motor_effort": 0.9708132147789001,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 28.79616928100586,
+          "joint_velocity": 5.373452186584473,
+          "motor_effort": 0.828170657157898,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_yaw_negative_model61",
+      "survivors": 16,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 152.99752807617188,
+          "joint_velocity": 5.107151985168457,
+          "motor_effort": 0.9332821369171143,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 152.99752807617188,
+          "joint_velocity": 4.315637588500977,
+          "motor_effort": 0.7727018594741821,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 30.27495574951172,
+          "joint_velocity": 5.107151985168457,
+          "motor_effort": 0.9332821369171143,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_yaw_negative_model62a",
+      "survivors": 16,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 157.96865844726562,
+          "joint_velocity": 5.279141902923584,
+          "motor_effort": 0.8360735177993774,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 157.96865844726562,
+          "joint_velocity": 4.385139465332031,
+          "motor_effort": 0.7247185111045837,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 31.971588134765625,
+          "joint_velocity": 5.279141902923584,
+          "motor_effort": 0.8360735177993774,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    },
+    {
+      "name": "mixed_yaw_negative_model62b",
+      "survivors": 16,
+      "peaks": {
+        "all_first_episode_samples": {
+          "normal_force": 156.59384155273438,
+          "joint_velocity": 5.133572578430176,
+          "motor_effort": 0.9354364275932312,
+          "nonfoot_force_N": 0
+        },
+        "startup_first1s": {
+          "normal_force": 156.59384155273438,
+          "joint_velocity": 4.364405632019043,
+          "motor_effort": 0.8369941711425781,
+          "nonfoot_force_N": 0
+        },
+        "after_first1s": {
+          "normal_force": 36.23237991333008,
+          "joint_velocity": 5.133572578430176,
+          "motor_effort": 0.9354364275932312,
+          "nonfoot_force_N": 0
+        }
+      },
+      "pairing": {
+        "initial_domain_equal": true,
+        "initial_state_equal": true,
+        "initial_observation_equal": true
+      }
+    }
+  ],
+  "all48_three_policy_comparisons_source": "edf592ebe17a5ae10cd52d47a4708dfa711b8b21908ed6f9bdba388c5bf1b6b6",
+  "comparison_json_sha256": "546c1f33955edc594047663ffaf9ea7314dc998470d134e1899dd6828a150225",
+  "archive": {
+    "path": "/home/up70/dog/doublefeet-rl-robust/outputs/archives/physics62_three_policy_loading_20261028.tar.gz",
+    "sha256": "e2be5f0ac733d4bfd9f3d898836853770e713d4275cdf66a53286128dc47604c",
+    "files": 496,
+    "bytes": 167799257,
+    "accepted": false
+  },
+  "archive_verification": {
+    "workstation_all496_inventory_verified": true,
+    "local_full_inventory_and_trace_verification": true,
+    "github_digest_and_size_verified": true,
+    "local_scope": "All496 inventory entries,434 frozen sources,three models,12 raw traces,144 first-episode masks,all per-start/window/channel maxima and48 triplet peak deltas checked. Native full recomputation includes p95 and effort RMS; these two aggregates were not numerically recomputed locally.",
+    "github_asset": {
+      "id": 683758533,
+      "size": 167799257,
+      "digest": "sha256:e2be5f0ac733d4bfd9f3d898836853770e713d4275cdf66a53286128dc47604c",
+      "url": "https://github.com/shunzhi355/doublefeet-rl/releases/download/robust-research-20261026/physics62_three_policy_loading_20261028.tar.gz"
+    }
+  },
+  "findings": [
+    "All144 survive and all non-foot normal contact peaks are zero. This does not waive the62a formal509/512,62b510/512 or auxiliary gate failures.",
+    "All12 full-period force maxima occur at the recorded startup time0.022s. All startup samples are retained and separately reported; no new acceptance threshold or hardware contact rating is inferred.",
+    "Versus62a,62b has lower mean per-start startup force peaks inall4 scenarios, but the median improvement is small and individual reversals remain. This is not uniform loading improvement.",
+    "After first1s, negative-turn peak force61=30.274956N,62a=31.971588N,62b=36.232380N.62b per-start mean force peak also increases versus both controls;9/16 higher versus61 and8/16 higher versus62a.",
+    "After first1s,62b per-start mean maximum actual joint speed is higher than61 inall4 scenarios. Global62b speed peak6.051394rad/s occurs atstartup in positive turn; all are sampled model results, not calibrated real actuator limits.",
+    "Global maximum normalforce/qd/effort across this bounded matrix:61=152.997528N/6.370490rad_s/1.000911Nm;62a=158.324448N/6.230563rad_s/.967991Nm;62b=158.240494N/6.051394rad_s/.970813Nm. Global extrema occur in different starts/times and must not be combined as one event.",
+    "62b has no consistent steady-loading advantage sufficient to offset formal yaw failures and lower support margins. Do not promote or blindly increase its soft-landing reward.",
+    "Payload model remains1kg point mass at originalbaseCoM, intrinsic added inertia zero; actual finite dimensions/mass distribution and contact materials are still missing. Existing domains cannot be called calibrated real conditions.",
+    "Next implementation/training choice requires reviewed physical-model assumptions or a clearly bounded new hypothesis; none is automatically launched by this review."
+  ],
+  "scope": "Fixed four development conditions across three policies; mixed turning cases are intentionally not historical nominal-turn replay. Same recorded initial domain/state/220 prefix, not full270/RNG/future trajectory identity. Native500Hz net body normal force, actual qd and modeled applied effort, not individual contact force, continuous maxima or real servo thermal qualification.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true,
+  "next_training_launched": false,
+  "latest_payload_user_update": {
+    "description_zh": "用户补充：重心大概在身体中心，可能偏高。尚无尺寸或高度偏移数值。",
+    "applied_to_archived_runs": false,
+    "status": "approximate_center_with_possible_positive_vertical_offset_unquantified",
+    "still_needed": ["payload envelope dimensions or mass distribution", "vertical CoM offset relative to a measurable body reference", "foot sole and track materials"],
+    "no_assumed_offset_implemented": true
+  },
+  "formal_evaluation": {
+    "reference61": {
+      "passed": 512,
+      "attempts": 512
+    },
+    "model62a": {
+      "passed": 509,
+      "attempts": 512
+    },
+    "model62b": {
+      "passed": 510,
+      "attempts": 512
+    },
+    "all_survive": true,
+    "all_gate_failures_retained": true,
+    "reference": "robust62-complete-development-review.json"
+  },
+  "archive_source_locations": {
+    "native_review": "releases/analysis/loading62_review.py",
+    "comparison": "releases/analysis/loading62_compare.py",
+    "comparison_json": "releases/physics-loading62-comparison.json",
+    "notes": "Exact historical scripts retain original input paths and pinned hashes. They analyze existing evidence and do not launch training. Archived original test imports a same-directory helper; repository test changes only that import path."
+  }
+}
