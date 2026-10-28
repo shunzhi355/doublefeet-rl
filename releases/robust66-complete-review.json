@@ -1,0 +1,61 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_upload_pending",
+  "run": "robust66_inertia_mixture_small_step_20261029",
+  "source_commit": "60a3e5b3b08255ca8df3d40f44b08494af36d73a",
+  "candidate_sha256": "41797771479ec871b52c20e3dd0f0c3b9c2d57304ebc8bd46724a9536f366419",
+  "manifest_sha256": "4ffc06652f711a095587c104e2b1b8b2764bc66bbf54aeca6074254f7d893bc0",
+  "full_native_review_sha256": "de564c64ee0f03ac1f988f0ae23cfa191336f2c9eb1b7d09b8293db64cd26eb3",
+  "training_updates": 600,
+  "training_environments": 512,
+  "training_seed": 119,
+  "training_task": "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+  "parent_policy": "61",
+  "terminal_checkpoint_only": true,
+  "passed": 151,
+  "attempts": 192,
+  "survivors": 192,
+  "line": {"passed": 0, "attempts": 32, "survivors": 32, "all_failed_cross_track_gates": true},
+  "fixed_commands": {"passed": 151, "attempts": 160, "survivors": 160},
+  "auxiliary_training_domain": {"passed": 493, "attempts": 512, "observations_corruption": false, "reported_gates_recomputed_locally": true, "raw_trace_available": false},
+  "native_tests": {"passed": 1002, "warnings": 50, "seconds": 35.11},
+  "verification": {
+    "all553_inventory_files_and465_frozen_sources_verified": true,
+    "all208_raw_metric_records_and_original_gate_decisions_recomputed": true,
+    "all600_logged_updates_and16_adam_step_increments12000_verified": true,
+    "all512_worlds11_bodies3_backends_mass_com_full_inertia_recomputed": true,
+    "both_property_snapshots_checked": true,
+    "case_counts": [170, 171, 171],
+    "maximum_display_roundtrip_error": 0.0000010000000000287557,
+    "original_gate_flags_exact": true
+  },
+  "observational_drift_analysis": {
+    "quality_mask": "Existing first-episode50Hz traces after1s; unchanged acceptance reports.",
+    "full_box_mixed_line": {
+      "policy61": {"mean_body_lateral_velocity_m_s": -0.00110531, "mean_absolute_cross_track_m": 0.0210530, "mean_base_height_m": 0.18304257},
+      "policy65": {"mean_body_lateral_velocity_m_s": -0.00117167, "mean_absolute_cross_track_m": 0.0229505, "mean_base_height_m": 0.18308138},
+      "policy66": {"mean_body_lateral_velocity_m_s": -0.00572079, "mean_absolute_cross_track_m": 0.0526408, "mean_base_height_m": 0.18292506}
+    },
+    "full_box_mixed_straight": {
+      "policy65_mean_body_lateral_velocity_m_s": -0.000769413,
+      "policy66_mean_body_lateral_velocity_m_s": -0.006717221,
+      "policy65_lateral_velocity_rms_m_s": 0.129265,
+      "policy66_lateral_velocity_rms_m_s": 0.108797
+    },
+    "interpretation": "Same-sign sustained lateral bias also exists in fixed straight commands. Body height remains close. Test a training-only whole-cycle mean penalty while preserving oscillatory weight transfer. Observational evidence, not a completed causal intervention or proof that vision is calibrated."
+  },
+  "archive": {
+    "name": "robust66_inertia_mixture_small_step_20261029.tar.gz",
+    "sha256": "00c969c4ff6778d5b13f605acdbd746e6013617f5a1f56507a2598a858dcd446",
+    "bytes": 168794563,
+    "inventory_files": 553,
+    "github_asset_id": 685924805,
+    "native_full_inventory_verified": true,
+    "local_full_inventory_verified": true,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "Reject promotion. All32 line starts fail cross-track checks, with9 additional fixed-command failures. Retain failures, baseline and all old gates. No independent qualification consumed.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

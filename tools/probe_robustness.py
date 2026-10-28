@@ -36,6 +36,7 @@ def main():
             "DoubleFeet-YawChangeMemoryWalk-v9",
             "DoubleFeet-SoftLandingMemoryWalk-v10",
             "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+            "DoubleFeet-CycleDriftMemoryWalk-v12",
             "DoubleFeet-MemoryRobustWalk-v5",
             "DoubleFeet-MemoryRobustLineFollow-v5",
         ),
@@ -94,7 +95,9 @@ def main():
     if args.output.exists():
         parser.error("Use a fresh output")
     if bool(args.distribution_metadata_directory) != (
-        args.task == "DoubleFeet-InertiaMixtureMemoryWalk-v11"
+        args.task in (
+            "DoubleFeet-InertiaMixtureMemoryWalk-v11", "DoubleFeet-CycleDriftMemoryWalk-v12"
+        )
     ):
         parser.error("The opt-in mixture task requires its three reviewed metadata files")
     payload_metadata = None
@@ -177,6 +180,8 @@ def main():
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
+    if args.task == "DoubleFeet-CycleDriftMemoryWalk-v12":
+        cfg.commands.gait.frequency_hz = (1., 1.)
     cfg.episode_length_s = 20
     cfg.validate()
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):

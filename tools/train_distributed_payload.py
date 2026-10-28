@@ -85,9 +85,25 @@ def main():
     parser.add_argument("--mixture-preflight", type=Path)
     parser.add_argument("--mixture-preflight-sha256")
     parser.add_argument("--previous-fullbox-review", type=Path)
+    parser.add_argument("--cycle-drift", action="store_true")
+    parser.add_argument("--previous-mixture-review", type=Path)
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Fresh safe run name required")
+    if args.cycle_drift != bool(args.previous_mixture_review) or (
+        args.cycle_drift and not args.mixture_preflight
+    ):
+        parser.error("Cycle drift requires reviewed66 and verified mixture construction")
+    if args.cycle_drift:
+        assert sha(args.previous_mixture_review) == (
+            "de564c64ee0f03ac1f988f0ae23cfa191336f2c9eb1b7d09b8293db64cd26eb3"
+        )
+        previous = json.loads(args.previous_mixture_review.read_text())
+        assert previous["passed"] == 151 and previous["attempts"] == previous["survivors"] == 192
+        assert previous["all208_raw_metric_records_recomputed"] and not previous["accepted"]
+        assert sha(args.previous_mixture_review.parent / "manifest.json") == (
+            previous["manifest_sha256"]
+        )
     assert sha(args.contrast_review) == CONTRAST_SHA
     mixture_review = None
     if any((args.mixture_preflight, args.mixture_preflight_sha256, args.previous_fullbox_review)):
@@ -165,6 +181,9 @@ def main():
         with (output / "mixture_preflight_review.json").open("x") as stream:
             json.dump(mixture_review, stream, indent=2, allow_nan=False)
             stream.write("\n")
+    if args.cycle_drift:
+        training_task = "DoubleFeet-CycleDriftMemoryWalk-v12"
+        shutil.copy2(args.previous_mixture_review, output / "previous_mixture_review.json")
     basic, extended = development_cases(assets)
     manifest = dict(
         status="preflight",
@@ -204,6 +223,15 @@ def main():
             "only startup physical distribution is mixed within existing joint domain strata. "
             "No changes to192 original development starts, gates or nominal/random ranges. "
             "Three estimates, not calibrated real inertia bounds.",
+        )
+    if args.cycle_drift:
+        manifest.update(
+            cycle_lateral_drift=True,
+            previous_mixture_review_sha256=sha(args.previous_mixture_review),
+            scope="Same61 parent/seed119/600 updates/512 worlds/startup mixtures as66. "
+            "Only additional reward:50sample mean body-lateral velocity error, scale.003m/s, "
+            "weight-.25, cap25, after a full1Hz cycle. No new actor/critic inputs, "
+            "camera/control/domain changes or gate changes. All192 development starts retained.",
         )
 
     def save():
@@ -313,6 +341,18 @@ def main():
         assert probe["accepted_preflight"] and probe["payload_runtime"]["num_envs"] == 512
         assert probe["payload_runtime"]["all_full_tensors_and_com_verified"]
         manifest["payload_probe_sha256"] = sha(output / "probe_payload_curriculum.json")
+        if args.cycle_drift:
+            run(
+                "probe_cycle_drift",
+                [sys.executable, "-u", "-m", "tools.probe_cycle_drift",
+                 "--checkpoint", str(resume), "--checkpoint-sha256", policy_sha,
+                 "--output", str(output / "probe_cycle_drift.json"),
+                 *[arg for item in settings for arg in ("--override", item)]],
+            )
+            drift = json.loads((output / "probe_cycle_drift.json").read_text())
+            assert drift["accepted_preflight"]
+            assert drift["all512x200_cpu_window_recomputations_passed"]
+            manifest["cycle_drift_probe_sha256"] = sha(output / "probe_cycle_drift.json")
         manifest["status"] = "baseline_evaluation"
         evaluate("before", resume, basic[:1])
         control = json.loads((output / "before_mixed_walk.json").read_text())

@@ -25,6 +25,7 @@ def main():
             "DoubleFeet-YawChangeMemoryWalk-v9",
             "DoubleFeet-SoftLandingMemoryWalk-v10",
             "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+            "DoubleFeet-CycleDriftMemoryWalk-v12",
         ),
     )
     parser.add_argument(
@@ -47,6 +48,7 @@ def main():
             "DoubleFeet-SupportYawMemoryWalk-v7",
             "DoubleFeet-SoftLandingMemoryWalk-v10",
             "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+            "DoubleFeet-CycleDriftMemoryWalk-v12",
         )
     ):
         parser.error("Exploration03 audit requires unchanged v7/v10 research continuation")
@@ -105,6 +107,7 @@ def main():
                 "DoubleFeet-YawChangeMemoryWalk-v9",
                 "DoubleFeet-SoftLandingMemoryWalk-v10",
                 "DoubleFeet-InertiaMixtureMemoryWalk-v11",
+                "DoubleFeet-CycleDriftMemoryWalk-v12",
             ):
                 from doublefeet_rl.gait_math import yaw_tracking_cost
                 from doublefeet_rl.reward_timing import forecast_gait

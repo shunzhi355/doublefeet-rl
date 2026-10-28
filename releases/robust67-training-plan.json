@@ -1,0 +1,33 @@
+{
+  "status": "implemented_pending_native_tests_and_reward_preflight",
+  "previous_review": "releases/robust66-complete-review.json",
+  "previous_full_review_sha256": "de564c64ee0f03ac1f988f0ae23cfa191336f2c9eb1b7d09b8293db64cd26eb3",
+  "parent_policy": "61",
+  "parent_policy_sha256": "32cad65b81fff1414e64730375dceca8d28c2daaccdc09c6345e929c21b7e872",
+  "resume_from66": false,
+  "task": "DoubleFeet-CycleDriftMemoryWalk-v12",
+  "controlled_comparison": "Same61 parent, seed119,600 updates,512 worlds, balanced startup inertia mixture and all existing v7 rewards/domains/control/noise as66. Only one additional reward term.",
+  "additional_reward": {
+    "name": "cycle_lateral_drift",
+    "formula": "min((mean_last50(body_vy-command_vy)/0.003)^2,25), only when moving and50 actual samples accumulated since reset",
+    "weight": -0.25,
+    "policy_dt_s": 0.02,
+    "gait_frequency_hz": 1,
+    "window_samples": 50,
+    "reset": "Clear selected worlds only; never combine samples from separate episodes.",
+    "duplicate_calls": "Cached by common policy tick; no added sample or RNG draw.",
+    "privileged_training_reward_only": true,
+    "new_actor_or_critic_inputs": false,
+    "actual_world_lateral_position_used": false,
+    "camera_parameters_changed": false,
+    "action_correction_added": false,
+    "scope": "Shaping scale, not a measured hardware threshold. First49 samples have no added cost; original acceptance and survival retain their existing masks."
+  },
+  "before_training": ["native full suite", "native exact checkpoint/Adam/LR/exploration audit", "512-world full mass/CoM/inertia/domain mixture preflight", "200 policy ticks x512 worlds CPU independent formula recomputation at native reward time with raw errors/means/costs retained", "original16 full-box policy61 control reproduced"],
+  "post_training": "Same fixed192 original development starts, plus512 auxiliary reported-gate check; no intermediate checkpoint selection.",
+  "no_automatic_continuation_or_promotion": true,
+  "independent3600_unconsumed": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
