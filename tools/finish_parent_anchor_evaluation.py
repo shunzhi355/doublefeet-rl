@@ -34,6 +34,12 @@ def main():
     m = json.loads((out/'manifest.json').read_text())
     assert m['source_commit']=='d472899379a2ec283a9a2efe760cebe08536df43'
     assert m['status']=='error' and len(m['results'])==1
+    receipt_retry = m.get('current_job')=='auxiliary_evaluation'
+    if receipt_retry:
+        assert 'Force receipt directory must stay in this frozen worktree outputs' in (
+            out/'auxiliary_evaluation.log').read_text()
+        assert m['evaluation_continuation']['source_sha256']==(
+            'dae36279948ba108d15bc477dc96e17fd6007b5d1ec6bc10db52840454e3f0fa')
     assert 'Only the retained68 training parent is authorized' in (out/'train.log').read_text()
     assert all(sha(frozen/name)==value for name,value in m['source_hashes'].items())
     tasks = ('DoubleFeet-RealForceCycleWalk-v16','DoubleFeet-ParentAnchoredRealForceWalk-v17')
@@ -58,9 +64,13 @@ def main():
     audit = terminal_checkpoint(parent,checkpoint)
     audit['parent_anchor'] = verify_parent_anchor(checkpoint['parent_anchor_audit'],parent,600)
     assert not (inner_path.parent/'evaluation.json').exists()
-    for source,name in ((out/'manifest.json','pipeline_failure_manifest.json'),
+    copies = ((out/'manifest.json','pipeline_failure_manifest.json'),
                         (inner_path,'inner_failure_manifest.json'),
-                        (Path(__file__),'evaluation_continuation_source.py')):
+                        (Path(__file__),'evaluation_continuation_source.py'))
+    if receipt_retry:
+        copies = ((out/'manifest.json','auxiliary_receipt_failure_manifest.json'),
+                  (Path(__file__),'evaluation_continuation_r2_source.py'))
+    for source,name in copies:
         assert not (out/name).exists()
         shutil.copy2(source,out/name)
     provenance = dict(no_training=True,physical_task_identical=True,
@@ -73,15 +83,25 @@ def main():
                'and native PPO inference loader; frozen training sources remain unchanged.',
         failed_force_receipts={p.name:sha(p) for p in
                               (frozen/'outputs/force_training_receipts').glob('*.json')})
+    if receipt_retry:
+        provenance = m['evaluation_continuation']
+        provenance['receipt_retry'] = dict(no_training=True,
+            source_sha256=sha(__file__),
+            manifest_sha256=sha(out/'auxiliary_receipt_failure_manifest.json'),
+            prior_report_sha256=sha(out/'auxiliary_evaluation.json'),
+            prior_log_sha256=sha(out/'auxiliary_evaluation.log'),
+            reason='Preserve completed auxiliary metrics from failed receipt cleanup; '
+                   'rerun same case with receipt directory under frozen outputs. '
+                   'No containment guard, source, physics, weights or gate is changed.')
     settings = [s for s in m['training_overrides'] if s.startswith('env.')]
     settings = [s if not s.startswith('env.force_receipt_directory=') else
-                'env.force_receipt_directory='+str(out/'auxiliary_force_receipts')
+                'env.force_receipt_directory='+str(frozen/'outputs/auxiliary_force_receipts')
                 for s in settings]
     auxiliary_case = dict(task='DoubleFeet-RealForceCycleWalk-v16',seed=219,num_envs=512,
                           seconds=30,overrides=settings)
     m.update(status='evaluating',candidate=str(candidate),candidate_sha256=sha(candidate),
         terminal_checkpoint_audit=audit,evaluation_continuation=provenance,
-        auxiliary_case=auxiliary_case)
+        auxiliary_case=auxiliary_case,auxiliary_report='auxiliary_evaluation_r2.json')
     m.pop('error',None)
     environment = dict(os.environ,PYTHONPATH=str(frozen/'src')+os.pathsep+str(frozen))
 
@@ -96,10 +116,10 @@ def main():
                            stderr=subprocess.STDOUT,check=True)
 
     try:
-        rp = out/'auxiliary_evaluation.json'
+        rp = out/m['auxiliary_report']
         command = evaluation_command(sys.executable,auxiliary_case,candidate,rp)
         command.remove('--observation-noise')  # retain original auxiliary noise-off scope
-        run('auxiliary_evaluation',command)
+        run('auxiliary_evaluation_r2',command)
         for phase,cases,force in (
             ('after',m['cases'],False),('after_extended',m['extended_cases'],False),
             ('after_force',m['force_cases'],True),

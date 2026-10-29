@@ -304,11 +304,25 @@ def review(run):
         assert failed['status']=='error' and failed['results']==m['results'][:1]
         assert 'Only the retained68 training parent is authorized' in log
         assert not aux_path.exists()
-        aux_path = run/'auxiliary_evaluation.json'
+        retry = continuation['receipt_retry']
+        assert retry['no_training']
+        assert sha(run/'evaluation_continuation_r2_source.py')==retry['source_sha256']==(
+            '4c1b26b604f9d7086bbf2a3039f3be9acd7d59ed33d8221f886fdd6d8349fdb7')
+        assert sha(run/'auxiliary_receipt_failure_manifest.json')==retry['manifest_sha256']
+        assert sha(run/'auxiliary_evaluation.json')==retry['prior_report_sha256']
+        assert sha(run/'auxiliary_evaluation.log')==retry['prior_log_sha256']
+        failed_aux = json.loads((run/'auxiliary_receipt_failure_manifest.json').read_text())
+        assert failed_aux['status']=='error' and failed_aux['current_job']=='auxiliary_evaluation'
+        old_aux = json.loads((run/'auxiliary_evaluation.json').read_text())
+        weights['failed_receipt_auxiliary_diagnostic_only'] = dict(
+            passed=validate_auxiliary(failed_aux['auxiliary_case'],old_aux,m['candidate']),
+            attempts=512,survivors=old_aux['survivors'],receipt_available=False)
+        assert m['auxiliary_report']=='auxiliary_evaluation_r2.json'
+        aux_path = run/m['auxiliary_report']
         aux_case['task']='DoubleFeet-RealForceCycleWalk-v16'
         aux_case['overrides'] = [
             value if not value.startswith('env.force_receipt_directory=') else
-            'env.force_receipt_directory='+str(run/'auxiliary_force_receipts')
+            'env.force_receipt_directory='+str(frozen/'outputs/auxiliary_force_receipts')
             for value in aux_case['overrides']]
         assert m['auxiliary_case']==aux_case
         weights['evaluation_continuation']=continuation
@@ -327,7 +341,7 @@ def review(run):
                     'submitted_impulse_N_s','maximum_submitted_force_N'):
             assert not np.asarray(stopped[key]).any()
         paths.remove(failed_paths[0])
-        auxiliary_receipts = list((run/'auxiliary_force_receipts').glob('*.json'))
+        auxiliary_receipts = list((frozen/'outputs/auxiliary_force_receipts').glob('*.json'))
         assert len(auxiliary_receipts)==1
         paths += auxiliary_receipts
         weights['failed_auxiliary_zero_force_receipt_sha256']=sha(failed_paths[0])
@@ -419,6 +433,7 @@ def main():
             ('_preflight_review.log','preflight_review.log'),
             ('_train_launch.log','training_launcher.log'),
             ('_eval_continuation.log','evaluation_continuation_launcher.log'),
+            ('_eval_continuation_r2.log','evaluation_continuation_r2_launcher.log'),
         )]
     for source_name,target_name in launch_files:
         assert not (run/target_name).exists()
