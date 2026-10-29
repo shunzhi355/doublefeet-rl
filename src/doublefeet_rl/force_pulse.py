@@ -82,6 +82,8 @@ class WorldComForceWriter:
         self.robot, self.pulse = robot, pulse
         self.base = robot.body_names.index('base_link')
         self.last_submitted_step = None
+        self._force_payload = None
+        self._torque_payload = None
 
     def write(self, step):
         if step == self.last_submitted_step:
@@ -91,8 +93,11 @@ class WorldComForceWriter:
             composer = self.robot.instantaneous_wrench_composer
             if composer.active:
                 raise ValueError('Unexpected existing instantaneous wrench provider')
+            # Keep Torch inputs alive through native asynchronous submission.
+            self._force_payload = force[:, None]
+            self._torque_payload = torch.zeros_like(self._force_payload)
             composer.set_forces_and_torques_index(
-                forces=force[:, None], torques=torch.zeros_like(force[:, None]),
+                forces=self._force_payload, torques=self._torque_payload,
                 body_ids=[self.base], is_global=True)
         self.last_submitted_step = step
         return force
