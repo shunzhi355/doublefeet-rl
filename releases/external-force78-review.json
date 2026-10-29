@@ -1,0 +1,19 @@
+{
+  "status": "physical_api_proof_native_local_and_github_verified",
+  "failed_initialization78": {"source_commit": "08179c2c95ce59e0f0b5e0b57b74e050461d1d97", "source_files": 523, "reason": "Diagnostic nominal_fraction1.0 rejected by existing supported[0,.5] guard during initialization, before measurement loop. No force validation claimed.", "archive": {"name": "diag78_external_force_fdt_20261029.tar.gz", "bytes": 32360092, "files": 538, "sha256": "6806ae33d6d3f16db8b0d87bffca1156182081044a15db3185cb54bc9536f5ec", "github_asset_id": 686920729, "native_verified": true, "local_verified": true, "github_digest_and_size_verified": true}},
+  "successful_run": "diag78r2_external_force_fdt_20261029",
+  "source_commit": "f2e407dc2827c26d48b8a707cadc045c2eb09b70",
+  "source_files_verified": 527,
+  "manifest_sha256": "2375af217ea4a5b9662b53bcef9fda565949d92152037524bdb7d0901b51b0e4",
+  "review_sha256": "c1162b1a27e27fc25e0a5de66fbce00b330edeb45a0872f9a5cf187e3745070e",
+  "raw_trace_sha256": "5dcce7d5a548b4d8d2446adeb46297795ed783ba3174570a464bb37156b33fcb",
+  "nominal_fraction": 0.25,
+  "physics": {"environments": 8, "bodies_per_robot": 11, "steps": 175, "physics_dt_s": 0.002, "initial_yaw_rad": 0.7, "force_application": "base_link COM, world frame, no positional torque", "waveform": "OFF25/ON50/OFF50/ON1/OFF49;51ON and124OFF. Axis magnitudes0.5N plus diagonal[0.3,0.4,0] and zero-control world. Up/down included in API proof only.", "minimum_root_height_m": 4.388843059539795, "contact_force_N": 0.0},
+  "verification": {"sum_of_all_body_mass_times_com_velocity_recomputed": true, "maximum_step_momentum_residual_N_s": 0.000000625293059809684, "maximum_cumulative_momentum_residual_N_s": 0.00001295782364341136, "maximum_bound_force_error_N": 0.0000004172325134277344, "bound_torque_N_m": 0.0, "all_other_body_forces_zero": true, "all_off_force_buffers_zero": true, "both_native_state_poststep_force_buffers_zero": true, "long_and_single_tick_pulses_verified": true, "native_and_local_raw_replay": true, "no_learning": true, "no_policy_loaded": true, "no_reset_during_measurement": true},
+  "archive": {"name": "diag78r2_external_force_fdt_20261029.tar.gz", "bytes": 32662229, "files": 550, "sha256": "a74e0a58e981f852db7f74d2bb9f3b87b49b67638959bcc91d75433e3f1f52de", "github_asset_id": 686924373, "native_verified": true, "local_verified": true, "github_digest_and_size_verified": true},
+  "scope": "Known-force free-flight Fdt/OFF-clearing mechanism proof, not contact-disturbance walking acceptance. No locomotion policy has yet been trained with these sustained forces. Original velocity-impulse trials stay labelled. Numerical physics residual tolerances do not change any locomotion gate.",
+  "accepted_preflight": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false
+}
