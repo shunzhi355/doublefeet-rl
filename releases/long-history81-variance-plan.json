@@ -1,5 +1,5 @@
 {
-  "status": "optimizer_initialization_hypothesis_prototype_cpu8_related_tests_passed_native_preflight_pending",
+  "status": "native1095_tests_and_independent_preflight_accepted600_update_training_started",
   "parent_policy": "68",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
   "rejected79_evidence_scope": "Completed mixed/nominal walking groups each0/16 despite16/16 surviving; raw clipping around0.33, speed around0.01m/s, missing swing clearance and large yaw errors. Training mean reward around-21440 and raw-excess term around-607. Finish and preserve all192+aux512 and terminal review before any next PPO. clip_actions is null: no wrapper clipping hidden the raw-excess penalty.",
@@ -10,7 +10,7 @@
   "unchanged": "Same68 parent,2700 actor,208 critic,50-frame history, same neural initialization/old optimizer fields, physical ranges/rewards/curriculum and all original192+aux512 gates. Use frozen76 middle-ROI controller in32 line cases. Terminal checkpoint only. No second attempt substituted for79; both results retained.",
   "requirements_before_ppo": ["Complete79 independent terminal review retained", "Native old/new optimizer-coordinate equality and matching per-feature variance calculation", "Same initial actor outputs/actual physical parameters, independent512x200 history/critic replay and checked2700 export", "Explicit opt-in launcher and review gate; do not silently change79/default helper behavior"],
   "sustained_force_training": false,
-  "training_started": false,
+  "training_started": true,
   "accepted": false,
   "hardware_qualified": false,
   "recovery_enabled": false,

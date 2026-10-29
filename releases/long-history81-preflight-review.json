@@ -1,0 +1,167 @@
+{
+  "status": "preflight_independently_accepted_training_started_not_policy_qualified",
+  "run": "robust81_long_history_variance_seed_20261029",
+  "source_commit": "0c9b076064792e7f278bee0cc23365ee8680447f",
+  "source_files_verified": 535,
+  "native_tests": {
+    "passed": 1095,
+    "warnings": 52,
+    "seconds": 39.97
+  },
+  "parent_policy": "68",
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "expanded_resume_sha256": "093359af09b6c16222f1bbd4b33716a831d29af192c8f65c5f85bd1908a9cbbc",
+  "preflight_manifest_sha256": "e4ccae905c71c4c8848e48c2d956846f007b1dbc5c26ba01a7254a7086fbbb86",
+  "preflight_review_sha256": "c4ecee30076e3df263efaf3e18dbd4d5aa74135abe40e08e542d8f6e22596af9",
+  "independent_preflight_review": {
+    "accepted_preflight": true,
+    "no_optimizer_update": true,
+    "new_actor_variance_seed_independently_recomputed": true,
+    "variance_seed_scope": "Only new actor variances use a heuristic same-feature max5 prior; all old optimizer fields unchanged. This preflight does not prove trained stability.",
+    "actor_history50_hashes_all201_verified": true,
+    "old_actor270_on_same_latest5_outputs_verified": true,
+    "export2700_checked": true,
+    "all201x512x2700_input_values_hash_replayed": true,
+    "maximum_parent_cpu_clipped_request_error": 0.0000011920928955078125,
+    "maximum_export_errors": {
+      "torchscript": 0,
+      "onnx": 0.0000019073486328125
+    },
+    "initial_cuda_rng_paired": true,
+    "initial_pairing_scope": "Compare explicit latest-five projection; original long audit retained. Legacy common_prefix220 is first220 long coordinates and is not an old-v5 frame. CPU initializer RNG may differ due wider actor; no identical training-stream claim.",
+    "preflight_manifest_sha256": "e4ccae905c71c4c8848e48c2d956846f007b1dbc5c26ba01a7254a7086fbbb86",
+    "critic_inputs_raw512x200_recomputed": true,
+    "all512_worlds11_bodies3_backends_properties_recomputed": true,
+    "source_commit": "0c9b076064792e7f278bee0cc23365ee8680447f",
+    "source_files_verified": 535,
+    "source_and_resume_full_embedding_and_optimizer_recomputed": true,
+    "input_scope": "All161 added values independently replayed from raw512x200 buffers; old47 unchanged by inherited config/native test. Read-only contact-history/RNG/native optimizer assertions preserved in the reviewed frozen probe source.",
+    "maximum_input_errors": {
+      "cycle": 4.768371586472142e-8,
+      "requests": 0,
+      "summary": 7.450580596923828e-7,
+      "domain": 7.947285984855057e-8,
+      "contact": 5.262908941983113e-7,
+      "mean": 5.909241736559712e-9,
+      "cost": 0.000019836588375454767
+    },
+    "maximum_inertia_error": 2.4378282614661236e-10,
+    "original16_start_control_pairing": {
+      "actual_domain_equal_except_named_delays": true,
+      "actual_initial_state_equal": true,
+      "full_initial_actor_observation_equal": true,
+      "initial_torch_rng_equal": false,
+      "snapshots_read_only": true
+    },
+    "original16_start_passed": 16,
+    "maximum_raw_metric_error": 9.999999999177334e-7,
+    "unchanged_physics_fields": [
+      "sampled_mu",
+      "mu_range",
+      "mu_split",
+      "lower_mu_cohort",
+      "endpoint_mu_cohort",
+      "pre_endpoint_mu",
+      "loaded_base_masses_kg",
+      "solver_body_masses_kg",
+      "actuator_parameters",
+      "action_delay_steps",
+      "delay_steps",
+      "pre_focus_delay_steps",
+      "nominal_cohort",
+      "imu_action_lag_focus_cohort",
+      "endpoint_lag_cohort",
+      "upper_gyro_lag_cohort",
+      "sampled_delta_v",
+      "rng_sha256",
+      "payload_distribution"
+    ],
+    "file_sha256": {
+      "probe_privileged.json": "295cc92a9d88b7022ef71a19d007f0b7e6e7d9c320470e4665a767007a3247d6",
+      "probe_privileged.npz": "1f951b26750a6b60049ff8bc9d3d03322d77967cbb8e4008e9e518dbc8a63ed2",
+      "probe_payload.json": "8eb4ef45e1e8e8172cf28dd9d9eaf8869df03754cc5da968480b5150009e4bec",
+      "before_mixed_walk.json": "b8f6f4cda670610f3fe11e734a06726cd761303ff321b8af7a8a0ca0bcf0b2dd",
+      "before_mixed_walk_motion.npz": "1d1b993b76e2007564952f0e31ad7f2932580261b798edb5a616c4ad287d1c1e",
+      "native_tests.log": "577e758b2f5ce83fcefd94e583e97c7f37d339ca78a46a5d96cff257de31152c",
+      "parent_export/manifest.json": "eb65762139a98957d3c1059b427730a5075dcb979ece57a0bd50a58cb88c5ae4",
+      "parent_export/actor.pt": "b920e259c842657eec9eb382eb92c8e469a8703699c334f98c698647bbd7c597",
+      "parent_export/actor.onnx": "665a09ad51f3af582ddae46106640232e780bed4e713bafb1bc6ab0726c42f02",
+      "complete77_review.json": "3d2ca3da3cadcc10f2f4e9af03bcf66a166bca318c1e6971dd39556cd8a5ac51",
+      "force78r2_review.json": "c1162b1a27e27fc25e0a5de66fbce00b330edeb45a0872f9a5cf187e3745070e",
+      "complete79_review.json": "496b85b1ff0702a095f55a37e6989035d4c5763f5b9d378b1fc23d47d8cd0e41"
+    },
+    "review_source_sha256": "c3257364a3ab3a31d8266ba07d96ff9a67a30ebc6eb03a24a2892063cd4dce1b",
+    "accepted": false,
+    "hardware_qualified": false
+  },
+  "native_same_latest5_parent_output_maximum_error": 4.76837158203125e-7,
+  "checked_parent_export": {
+    "checkpoint_sha256": "093359af09b6c16222f1bbd4b33716a831d29af192c8f65c5f85bd1908a9cbbc",
+    "contract": "v15_long_history50_2700",
+    "input": {
+      "name": "obs",
+      "shape": [
+        1,
+        2700
+      ],
+      "dtype": "float32"
+    },
+    "output": {
+      "name": "actions",
+      "shape": [
+        1,
+        10
+      ],
+      "dtype": "float32",
+      "semantics": "raw deterministic actor mean"
+    },
+    "files": {
+      "actor.pt": "b920e259c842657eec9eb382eb92c8e469a8703699c334f98c698647bbd7c597",
+      "actor.onnx": "665a09ad51f3af582ddae46106640232e780bed4e713bafb1bc6ab0726c42f02"
+    },
+    "source_sha256": "d64368a071207ff8a3c54e629f0dd8faee752e3b64a46382d07e0bf231a5ef6f",
+    "samples": 513,
+    "seed": 3348,
+    "maximum_absolute_errors": {
+      "copied_mlp": 0,
+      "reloaded_torchscript": 0,
+      "onnx_reference": 0.0000019073486328125
+    },
+    "absolute_tolerance": 0.00001,
+    "relative_tolerance": 0.00001,
+    "versions": {
+      "torch": "2.11.0",
+      "onnx": "1.23.2",
+      "numpy": "2.5.4"
+    },
+    "source_commit": "0c9b076064792e7f278bee0cc23365ee8680447f",
+    "numeric_export_verified": true,
+    "accepted_policy": false,
+    "hardware_qualified": false,
+    "scope": "CPU copied-MLP/TorchScript/ONNX ReferenceEvaluator equivalence on513synthetic inputs, not an OrangePi ONNXRuntime benchmark or behavioral acceptance. Caller must pack the exact history, scale commands, clip/scale/filter actions and apply independent safety checks. No servo/serial/IMU/camera driver included. No stochastic exploration exported."
+  },
+  "training": {
+    "updates": 600,
+    "environments": 512,
+    "rollout_steps": 48,
+    "seed": 119,
+    "learning_rate": 0.000015,
+    "effective_std": 0.03,
+    "stored_std": 0.04,
+    "actor_dimension": 2700,
+    "critic_dimension": 208,
+    "actor_variance_seed": true,
+    "parent": "68",
+    "sustained_force_training": false
+  },
+  "planned_evaluation": {
+    "development_starts": 192,
+    "auxiliary_starts": 512,
+    "original_numeric_gates_unchanged": true,
+    "terminal_checkpoint_only": true
+  },
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

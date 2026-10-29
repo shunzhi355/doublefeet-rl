@@ -1,0 +1,74 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_upload_in_progress",
+  "run": "robust79_long_history50_20261029",
+  "source_commit": "c20049f877c746895b7f3e785382712bae28a7bb",
+  "source_files_verified": 530,
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "candidate_sha256": "757c7b9b6dabc346a0415fa6b1e706b76c57872e7764784d6bc17a59e7bd708f",
+  "manifest_sha256": "b0b60de7a1306dc8e6b51c4e18135a017b8d2229a7fa36403658d9bec75e8e1e",
+  "review_sha256": "496b85b1ff0702a095f55a37e6989035d4c5763f5b9d378b1fc23d47d8cd0e41",
+  "training": {
+    "updates": 600,
+    "num_envs": 512,
+    "rollout_steps": 48,
+    "seed": 119,
+    "learning_rate": 0.000015,
+    "effective_std": 0.03,
+    "stored_std": 0.04,
+    "actor_dimension": 2700,
+    "critic_dimension": 208,
+    "all16_adam_step_increments": 12000
+  },
+  "development": {
+    "passed": 0,
+    "attempts": 192,
+    "survivors": 181
+  },
+  "fixed_commands": {
+    "passed": 0,
+    "attempts": 160,
+    "survivors": 160
+  },
+  "line": {
+    "passed": 0,
+    "attempts": 32,
+    "survivors": 21
+  },
+  "auxiliary": {
+    "passed": 0,
+    "attempts": 512,
+    "survivors": 512,
+    "raw_trace_available": false,
+    "observations_corruption": false
+  },
+  "verification": {
+    "all208_raw_metric_records_recomputed": true,
+    "all_original_gate_decisions_exact": true,
+    "all201x512x2700_actor_inputs_hash_replayed": true,
+    "all513_checked_export_rows_recomputed_locally": true,
+    "all161_added_critic_inputs512x200_recomputed": true,
+    "all512_worlds11_bodies3_backends_two_property_snapshots_recomputed": true,
+    "local_maximum_metric_roundtrip_error": 0.0000010000000000287557,
+    "local_parent_clipped_request_maximum_error": 0.0000010728836059570312,
+    "local_torchscript_maximum_error": 0,
+    "local_onnx_maximum_error": 0.000001430511474609375,
+    "local_verification_source_sha256": "45ae39f46392ed8f8036aa839d43bb870f7b56eb424a34406d0d222b963aa59f",
+    "initial_pairing_scope": "Explicit latest5 projection and CUDA RNG vs68fixed/76lines; wider actor CPU initialization differs. Raw long common_prefix220 retains literal first220 coordinates. Full2700 before/after16 control matches exactly."
+  },
+  "archive": {
+    "name": "robust79_long_history50_20261029.tar.gz",
+    "bytes": 280509914,
+    "files": 629,
+    "sha256": "09a780fa7d45d9a40e93a4d309af56fab8208a9d7584eaa36a675d02f8e371c2",
+    "native_verified": true,
+    "local_verified": true,
+    "github_asset_id": null,
+    "github_digest_and_size_verified": false,
+    "github_upload_session": 20891
+  },
+  "conclusion": "Reject. Zero of192 original development starts pass; widespread raw saturation, slow forward motion and missing swing clearance are a material regression, beyond isolated yaw failures. Preserve all weights and failures. Trial81 restarts from68 and tests only new-coordinate variance initialization. The scalar Adam mechanism is a hypothesis, not a demonstrated unique cause or validated remedy.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
