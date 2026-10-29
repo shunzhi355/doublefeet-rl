@@ -1,13 +1,35 @@
 {
-  "status": "implementation_complete_native_full_tests_and_preflight_required_before_ppo",
+  "status": "600_updates_completed_auxiliary_and_original_suites_evaluating",
   "run": "robust89_parent_anchor_real_force_20261029",
   "task": "DoubleFeet-ParentAnchoredRealForceWalk-v17",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
   "rollback_tag": "retained-best-sim-10687-20261029",
   "motivation": "84 and86 retain survival but regress gait and line quality.86 complete original suite135/192,force-on55/64,auxiliary416/512. Exposed88r2 records actual policy inputs under parent68 and candidate86; its complete independent review is a prerequisite. The teacher penalty is a bounded retention hypothesis, not a proven unique explanation or a deployment guarantee.",
   "only_training_change_vs86": "Add0.05 times mean(((actor_mean-frozen_parent68_mean)/0.03)^2) on original on-policy minibatch inputs. Anchor gradients accumulate after native zero_grad and before native PPO backward/clipping/Adam. Existing symmetry mirror loss0.5, all rewards, full old optimizer states, observation/action interfaces and physical domains are retained. Extra normalized yaw weight stays0.0.",
-  "budget": {"updates": 600, "worlds": 512, "rollout_steps": 48, "seed": 119, "learning_rate": 0.000015, "effective_std": 0.03, "stored_std": 0.04},
-  "physical_scope": {"actual_COM_force_max_N": 0.5, "force_duration_s": 0.1, "force_interval_s": [5,10], "nominal_cohort_fraction": 0.25, "sampled_friction": [0.65,1.1], "load": "The same three existing1kg CoM/inertia estimates; not measured payload inertia", "other_domains": "Same base mass, servo strength/speed/PD, action and observation delays, sensor noise as86"},
+  "budget": {
+    "updates": 600,
+    "worlds": 512,
+    "rollout_steps": 48,
+    "seed": 119,
+    "learning_rate": 1.5e-05,
+    "effective_std": 0.03,
+    "stored_std": 0.04
+  },
+  "physical_scope": {
+    "actual_COM_force_max_N": 0.5,
+    "force_duration_s": 0.1,
+    "force_interval_s": [
+      5,
+      10
+    ],
+    "nominal_cohort_fraction": 0.25,
+    "sampled_friction": [
+      0.65,
+      1.1
+    ],
+    "load": "The same three existing1kg CoM/inertia estimates; not measured payload inertia",
+    "other_domains": "Same base mass, servo strength/speed/PD, action and observation delays, sensor noise as86"
+  },
   "required_checks": [
     "Full native1115 tests, including retained68 optimizer replay and two native20-minibatch updates with unchanged mirror loss",
     "Frozen teacher equals parent68 before and after12s512-world native no-learning preflight",
@@ -21,5 +43,14 @@
   "accepted": false,
   "hardware_qualified": false,
   "recovery_enabled": false,
-  "independent3600_unconsumed": true
+  "independent3600_unconsumed": true,
+  "source_commit": "d472899379a2ec283a9a2efe760cebe08536df43",
+  "source_files": 602,
+  "native_tests_passed": 1115,
+  "preflight_review_sha256": "1c3509d126c61190dfba1353c18df94f259f7164226ddcf10c2fd807a0abd4f9",
+  "candidate_sha256": "21045cb54098bd46263446fed1f08c54c6c3b7ac46595fcadb494bab0440373a",
+  "training_complete": true,
+  "evaluation_complete": false,
+  "evaluation_note": "Original auxiliary v17 inference rejected terminal26964 because its training-only loader requires parent26365. The600-update checkpoint and original failure manifests/logs are retained. Evaluation-only continuation uses v16 for auxiliary: identical physical class/config, agent equal except training regularizer, native full checkpoint inference. No optimizer updates repeated, no original suite/gate changes.",
+  "evaluation_continuation_source_sha256": "dae36279948ba108d15bc477dc96e17fd6007b5d1ec6bc10db52840454e3f0fa"
 }

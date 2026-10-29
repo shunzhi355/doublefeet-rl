@@ -19,6 +19,7 @@ from tools.audit_feedback_timing import compare_initial
 from tools.compare_auxiliary52 import validate_auxiliary
 from tools.contact_force_cases import contact_force_cases
 from tools.learning_rate_checks import assert_exact_tree
+from tools.parent_anchor_checks import verify_parent_anchor
 from tools.refine_payload import assess
 from tools.review_contact_force import review_force
 from tools.review_motion_scores import compare_metrics, load_trace, recompute
@@ -101,6 +102,27 @@ def totals(rows):
     return {key:sum(row[key] for row in rows) for key in ('passed','attempts','survivors')}
 
 
+def review_anchor_losses(run, candidate):
+    from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+
+    files = list(Path(candidate).parent.glob('events.out.tfevents*'))
+    assert len(files)==1
+    events = EventAccumulator(str(files[0]),size_guidance={'scalars':0}).Reload()
+    values = {}
+    for name in ('parent_anchor_normalized_mse','parent_anchor_weighted'):
+        rows = events.Scalars('Loss/'+name)
+        assert [row.step for row in rows]==list(range(26365,26965))
+        values[name] = np.asarray([row.value for row in rows])
+        assert np.isfinite(values[name]).all() and (values[name]>=0).all()
+    mse,weighted = values.values()
+    np.testing.assert_allclose(weighted,.05*mse,rtol=2e-7,atol=1e-10)
+    assert mse.max()>0
+    return dict(events_path=str(files[0].relative_to(run)),events_sha256=sha(files[0]),
+        updates=600,coefficient=.05,all_finite_nonnegative=True,
+        coefficient_relation_verified=True,normalized_mse_mean=float(mse.mean()),
+        normalized_mse_last=float(mse[-1]),normalized_mse_max=float(mse.max()))
+
+
 def review(run):
     run = Path(run).resolve()
     root,frozen = run.parent.parent,run/'frozen'
@@ -111,15 +133,20 @@ def review(run):
             564,1104,'2e3227d14f15dc43b507276ba88d3f4ceef81a2be567586018bff14c8c22dea0',None),
         '51e6115d7bab9e5bbaf9ea8c4e705e2fc1132b86': (
             584,1106,'aacd0127b67539c78e751ead28cd4bf536d9a746ed5070315e9fa6170868a107',0.),
+        'd472899379a2ec283a9a2efe760cebe08536df43': (
+            602,1115,'1c3509d126c61190dfba1353c18df94f259f7164226ddcf10c2fd807a0abd4f9',0.),
     }
     assert m['source_commit'] in profiles
     source_count,test_count,preflight_digest,yaw_variant = profiles[m['source_commit']]
+    anchored = m['source_commit']=='d472899379a2ec283a9a2efe760cebe08536df43'
     assert len(m['source_hashes']) == source_count
     assert all(sha(frozen/name)==digest for name,digest in m['source_hashes'].items())
     assert f'{test_count} passed, 52 warnings' in (run/'native_tests.log').read_text()
     assert (m['iterations'],m['training_num_envs'],m['rollout_steps'],m['training_seed']) == (
         600,512,48,119)
-    assert m['training_task'] == 'DoubleFeet-RealForceCycleWalk-v16'
+    assert m['training_task'] == ('DoubleFeet-ParentAnchoredRealForceWalk-v17' if anchored
+                                  else 'DoubleFeet-RealForceCycleWalk-v16')
+    assert m.get('parent_anchor_enabled',False)==anchored
     assets = frozen/'outputs/payload63_estimates'
     assert (m['cases'],m['extended_cases']) == evaluation_cases(assets)
     assert m['force_cases'] == contact_force_cases(assets)
@@ -128,7 +155,7 @@ def review(run):
         'env.rewards.cycle_lateral_drift.weight=-1.0',
         'env.force_receipt_directory='+str(frozen/'outputs/force_training_receipts')]
     if yaw_variant is not None:
-        assert m['uniform_yaw_weight']==yaw_variant==0. and m['native_tests_passed']==1106
+        assert m['uniform_yaw_weight']==yaw_variant==0. and m['native_tests_passed']==test_count
         expected_settings.append('env.rewards.normalized_body_yaw.weight='+str(yaw_variant))
     assert m['training_overrides']==expected_settings
     assert sha(run/'preflight_review.json')==m['preflight_review_sha256']==preflight_digest
@@ -160,8 +187,17 @@ def review(run):
             assert_exact_tree(parent[key],value)
     weights = review_checkpoint(parent,candidate)
     recorded = m['terminal_checkpoint_audit']
-    assert recorded == dict(iteration_increment=599,all16_adam_step_increments=12000,
+    expected_audit = dict(iteration_increment=599,all16_adam_step_increments=12000,
         actor_dimension=270,critic_dimension=47,stored_std=.04,learning_rate=1.5e-5)
+    if anchored:
+        assert preflight['parent_anchor_preflight_verified']
+        for key in ('parent_anchor_before','parent_anchor_after'):
+            verify_parent_anchor(probe[key],parent,0)
+        expected_audit['parent_anchor'] = verify_parent_anchor(
+            candidate['parent_anchor_audit'],parent,600)
+        weights['parent_anchor'] = expected_audit['parent_anchor']
+        weights['parent_anchor_losses'] = review_anchor_losses(run,m['candidate'])
+    assert recorded == expected_audit
     log = (run/'train.log').read_text(errors='replace')
     logged_iterations = [int(i) for i in re.findall(r'Learning iteration\s+(\d+)/26965',log)]
     assert logged_iterations == list(range(26365,26965))
@@ -246,16 +282,55 @@ def review(run):
     assert totals(line)['attempts']==32 and totals(fixed)['attempts']==160
     inner_path = frozen/'outputs/iterations'/run.name/'manifest.json'
     inner = json.loads(inner_path.read_text())
-    assert inner['status']=='awaiting_analysis' and inner['checkpoint']==m['candidate']
+    assert inner['checkpoint']==m['candidate']
+    assert inner['status']==('error' if anchored else 'awaiting_analysis')
     assert (inner['task'],inner['iterations'],inner['num_envs'],inner['seed'],
             inner['eval_num_envs']) == (m['training_task'],600,512,119,512)
     aux_path = inner_path.parent/'evaluation.json'
-    aux = json.loads(aux_path.read_text())
     aux_case = dict(task=m['training_task'],seed=219,num_envs=512,seconds=30,
         overrides=[value for value in m['training_overrides'] if value.startswith('env.')])
+    if anchored:
+        continuation = m['evaluation_continuation']
+        assert continuation['no_training'] and continuation['physical_task_identical']
+        assert continuation['agent_equal_except_training_regularizer']
+        assert sha(run/'train.log')==continuation['original_training_log_sha256']
+        assert sha(run/'pipeline_failure_manifest.json')==continuation['original_manifest_sha256']
+        assert sha(inner_path)==sha(run/'inner_failure_manifest.json')==(
+            continuation['original_inner_manifest_sha256'])
+        assert sha(run/'evaluation_continuation_source.py')==continuation['source_sha256']
+        assert continuation['source_sha256']==(
+            'dae36279948ba108d15bc477dc96e17fd6007b5d1ec6bc10db52840454e3f0fa')
+        failed = json.loads((run/'pipeline_failure_manifest.json').read_text())
+        assert failed['status']=='error' and failed['results']==m['results'][:1]
+        assert 'Only the retained68 training parent is authorized' in log
+        assert not aux_path.exists()
+        aux_path = run/'auxiliary_evaluation.json'
+        aux_case['task']='DoubleFeet-RealForceCycleWalk-v16'
+        aux_case['overrides'] = [
+            value if not value.startswith('env.force_receipt_directory=') else
+            'env.force_receipt_directory='+str(run/'auxiliary_force_receipts')
+            for value in aux_case['overrides']]
+        assert m['auxiliary_case']==aux_case
+        weights['evaluation_continuation']=continuation
+    aux = json.loads(aux_path.read_text())
     aux_pass = validate_auxiliary(aux_case,aux,m['candidate'])
     paths = list((frozen/'outputs/force_training_receipts').glob('*.json'))
     assert len(paths)==2
+    if anchored:
+        assert {p.name:sha(p) for p in paths}==continuation['failed_force_receipts']
+        failed_paths = [p for p in paths if json.loads(p.read_text())['final_counter']==0]
+        assert len(failed_paths)==1
+        stopped = json.loads(failed_paths[0].read_text())
+        assert stopped['install_counter'] is None and stopped['callback_cleanup_restored']
+        assert stopped['events']==stopped['resets']==[]
+        for key in ('scheduled_pulses','submitted_force_ticks','cancelled_active_pulses',
+                    'submitted_impulse_N_s','maximum_submitted_force_N'):
+            assert not np.asarray(stopped[key]).any()
+        paths.remove(failed_paths[0])
+        auxiliary_receipts = list((run/'auxiliary_force_receipts').glob('*.json'))
+        assert len(auxiliary_receipts)==1
+        paths += auxiliary_receipts
+        weights['failed_auxiliary_zero_force_receipt_sha256']=sha(failed_paths[0])
     receipts = [review_submission_receipt(path,frozen,json.loads(path.read_text())['final_counter'])
                 for path in paths]
     assert sorted(r['physics_ticks'] for r in receipts)==[15000,288000]
@@ -297,7 +372,8 @@ def review(run):
               'and auxiliary receipts are aggregate submitted-force evidence only, supported '
               'by the separate native12s preflight. Auxiliary512 has no raw motion trace/no '
               'actor noise. Wider physical/outer-sensor differences, frozen independent '
-              'qualification and get-up remain open; no automatic promotion.')
+              'qualification remain open; fallen get-up is cancelled by user; '
+              'no automatic promotion.')
 
 
 def main():
@@ -325,13 +401,26 @@ def main():
     control86 = result['source_commit']=='51e6115d7bab9e5bbaf9ea8c4e705e2fc1132b86'
     prefix = '/tmp/doublefeet_force86' if control86 else '/tmp/doublefeet_realforce84r2'
     review_log = '_preflight_review.log' if control86 else '_preflight_review_v2.log'
-    for source_name,target_name in (
+    launch_files = (
         (prefix+'_preflight_launch.sh','preflight_launch.sh'),
         (prefix+'_train_launch.sh','training_launch.sh'),
         (prefix+'_preflight_launch.log','preflight_launcher.log'),
         (prefix+'_train_launch.log','training_launcher.log'),
         (prefix+review_log,'preflight_review.log' if control86 else 'preflight_review_v2.log'),
-    ):
+    )
+    if result['source_commit']=='d472899379a2ec283a9a2efe760cebe08536df43':
+        prefix = '/tmp/doublefeet_anchor89'
+        launch_files = [(prefix+suffix,target) for suffix,target in (
+            ('_pipeline_checked.sh','pipeline_launch.sh'),
+            ('_pipeline.log','pipeline_launcher.log'),
+            ('_native_tests.log','native_test_launcher.log'),
+            ('_drift88_review.log','drift88_review_launcher.log'),
+            ('_preflight_launch.log','preflight_launcher.log'),
+            ('_preflight_review.log','preflight_review.log'),
+            ('_train_launch.log','training_launcher.log'),
+            ('_eval_continuation.log','evaluation_continuation_launcher.log'),
+        )]
+    for source_name,target_name in launch_files:
         assert not (run/target_name).exists()
         shutil.copy2(source_name,run/target_name)
     shutil.copy2(__file__,run/'independent_review_source.py')
