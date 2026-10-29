@@ -1,0 +1,82 @@
+{
+  "status": "native128_gate_rows_and8_contact_force_traces_independently_reviewed_archived_local_transfer_pending",
+  "run": "diag83_parent68_ground_force_pairs_20261029",
+  "source_commit": "d789d90b30d0bcf78a0815d384698f6764479eb1",
+  "source_files_verified": 554,
+  "native_tests": {
+    "passed": 1100,
+    "warnings": 52,
+    "seconds": 40.58
+  },
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "manifest_sha256": "33a698ef9c998020c4b028c465dd5641651fa4d4cdff9cf093824980d3cb8ec4",
+  "review_sha256": "2a7eb92e1dfaaef36cdbb167f1a82bee37a311e9ea8886a96e0322dd42efe922",
+  "totals": {
+    "off": {
+      "passed": 60,
+      "attempts": 64,
+      "survivors": 64
+    },
+    "on": {
+      "passed": 60,
+      "attempts": 64,
+      "survivors": 64
+    }
+  },
+  "failures": {
+    "off": {
+      "yaw_rate_rmse_rad_s": 4
+    },
+    "on": {
+      "yaw_rate_rmse_rad_s": 4
+    },
+    "same_failed_starts_in_all_four_pairs": true,
+    "new_failed_starts": 0,
+    "resolved_starts": 0
+  },
+  "physical": {
+    "physics_dt_s": 0.002,
+    "policy_dt_s": 0.02,
+    "force_max_N": 0.5,
+    "duration_s": 0.1,
+    "pulse_times_s": [
+      10,
+      20
+    ],
+    "nonzero_force_on_ground_samples": 5600,
+    "maximum_bound_force_error_N": 5.364418029785156e-7,
+    "maximum_first_episode_normal_force_N": 177.8219451904297,
+    "maximum_after1s_normal_force_N": 56.30359649658203,
+    "maximum_force_time_s": 0.022,
+    "maximum_force_body": "right_foot",
+    "maximum_joint_velocity_rad_s": 4.755828380584717,
+    "maximum_modeled_motor_effort_Nm": 0.9494140148162842,
+    "reset_events": 0
+  },
+  "verification": {
+    "all128_original_gate_rows_recomputed": true,
+    "all8x15000_force_waveform_mask_binding_and_motor_cap_rows_recomputed": true,
+    "all_initial_physical_actor_rng_pairs_exact": true,
+    "registered_old_root_velocity_push_absent": true,
+    "maximum_metric_roundtrip_error": 0.0000010000000000287557,
+    "first_failing_physics_step_retained_by_collector": true,
+    "scope": "All128 starts survive, so this ground-contact matrix has no reset episode. Native actual selected-reset cancellation was independently tested in80;83 does not newly exercise it."
+  },
+  "archive": {
+    "name": "diag83_parent68_ground_force_pairs_20261029.tar.gz",
+    "bytes": 257378300,
+    "files": 609,
+    "sha256": "1146d49f85d4a3f9cdab9b50eb4afd4bd7758d956a6c272241308c7d66dd78fe",
+    "native_verified": true,
+    "local_verified": false,
+    "github_digest_and_size_verified": false,
+    "local_transfer_in_progress": true
+  },
+  "conclusion": "Audited small COM-force path works during ground contact without new/resolved failed starts in these four exposed paired seeds. Both members still fail the same four yaw-RMS starts. This is not a force-trained policy, broader perturbation guarantee or frozen independent qualification. Preserve startup22ms force spike and all failures; next controlled training proposal adds actual-force domain and dense normalized body-yaw cost.",
+  "accepted_preflight": true,
+  "no_learning": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

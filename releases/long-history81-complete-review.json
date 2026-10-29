@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_local_review_archive_verified_github_upload_in_progress",
+  "status": "complete_rejected_native_local_and_github_review_archive_verified",
   "run": "robust81_long_history_variance_seed_20261029",
   "source_commit": "0c9b076064792e7f278bee0cc23365ee8680447f",
   "source_files_verified": 535,
@@ -61,8 +61,8 @@
     "files": 635,
     "native_verified": true,
     "local_verified": true,
-    "github_digest_and_size_verified": false,
-    "github_upload_in_progress": true
+    "github_digest_and_size_verified": true,
+    "github_asset_id": 687264244
   },
   "conclusion": "Reject. Variance initialization avoided79's saturation collapse but153/192 is still worse than the retained separate68fixed/76line reference reports. Failures include yaw, speed and swing clearance. Keep all failures and the terminal checkpoint; do not continue from81 or promote the2700 contract. Next validate ground-contact actual forces using68 with its original270-input actor. This does not prove a unique cause for79 or meet full sim2real qualification.",
   "accepted": false,

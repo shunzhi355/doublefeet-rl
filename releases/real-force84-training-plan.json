@@ -1,0 +1,26 @@
+{
+  "status": "design_after_independent83_contact_force_proof_not_implemented_or_started",
+  "evidence": "83 OFF60/64 and ON60/64; all128 complete30s. The same four starts fail yaw-RMS in both members; no new/resolved failed start. All5600 nonzero force samples occur with ground contact. Audited500Hz bindings and unchanged old128 numerical gate rows support moving to real-force training, not policy acceptance.",
+  "parent_policy": "68",
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "contract": "Retain original270-input actor/47-input critic, measurable old inputs and previous issued-action history. Do not continue from rejected77/79/81 or promote their wider contracts.",
+  "proposed_training_changes": [
+    "Explicit opt-in force task based on the inherited three-inertia cycle-drift mixture; replace old root-velocity impulses with audited world-frame base-COM planar force pulses. Bound magnitude<=0.5N, duration100ms, interval5..10s; preserve nominal cohort. Install audited physics-clock writer lazily after native construction, cancel selected pulses before SDK reset, and restore callbacks explicitly at environment close. No root-velocity writer in the new disturbance term.",
+    "Add a bounded dense body-yaw error cost aligned to the unchanged RMS gate: min(((body_z_rate-command_z_rate)/0.06)^2,25), initial weight-0.5. Use ground-truth state only as a training reward; actor inputs stay measurable. This proposed objective is motivated by repeated yaw-only failures and is a hypothesis, not a proven remedy. Keep existing reward terms and record both declared interventions; no single-cause claim."
+  ],
+  "planned_budget": {"updates": 600, "num_envs": 512, "rollout_steps": 48, "seed": 119, "learning_rate": 0.000015, "effective_std": 0.03, "stored_std": 0.04},
+  "required_before_ppo": [
+    "Native source/config tests and reviewed83 immutable evidence retained",
+    "Native full checkpoint/old optimizer load, exact270/47 contract and declared-only task changes",
+    "At least12s no-learning512-world preflight so interval forces actually fire; capture sampled force,500Hz binding/tick/cancellation/active evidence and actual material/load/servo/delay properties. Four seconds would miss the5..10s interval and is insufficient.",
+    "Independent raw review, numerical limits, zero old root-push provider and explicit callback cleanup before launch"
+  ],
+  "planned_evaluation": "Terminal checkpoint only. Retain all original192 development starts and512 auxiliary starts, plus the explicit83 paired128-start force cases; preserve failures and exact gates. Wider-force cases across all three inertia estimates, friction/material, initial/load/actuator and outer camera/attitude-estimator differences remain required before final frozen independent qualification.",
+  "contact_observation": "83 raw per-body force maximum177.821945N occurs at22ms startup on right_foot; after1s maximum56.303596N. These are500Hz modeled samples including startup, not calibrated structural loads or continuous-time maxima. Retain and analyze startup rather than silently removing it.",
+  "remaining_full_goal": "This controlled force/yaw trial alone would not finish sim2real delivery. Broader physical/sensor domains, frozen independent3600 qualification, deployment-scope artifacts and independent get-up feasibility remain open; finite failed get-up searches are not proof of impossibility.",
+  "training_started": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
