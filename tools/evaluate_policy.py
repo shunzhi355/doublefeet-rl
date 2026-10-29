@@ -35,11 +35,27 @@ def main():
                         help="Copy camera/renderer pose caches and SDK clocks; diagnostic only")
     parser.add_argument("--weight-transfer-probe", action="store_true")
     parser.add_argument("--probe-roll", type=float, default=0.10)
+    parser.add_argument("--contact-force-mode", choices=("off", "on"),
+                        help="Explicit paired diagnostic only; preserve original numeric gates")
+    parser.add_argument("--contact-force-trace", type=Path,
+                        help="Fresh500Hz .npz sibling for the explicit contact-force diagnostic")
     args = parser.parse_args()
     if args.seconds <= 1 or args.num_envs < 1:
         parser.error("Need seconds > 1 and at least one environment")
     if args.output.exists():
         parser.error("Refusing to overwrite an existing evaluation")
+    if bool(args.contact_force_mode) != bool(args.contact_force_trace):
+        parser.error("Contact-force mode and trace must be supplied together")
+    if args.contact_force_mode:
+        from tools.motion_trace import validate_destination
+
+        validate_destination(args.contact_force_trace, args.output)
+        if (args.task != 'DoubleFeet-MemoryRobustWalk-v5' or args.seconds != 30
+                or args.num_envs != 16 or not args.checkpoint or not args.observation_noise
+                or not args.initial_state_audit or not args.motion_trace
+                or args.contact_force_trace.resolve() == args.motion_trace.resolve()):
+            parser.error('Contact-force diagnostics require checkpoint,v5 mixed walk,16 worlds,30s, '
+                         'actor noise,initial audit and separate policy/physics traces')
     if args.motion_trace:
         from tools.motion_trace import FRAME_WIDTHS, validate_destination
 
@@ -91,6 +107,8 @@ def main():
     cfg.seed = args.seed
     cfg.observations.policy.enable_corruption = args.observation_noise
     cfg.episode_length_s = args.seconds + 1  # don't mistake timeout for full-lap success
+    if args.contact_force_mode and cfg.events.push_robot is not None:
+        parser.error('Disable old root-velocity pushes explicitly for both contact-force members')
     is_line = "LineFollow" in args.task
     steps = math.ceil(args.seconds / (cfg.sim.dt * cfg.decimation))
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -100,6 +118,7 @@ def main():
         args.camera_trace_dir.mkdir(parents=True, exist_ok=False)
     with launch_simulation(cfg, {"visualizer": None, "visualizer_explicit": True}):
         wrapped = RslRlVecEnvWrapper(gym.make(args.task, cfg=cfg), clip_actions=agent.clip_actions)
+        contact_audit = None
         try:
             env = wrapped.unwrapped
             policy = None
@@ -212,6 +231,11 @@ def main():
             history = {name: [] for name in names}
             camera_trace, next_trace_time = [], 0.0
             max_applied_target_step = 0.0
+            force_receipt = None
+            if args.contact_force_mode:
+                from tools.contact_force_trace import ContactForceTrace
+
+                contact_audit = ContactForceTrace(env, args.contact_force_mode).__enter__()
             with torch.inference_mode():
                 for step in range(steps):
                     alive_before = active.clone()
@@ -224,6 +248,8 @@ def main():
                             gait.phase, gait.command[:, 1], roll_amplitude=args.probe_roll
                         )
                         raw = (targets - action._offset) / action._scale
+                    if contact_audit is not None:
+                        contact_audit.before_step(step, active)
                     obs, reward, dones, _ = wrapped.step(raw)
                     if not torch.isfinite(obs["policy"]).all() or not torch.isfinite(reward).all():
                         raise RuntimeError("Nonfinite evaluation state")
@@ -405,6 +431,9 @@ def main():
                         print(f"EVAL {step + 1}/{steps}: alive={active.sum().item()}", flush=True)
                     if not active.any():
                         break
+            if contact_audit is not None:
+                force_receipt = contact_audit.export(args.contact_force_trace)
+                contact_audit.close()
             h = {name: torch.stack(value) for name, value in history.items()}
             mask = h.pop("mask")
             sampled = {name: value[mask] for name, value in h.items()}
@@ -595,6 +624,8 @@ def main():
                 report["disturbance_scope"] = "Planar velocity impulses; not fallen get-up"
             if initial_domain is not None:
                 report["initial_domain"] = initial_domain
+            if force_receipt is not None:
+                report['contact_force_diagnostic'] = force_receipt
             if initial_audit is not None:
                 report["initial_state_audit"] = initial_audit
             if policy_loading is not None:
@@ -628,7 +659,17 @@ def main():
                 )
             print("EVAL_REPORT", json.dumps(report, indent=2), flush=True)
         finally:
-            wrapped.close()
+            try:
+                if contact_audit is not None:
+                    try:
+                        if (not args.contact_force_trace.exists()
+                                and contact_audit.observer.records['active']):
+                            contact_audit.export(args.contact_force_trace,
+                                                 status='incomplete_evaluator_error')
+                    finally:
+                        contact_audit.close()
+            finally:
+                wrapped.close()
 
 
 if __name__ == "__main__":
