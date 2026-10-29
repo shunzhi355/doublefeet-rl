@@ -106,7 +106,16 @@ def review(run):
     np.testing.assert_allclose(r['submitted_impulse_N_s'],impulse,rtol=0,atol=1e-6)
     assert raw['yaw_error'].shape == raw['yaw_weighted_cost'].shape == (600,512)
     expected_yaw = -.5*np.minimum((raw['yaw_error'].astype(np.float64)/.06)**2,25)
-    np.testing.assert_allclose(raw['yaw_weighted_cost'],expected_yaw,rtol=0,atol=2e-6)
+    # The native reward uses CUDA float32 division, including the manager's
+    # multiply-by-dt/divide-by-dt. Replay those primitives independently of the
+    # reward implementation and require exact equality, rather than comparing
+    # CUDA reciprocal arithmetic to an arbitrarily tight float64 tolerance.
+    assert raw['yaw_error'].dtype == raw['yaw_weighted_cost'].dtype == np.float32
+    assert torch.cuda.is_available(), 'Native CUDA arithmetic replay required'
+    with torch.inference_mode():
+        error = torch.as_tensor(raw['yaw_error'],device='cuda')
+        replay_yaw = torch.clamp(torch.square(error/.06),max=25.)*(-.5)*.02/.02
+        np.testing.assert_array_equal(raw['yaw_weighted_cost'],replay_yaw.cpu().numpy())
     assert raw['motor_effort'].shape == raw['motor_effort_limit'].shape == (600,512,10)
     assert np.all(np.abs(raw['motor_effort']) <= raw['motor_effort_limit']+1e-5)
     specs = load_specs(run/'frozen/outputs/payload63_estimates')
@@ -161,6 +170,8 @@ def review(run):
         scheduled_nonzero_pulses=int(scheduled.sum()),nonzero_submitted_robot_ticks=int(ticks.sum()),
         maximum_binding_error_N=float(np.abs(raw['bound_force']-raw['requested_force']).max()),
         maximum_dense_yaw_error=float(np.abs(raw['yaw_weighted_cost']-expected_yaw).max()),
+        dense_yaw_cuda_float32_replay_exact=True,
+        dense_yaw_float64_difference_is_diagnostic_only=True,
         maximum_control_metric_roundtrip_error=error,source_commit=m['source_commit'],
         analysis_source_sha256=sha(__file__),accepted=False,hardware_qualified=False)
 
