@@ -106,25 +106,38 @@ def review(run):
     root,frozen = run.parent.parent,run/'frozen'
     m = json.loads((run/'manifest.json').read_text())
     assert m['status'] == 'awaiting_analysis' and len(m['results']) == 23
-    assert m['source_commit'] == '24eb21137bda9d63020419d31d4d4fb36eeebe82'
-    assert len(m['source_hashes']) == 564
+    profiles = {
+        '24eb21137bda9d63020419d31d4d4fb36eeebe82': (
+            564,1104,'2e3227d14f15dc43b507276ba88d3f4ceef81a2be567586018bff14c8c22dea0',None),
+        '51e6115d7bab9e5bbaf9ea8c4e705e2fc1132b86': (
+            584,1106,'aacd0127b67539c78e751ead28cd4bf536d9a746ed5070315e9fa6170868a107',0.),
+    }
+    assert m['source_commit'] in profiles
+    source_count,test_count,preflight_digest,yaw_variant = profiles[m['source_commit']]
+    assert len(m['source_hashes']) == source_count
     assert all(sha(frozen/name)==digest for name,digest in m['source_hashes'].items())
-    assert '1104 passed, 52 warnings' in (run/'native_tests.log').read_text()
+    assert f'{test_count} passed, 52 warnings' in (run/'native_tests.log').read_text()
     assert (m['iterations'],m['training_num_envs'],m['rollout_steps'],m['training_seed']) == (
         600,512,48,119)
     assert m['training_task'] == 'DoubleFeet-RealForceCycleWalk-v16'
     assets = frozen/'outputs/payload63_estimates'
     assert (m['cases'],m['extended_cases']) == evaluation_cases(assets)
     assert m['force_cases'] == contact_force_cases(assets)
-    assert m['training_overrides'] == setup(assets/'centered_full_box.usd')[1]+[
+    expected_settings = setup(assets/'centered_full_box.usd')[1]+[
         'env.events.payload_distribution.params.metadata_directory='+str(assets),
         'env.rewards.cycle_lateral_drift.weight=-1.0',
         'env.force_receipt_directory='+str(frozen/'outputs/force_training_receipts')]
-    assert sha(run/'preflight_review.json') == m['preflight_review_sha256'] == (
-        '2e3227d14f15dc43b507276ba88d3f4ceef81a2be567586018bff14c8c22dea0')
+    if yaw_variant is not None:
+        assert m['uniform_yaw_weight']==yaw_variant==0. and m['native_tests_passed']==1106
+        expected_settings.append('env.rewards.normalized_body_yaw.weight='+str(yaw_variant))
+    assert m['training_overrides']==expected_settings
+    assert sha(run/'preflight_review.json')==m['preflight_review_sha256']==preflight_digest
     preflight = json.loads((run/'preflight_review.json').read_text())
     assert preflight['accepted_preflight'] and preflight['no_optimizer_update']
     assert preflight['dense_yaw_cuda_float32_replay_exact']
+    if yaw_variant is not None:
+        assert preflight['declared_yaw_variant_verified']
+        assert preflight['uniform_yaw_weight']==yaw_variant
     for key in ('all512x6000_force_ticks_recomputed',
         'all512_worlds11_bodies3_backends3_property_snapshots_recomputed',
         'loaded_model_and_optimizer_before_after_recomputed',
@@ -261,6 +274,7 @@ def review(run):
         manifest_sha256=sha(run/'manifest.json'),candidate_sha256=m['candidate_sha256'],
         source_commit=m['source_commit'],source_files_verified=len(m['source_hashes']),
         training_task=m['training_task'],actor_dimension=270,training_critic_dimension=47,
+        uniform_yaw_weight=m.get('uniform_yaw_weight',-.5),
         evaluation_loading='Matching270/47 native full actor/critic/optimizer load; '
             'inference then uses the actor without optimizer updates. Optional actor-only '
             'report annotation is absent, as required by the frozen loader source.',
