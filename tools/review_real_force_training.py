@@ -247,8 +247,13 @@ def review(run):
     assert not (root/'outputs/robust_holdout_3600_claim.json').exists()
     failures = {}
     for group,rows in (('development',development),('force',forces)):
-        failures[group] = dict(Counter(reason for row in rows for score in row['per_environment']
-            for key in ('stage_failures','line_failures') for reason in score.get(key,[])))
+        reasons = Counter()
+        for row in rows:
+            for score in row['per_environment']:
+                reasons.update(score['stage_failures'])
+                if row['line']:
+                    reasons.update(score['line_failures'])
+        failures[group] = dict(reasons)
     force_totals = {mode:totals([r for r in forces if r['mode']==mode]) for mode in ('off','on')}
     return dict(status='terminal600_updates_original192_and_force128_starts_recomputed',
         manifest_sha256=sha(run/'manifest.json'),candidate_sha256=m['candidate_sha256'],
