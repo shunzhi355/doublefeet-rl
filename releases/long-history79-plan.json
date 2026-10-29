@@ -1,0 +1,26 @@
+{
+  "status": "pure_history_packer_mirror_and_checkpoint_embedding_local4_tests_passed_native_integration_pending",
+  "parent_policy": "68",
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "rationale": "77 already fails original development gates: exposed point-estimate straight13/16,positive15/16,negative11/16,line2/8. A wider training-only critic has not solved these cases. Finish and preserve all77 outcomes before choosing a training continuation. Test whether more causal actor history helps infer delayed response/inertia; this is a hypothesis, not a claimed diagnosis or improvement.",
+  "actor": {"input_dimension": 2700, "history_samples": 50, "policy_rate_hz": 50, "term_dimensions": [3,3,3,10,10,10,3,2,10], "layout": "Nine term-major blocks; oldest-to-newest within each term. Existing eight measurable/host-owned terms44 plus previous clipped requested actions10. Native reset warm-start must be verified.", "new_sensor": false, "new_simulator_only_actor_input": false},
+  "embedding": "Original270 actor columns/moments map into each term's latest5 of50 samples.2430 added actor columns/moments and161 added critic columns/moments start0. Keep all original weights, Adam groups/steps and stored std. Exact full inverse embedding and float64 output equivalence verified locally. No optimizer reset.",
+  "critic_dimension": 208,
+  "required_before_ppo": [
+    "77 full terminal192+aux512 independent review and preserved rejected outcomes",
+    "Native task configs retain all physical/actions/rewards/termination settings apart from explicit policy history",
+    "Native512x200 causal2700 histories match the host packer and latest-five view; raw208 critic-input checks retained",
+    "Native actual actor/value/Adam load and original16-start control gates; wider GEMM float errors recorded",
+    "Explicit2700 actor-only evaluation, TorchScript/ONNX contract and host packing checks",
+    "Actual-force78 free-flight Fdt/OFF-clearing audit reviewed separately; do not claim force-trained policy"
+  ],
+  "planned_training": {"updates": 600, "num_envs": 512, "rollout_steps": 48, "seed": 119, "learning_rate": 0.000015, "effective_std": 0.03, "stored_std": 0.04, "cycle_lateral_weight": -1.0},
+  "planned_evaluation": "All192 exposed development starts and512 auxiliary starts retain old seeds/durations/physics/numeric gates; only explicit matching long-history task IDs change.32 line cases retain76 middle-ROI controller. Terminal checkpoint only, no favorable reruns or checkpoint selection.",
+  "deployment": "2700 is a new contract. The old270-input packer/export must reject it. Same camera/IMU/joint feedback and previous issued targets; needs50 causal sample buffers and matching checked export. No OrangePi timing or hardware validation is claimed.",
+  "unchanged_trial_scope": "Same68 domains/reward. More context and wider-network initialization can change RNG draws; not an identical-stream causal experiment. Stronger actual-force/material/sensor and independent qualification remain required for the full objective.",
+  "training_started": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
