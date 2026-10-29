@@ -22,8 +22,12 @@ def review(run):
     assert m['status'] == 'awaiting_preflight_review'
     assert sha(run/'manifest.json') == sha(run/'preflight_manifest.json')
     assert all(sha(run/'frozen'/name) == digest for name,digest in m['source_hashes'].items())
-    assert m['native_tests_passed']==1106
-    assert '1106 passed, 52 warnings' in (run/'native_tests.log').read_text()
+    anchored = m.get('parent_anchor_enabled',False)
+    expected_tests = 1115 if anchored else 1106
+    assert m['native_tests_passed']==expected_tests
+    test_log = (run/'native_tests.log').read_text()
+    assert str(expected_tests)+' passed' in test_log and ' failed' not in test_log
+    assert 'ERROR ' not in test_log
     p = json.loads((run/'probe_force.json').read_text())
     assert p['accepted_preflight'] and p['no_learning'] and p['no_optimizer_update']
     weight=m['uniform_yaw_weight']
@@ -36,6 +40,13 @@ def review(run):
     assert sha(run/'probe_force.json') == m['probe_sha256']
     assert p['all_original_weights_and_optimizer_states_exact']
     checkpoint = torch.load(m['checkpoint'],map_location='cpu',weights_only=False)
+    if anchored:
+        from tools.parent_anchor_checks import verify_parent_anchor
+
+        assert m['training_task']==p['training_task']=='DoubleFeet-ParentAnchoredRealForceWalk-v17'
+        verify_parent_anchor(p['parent_anchor_before'],checkpoint,0)
+        verify_parent_anchor(p['parent_anchor_after'],checkpoint,0)
+        assert weight==0.
     for name in ('loaded_before.pt','loaded_after.pt'):
         actual = torch.load(run/name,map_location='cpu',weights_only=False)
         assert set(actual) == {'actor_state_dict','critic_state_dict','optimizer_state_dict'}
@@ -172,6 +183,7 @@ def review(run):
     assert result['passed'] == result['attempts'] == result['survivors'] == 16
     assert scores == m['results'][0]['per_environment_raw_recomputation']
     return dict(accepted_preflight=True,no_optimizer_update=True,
+        parent_anchor_preflight_verified=anchored,
         declared_yaw_variant_verified=True,uniform_yaw_weight=weight,
         preflight_manifest_sha256=sha(run/'preflight_manifest.json'),
         all512x6000_force_ticks_recomputed=True,raw_dense_yaw_cost_recomputed=True,

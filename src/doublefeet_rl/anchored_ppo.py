@@ -1,22 +1,10 @@
 """Native PPO subclass; only adds the explicit frozen-parent training regularizer."""
 
-import hashlib
-
 import torch
 from rsl_rl.algorithms import PPO
 
 from doublefeet_rl.command_scaling import _validate_mlp
-from doublefeet_rl.parent_anchor import ParentActionAnchor
-
-
-def mean_state_sha256(state):
-    digest = hashlib.sha256()
-    for name,value in sorted(state.items()):
-        assert value.dtype==torch.float32 and torch.isfinite(value).all()
-        digest.update(name.encode()+b'\0')
-        digest.update(str(tuple(value.shape)).encode()+b'\0')
-        digest.update(value.detach().cpu().contiguous().numpy().tobytes())
-    return digest.hexdigest()
+from doublefeet_rl.parent_anchor import ParentActionAnchor, mean_state_sha256
 
 
 class ParentAnchoredPPO(PPO):

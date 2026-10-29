@@ -1,9 +1,20 @@
 """Training-only mean-action regularization before native PPO gradient clipping."""
 
+import hashlib
 import math
 from copy import deepcopy
 
 import torch
+
+
+def mean_state_sha256(state):
+    digest = hashlib.sha256()
+    for name,value in sorted(state.items()):
+        assert value.dtype==torch.float32 and torch.isfinite(value).all()
+        digest.update(name.encode()+b'\0')
+        digest.update(str(tuple(value.shape)).encode()+b'\0')
+        digest.update(value.detach().cpu().contiguous().numpy().tobytes())
+    return digest.hexdigest()
 
 
 class ParentActionAnchor:

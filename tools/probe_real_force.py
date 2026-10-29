@@ -13,6 +13,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--override', action='append', default=[])
     parser.add_argument('--uniform-yaw-weight',type=float,choices=(-.5,0.),default=-.5)
+    parser.add_argument('--task',choices=('DoubleFeet-RealForceCycleWalk-v16',
+        'DoubleFeet-ParentAnchoredRealForceWalk-v17'),default='DoubleFeet-RealForceCycleWalk-v16')
     args = parser.parse_args()
     trace = args.output.with_suffix('.npz')
     if (args.output.exists() or trace.exists() or args.output.with_name('loaded_before.pt').exists()
@@ -38,7 +40,7 @@ def main():
     torch.set_num_threads(1)
     assert sha(args.checkpoint) == args.checkpoint_sha256
     checkpoint = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
-    cfg, agent = resolve_task_config('DoubleFeet-RealForceCycleWalk-v16', 'rsl_rl_cfg_entry_point',
+    cfg, agent = resolve_task_config(args.task, 'rsl_rl_cfg_entry_point',
         overrides=['physics=newton_mjwarp', *args.override])
     agent = handle_deprecated_rsl_rl_cfg(agent, importlib.metadata.version('rsl-rl-lib'))
     cfg.scene.num_envs, cfg.seed = 512, 3295
@@ -56,7 +58,7 @@ def main():
     report = dict(status='initializing', accepted_preflight=False, no_learning=True,
         accepted=False, hardware_qualified=False, checkpoint_sha256=args.checkpoint_sha256,
         actor_dimension=270, critic_dimension=47, policy_ticks=600, physics_dt_s=.002,
-        uniform_yaw_weight=args.uniform_yaw_weight,
+        uniform_yaw_weight=args.uniform_yaw_weight,training_task=args.task,
         existing_yaw_weight=-5.,existing_yaw_tolerance=.06,existing_support_fraction=.1,
         scope='12s no-learning force and original-parameter preflight; not policy qualification.')
     arrays = {key:[] for key in ('clock', 'requested_force', 'bound_force', 'other_force_max',
@@ -64,7 +66,7 @@ def main():
         'motor_effort', 'motor_effort_limit', 'joint_velocity')}
     try:
         with launch_simulation(cfg, {'visualizer':None, 'visualizer_explicit':True}):
-            wrapped = RslRlVecEnvWrapper(gym.make('DoubleFeet-RealForceCycleWalk-v16',cfg=cfg),
+            wrapped = RslRlVecEnvWrapper(gym.make(args.task,cfg=cfg),
                                          clip_actions=agent.clip_actions)
             env = wrapped.unwrapped
             added_yaw=env.reward_manager.get_term_cfg('normalized_body_yaw')
@@ -79,6 +81,11 @@ def main():
             try:
                 runner = OnPolicyRunner(wrapped,agent.to_dict(),log_dir=None,device=agent.device)
                 runner.load(str(args.checkpoint))
+                if args.task=='DoubleFeet-ParentAnchoredRealForceWalk-v17':
+                    from tools.parent_anchor_checks import verify_parent_anchor
+
+                    report['parent_anchor_before'] = verify_parent_anchor(
+                        runner.alg.save()['parent_anchor_audit'],checkpoint,0)
                 validate_fixed_runner_lr(runner.alg)
                 for key, value in (('optimizer_state_dict',runner.alg.optimizer.state_dict()),
                     ('actor_state_dict',runner.alg._raw_actor.state_dict()),
@@ -190,6 +197,10 @@ def main():
                     critic_state_dict=runner.alg._raw_critic.state_dict()),
                     args.output.with_name('loaded_after.pt'))
                 assert last_write-start == last_update-start == 6000
+                if args.task=='DoubleFeet-ParentAnchoredRealForceWalk-v17':
+                    report['parent_anchor_after'] = verify_parent_anchor(
+                        runner.alg.save()['parent_anchor_audit'],checkpoint,0)
+                    assert report['parent_anchor_before']==report['parent_anchor_after']
                 report.update(final_properties=read_batched_properties(env,metadata,properties_by_world=targets),
                     sampled_mu=env.event_manager.get_term_cfg('physics_material').func.sampled_mu.cpu().tolist(),
                     no_optimizer_update=True, all_original_weights_and_optimizer_states_exact=True,

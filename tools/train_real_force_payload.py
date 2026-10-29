@@ -55,10 +55,14 @@ def main():
     parser.add_argument('--review-sha256')
     parser.add_argument('--uniform-yaw-weight',type=float,choices=(-.5,0.),default=-.5,
                         help='0 is the preregistered force-only control from parent68')
+    parser.add_argument('--parent-anchor',action='store_true',
+                        help='Bounded v17 continuation with frozen parent68 mean-action loss')
     args = parser.parse_args()
     if (not args.name.replace('_','').isalnum()
             or bool(args.continue_reviewed) != bool(args.review_sha256)):
         parser.error('Safe run name and paired continuation review/hash required')
+    if args.parent_anchor and args.uniform_yaw_weight!=0.:
+        parser.error('The parent-anchor control retains the86 zero-extra-yaw objective')
     root = Path(__file__).resolve().parents[1]
     out = root/'outputs'/args.name
     assert not (root/'outputs/robust_holdout_3600_claim.json').exists()
@@ -66,6 +70,7 @@ def main():
         assert args.native_test_log is None and out.is_dir()
         m = json.loads((out/'manifest.json').read_text())
         assert m['uniform_yaw_weight']==args.uniform_yaw_weight
+        assert m.get('parent_anchor_enabled',False)==args.parent_anchor
         assert m['status'] == 'awaiting_preflight_review'
         assert args.continue_reviewed.resolve() == (out/'preflight_review.json').resolve()
         assert sha(args.continue_reviewed) == args.review_sha256
@@ -80,6 +85,8 @@ def main():
             assert proof[key],key
         assert proof['declared_yaw_variant_verified']
         assert proof['uniform_yaw_weight']==m['uniform_yaw_weight']
+        if args.parent_anchor:
+            assert proof['parent_anchor_preflight_verified']
         assert proof['original16_control_passed'] == 16
         assert sha(out/'probe_force.json') == m['probe_sha256']
         assert sha(__file__) == m['source_hashes']['tools/train_real_force_payload.py']
@@ -89,7 +96,8 @@ def main():
     else:
         assert args.native_test_log is not None and not out.exists()
         tests = args.native_test_log.read_text()
-        assert ('1106 passed, 52 warnings' in tests
+        expected_tests = 1115 if args.parent_anchor else 1106
+        assert (str(expected_tests)+' passed' in tests
                 and ' failed' not in tests and 'ERROR ' not in tests)
         old = root/'outputs/robust68_cycle_lateral_drift_weight1_20261029'
         verified83 = root/'outputs/diag83_parent68_ground_force_pairs_20261029'
@@ -113,6 +121,17 @@ def main():
                 assert checked['manifest_sha256']==sha(previous/'manifest.json')
                 assert checked['accepted'] is False and checked['hardware_qualified'] is False
                 motivating_reviews.append(previous)
+        drift_directory = None
+        if args.parent_anchor:
+            previous = root/'outputs/robust86_force_only_control_20261029'
+            assert sha(previous/'independent_review.json')==(
+                '7f22d36649e1a21e056f83cc8608443a2f36ba3aa44bc2665c041684c64cc025')
+            motivating_reviews.append(previous)
+            drift_directory = root/'outputs/diag88r2_actor_input_drift68_vs86_20261029'
+            drift = json.loads((drift_directory/'action_drift_review.json').read_text())
+            assert drift['manifest_sha256']==sha(drift_directory/'manifest.json')
+            assert drift['original_gate_decisions_exact'] and drift['no_training']
+            assert len(drift['rows'])==4 and not drift['accepted']
         out.mkdir()
         frozen,hashes,environment = freeze_source(root,out)
         assets = frozen/'outputs/payload63_estimates'
@@ -134,6 +153,9 @@ def main():
         for previous in motivating_reviews:
             for filename in ('manifest.json','independent_review.json'):
                 shutil.copy2(previous/filename,out/(previous.name+'_'+filename))
+        if drift_directory is not None:
+            for filename in ('manifest.json','action_drift_review.json'):
+                shutil.copy2(drift_directory/filename,out/('drift88_'+filename))
         runtime = out/'runtime_sources'
         runtime.mkdir()
         site = Path(sysconfig.get_path('purelib'))
@@ -141,6 +163,12 @@ def main():
             shutil.copy2(source,runtime/source.name)
         shutil.copy2(site/'isaaclab/source/isaaclab/isaaclab/managers/reward_manager.py',
                      runtime/'reward_manager.py')
+        if args.parent_anchor:
+            import inspect
+
+            from rsl_rl.extensions import Symmetry
+
+            shutil.copy2(inspect.getfile(Symmetry),runtime/'symmetry.py')
         seed,settings = setup(assets/'centered_full_box.usd')
         settings += ['env.events.payload_distribution.params.metadata_directory='+str(assets),
             'env.rewards.cycle_lateral_drift.weight=-1.0',
@@ -149,13 +177,18 @@ def main():
         basic,extended = evaluation_cases(assets)
         m = dict(status='preflight',source_commit=subprocess.check_output(
             ['git','rev-parse','HEAD'],cwd=root,text=True).strip(),source_hashes=hashes,
-            parent_sha256=PARENT,checkpoint=str(checkpoint),training_task='DoubleFeet-RealForceCycleWalk-v16',
+            parent_sha256=PARENT,checkpoint=str(checkpoint),
+            training_task=('DoubleFeet-ParentAnchoredRealForceWalk-v17' if args.parent_anchor
+                           else 'DoubleFeet-RealForceCycleWalk-v16'),
             training_seed=seed,iterations=600,training_num_envs=512,rollout_steps=48,
-            uniform_yaw_weight=args.uniform_yaw_weight,native_tests_passed=1106,
+            uniform_yaw_weight=args.uniform_yaw_weight,native_tests_passed=expected_tests,
+            parent_anchor_enabled=args.parent_anchor,
             training_overrides=settings,cases=basic,extended_cases=extended,
             force_cases=contact_force_cases(assets),results=[],actor_dimension=270,critic_dimension=47,
             accepted=False,hardware_qualified=False,recovery_enabled=False,independent3600_unconsumed=True,
-            scope=('Force-only control: extra uniform yaw term disabled; original support-yaw '
+            scope=('Training-only parent68 action anchor0.05/std0.03; native mirror loss retained. '
+                   if args.parent_anchor else '')+
+                  ('Force-only control: extra uniform yaw term disabled; original support-yaw '
                    'reward unchanged. ' if args.uniform_yaw_weight==0. else
                    'Actual COM forces plus extra uniform yaw penalty. ')+
                   'Original192 gates/controller76 and512 auxiliary retained, '
@@ -195,6 +228,7 @@ def main():
         if not args.continue_reviewed:
             run('probe_force',[sys.executable,'-u','-m','tools.probe_real_force',
                 '--checkpoint',m['checkpoint'],'--checkpoint-sha256',PARENT,
+                '--task',m['training_task'],
                 '--uniform-yaw-weight',str(m['uniform_yaw_weight']),
                 '--output',str(out/'probe_force.json'),
                 *[arg for item in settings for arg in ('--override',item)]])
@@ -219,6 +253,12 @@ def main():
         audit = terminal_checkpoint(
             torch.load(m['checkpoint'],map_location='cpu',weights_only=False),
             torch.load(candidate,map_location='cpu',weights_only=False))
+        if args.parent_anchor:
+            from tools.parent_anchor_checks import verify_parent_anchor
+
+            audit['parent_anchor'] = verify_parent_anchor(
+                torch.load(candidate,map_location='cpu',weights_only=False)['parent_anchor_audit'],
+                torch.load(m['checkpoint'],map_location='cpu',weights_only=False),600)
         m.update(status='evaluating',candidate=str(candidate),candidate_sha256=sha(candidate),
                  terminal_checkpoint_audit=audit)
         evaluate('after',candidate,m['cases'])

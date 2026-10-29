@@ -1,0 +1,25 @@
+{
+  "status": "implementation_complete_native_full_tests_and_preflight_required_before_ppo",
+  "run": "robust89_parent_anchor_real_force_20261029",
+  "task": "DoubleFeet-ParentAnchoredRealForceWalk-v17",
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "rollback_tag": "retained-best-sim-10687-20261029",
+  "motivation": "84 and86 retain survival but regress gait and line quality.86 complete original suite135/192,force-on55/64,auxiliary416/512. Exposed88r2 records actual policy inputs under parent68 and candidate86; its complete independent review is a prerequisite. The teacher penalty is a bounded retention hypothesis, not a proven unique explanation or a deployment guarantee.",
+  "only_training_change_vs86": "Add0.05 times mean(((actor_mean-frozen_parent68_mean)/0.03)^2) on original on-policy minibatch inputs. Anchor gradients accumulate after native zero_grad and before native PPO backward/clipping/Adam. Existing symmetry mirror loss0.5, all rewards, full old optimizer states, observation/action interfaces and physical domains are retained. Extra normalized yaw weight stays0.0.",
+  "budget": {"updates": 600, "worlds": 512, "rollout_steps": 48, "seed": 119, "learning_rate": 0.000015, "effective_std": 0.03, "stored_std": 0.04},
+  "physical_scope": {"actual_COM_force_max_N": 0.5, "force_duration_s": 0.1, "force_interval_s": [5,10], "nominal_cohort_fraction": 0.25, "sampled_friction": [0.65,1.1], "load": "The same three existing1kg CoM/inertia estimates; not measured payload inertia", "other_domains": "Same base mass, servo strength/speed/PD, action and observation delays, sensor noise as86"},
+  "required_checks": [
+    "Full native1115 tests, including retained68 optimizer replay and two native20-minibatch updates with unchanged mirror loss",
+    "Frozen teacher equals parent68 before and after12s512-world native no-learning preflight",
+    "Independent500Hz force waveform/bindings, three integrated physical-property snapshots, actuator/material/delay and unchanged parent/Adam checks",
+    "Original16 control starts and exact reviewed preflight hash before training",
+    "Terminal600 only; original192 starts,auxiliary512 and128 force-paired starts; original gates and controller76",
+    "Independent terminal raw replay, all16 Adam increments,600 teacher-loss logs and unchanged teacher digest"
+  ],
+  "deployment_contract": "270 actor inputs and ten deterministic outputs unchanged. The teacher and regularizer are used only during training and are not part of deployed inference.",
+  "user_scope": "User cancelled all further get-up work. Prioritize a usable walking/line/robustness version; retain original gates and report validated scope. Do not operate real hardware.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

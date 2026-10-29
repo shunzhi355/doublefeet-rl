@@ -87,7 +87,7 @@ def test_native_ppo_zero_anchor_replays_adam_and_positive_anchor_keeps_parent_fr
         anchor = algorithm.parent_anchor
         expected = {name.removeprefix('mlp.'):value
                     for name,value in parent['actor_state_dict'].items() if name.startswith('mlp.')}
-        assert_exact_tree(expected,anchor.teacher.state_dict())
+        assert_exact_tree(expected,dict(anchor.teacher.state_dict()))
         assert algorithm.parent_mean_sha256==mean_state_sha256(expected)
         assert anchor.applied==20 and anchor.forward_calls==40
         assert algorithm.save()['parent_anchor_audit']['updates']==2
