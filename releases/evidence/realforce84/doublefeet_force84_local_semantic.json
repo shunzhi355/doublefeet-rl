@@ -1,0 +1,39 @@
+{
+  "status": "all336_raw_gate_rows8_force_traces_terminal_weights_and_old_initial_pairs_recomputed",
+  "archive_sha256": "99bc6e086dd255ea14e31890ae2ada5ca7ce7318c1163beeb47bf6924cefcdbd",
+  "source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
+  "candidate_sha256": "1b358ea2ffe043f61b93ec214acb30718d37010ea8bd76408b4eb4cfd142535e",
+  "source_files_verified": 564,
+  "raw_gate_rows": 336,
+  "force_traces": 8,
+  "all_original_gate_decisions_exact": true,
+  "maximum_metric_roundtrip_error": 1.0000000000287557e-06,
+  "all23_initial_pairings_vs68_76_83_exact": true,
+  "all16_adam12000": true,
+  "unchanged_loaded_parent_actor_critic_optimizer_verified": true,
+  "auxiliary_reported_metric_gates_recomputed": 427,
+  "auxiliary_raw_motion_available": false,
+  "preflight_native_cuda_proof_bytes_preserved": true,
+  "preflight_cuda_replay_rerun_locally": false,
+  "force_on_ground_samples": 5600,
+  "maximum_bound_force_error_N": 5.364418029785156e-07,
+  "passed": 138,
+  "attempts": 192,
+  "survivors": 192,
+  "force": {
+    "off": {
+      "passed": 60,
+      "attempts": 64,
+      "survivors": 64
+    },
+    "on": {
+      "passed": 60,
+      "attempts": 64,
+      "survivors": 64
+    }
+  },
+  "analysis_source_sha256": "913614b853e5c76a8c65a0a59c27a00abf94604ce142b9c551d5c2615bc6b6f7",
+  "accepted": false,
+  "hardware_qualified": false,
+  "independent3600_unconsumed": true
+}

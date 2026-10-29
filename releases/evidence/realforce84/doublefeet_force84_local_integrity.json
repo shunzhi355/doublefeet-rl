@@ -1,0 +1,17 @@
+{
+  "status": "all706_inventory_files564_git_sources_and_native_review_bytes_verified",
+  "archive_sha256": "99bc6e086dd255ea14e31890ae2ada5ca7ce7318c1163beeb47bf6924cefcdbd",
+  "bytes": 421002226,
+  "files": 706,
+  "source_files_verified": 564,
+  "source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
+  "manifest_sha256": "1254c9a66ced6bfaaa40a0a80404291fad0a7bbfde268787b832751bc4ea2a95",
+  "review_sha256": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761",
+  "all_inventory_hashes_verified": true,
+  "all_frozen_source_bytes_match_git_blobs": true,
+  "raw_gate_recomputation_local_pending": true,
+  "materialized_run": "C:\\Users\\user\\Desktop\\\u56db\u8db3\\\u63a7\u5236\\doublefeet-rl-robust\\outputs\\local_review_realforce84_20261029\\robust84r2_real_force_dense_yaw_20261029",
+  "accepted": false,
+  "hardware_qualified": false,
+  "source_sha256": "f84e19460d420433d2a8d7dd8ebe3a13cda9e3378c53a0812b18056c06724237"
+}

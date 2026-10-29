@@ -1,5 +1,7 @@
 {
-  "status": "all_four_cases_completed_no_training_independent_pixel_and_controller_review_pending",
+  "status": "native_full_review_complete12000_images240000_controller_updates_local_archive_transfer_running",
+  "complete_native_review_file": "line85-complete-native-review.json",
+  "complete_native_review_sha256": "4044180c4f548f095c9547a130fa7504d345f5ce6dbe5788d08d6a8dacea200e",
   "run": "diag85_camera_policy68_vs84_20261029",
   "frozen_source_commit": "2c43fc5690d97764b5e3038275a093834ebe9d44",
   "native_controller_pid": 3506460,
@@ -16,7 +18,7 @@
     "historical_reports_and_raw_buffers_exact": false,
     "scope": "Terminal state is now authoritatively confirmed. All32 fresh starts survive and complete one lap. Initial physical/state/actor/RNG pairings match, but historical trajectories have replay differences. Keep original reports and raw-difference summaries; these fresh runs do not replace historical gate results."
   },
-  "review_preparation": "Independent saved-pixel, ground-ray, controller-recurrence and original-gate reviewer committed as f735352476a76c3d5bfccf2aa27224d0dee34ce4. Upload/observer launch not yet confirmed because the new SSH handshake timed out while the existing archive transfer continued. Recheck the original native controller before acting; never restart solely for an observation timeout.",
+  "review_preparation": "Reviewer f735352476a76c3d5bfccf2aa27224d0dee34ce4 uploaded after the transient handshake timeout. Observer PID3631146 finished successfully; all32 gates,12000 saved images and240000 controller updates reviewed. Original diagnostic was not restarted. Native archive228532347 bytes/SHA25616504a4edeec96d54e2966c2cdef7293d785f788739ad3e386ecf4b40cec529b is preserved; local transfer continues.",
   "no_training": true,
   "accepted": false,
   "hardware_qualified": false,

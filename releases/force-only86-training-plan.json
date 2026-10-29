@@ -1,0 +1,24 @@
+{
+  "status": "preregistered_control_design_not_implemented_or_started",
+  "motivation": "84r2 rejected138/192 with auxiliary427/512. Paired85 shows lower forward speed, increased line bias and integral saturation. Actual-force domain and9.09..10% extra yaw penalty changed together. Isolate the latter before another reward-weight adjustment; do not claim a unique cause from84/85 alone.",
+  "prerequisite_reviews": {"complete84": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761", "complete85": "4044180c4f548f095c9547a130fa7504d345f5ce6dbe5788d08d6a8dacea200e"},
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "contract": "Original270 actor/47 critic and full existing Adam state. Do not continue from84. Same1kg-centered three-inertia estimates, material/mass/servo/delay/noise strata and quarter nominal cohort as84. These remain estimated and bounded development domains, not calibrated real-world limits.",
+  "declared_control_change_vs84": "Set only the extra normalized_body_yaw reward weight from-0.5 to0.0; preserve original support-conditioned yaw weight-5, tolerance0.06, support fraction0.1 and all other rewards. Keep the actual COM-force replacement instead of old root-velocity impulses. No action, observation, gate, controller76 or physics-limit changes.",
+  "force_domain": {"maximum_N": 0.5, "duration_s": 0.1, "interval_s": [5,10], "nominal_cohort_zero_force": true},
+  "budget": {"updates": 600, "worlds": 512, "rollout_steps": 48, "seed": 119, "learning_rate": 0.000015, "effective_std": 0.03, "stored_std": 0.04},
+  "required_before_ppo": [
+    "Explicit bounded CLI/config variant and immutable source freeze; preserve old84 source and raw evidence",
+    "Native full model/optimizer equality before any learning and270/47 observation contract",
+    "Actual native config confirms extra yaw weight0 while the old support-conditioned yaw cost is unchanged",
+    "Fresh12s512-world no-learning probe: actual interval forces fire; independently replay force waveform/500Hz bindings, three integrated property snapshots, materials, actuators and delays",
+    "Confirm zero added reward and all original nominal/cleanup behavior; review exact immutable preflight checksum before launch"
+  ],
+  "terminal_evaluation": "Terminal checkpoint only; all original192 with controller76 plus512 auxiliary and128 paired force starts. Recompute original raw gates, all16 Adam increments, actual force receipts and independent force traces. Preserve every failure; no favorable rerun or promotion from a partial suite.",
+  "remaining_goal": "Even a successful control does not finish the full goal. Wider physical/initial/load/contact and outer camera/attitude uncertainty, frozen independent qualification, deployment-scope artifacts and independent get-up feasibility remain required. Keep3600 unconsumed until complete readiness; recovery stays disabled.",
+  "training_started": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

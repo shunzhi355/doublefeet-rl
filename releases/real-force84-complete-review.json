@@ -1,5 +1,5 @@
 {
-  "status": "native_terminal_review_complete_rejected_archive_download_in_progress",
+  "status": "native_and_local_semantic_reviews_complete_rejected_all_three_archive_copies_verified",
   "run": "robust84r2_real_force_dense_yaw_20261029",
   "frozen_source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
   "source_files_verified": 564,
@@ -36,9 +36,13 @@
     "files": 706,
     "sha256": "99bc6e086dd255ea14e31890ae2ada5ca7ce7318c1163beeb47bf6924cefcdbd",
     "native_verified": true,
-    "local_verified": false,
-    "github_digest_and_size_verified": false,
-    "local_transfer_in_progress": true
+    "local_verified": true,
+    "github_digest_and_size_verified": true,
+    "local_transfer_in_progress": false,
+    "github_asset_id": 687572728,
+    "local_integrity_source_sha256": "f84e19460d420433d2a8d7dd8ebe3a13cda9e3378c53a0812b18056c06724237",
+    "local_semantic_source_sha256": "913614b853e5c76a8c65a0a59c27a00abf94604ce142b9c551d5c2615bc6b6f7",
+    "local_semantic_scope": "All336 raw gate rows,8 continuous force traces, terminal actor/critic/all16 Adam states, unchanged loaded parent states, all23 initial pairings versus68/76/83 and512 auxiliary reported-metric gates independently rechecked. Native CUDA preflight proof bytes retained; CUDA replay was not rerun on the CPU-only local environment."
   },
   "conclusion": "Reject84r2. All tested starts survive, but gait and line gates regress. The bounded force domain and9.09..10% increase of an existing yaw cost changed together. The paired force totals do not improve over the exposed parent83 totals; unchanged counts alone do not prove identical failed starts. Preserve terminal weights as evidence and retain68 plus original10687 rollback as references. Do not continue from84 as an accepted model.",
   "next_analysis": "Four fresh150s exposed3311/3312 cases compare parent68 and terminal84 under the identical76 controller, with cached RGB/controller/frame diagnostics. Initial pairings and any historical replay differences remain explicit. Diagnose the sustained line bias before choosing another PPO intervention.",
