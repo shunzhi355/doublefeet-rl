@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected153of192_aux464of512_native_terminal_review_and_archive_complete_local_transfer_pending",
+  "status": "complete_rejected153of192_aux464of512_native_local_verified_github_upload_in_progress",
   "parent_policy": "68",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
   "rejected79_evidence_scope": "Completed mixed/nominal walking groups each0/16 despite16/16 surviving; raw clipping around0.33, speed around0.01m/s, missing swing clearance and large yaw errors. Training mean reward around-21440 and raw-excess term around-607. Finish and preserve all192+aux512 and terminal review before any next PPO. clip_actions is null: no wrapper clipping hidden the raw-excess penalty.",

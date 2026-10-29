@@ -1,5 +1,9 @@
 {
-  "status": "explicit_paired_collector_independent_replay_and_runner_implemented_cpu9_related_tests_passed_native_execution_pending",
+  "status": "native1100_tests_passed_exposed_off_on_ground_contact_pairs_running",
+  "run": "diag83_parent68_ground_force_pairs_20261029",
+  "frozen_source_commit": "d789d90b30d0bcf78a0815d384698f6764479eb1",
+  "frozen_source_files": 554,
+  "native_tests": {"passed": 1100, "warnings": 52, "seconds": 40.58},
   "reason": "81 avoids79's saturation collapse but still fails39/192 original starts, with yaw, swing-clearance and speed regressions. Do not continue from its terminal model or promote the2700 contract. Validate the actual ground-contact force path using retained68 before any force-domain PPO.",
   "reference_parent": "68",
   "reference_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",

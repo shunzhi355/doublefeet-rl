@@ -1,5 +1,5 @@
 {
-  "status": "native_local_physics_reset_proof_and_archive_verified_github_upload_in_progress",
+  "status": "native_local_and_github_physics_reset_proof_archive_verified",
   "run": "diag80_planar_pulse_native_reset_20261029",
   "source_commit": "1a89c5a5d7519d70a6a7c9e7f2b08bfd9812823f",
   "source_files_verified": 545,
@@ -132,8 +132,8 @@
     "files": 572,
     "native_verified": true,
     "local_verified": true,
-    "github_digest_and_size_verified": false,
-    "github_upload_session": 29541
+    "github_digest_and_size_verified": true,
+    "github_asset_id": 687242070
   },
   "archive_failure_preserved": "First archive invocation used frozen source as the worktree root and was rejected by the existing direct-output-child guard. Native physical probe and independent review had already succeeded. Preserve failed log/queue log/corrected retry source in the immutable archive. Correct retry uses the real worktree and first proves the archive helper matches its frozen source; no force replay, guard relaxation or raw-data replacement.",
   "scope": "Free-flight planar scheduler, all-body Fdt, OFF clearing, duplicate writer clock and separate actual native selected-world reset mechanism only. No walking policy was trained with these sustained forces; ground-contact/material/sensor cases and independent qualification remain required.",
