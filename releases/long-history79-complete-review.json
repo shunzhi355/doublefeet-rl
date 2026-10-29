@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_upload_in_progress",
+  "status": "complete_rejected_native_local_and_github_verified",
   "run": "robust79_long_history50_20261029",
   "source_commit": "c20049f877c746895b7f3e785382712bae28a7bb",
   "source_files_verified": 530,
@@ -62,9 +62,8 @@
     "sha256": "09a780fa7d45d9a40e93a4d309af56fab8208a9d7584eaa36a675d02f8e371c2",
     "native_verified": true,
     "local_verified": true,
-    "github_asset_id": null,
-    "github_digest_and_size_verified": false,
-    "github_upload_session": 20891
+    "github_asset_id": 687104676,
+    "github_digest_and_size_verified": true
   },
   "conclusion": "Reject. Zero of192 original development starts pass; widespread raw saturation, slow forward motion and missing swing clearance are a material regression, beyond isolated yaw failures. Preserve all weights and failures. Trial81 restarts from68 and tests only new-coordinate variance initialization. The scalar Adam mechanism is a hypothesis, not a demonstrated unique cause or validated remedy.",
   "accepted": false,

@@ -140,9 +140,12 @@ def main():
             stream.write('\n')
         shutil.copy2(__file__, args.run/'independent_review_source.py')
         frozen = args.run/'frozen'
+        archive_root = args.run.resolve().parent.parent
+        assert args.run.resolve().parent == archive_root/'outputs'
+        assert sha(archive_root/'tools/archive_experiment.py') == sha(frozen/'tools/archive_experiment.py')
         receipt = json.loads(subprocess.check_output([sys.executable, '-m', 'tools.archive_experiment',
-            '--run', str(args.run)], cwd=frozen, text=True,
-            env=dict(os.environ, PYTHONPATH=str(frozen/'src')+os.pathsep+str(frozen))))
+            '--run', str(args.run)], cwd=archive_root, text=True,
+            env=dict(os.environ, PYTHONPATH=str(archive_root/'src')+os.pathsep+str(archive_root))))
         receipt.update(manifest_sha256=result['manifest_sha256'],
             review_sha256=sha(args.run/'independent_review.json'), accepted_preflight=True)
         print(json.dumps(receipt), flush=True)

@@ -1,0 +1,26 @@
+{
+  "status": "bounded_no_learning_paired_walking_diagnostic_design_not_implemented_or_run",
+  "reason": "81 avoids79's saturation collapse but still fails39/192 original starts, with yaw, swing-clearance and speed regressions. Do not continue from its terminal model or promote the2700 contract. Validate the actual ground-contact force path using retained68 before any force-domain PPO.",
+  "reference_parent": "68",
+  "reference_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "reference_contract": "Original270 actor and47 critic; no new host sensor requirement or changed deployment contract.",
+  "prerequisite": "Independent80 native planar scheduler/ledger/Fdt/selected-reset proof, its original failure records preserved, and an explicit first-episode force-trace adapter that never reschedules terminated worlds.",
+  "paired_diagnostic": {
+    "task": "DoubleFeet-MemoryRobustWalk-v5",
+    "num_envs": 16,
+    "seconds": 30,
+    "seeds": [119, 120, 121, 122],
+    "learning": false,
+    "old_root_velocity_push": "Disable for BOTH OFF and ON members; keep all other inherited physical/action/sensor settings and original numeric gates.",
+    "new_force": "World-frame planar force applied at base COM through the audited500Hz instantaneous path. Deterministic per-world+/-X,+/-Y and diagonal cohorts, bounded0.5N magnitude and100ms duration. Schedule at10s and20s only for surviving first episodes; no RNG consumed by scheduling.",
+    "evidence": "Exact initial physical/state/actor/RNG pairing, all original50Hz scores from raw motion,500Hz force waveform/binding/first-episode mask and reset cancellation, alongside contact forces, servo efforts and actual joint velocities. Preserve every failure and both paired members.",
+    "scope": "64 starts per member are exposed diagnostic cases, not frozen independent qualification. Force-path validation does not require pretending the reference policy passes stronger disturbances. Any numerical/safety failures must guide bounded training and remain recorded."
+  },
+  "next_training_constraint": "Only after paired walking evidence is independently reviewed, design an explicit bounded real-force training task with unchanged original192+aux512 gates plus new force/material/initial/sensor cases. Retain measured-versus-assumed distinctions. No automatic PPO, favorable checkpoint selection or relaxation of old gates from this plan.",
+  "remaining_full_goal": "Ground-contact forces, wider friction/material and physically consistent initial/load differences, actual outer camera/attitude-estimator errors, held-out qualification and independent get-up feasibility remain required. A passed free-flight test does not satisfy these.",
+  "training_started": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

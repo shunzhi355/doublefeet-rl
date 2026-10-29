@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected0of192_aux0of512_native_local_verified_github_upload_in_progress",
+  "status": "complete_rejected0of192_aux0of512_native_local_and_github_verified",
   "native_tests": {"source_commit": "c20049f877c746895b7f3e785382712bae28a7bb", "passed": 1088, "warnings": 52, "seconds": 39.92},
   "parent_policy": "68",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",

@@ -1,0 +1,72 @@
+{
+  "status": "complete_rejected_native_review_archive_verified_local_transfer_pending",
+  "run": "robust81_long_history_variance_seed_20261029",
+  "source_commit": "0c9b076064792e7f278bee0cc23365ee8680447f",
+  "source_files_verified": 535,
+  "parent_policy": "68",
+  "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "candidate_sha256": "fce1a80078a17e48523278f22ad9f5580f91900ce60a7ff342b0c45ddf86f878",
+  "manifest_sha256": "ed434210075124d2a3f5f8f4849c89a54ffa1bb33e8349c84684dcdc861924fa",
+  "review_sha256": "1d0b7f23dc2d5e79565311a50869ee50e89b5b8cccbeac70e62b1acfed3f43e8",
+  "training": {
+    "updates": 600,
+    "environments": 512,
+    "rollout_steps": 48,
+    "seed": 119,
+    "learning_rate": 0.000015,
+    "effective_std": 0.03,
+    "stored_std": 0.04,
+    "actor_dimension": 2700,
+    "critic_dimension": 208,
+    "new_actor_variance_seed": "max_of_same_feature_original5_lags",
+    "all_original_optimizer_fields_preserved": true
+  },
+  "development": {
+    "passed": 153,
+    "attempts": 192,
+    "survivors": 192
+  },
+  "fixed_commands": {
+    "passed": 133,
+    "attempts": 160,
+    "survivors": 160
+  },
+  "line": {
+    "passed": 20,
+    "attempts": 32,
+    "survivors": 32
+  },
+  "auxiliary": {
+    "passed": 464,
+    "attempts": 512,
+    "survivors": 512,
+    "raw_trace_available": false,
+    "observations_corruption": false
+  },
+  "stage_failed_gate_counts": {
+    "yaw_rate_rmse_rad_s": 28,
+    "swing_clear_fraction": 10,
+    "mean_speed_tracking": 9
+  },
+  "line_failed_gate_counts": {
+    "yaw_rate_rmse_rad_s": 8,
+    "line_speed_target": 7
+  },
+  "all208_raw_metric_records_recomputed": true,
+  "all_original_gate_decisions_exact": true,
+  "archive": {
+    "name": "robust81_long_history_variance_seed_20261029.tar.gz",
+    "sha256": "4296abd491238272f33da0f061e0f8e4a6e9ac9b5afe1f1beacf974bf9f8bf13",
+    "bytes": 287127248,
+    "files": 635,
+    "native_verified": true,
+    "local_verified": false,
+    "github_digest_and_size_verified": false,
+    "local_transfer_session": 22016
+  },
+  "conclusion": "Reject. Variance initialization avoided79's saturation collapse but153/192 is still worse than the retained separate68fixed/76line reference reports. Failures include yaw, speed and swing clearance. Keep all failures and the terminal checkpoint; do not continue from81 or promote the2700 contract. Next validate ground-contact actual forces using68 with its original270-input actor. This does not prove a unique cause for79 or meet full sim2real qualification.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

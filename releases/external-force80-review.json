@@ -1,0 +1,145 @@
+{
+  "status": "native_physics_reset_proof_and_archive_verified_local_transfer_pending",
+  "run": "diag80_planar_pulse_native_reset_20261029",
+  "source_commit": "1a89c5a5d7519d70a6a7c9e7f2b08bfd9812823f",
+  "source_files_verified": 545,
+  "native_tests": {
+    "passed": 1097,
+    "warnings": 52,
+    "seconds": 37.85
+  },
+  "manifest_sha256": "a9074f79b1b3b2fe2671e799f9a5cf7cbb06808691cab088b4e20afafeb735cc",
+  "review_sha256": "bc10cfdbb8d533b4c4b7bf315a38394b5cda2f50b2f5c1c39148df497bb02619",
+  "raw_trace_sha256": "4892eacf1121d9f85ee8646513b11e0a339bf4a206933585202bd54be769a47e",
+  "independent_native_review": {
+    "status": "all175_force_ticks_ledger_momentum_and_separate_native_reset_replayed",
+    "manifest_sha256": "a9074f79b1b3b2fe2671e799f9a5cf7cbb06808691cab088b4e20afafeb735cc",
+    "report_sha256": "41f7bb8ea2b30280f3467c7319e812a1087dd9b73c076c5ae715f540ad5c39e4",
+    "raw_trace_sha256": "4892eacf1121d9f85ee8646513b11e0a339bf4a206933585202bd54be769a47e",
+    "source_commit": "1a89c5a5d7519d70a6a7c9e7f2b08bfd9812823f",
+    "source_files_verified": 545,
+    "runtime_source_hashes": {
+      "isaaclab_wrench_composer.py": "16914d155c28e0d02ab7135b2627112042bd420b023bfabd9eae1dc3c69960ce",
+      "manager_based_rl_env.py": "15341168a31adc2fa10785ebde13e7e2a8b5a6cef5be113f0c4c88d9a5895562",
+      "newton_articulation.py": "52a0bc7853944636f7d982ffd1c695e4ee3022ed25fd891d36c62e69fe1cff4e",
+      "newton_articulation_data.py": "8754007e77972ecd510a2446932735d99183fd7121fbae52082244c94736a77a",
+      "newton_manager.py": "0124330dfac3ba1d6b8f480cf5b3894968776b1d8b22a179181cc326939ba7bf",
+      "newton_shared_kernels.py": "d2a4a7e3560fa5c995fc1f20b75b9c036634347686b9c49bb77ddbcd86f56f58"
+    },
+    "all8_robot11_body_com_momenta_recomputed": true,
+    "selected_reset_cancellation_replayed": true,
+    "off_clearing_and_both_native_states_zero": true,
+    "all175_pulse_ledger_rows_replayed": true,
+    "maximum_step_momentum_residual_N_s": 6.786259287017149e-7,
+    "maximum_cumulative_momentum_residual_N_s": 0.00001295782364341136,
+    "maximum_force_binding_error_N": 4.172325134277344e-7,
+    "expected_external_impulse_N_s": [
+      [
+        0.026000000000000002,
+        0,
+        0
+      ],
+      [
+        -0.051000000000000004,
+        0,
+        0
+      ],
+      [
+        0,
+        0.026000000000000002,
+        0
+      ],
+      [
+        0,
+        -0.051000000000000004,
+        0
+      ],
+      [
+        0.030600001215934754,
+        0.04080000060796738,
+        0
+      ],
+      [
+        0.030600001215934754,
+        -0.04080000060796738,
+        0
+      ],
+      [
+        -0.030600001215934754,
+        0.04080000060796738,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "actual_external_impulse_N_s": [
+      [
+        0.025999962113104767,
+        -9.955052294552229e-9,
+        0.000010247366495796939
+      ],
+      [
+        -0.050999483665592316,
+        2.1727645751687397e-7,
+        0.000008456895228547978
+      ],
+      [
+        -1.4590503599255268e-8,
+        0.025999936794053997,
+        -0.000003932177123466829
+      ],
+      [
+        2.1769102308863246e-7,
+        -0.05099951906649687,
+        0.0000011533461936608091
+      ],
+      [
+        0.03060035847149806,
+        0.04080040571786077,
+        0.00000930968074097649
+      ],
+      [
+        0.030599956671119567,
+        -0.040799849864522175,
+        5.445026847183954e-7
+      ],
+      [
+        -0.0305999138077737,
+        0.04079991203696377,
+        0.000011471904943327615
+      ],
+      [
+        6.460548542026927e-13,
+        1.0638848671343542e-12,
+        0.0000129578236540695
+      ]
+    ],
+    "analysis_source_sha256": "b6f2521825e7a8c11c9d4c2d54c53dd9bada08345de95ec5d5336cbdaeb581c7",
+    "accepted_preflight": true,
+    "no_learning": true,
+    "accepted": false,
+    "hardware_qualified": false,
+    "recovery_enabled": false,
+    "scope": "Planar free-flight controller/reset mechanism only, not contact walking or trained robustness."
+  },
+  "archive": {
+    "name": "diag80_planar_pulse_native_reset_20261029.tar.gz",
+    "sha256": "9c8b26edb73d9209f5deab287f7d4e52689e3185c93ac522bda92e1ef447d874",
+    "bytes": 32711274,
+    "files": 572,
+    "native_verified": true,
+    "local_verified": false,
+    "github_digest_and_size_verified": false,
+    "local_transfer_session": 40965
+  },
+  "archive_failure_preserved": "First archive invocation used frozen source as the worktree root and was rejected by the existing direct-output-child guard. Native physical probe and independent review had already succeeded. Preserve failed log/queue log/corrected retry source in the immutable archive. Correct retry uses the real worktree and first proves the archive helper matches its frozen source; no force replay, guard relaxation or raw-data replacement.",
+  "scope": "Free-flight planar scheduler, all-body Fdt, OFF clearing, duplicate writer clock and separate actual native selected-world reset mechanism only. No walking policy was trained with these sustained forces; ground-contact/material/sensor cases and independent qualification remain required.",
+  "accepted_preflight": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
