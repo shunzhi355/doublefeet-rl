@@ -13,6 +13,7 @@ from doublefeet_rl.action_memory import ActionMemoryHistory, mirror_memory_obser
 from doublefeet_rl.command_scaling import mlp_output
 from doublefeet_rl.long_history import (
     LONG_ACTOR_DIM,
+    LONG_TERM_DIMS,
     SHORT_COLUMNS,
     LongActionMemoryHistory,
     latest_frame_and_request,
@@ -78,6 +79,52 @@ def test_missing_or_ambiguous_actor_optimizer_state_is_rejected():
     old['optimizer_state_dict']['state'].pop(0)
     with pytest.raises(ValueError, match='exactly one'):
         expand_long_history_checkpoint(old)
+
+
+def test_variance_seed_changes_only_new_adam_variances_and_declared_metadata():
+    old = checkpoint()
+    actor_moment_state(old, 270)['exp_avg_sq'] = torch.arange(
+        1, 128*270+1, dtype=torch.float32).reshape(128, 270)/1000
+    before = copy.deepcopy(old)
+    zero = expand_long_history_checkpoint(old)
+    rng = torch.get_rng_state().clone()
+    seeded = expand_long_history_checkpoint(old, actor_variance_seed=True)
+    assert torch.equal(rng, torch.get_rng_state())
+    assert_exact_tree(old, before)
+    assert_exact_tree(zero['actor_state_dict'], seeded['actor_state_dict'])
+    assert_exact_tree(zero['critic_state_dict'], seeded['critic_state_dict'])
+    assert (zero['optimizer_state_dict']['param_groups']
+            == seeded['optimizer_state_dict']['param_groups'])
+    actual = actor_moment_state(seeded, LONG_ACTOR_DIM)['exp_avg_sq']
+    old_variance = actor_moment_state(old, 270)['exp_avg_sq']
+    assert torch.equal(actual[:, list(SHORT_COLUMNS)], old_variance)
+    short_start, long_start = 0, 0
+    for dimension in LONG_TERM_DIMS:
+        for feature in range(dimension):
+            values = old_variance[:, short_start+feature:short_start+5*dimension:dimension]
+            reference = values.amax(1)
+            for lag in (0, 24, 44):
+                assert torch.equal(actual[:, long_start+lag*dimension+feature], reference)
+        short_start += 5*dimension
+        long_start += 50*dimension
+    restored = copy.deepcopy(seeded)
+    actor_moment_state(restored, LONG_ACTOR_DIM)['exp_avg_sq'] = actor_moment_state(
+        zero, LONG_ACTOR_DIM)['exp_avg_sq'].clone()
+    restored['infos'] = copy.deepcopy(zero['infos'])
+    assert_exact_tree(restored, zero)
+
+
+def test_aged_zero_moments_increase_initial_adam_step_and_seed_reduces_that_transient():
+    changes = []
+    for step, variance in ((0, 0.), (500000, 0.), (500000, .01)):
+        parameter = torch.nn.Parameter(torch.zeros(1))
+        optimizer = torch.optim.Adam([parameter], lr=1.5e-5)
+        optimizer.state[parameter] = dict(step=torch.tensor(float(step)),
+            exp_avg=torch.zeros(1), exp_avg_sq=torch.full((1,), variance))
+        parameter.grad = torch.full_like(parameter, .1)
+        optimizer.step()
+        changes.append(float(parameter.detach().abs()))
+    assert changes[1] > 3*changes[0] and changes[2] < changes[0]
 
 
 def test_long_checkpoint_requires_matching_host_contract_for_actor_only_loading(tmp_path):
