@@ -18,6 +18,14 @@ from tools.train_robustness import freeze_source
 
 PARENT_SHA = '4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed'
 REVIEW76_SHA = '30de1c57112c2d4c4681453f3d3c3bc847247038a2ca8fa7e88944d333ef53fe'
+REVIEW77_SHA = '3d2ca3da3cadcc10f2f4e9af03bcf66a166bca318c1e6971dd39556cd8a5ac51'
+FORCE78_REVIEW_SHA = 'c1162b1a27e27fc25e0a5de66fbce00b330edeb45a0872f9a5cf187e3745070e'
+LONG_TASKS = {
+    'DoubleFeet-MemoryCommandWalk-v5': 'DoubleFeet-LongMemoryCommandWalk-v15',
+    'DoubleFeet-MemoryRobustWalk-v5': 'DoubleFeet-LongMemoryRobustWalk-v15',
+    'DoubleFeet-MemoryLineFollow-v5': 'DoubleFeet-LongMemoryLineFollow-v15',
+    'DoubleFeet-MemoryRobustLineFollow-v5': 'DoubleFeet-LongMemoryRobustLineFollow-v15',
+}
 LINE_SETTINGS = {
     'env.scene.line_camera.update_period': '0.0',
     'env.scene.ahrs_reference.update_period': '0.0',
@@ -32,9 +40,11 @@ LINE_SETTINGS = {
 }
 
 
-def evaluation_cases(assets):
+def evaluation_cases(assets, long_history=False):
     basic, extended = development_cases(assets)
     for case in [*basic, *extended]:
+        if long_history:
+            case['task'] = LONG_TASKS[case['task']]
         if 'LineFollow' in case['task']:
             settings = dict(s.split('=', 1) for s in case['overrides']) | LINE_SETTINGS
             case['overrides'] = [k+'='+v for k, v in settings.items()]
@@ -57,16 +67,23 @@ def validate_preflight_review(out, review_path, review_digest, manifest):
     for filename, key in (('probe_privileged.json', 'privileged_probe_sha256'),
                           ('probe_payload.json', 'payload_probe_sha256')):
         assert sha(out/filename) == manifest[key]
+    if manifest.get('long_history'):
+        for key in ('actor_history50_hashes_all201_verified',
+                    'old_actor270_on_same_latest5_outputs_verified', 'export2700_checked'):
+            assert proof[key]
+        assert sha(out/'parent_export/manifest.json') == manifest['parent_export_sha256']
     return proof
 
 
-def validate_terminal_checkpoint(parent, candidate):
+def validate_terminal_checkpoint(parent, candidate, actor_dimension=270):
     """Check the retained terminal update, including every populated Adam counter."""
     import torch
 
     from doublefeet_rl.command_scaling import _validate_mlp
 
-    _validate_mlp(candidate['actor_state_dict'], 270, 10, True)
+    assert actor_dimension in (270, 2700)
+    _validate_mlp(parent['actor_state_dict'], actor_dimension, 10, True)
+    _validate_mlp(candidate['actor_state_dict'], actor_dimension, 10, True)
     _validate_mlp(candidate['critic_state_dict'], 208, 1, False)
     assert candidate['iter'] - parent['iter'] == 599
     for key in ('actor_state_dict', 'critic_state_dict'):
@@ -84,8 +101,13 @@ def validate_terminal_checkpoint(parent, candidate):
         steps[str(key)] = float(state['step'] - old['state'][key]['step'])
         assert steps[str(key)] == 12000
     assert candidate['critic_state_dict']['mlp.0.weight'][:, 47:].abs().max() > 0
+    if actor_dimension == 2700:
+        from doublefeet_rl.long_history import SHORT_COLUMNS
+
+        extra = sorted(set(range(2700))-set(SHORT_COLUMNS))
+        assert candidate['actor_state_dict']['mlp.0.weight'][:, extra].abs().max() > 0
     return dict(iteration_increment=599, adam_step_increments=steps,
-                actor_dimension=270, critic_dimension=208, finite_parameters=True,
+                actor_dimension=actor_dimension, critic_dimension=208, finite_parameters=True,
                 stored_std=.04, learning_rate=1.5e-5)
 
 
@@ -95,6 +117,7 @@ def main():
     parser.add_argument('--native-test-log', type=Path)
     parser.add_argument('--continue-reviewed', type=Path)
     parser.add_argument('--review-sha256')
+    parser.add_argument('--long-history', action='store_true')
     args = parser.parse_args()
     if not args.name.replace('_', '').isalnum():
         parser.error('Safe explicit run name required')
@@ -106,6 +129,7 @@ def main():
     if args.continue_reviewed:
         assert args.native_test_log is None and out.is_dir()
         m = json.loads((out/'manifest.json').read_text())
+        assert args.long_history == m.get('long_history', False)
         validate_preflight_review(out, args.continue_reviewed, args.review_sha256, m)
         frozen = out/'frozen'
         environment = dict(os.environ, PYTHONPATH=str(frozen/'src')+os.pathsep+str(frozen))
@@ -115,6 +139,26 @@ def main():
 
         from tools.cycle_critic_checkpoint import expand_privileged_checkpoint
 
+        expand = expand_privileged_checkpoint
+        extra_receipts = []
+        if args.long_history:
+            from tools.long_history_checkpoint import expand_long_history_checkpoint
+
+            expand = expand_long_history_checkpoint
+            previous = root/'outputs/robust77_privileged208_yaw_20261029'
+            force = root/'outputs/diag78r2_external_force_fdt_20261029'
+            assert sha(previous/'independent_review.json') == REVIEW77_SHA
+            assert sha(force/'independent_review.json') == FORCE78_REVIEW_SHA
+            completed77 = json.loads((previous/'independent_review.json').read_text())
+            completed78 = json.loads((force/'independent_review.json').read_text())
+            assert completed77['passed'] == 171 and completed77['attempts'] == 192
+            assert completed77['all208_raw_metric_records_recomputed']
+            assert completed78['accepted_preflight'] and completed78['no_learning']
+            for base, receipt in ((previous, completed77), (force, completed78)):
+                assert sha(base/'manifest.json') == receipt['manifest_sha256']
+                extra_receipts.append((base/'independent_review.json',
+                                       'complete77_review.json' if base == previous
+                                       else 'force78r2_review.json'))
         assert args.native_test_log is not None and not out.exists()
         tests = args.native_test_log.read_text()
         assert ' passed' in tests and ' failed' not in tests and 'ERROR ' not in tests
@@ -145,27 +189,32 @@ def main():
         inputs = frozen/'outputs/robust_inputs'
         inputs.mkdir(parents=True, exist_ok=True)
         source = inputs/'parent68_critic47.pt'
-        resume = inputs/'parent68_critic208.pt'
+        resume = inputs/('parent68_actor2700_critic208.pt' if args.long_history
+                         else 'parent68_critic208.pt')
         shutil.copy2(old['candidate'], source)
-        torch.save(expand_privileged_checkpoint(
+        torch.save(expand(
             torch.load(source, map_location='cpu', weights_only=False)), resume)
         for source_path, filename in ((args.native_test_log, 'native_tests.log'),
             (old_dir/'independent_review.json', 'complete76_review.json'),
             (old_dir/'manifest.json', 'reference76_manifest.json'),
-            (parent68/'independent_review.json', 'complete68_review.json')):
+            (parent68/'independent_review.json', 'complete68_review.json'), *extra_receipts):
             shutil.copy2(source_path, out/filename)
         usd = assets/'centered_full_box.usd'
         seed, settings = setup(usd)
         settings += ['env.events.payload_distribution.params.metadata_directory='+str(assets),
                      'env.rewards.cycle_lateral_drift.weight=-1.0']
-        basic, extended = evaluation_cases(assets)
+        basic, extended = evaluation_cases(assets, long_history=args.long_history)
+        actor_dimension = 2700 if args.long_history else 270
+        training_task = ('DoubleFeet-LongMemoryPrivilegedWalk-v15' if args.long_history
+                         else 'DoubleFeet-PrivilegedMemoryWalk-v14')
         m = dict(status='preflight', source_commit=subprocess.check_output(
             ['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(), source_hashes=hashes,
             source_resume_checkpoint=str(source), source_resume_sha256=PARENT_SHA,
             resume_checkpoint=str(resume), resume_sha256=sha(resume),
-            training_task='DoubleFeet-PrivilegedMemoryWalk-v14', training_seed=seed,
+            training_task=training_task, training_seed=seed,
             training_num_envs=512, iterations=600, rollout_steps=48,
-            actor_dimension=270, training_critic_dimension=208, cycle_lateral_drift_weight=-1.,
+            actor_dimension=actor_dimension, long_history=args.long_history,
+            training_critic_dimension=208, cycle_lateral_drift_weight=-1.,
             training_overrides=settings, cases=basic, extended_cases=extended, results=[],
             parent76_review_sha256=REVIEW76_SHA, native_tests_sha256=sha(out/'native_tests.log'),
             accepted=False, hardware_qualified=False, recovery_enabled=False,
@@ -173,8 +222,15 @@ def main():
             scope='Terminal600-update continuation from68 with training-only208 critic. '
                   'Same reward/domain ranges; frozen76 controller only in32 line evaluations. '
                   'All160 fixed-command starts and original numeric gates retained. '
-                  'Full208 value/Adam retained, actor270 deploy contract unchanged. '
+                  'Full208 value/Adam retained; actor contract is declared explicitly. '
                   'More updates and wider-network RNG draws are not a paired causal ablation.')
+        if args.long_history:
+            m.update(history_samples=50, previous77_review_sha256=REVIEW77_SHA,
+                force78r2_review_sha256=FORCE78_REVIEW_SHA,
+                observation_contract='v15_long_history50_2700',
+                scope=m['scope']+' New2700 actor requires50 causal samples per existing term. '
+                    'No new sensor/latent-domain actor input. Force78 is API proof only; '
+                    'this controlled history trial keeps original velocity impulses.')
 
     def save():
         (out/'manifest.json').write_text(json.dumps(m, indent=2, allow_nan=False)+'\n')
@@ -212,10 +268,21 @@ def main():
                 '--source-checkpoint', m['source_resume_checkpoint'], '--source-sha256', PARENT_SHA,
                 '--checkpoint', str(resume), '--checkpoint-sha256', m['resume_sha256'],
                 '--output', str(out/'probe_privileged.json'),
+                *(['--long-history'] if args.long_history else []),
                 *[arg for item in settings for arg in ('--override', item)]])
             p = json.loads((out/'probe_privileged.json').read_text())
             assert p['accepted_preflight'] and p['no_optimizer_update']
             m['privileged_probe_sha256'] = sha(out/'probe_privileged.json')
+            if args.long_history:
+                assert p['actor_dimension'] == 2700
+                assert p['all201x512x2700_host_packing_bitwise_equal']
+                run('export_parent', [sys.executable, '-u', '-m', 'tools.export_actor_checked',
+                    '--checkpoint', str(resume), '--checkpoint-sha256', m['resume_sha256'],
+                    '--contract', 'v15_long_history50_2700', '--output', str(out/'parent_export')])
+                exported = json.loads((out/'parent_export/manifest.json').read_text())
+                assert exported['numeric_export_verified'] and exported['samples'] == 513
+                assert exported['input']['shape'] == [1, 2700]
+                m['parent_export_sha256'] = sha(out/'parent_export/manifest.json')
             assets = frozen/'outputs/payload63_estimates'
             usd = assets/'centered_full_box.usd'
             run('probe_payload', [sys.executable, '-u', '-m', 'tools.probe_robustness',
@@ -231,6 +298,7 @@ def main():
             assert p['accepted_preflight']
             assert p['payload_runtime']['all_full_tensors_and_com_verified']
             assert p['critic_shape'] == [512, 208]
+            assert p['actor_shape'] == [512, m['actor_dimension']]
             m['payload_probe_sha256'] = sha(out/'probe_payload.json')
             evaluate('before', resume, m['cases'][:1])
             m['status'] = 'awaiting_preflight_review'
@@ -250,7 +318,8 @@ def main():
 
         checkpoint_proof = validate_terminal_checkpoint(
             torch.load(resume, map_location='cpu', weights_only=False),
-            torch.load(candidate, map_location='cpu', weights_only=False))
+            torch.load(candidate, map_location='cpu', weights_only=False),
+            actor_dimension=m['actor_dimension'])
         m.update(status='evaluating', candidate=str(candidate), candidate_sha256=sha(candidate),
                  terminal_checkpoint_audit=checkpoint_proof)
         save()

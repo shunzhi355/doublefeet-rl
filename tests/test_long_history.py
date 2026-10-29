@@ -15,6 +15,7 @@ from doublefeet_rl.long_history import (
     LONG_ACTOR_DIM,
     SHORT_COLUMNS,
     LongActionMemoryHistory,
+    latest_frame_and_request,
     mirror_long_observation,
     short_history_view,
 )
@@ -31,6 +32,8 @@ def test_every_native_layout_term_keeps_latest_five_frames_through_partial_reset
         before = frame.clone(), request.clone()
         a,b = short.append(frame, request), long.append(frame, request)
         assert b.shape == (3, LONG_ACTOR_DIM) and torch.equal(short_history_view(b), a)
+        latest, previous = latest_frame_and_request(b)
+        assert torch.equal(latest, frame) and torch.equal(previous, request.clamp(-1, 1))
         assert torch.equal(frame, before[0]) and torch.equal(request, before[1])
     with pytest.raises(ValueError):
         short_history_view(torch.zeros(3, 270))

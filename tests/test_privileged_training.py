@@ -7,6 +7,7 @@ from tools.train_distributed_payload import development_cases
 from tools.train_payload import sha
 from tools.train_privileged_payload import (
     LINE_SETTINGS,
+    LONG_TASKS,
     evaluation_cases,
     validate_preflight_review,
 )
@@ -67,5 +68,33 @@ def test_all_independent_review_proofs_required_before_training(tmp_path, missin
 def test_review_cannot_authorize_changed_preflight_files(tmp_path, changed):
     manifest, _, path = reviewed_preflight(tmp_path)
     (tmp_path/changed).write_text('{} ')
+    with pytest.raises(AssertionError):
+        validate_preflight_review(tmp_path, path, sha(path), manifest)
+
+
+def test_long_cases_preserve_all_original_cases_except_explicit_history_task_ids(tmp_path):
+    old = sum((list(group) for group in evaluation_cases(tmp_path)), [])
+    new = sum((list(group) for group in evaluation_cases(tmp_path, long_history=True)), [])
+    for previous, current in zip(old, new, strict=True):
+        assert current == previous|{'task': LONG_TASKS[previous['task']]}
+
+
+@pytest.mark.parametrize('missing', ['actor_history50_hashes_all201_verified',
+    'old_actor270_on_same_latest5_outputs_verified', 'export2700_checked'])
+def test_long_training_requires_history_shadow_actor_and_export_proofs(tmp_path, missing):
+    manifest, review, path = reviewed_preflight(tmp_path)
+    manifest['long_history'] = True
+    (tmp_path/'parent_export').mkdir()
+    (tmp_path/'parent_export/manifest.json').write_text('{}')
+    manifest['parent_export_sha256'] = sha(tmp_path/'parent_export/manifest.json')
+    for filename in ('manifest.json', 'preflight_manifest.json'):
+        (tmp_path/filename).write_text(json.dumps(manifest))
+    review['preflight_manifest_sha256'] = sha(tmp_path/'preflight_manifest.json')
+    review.update(actor_history50_hashes_all201_verified=True,
+        old_actor270_on_same_latest5_outputs_verified=True, export2700_checked=True)
+    path.write_text(json.dumps(review))
+    validate_preflight_review(tmp_path, path, sha(path), manifest)
+    review[missing] = False
+    path.write_text(json.dumps(review))
     with pytest.raises(AssertionError):
         validate_preflight_review(tmp_path, path, sha(path), manifest)

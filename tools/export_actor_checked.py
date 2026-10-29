@@ -46,6 +46,7 @@ def main():
     parser.add_argument("--contract", choices=tuple(CONTRACTS), required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    torch.set_num_threads(1)
     if args.output.exists():
         parser.error("Fresh export directory required")
     root = Path(__file__).resolve().parents[1]

@@ -1,6 +1,7 @@
 """Native208 load/state/read-only preflight,512 worlds x200 ticks, no learning."""
 
 import argparse
+import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
@@ -26,6 +27,7 @@ def main():
     parser.add_argument('--checkpoint-sha256', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--override', action='append', default=[])
+    parser.add_argument('--long-history', action='store_true')
     args = parser.parse_args()
     npz = args.output.with_suffix('.npz')
     if args.output.exists() or npz.exists():
@@ -51,13 +53,28 @@ def main():
     from tools.learning_rate_checks import assert_exact_tree, validate_fixed_runner_lr
     from tools.train_payload import sha
 
+    expand = expand_privileged_checkpoint
+    mirror = augment_privileged_mirror
+    actor_dimension = 270
+    if args.long_history:
+        from doublefeet_rl.command_scaling import mlp_output
+        from doublefeet_rl.long_history import (
+            LongActionMemoryHistory,
+            augment_long_mirror,
+            latest_frame_and_request,
+            short_history_view,
+        )
+        from tools.long_history_checkpoint import expand_long_history_checkpoint
+
+        expand, mirror, actor_dimension = expand_long_history_checkpoint, augment_long_mirror, 2700
     torch.set_num_threads(1)
     assert sha(args.source_checkpoint) == args.source_sha256
     assert sha(args.checkpoint) == args.checkpoint_sha256
     source = torch.load(args.source_checkpoint, map_location='cpu', weights_only=False)
     expanded = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
-    assert_exact_tree(expand_privileged_checkpoint(source), expanded)
-    task = 'DoubleFeet-PrivilegedMemoryWalk-v14'
+    assert_exact_tree(expand(source), expanded)
+    task = ('DoubleFeet-LongMemoryPrivilegedWalk-v15' if args.long_history
+            else 'DoubleFeet-PrivilegedMemoryWalk-v14')
     cfg, agent = resolve_task_config(task, 'rsl_rl_cfg_entry_point',
                                     overrides=['physics=newton_mjwarp', *args.override])
     agent = handle_deprecated_rsl_rl_cfg(agent, importlib.metadata.version('rsl-rl-lib'))
@@ -74,11 +91,12 @@ def main():
             runner.load(str(args.checkpoint))
             validate_fixed_runner_lr(runner.alg)
             assert_exact_tree(expanded['optimizer_state_dict'], runner.alg.optimizer.state_dict())
-            assert_exact_tree(source['actor_state_dict'], runner.alg._raw_actor.state_dict())
+            assert_exact_tree(expanded['actor_state_dict'], runner.alg._raw_actor.state_dict())
             assert_exact_tree(expanded['critic_state_dict'], runner.alg._raw_critic.state_dict())
             policy = runner.get_inference_policy(device=env.device)
             obs, _ = wrapped.reset()
-            assert obs['policy'].shape == (512, 270) and obs['critic'].shape == (512, 208)
+            assert obs['policy'].shape == (512, actor_dimension)
+            assert obs['critic'].shape == (512, 208)
             assert not obs['critic'][:, 47:150].any()
             exploration = audit_native_exploration03(
                 runner.alg._raw_actor, agent.actor.distribution_cfg, policy(obs))
@@ -92,6 +110,21 @@ def main():
             arrays = {name: [] for name in ('critic', 'policy_requests', 'request',
                 'height', 'minimum_clearance', 'foot_force', 'error', 'mean', 'cost', 'moving')}
             errors, means, costs, moving_rows = [], [], [], []
+            maximum_parent_output_error = 0.
+            if args.long_history:
+                host = LongActionMemoryHistory(512, device=env.device)
+                shadow = {k: v.to(env.device) for k, v in source['actor_state_dict'].items()}
+                arrays.update(actor_frame=[], actor_request=[], actor_sha256=[])
+
+                def record_actor(observation):
+                    frame, previous = latest_frame_and_request(observation['policy'])
+                    assert torch.equal(host.append(frame, previous), observation['policy'])
+                    arrays['actor_frame'].append(frame.cpu().numpy().copy())
+                    arrays['actor_request'].append(previous.cpu().numpy().copy())
+                    raw = observation['policy'].cpu().numpy().tobytes(order='C')
+                    arrays['actor_sha256'].append(hashlib.sha256(raw).hexdigest().encode('ascii'))
+
+                record_actor(obs)
 
             def reward_compute(dt):
                 error = (env.scene['robot'].data.root_link_lin_vel_b.torch[:, 1]
@@ -108,8 +141,16 @@ def main():
             maxima = dict(cycle=0., request=0., summary=0., domain=0., contact=0.)
             with torch.inference_mode():
                 for tick in range(1, 201):
-                    obs, reward, done, _ = wrapped.step(policy(obs))
+                    control = policy(obs)
+                    if args.long_history:
+                        original = mlp_output(shadow, short_history_view(obs['policy']))
+                        torch.testing.assert_close(control, original, atol=1e-5, rtol=1e-5)
+                        maximum_parent_output_error = max(maximum_parent_output_error,
+                            float((control-original).abs().max()))
+                    obs, reward, done, _ = wrapped.step(control)
                     assert not done.any() and torch.isfinite(reward).all()
+                    if args.long_history:
+                        record_actor(obs)
                     actual = obs['critic'].cpu().numpy().copy()
                     request = env.action_manager.action.clamp(-1, 1).cpu().numpy().copy()
                     request_history[:, :-1] = request_history[:, 1:].copy()
@@ -137,7 +178,7 @@ def main():
                     for key, (value, expected, tolerance) in parts.items():
                         np.testing.assert_allclose(value, expected, rtol=0, atol=tolerance)
                         maxima[key] = max(maxima[key], float(np.abs(value-expected).max()))
-                    assert torch.equal(obs['critic'][:, 98:148], obs['policy'][:, 220:])
+                    assert torch.equal(obs['critic'][:, 98:148], obs['policy'][:, -50:])
                     protected = [obs['policy'], term.window.history, term.window.mean,
                         term.window.count, term.cost, env.action_manager.action,
                         wp.to_torch(sensor._data._net_normal_forces_w_history),
@@ -149,10 +190,11 @@ def main():
                     assert all(torch.equal(a, b) for a, b in zip(protected, before, strict=True))
                     assert torch.equal(cpu, torch.get_rng_state())
                     assert torch.equal(cuda, torch.cuda.get_rng_state())
-                    mirrored, _ = augment_privileged_mirror(None, obs=obs)
+                    mirrored, _ = mirror(None, obs=obs)
                     assert mirrored['critic'].shape == (1024, 208)
+                    assert mirrored['policy'].shape == (1024, actor_dimension)
                     arrays['critic'].append(actual)
-                    arrays['policy_requests'].append(obs['policy'][:, 220:].cpu().numpy().copy())
+                    arrays['policy_requests'].append(obs['policy'][:, -50:].cpu().numpy().copy())
                     arrays['request'].append(request)
                     for key in ('height', 'minimum_clearance', 'foot_force'):
                         arrays[key].append(raw_contact[key])
@@ -160,13 +202,13 @@ def main():
                                         ('cost', costs), ('moving', moving_rows)):
                         arrays[key].append(values[-1])
             assert_exact_tree(expanded['optimizer_state_dict'], runner.alg.optimizer.state_dict())
-            assert_exact_tree(source['actor_state_dict'], runner.alg._raw_actor.state_dict())
+            assert_exact_tree(expanded['actor_state_dict'], runner.alg._raw_actor.state_dict())
             for key, value in domain_raw(env).items():
                 np.testing.assert_array_equal(value.cpu().numpy(), static[key])
             with npz.open('xb') as stream:
                 np.savez_compressed(stream, **{k: np.stack(v) for k, v in arrays.items()},
                                     **{'domain_'+k: v for k, v in static.items()})
-            result = dict(accepted_preflight=True, task=task, actor_dimension=270,
+            result = dict(accepted_preflight=True, task=task, actor_dimension=actor_dimension,
                 critic_dimension=208, source_sha256=args.source_sha256,
                 checkpoint_sha256=args.checkpoint_sha256, actor_parameters_exact=True,
                 native_adam_moments_steps_and_lr_preserved=True, no_optimizer_update=True,
@@ -176,6 +218,13 @@ def main():
                 repeated_critic_observations_force_history_and_rng_read_only=True,
                 maxima=maxima, critic_state_trace=dict(path=str(npz), sha256=sha(npz)),
                 accepted=False, hardware_qualified=False)
+            if args.long_history:
+                result.update(history_samples=50, actor_history_hash_samples=201,
+                    all201x512x2700_host_packing_bitwise_equal=True,
+                    same_observation_parent270_output_maximum_float32_error=maximum_parent_output_error,
+                    actor_trace_scope='Reset plus200 ticks: raw latest44 states/10 requests and '
+                        'SHA256 of every actual512x2700 history tensor. Rebuild all nine buffers '
+                        'independently before PPO; no future samples or simulator domain labels.')
             with args.output.open('x') as stream:
                 json.dump(result, stream, indent=2, allow_nan=False)
                 stream.write('\n')

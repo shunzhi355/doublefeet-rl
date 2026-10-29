@@ -36,6 +36,15 @@ def short_history_view(value):
     return value[..., list(SHORT_COLUMNS)]
 
 
+def latest_frame_and_request(value):
+    if value.shape[-1] != LONG_ACTOR_DIM:
+        raise ValueError('Expected the2700-input50-frame contract')
+    latest = [part.reshape(*part.shape[:-1], LONG_HISTORY, d)[..., -1, :]
+              for part, d in zip(value.split([d*LONG_HISTORY for d in LONG_TERM_DIMS], -1),
+                                 LONG_TERM_DIMS, strict=True)]
+    return torch.cat(latest[:-1], -1), latest[-1]
+
+
 class LongActionMemoryHistory(ActionMemoryHistory):
     """50Hz causal host packing with the same native reset warm-start as v5."""
 
