@@ -92,7 +92,11 @@ def main():
                 report.update(case_index=mixture.case_index.cpu().tolist(),
                     stratum_key=mixture.stratum_key.cpu().tolist(), case_names=list(mixture.case_names),
                     nominal=env._robust_nominal_cohort.cpu().tolist(),
-                    initial_properties=read_batched_properties(env,metadata,properties_by_world=targets))
+                    staged_model_change_flags=[str(v) for v in env.sim.physics_manager._model_changes],
+                    property_sampling_scope='Pre-step initial audit retains staged public/solver views. '
+                        'Newton notifies the solver of inertial changes before first integration. '
+                        'Strict three-backend snapshots are after physics tick1,policy tick25,and12s; '
+                        'no extra step,forced flush,settling period or discarded startup sample.')
                 base = robot.body_names.index('base_link')
                 other = [i for i in range(len(robot.body_names)) if i != base]
                 start, last_write, last_update = env._sim_step_counter, env._sim_step_counter, env._sim_step_counter
@@ -149,6 +153,8 @@ def main():
                         obs,rewards,done,_ = wrapped.step(policy(obs))
                         assert torch.isfinite(obs['policy']).all() and torch.isfinite(rewards).all()
                         if step == 24:
+                            report['early_properties'] = read_batched_properties(
+                                env,metadata,properties_by_world=targets)
                             data = env.sim.physics_manager._solver.mjw_data
                             count = int(data.nacon.numpy()[0])
                             report['contact_friction'] = data.contact.friction.numpy()[:count].tolist()

@@ -112,7 +112,7 @@ def review(run):
     specs = load_specs(run/'frozen/outputs/payload63_estimates')
     ids = np.asarray(p['case_index'])
     assert np.bincount(ids,minlength=3).tolist() == [170,171,171]
-    for phase in ('initial_properties','first_tick_properties','final_properties'):
+    for phase in ('first_tick_properties','early_properties','final_properties'):
         for name,backends in p[phase]['bodies'].items():
             targets = [specs[i]['bodies_after'][name] for i in ids]
             com = np.asarray([b['com_m'] for b in targets])
