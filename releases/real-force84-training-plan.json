@@ -61,7 +61,12 @@
     "auxiliary": {"passed": 427, "attempts": 512, "survivors": 512, "nominal_failures": 0, "failures_overlapping": {"yaw_rate_rmse_rad_s": 70, "swing_clear_fraction": 24, "mean_yaw_tracking": 3, "mean_speed_tracking": 2}, "reported_metric_gates_recomputed": true, "raw_motion_trace_available": false, "observations_corruption": false},
     "after_mixed_walk": {"passed": 15, "attempts": 16, "survivors": 16, "failed_index": 1, "failed_yaw_rate_rmse_rad_s": 0.06295},
     "after_nominal_walk": {"passed": 16, "attempts": 16, "survivors": 16},
+    "after_mixed_line": {"passed": 5, "attempts": 8, "survivors": 8, "all_completed_one_lap": true, "failed_yaw_indices": [1], "failed_cross_track_mean_indices": [4,6]},
+    "after_nominal_line": {"passed": 0, "attempts": 8, "survivors": 8, "all_completed_one_lap": true, "stage_failures": 0, "failed_cross_track_mean_indices": [0,1,2,3,4,5,6,7], "cross_track_mean_range_m": [0.03342,0.035501]},
     "first32_post_training_motion_rows_independently_recomputed": true,
+    "first16_post_training_line_motion_rows_independently_recomputed": true,
+    "first16_line_maximum_metric_roundtrip_error": 5.960464477539063e-8,
+    "next_analysis": "Complete all original192 and paired force128 before choosing the next PPO intervention. Nominal lines complete a full lap and pass gait gates, but all8 exceed the original3cm mean cross-track gate. After terminal review, compare exposed3311/3312 camera/controller/frame traces between parent68 and candidate84 with identical initial states and unchanged controller76; investigate outer-loop bias and locomotion changes before another reward-weight guess. World pose is diagnostic-only. No independent3600 seed use.",
     "scope": "Partial progress only; all later original and force cases remain required and are still running. Auxiliary failures already prevent qualification readiness."
   },
   "training_start_evidence": "Native controller PID3222043; manifest status training/current_job train; actual PPO iteration26370/26965 and ETA0:13:58 observed. This is launch evidence, not terminal or policy acceptance.",
