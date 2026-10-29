@@ -1,0 +1,30 @@
+{
+  "status": "preintegration_failure_preserved_native_local_and_github_verified",
+  "run": "robust84_real_force_dense_yaw_20261029",
+  "source_commit": "5719bec9daff6315dd9c58d90867fd8fa19810b9",
+  "manifest_sha256": "a1ed2f95b2436ae54d5a63b708da8edd7fbcb792b170faa9480af370a32cc7c9",
+  "archive": {
+    "name": "robust84_real_force_dense_yaw_20261029.tar.gz",
+    "bytes": 45223346,
+    "files": 595,
+    "sha256": "4aebf6318d7fb8d1b94e1cf0e88c97415c1580c51cbb029c63bc17a70d457152",
+    "native_verified": true,
+    "local_verified": true,
+    "github_digest_and_size_verified": true,
+    "github_asset_id": 687405657
+  },
+  "local_review": {
+    "all595_inventory_files_verified": true,
+    "all564_frozen_sources_match_committed_git_blobs": true,
+    "raw_physics_trace_empty": true,
+    "loaded_actor_critic_optimizer_exact": true,
+    "source_sha256": "d6286c8433a55fa6ab2470348dd2e97941c958492d66645c5987ce09a6a14db1",
+    "scope": "Transfer verifier ran against the completed .tar.gz.download before its verified rename to .tar.gz; source and output are retained in releases/evidence/realforce84."
+  },
+  "cause": "A strict three-backend mass check ran before Newton committed the queued BODY_INERTIAL_PROPERTIES notification to MujocoWarp. The staged public and Newton views already held the randomized masses; the pre-first-step solver view remained nominal. The run stopped before any integration, force application or PPO update.",
+  "correction": "Fresh84r2 retains the staged pre-step snapshot and checks all backends after the first physical integration, at0.5s and12s. No extra settling step, gate change or physics parameter relaxation. Its independently reviewed preflight passed and its separately frozen training is active.",
+  "no_ppo_started": true,
+  "training_policy_result": false,
+  "accepted": false,
+  "hardware_qualified": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "all595_inventory_files564_git_sources_and_preintegration_failure_verified",
+  "archive_sha256": "4aebf6318d7fb8d1b94e1cf0e88c97415c1580c51cbb029c63bc17a70d457152",
+  "bytes": 45223346,
+  "files": 595,
+  "manifest_sha256": "a1ed2f95b2436ae54d5a63b708da8edd7fbcb792b170faa9480af370a32cc7c9",
+  "source_commit": "5719bec9daff6315dd9c58d90867fd8fa19810b9",
+  "source_files_verified": 564,
+  "all_inventory_hashes_verified": true,
+  "all_source_bytes_match_committed_git_blobs": true,
+  "raw_physics_trace_empty": true,
+  "loaded_actor_critic_optimizer_exact": true,
+  "no_ppo_started": true,
+  "training_policy_result": false,
+  "accepted": false,
+  "hardware_qualified": false,
+  "error": "AssertionError('\\nNot equal to tolerance rtol=1e-05, atol=1e-07\\n\\nMismatched elements: 384 / 512 (75%)\\nFirst 5 mismatches are at indices:\\n [128]: 1.2972317934036255 (ACTUAL), 1.2100794315338135 (DESIRED)\\n [129]: 1.2972317934036255 (ACTUAL), 1.3088222742080688 (DESIRED)\\n [130]: 1.2972317934036255 (ACTUAL), 1.3960758447647095 (DESIRED)\\n [131]: 1.2972317934036255 (ACTUAL), 1.3003036975860596 (DESIRED)\\n [132]: 1.2972317934036255 (ACTUAL), 1.3433518409729004 (DESIRED)\\nMax absolute difference ",
+  "source_sha256": "d6286c8433a55fa6ab2470348dd2e97941c958492d66645c5987ce09a6a14db1"
+}
