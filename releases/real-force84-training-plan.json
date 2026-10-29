@@ -1,5 +1,5 @@
 {
-  "status": "84r2_native_preflight_independently_passed_600_update_training_started_terminal_evaluation_pending",
+  "status": "84r2_all600_updates_completed_original_and_force_evaluations_running_not_qualified",
   "run": "robust84r2_real_force_dense_yaw_20261029",
   "frozen_source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
   "preflight_review_source_commit": "3d8684f9d069f9e96956e655e76e809dd1c6895f",
@@ -39,6 +39,31 @@
   "contact_observation": "83 raw per-body force maximum177.821945N occurs at22ms startup on right_foot; after1s maximum56.303596N. These are500Hz modeled samples including startup, not calibrated structural loads or continuous-time maxima. Retain and analyze startup rather than silently removing it.",
   "remaining_full_goal": "This controlled force/yaw trial alone would not finish sim2real delivery. Broader physical/sensor domains, frozen independent3600 qualification, deployment-scope artifacts and independent get-up feasibility remain open; finite failed get-up searches are not proof of impossibility.",
   "training_started": true,
+  "training_completed": true,
+  "training_seconds": 905.6,
+  "candidate_sha256": "1b358ea2ffe043f61b93ec214acb30718d37010ea8bd76408b4eb4cfd142535e",
+  "terminal_weights_partial_review": {
+    "actor_dimension": 270,
+    "critic_dimension": 47,
+    "all16_adam_step_increments": 12000,
+    "maximum_actor_parameter_change": 0.019408611580729485,
+    "maximum_critic_parameter_change": 0.08565479516983032
+  },
+  "force_submission_aggregate_reviews": {
+    "training": {"receipt_sha256": "921e4dbaf4e5fe8ba75c38e8d305055bd5c42e8a5b1e8faf17af79f64230081d", "physics_ticks": 288000, "scheduled_nonzero_pulses": 23768, "submitted_nonzero_robot_ticks": 1186180, "cancelled_active_pulses": 88, "maximum_submitted_force_N": 0.49994713068008423},
+    "auxiliary": {"receipt_sha256": "0091ce0ca848777500964392f4e14009452a4fdba32900fc7bd00db98e013381", "physics_ticks": 15000, "scheduled_nonzero_pulses": 1344, "submitted_nonzero_robot_ticks": 67090, "cancelled_active_pulses": 0, "maximum_submitted_force_N": 0.49969035387039185},
+    "nominal_worlds_with_zero_submission_each": 128,
+    "callback_cleanup_verified": true,
+    "scope": "Aggregate submitted-force bounds and source checks, not continuous backend traces during PPO. Separate preflight provides native500Hz force-path evidence; terminal force matrix has its own continuously recorded backend traces."
+  },
+  "partial_evaluation": {
+    "status": "running_original192_and_force128_tests",
+    "auxiliary": {"passed": 427, "attempts": 512, "survivors": 512, "nominal_failures": 0, "failures_overlapping": {"yaw_rate_rmse_rad_s": 70, "swing_clear_fraction": 24, "mean_yaw_tracking": 3, "mean_speed_tracking": 2}, "reported_metric_gates_recomputed": true, "raw_motion_trace_available": false, "observations_corruption": false},
+    "after_mixed_walk": {"passed": 15, "attempts": 16, "survivors": 16, "failed_index": 1, "failed_yaw_rate_rmse_rad_s": 0.06295},
+    "after_nominal_walk": {"passed": 16, "attempts": 16, "survivors": 16},
+    "first32_post_training_motion_rows_independently_recomputed": true,
+    "scope": "Partial progress only; all later original and force cases remain required and are still running. Auxiliary failures already prevent qualification readiness."
+  },
   "training_start_evidence": "Native controller PID3222043; manifest status training/current_job train; actual PPO iteration26370/26965 and ETA0:13:58 observed. This is launch evidence, not terminal or policy acceptance.",
   "accepted": false,
   "hardware_qualified": false,
