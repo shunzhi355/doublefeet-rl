@@ -1,5 +1,5 @@
 {
-  "status": "600_updates_completed_auxiliary_and_original_suites_evaluating",
+  "status": "600_updates_complete_original192_and_force128_evaluation_running",
   "run": "robust89_parent_anchor_real_force_20261029",
   "task": "DoubleFeet-ParentAnchoredRealForceWalk-v17",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
@@ -52,5 +52,22 @@
   "training_complete": true,
   "evaluation_complete": false,
   "evaluation_note": "Original auxiliary v17 inference rejected terminal26964 because its training-only loader requires parent26365. The600-update checkpoint and original failure manifests/logs are retained. Evaluation-only continuation uses v16 for auxiliary: identical physical class/config, agent equal except training regularizer, native full checkpoint inference. No optimizer updates repeated, no original suite/gate changes.",
-  "evaluation_continuation_source_sha256": "dae36279948ba108d15bc477dc96e17fd6007b5d1ec6bc10db52840454e3f0fa"
+  "evaluation_continuation_source_sha256": "dae36279948ba108d15bc477dc96e17fd6007b5d1ec6bc10db52840454e3f0fa",
+  "auxiliary": {
+    "passed": 492,
+    "attempts": 512,
+    "survivors": 512,
+    "independent_final_review_pending": true
+  },
+  "initial_mixed_walk": {
+    "passed": 16,
+    "attempts": 16
+  },
+  "evaluation_continuation_r2_source_sha256": "4c1b26b604f9d7086bbf2a3039f3be9acd7d59ed33d8221f886fdd6d8349fdb7",
+  "evaluation_pid": 622280,
+  "terminal_observer_pid": 630188,
+  "terminal_reviewer_sha256": "a597987fbfe459682cb6edd4adb9fb7f8520ec900257f1fac192c2c42180c9e4",
+  "terminal_observer_sha256": "6f47955219833a13c9834417b1e2c83832428d3d9d995f5d8de6c687592afd82",
+  "receipt_retry_note": "First auxiliary completed metrics but cleanup rejected a receipt path outside frozen outputs. It is retained as diagnostic only. Fresh same-case r2 writes inside frozen outputs;15000 ticks and callback cleanup confirmed. Original frozen sources and containment guard unchanged.",
+  "remaining": "Finish original192 and force128 suites; independently review all raw traces, preserve all failures and archive. No automatic model promotion or additional PPO launched by observer."
 }
