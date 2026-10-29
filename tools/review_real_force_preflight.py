@@ -2,8 +2,8 @@
 
 import argparse
 import json
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -22,10 +22,17 @@ def review(run):
     assert m['status'] == 'awaiting_preflight_review'
     assert sha(run/'manifest.json') == sha(run/'preflight_manifest.json')
     assert all(sha(run/'frozen'/name) == digest for name,digest in m['source_hashes'].items())
-    assert '1104 passed, 52 warnings' in (run/'native_tests.log').read_text()
+    assert m['native_tests_passed']==1106
+    assert '1106 passed, 52 warnings' in (run/'native_tests.log').read_text()
     p = json.loads((run/'probe_force.json').read_text())
     assert p['accepted_preflight'] and p['no_learning'] and p['no_optimizer_update']
-    assert (p['actor_dimension'],p['critic_dimension'],p['policy_ticks'],p['physics_ticks']) == (270,47,600,6000)
+    weight=m['uniform_yaw_weight']
+    assert weight in (-.5,0.) and p['uniform_yaw_weight']==weight
+    assert (p['existing_yaw_weight'],p['existing_yaw_tolerance'],
+            p['existing_support_fraction'])==(-5.,.06,.1)
+    assert m['training_overrides'].count('env.rewards.normalized_body_yaw.weight='+str(weight))==1
+    assert (p['actor_dimension'],p['critic_dimension'],p['policy_ticks'],p['physics_ticks']) == (
+        270,47,600,6000)
     assert sha(run/'probe_force.json') == m['probe_sha256']
     assert p['all_original_weights_and_optimizer_states_exact']
     checkpoint = torch.load(m['checkpoint'],map_location='cpu',weights_only=False)
@@ -57,7 +64,8 @@ def review(run):
         assert np.all((0 <= amplitude)&(amplitude <= .5))
         assert np.all((0 <= heading)&(heading <= 2*np.pi+1e-6))
         np.testing.assert_array_equal(event['nominal'],nominal[ids])
-        target = np.stack((amplitude*np.cos(heading),amplitude*np.sin(heading),np.zeros(len(ids))),-1)
+        target = np.stack((amplitude*np.cos(heading),amplitude*np.sin(heading),
+                           np.zeros(len(ids))),-1)
         target[nominal[ids]] = 0
         np.testing.assert_allclose(event['force_N'],target,rtol=0,atol=1e-7)
     for reset in p['resets']:
@@ -100,12 +108,13 @@ def review(run):
     receipt_files = list((run/'frozen/outputs/force_preflight_receipts').glob('*.json'))
     assert len(receipt_files) == 1 and sha(receipt_files[0]) == p['force_receipt_sha256']
     assert json.loads(receipt_files[0].read_text()) == r
-    assert r['callback_cleanup_restored'] and r['events'] == p['events'] and r['resets'] == p['resets']
+    assert (r['callback_cleanup_restored']
+            and r['events'] == p['events'] and r['resets'] == p['resets'])
     np.testing.assert_array_equal(r['scheduled_pulses'],scheduled)
     np.testing.assert_array_equal(r['submitted_force_ticks'],ticks)
     np.testing.assert_allclose(r['submitted_impulse_N_s'],impulse,rtol=0,atol=1e-6)
     assert raw['yaw_error'].shape == raw['yaw_weighted_cost'].shape == (600,512)
-    expected_yaw = -.5*np.minimum((raw['yaw_error'].astype(np.float64)/.06)**2,25)
+    expected_yaw = weight*np.minimum((raw['yaw_error'].astype(np.float64)/.06)**2,25)
     # The native reward uses CUDA float32 division, including the manager's
     # multiply-by-dt/divide-by-dt. Replay those primitives independently of the
     # reward implementation and require exact equality, rather than comparing
@@ -114,7 +123,7 @@ def review(run):
     assert torch.cuda.is_available(), 'Native CUDA arithmetic replay required'
     with torch.inference_mode():
         error = torch.as_tensor(raw['yaw_error'],device='cuda')
-        replay_yaw = torch.clamp(torch.square(error/.06),max=25.)*(-.5)*.02/.02
+        replay_yaw = torch.clamp(torch.square(error/.06),max=25.)*weight*.02/.02
         np.testing.assert_array_equal(raw['yaw_weighted_cost'],replay_yaw.cpu().numpy())
     assert raw['motor_effort'].shape == raw['motor_effort_limit'].shape == (600,512,10)
     assert np.all(np.abs(raw['motor_effort']) <= raw['motor_effort_limit']+1e-5)
@@ -125,7 +134,8 @@ def review(run):
         for name,backends in p[phase]['bodies'].items():
             targets = [specs[i]['bodies_after'][name] for i in ids]
             com = np.asarray([b['com_m'] for b in targets])
-            inertia = np.stack([tensor_from_principal(b['diagonal_inertia_kg_m2'],b['principal_axes_xyzw']) for b in targets])
+            inertia = np.stack([tensor_from_principal(b['diagonal_inertia_kg_m2'],
+                b['principal_axes_xyzw']) for b in targets])
             mass = np.asarray(backends['articulation']['mass'])
             target_mass = np.asarray([b['mass_kg'] for b in targets])
             if name == 'base_link':
@@ -162,6 +172,7 @@ def review(run):
     assert result['passed'] == result['attempts'] == result['survivors'] == 16
     assert scores == m['results'][0]['per_environment_raw_recomputation']
     return dict(accepted_preflight=True,no_optimizer_update=True,
+        declared_yaw_variant_verified=True,uniform_yaw_weight=weight,
         preflight_manifest_sha256=sha(run/'preflight_manifest.json'),
         all512x6000_force_ticks_recomputed=True,raw_dense_yaw_cost_recomputed=True,
         all512_worlds11_bodies3_backends3_property_snapshots_recomputed=True,

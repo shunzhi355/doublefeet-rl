@@ -12,6 +12,7 @@ def main():
     parser.add_argument('--checkpoint-sha256', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--override', action='append', default=[])
+    parser.add_argument('--uniform-yaw-weight',type=float,choices=(-.5,0.),default=-.5)
     args = parser.parse_args()
     trace = args.output.with_suffix('.npz')
     if (args.output.exists() or trace.exists() or args.output.with_name('loaded_before.pt').exists()
@@ -46,11 +47,17 @@ def main():
     assert not receipt_directory.exists()
     cfg.force_receipt_directory = str(receipt_directory)
     assert cfg.rewards.cycle_lateral_drift.weight == -1.
+    assert cfg.rewards.normalized_body_yaw.weight==args.uniform_yaw_weight
+    assert cfg.rewards.yaw_error.weight==-5.
+    assert cfg.rewards.yaw_error.params['tolerance']==.06
+    assert cfg.rewards.yaw_error.params['extra_fraction']==.1
     assert cfg.events.push_robot is None and cfg.episode_length_s >= 12
     assert agent.num_steps_per_env == 48 and agent.algorithm.learning_rate == 1.5e-5
     report = dict(status='initializing', accepted_preflight=False, no_learning=True,
         accepted=False, hardware_qualified=False, checkpoint_sha256=args.checkpoint_sha256,
         actor_dimension=270, critic_dimension=47, policy_ticks=600, physics_dt_s=.002,
+        uniform_yaw_weight=args.uniform_yaw_weight,
+        existing_yaw_weight=-5.,existing_yaw_tolerance=.06,existing_support_fraction=.1,
         scope='12s no-learning force and original-parameter preflight; not policy qualification.')
     arrays = {key:[] for key in ('clock', 'requested_force', 'bound_force', 'other_force_max',
         'torque_max', 'post_wrench_max', 'remaining', 'yaw_error', 'yaw_weighted_cost',
@@ -60,6 +67,12 @@ def main():
             wrapped = RslRlVecEnvWrapper(gym.make('DoubleFeet-RealForceCycleWalk-v16',cfg=cfg),
                                          clip_actions=agent.clip_actions)
             env = wrapped.unwrapped
+            added_yaw=env.reward_manager.get_term_cfg('normalized_body_yaw')
+            original_yaw=env.reward_manager.get_term_cfg('yaw_error')
+            assert added_yaw.weight==args.uniform_yaw_weight
+            assert original_yaw.weight==-5. and original_yaw.func.__name__=='support_yaw_error'
+            assert (original_yaw.params['tolerance'],original_yaw.params['extra_fraction'],
+                    original_yaw.params['lead_steps'])==(.06,.1,1)
             robot = env.scene['robot']
             original_write, original_update = robot.write_data_to_sim, env.scene.update
             original_reward = env.reward_manager.compute
@@ -73,33 +86,40 @@ def main():
                     assert_exact_tree(checkpoint[key],value)
                 torch.save(dict(optimizer_state_dict=runner.alg.optimizer.state_dict(),
                     actor_state_dict=runner.alg._raw_actor.state_dict(),
-                    critic_state_dict=runner.alg._raw_critic.state_dict()),args.output.with_name('loaded_before.pt'))
+                    critic_state_dict=runner.alg._raw_critic.state_dict()),
+                    args.output.with_name('loaded_before.pt'))
                 policy = runner.get_inference_policy(device=env.device)
                 obs,_ = wrapped.reset()
                 assert obs['policy'].shape == (512,270) and obs['critic'].shape == (512,47)
                 report['initial_state_audit'] = snapshot_feedback_initial(env,obs)
                 report['exploration03_audit'] = audit_native_exploration03(
                     runner.alg._raw_actor,agent.actor.distribution_cfg,policy(obs))
-                registered = {mode:list(names) for mode,names in env.event_manager.active_terms.items()}
+                registered = {mode:list(names)
+                              for mode,names in env.event_manager.active_terms.items()}
                 assert 'real_force' in registered['interval']
                 assert all('push_robot' not in names for names in registered.values())
                 report['registered_event_terms'] = registered
                 controller = env._real_force_controller
                 assert controller is env.event_manager.get_term_cfg('real_force').func.controller
                 mixture = env.event_manager.get_term_cfg('payload_distribution').func
-                targets = [mixture.specs[i]['bodies_after'] for i in mixture.case_index.cpu().tolist()]
+                targets = [mixture.specs[i]['bodies_after']
+                           for i in mixture.case_index.cpu().tolist()]
                 metadata = mixture.specs[2]
                 report.update(case_index=mixture.case_index.cpu().tolist(),
-                    stratum_key=mixture.stratum_key.cpu().tolist(), case_names=list(mixture.case_names),
+                    stratum_key=mixture.stratum_key.cpu().tolist(),
+                    case_names=list(mixture.case_names),
                     nominal=env._robust_nominal_cohort.cpu().tolist(),
-                    staged_model_change_flags=[str(v) for v in env.sim.physics_manager._model_changes],
-                    property_sampling_scope='Pre-step initial audit retains staged public/solver views. '
+                    staged_model_change_flags=[str(v)
+                        for v in env.sim.physics_manager._model_changes],
+                    property_sampling_scope='Pre-step audit retains staged public/solver views. '
                         'Newton notifies the solver of inertial changes before first integration. '
-                        'Strict three-backend snapshots are after physics tick1,policy tick25,and12s; '
+                        'Strict three-backend snapshots are after physics tick1,'
+                        'policy tick25,and12s; '
                         'no extra step,forced flush,settling period or discarded startup sample.')
                 base = robot.body_names.index('base_link')
                 other = [i for i in range(len(robot.body_names)) if i != base]
-                start, last_write, last_update = env._sim_step_counter, env._sim_step_counter, env._sim_step_counter
+                start = env._sim_step_counter
+                last_write = last_update = start
                 report['start_counter'] = start
                 reward_index = env.reward_manager.active_terms.index('normalized_body_yaw')
                 motor = robot.actuators['motors']
@@ -157,15 +177,18 @@ def main():
                                 env,metadata,properties_by_world=targets)
                             data = env.sim.physics_manager._solver.mjw_data
                             count = int(data.nacon.numpy()[0])
-                            report['contact_friction'] = data.contact.friction.numpy()[:count].tolist()
-                            report['contact_world_ids'] = data.contact.worldid.numpy()[:count].tolist()
+                            report['contact_friction'] = (
+                                data.contact.friction.numpy()[:count].tolist())
+                            report['contact_world_ids'] = (
+                                data.contact.worldid.numpy()[:count].tolist())
                 for key, value in (('optimizer_state_dict',runner.alg.optimizer.state_dict()),
                     ('actor_state_dict',runner.alg._raw_actor.state_dict()),
                     ('critic_state_dict',runner.alg._raw_critic.state_dict())):
                     assert_exact_tree(checkpoint[key],value)
                 torch.save(dict(optimizer_state_dict=runner.alg.optimizer.state_dict(),
                     actor_state_dict=runner.alg._raw_actor.state_dict(),
-                    critic_state_dict=runner.alg._raw_critic.state_dict()),args.output.with_name('loaded_after.pt'))
+                    critic_state_dict=runner.alg._raw_critic.state_dict()),
+                    args.output.with_name('loaded_after.pt'))
                 assert last_write-start == last_update-start == 6000
                 report.update(final_properties=read_batched_properties(env,metadata,properties_by_world=targets),
                     sampled_mu=env.event_manager.get_term_cfg('physics_material').func.sampled_mu.cpu().tolist(),

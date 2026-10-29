@@ -1,5 +1,5 @@
 {
-  "status": "preregistered_control_design_not_implemented_or_started",
+  "status": "bounded_zero_extra_yaw_variant_implemented_native_tests_and_preflight_pending",
   "motivation": "84r2 rejected138/192 with auxiliary427/512. Paired85 shows lower forward speed, increased line bias and integral saturation. Actual-force domain and9.09..10% extra yaw penalty changed together. Isolate the latter before another reward-weight adjustment; do not claim a unique cause from84/85 alone.",
   "prerequisite_reviews": {"complete84": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761", "complete85": "4044180c4f548f095c9547a130fa7504d345f5ce6dbe5788d08d6a8dacea200e"},
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",

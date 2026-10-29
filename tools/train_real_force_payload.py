@@ -3,11 +3,11 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import sysconfig
+from pathlib import Path
 
 from doublefeet_rl.inertia_mixture import CASE_NAMES, METADATA_HASHES
 from tools.contact_force_cases import contact_force_cases
@@ -33,7 +33,8 @@ def terminal_checkpoint(parent,candidate):
         assert any(not torch.equal(v,parent[key][name]) for name,v in candidate[key].items())
     assert candidate['actor_state_dict']['mlp.0.weight'].shape == (128,270)
     assert candidate['critic_state_dict']['mlp.0.weight'].shape == (128,47)
-    assert torch.equal(candidate['actor_state_dict']['distribution.std_param'],torch.full((10,),.04))
+    assert torch.equal(candidate['actor_state_dict']['distribution.std_param'],
+                       torch.full((10,),.04))
     old,new = parent['optimizer_state_dict'],candidate['optimizer_state_dict']
     assert old['param_groups'] == new['param_groups']
     assert all(g['lr'] == 1.5e-5 for g in new['param_groups'])
@@ -52,8 +53,11 @@ def main():
     parser.add_argument('--native-test-log',type=Path)
     parser.add_argument('--continue-reviewed',type=Path)
     parser.add_argument('--review-sha256')
+    parser.add_argument('--uniform-yaw-weight',type=float,choices=(-.5,0.),default=-.5,
+                        help='0 is the preregistered force-only control from parent68')
     args = parser.parse_args()
-    if not args.name.replace('_','').isalnum() or bool(args.continue_reviewed) != bool(args.review_sha256):
+    if (not args.name.replace('_','').isalnum()
+            or bool(args.continue_reviewed) != bool(args.review_sha256)):
         parser.error('Safe run name and paired continuation review/hash required')
     root = Path(__file__).resolve().parents[1]
     out = root/'outputs'/args.name
@@ -61,6 +65,7 @@ def main():
     if args.continue_reviewed:
         assert args.native_test_log is None and out.is_dir()
         m = json.loads((out/'manifest.json').read_text())
+        assert m['uniform_yaw_weight']==args.uniform_yaw_weight
         assert m['status'] == 'awaiting_preflight_review'
         assert args.continue_reviewed.resolve() == (out/'preflight_review.json').resolve()
         assert sha(args.continue_reviewed) == args.review_sha256
@@ -68,9 +73,13 @@ def main():
         proof = json.loads(args.continue_reviewed.read_text())
         assert proof['preflight_manifest_sha256'] == sha(out/'preflight_manifest.json')
         for key in ('accepted_preflight','no_optimizer_update','all512x6000_force_ticks_recomputed',
-            'raw_dense_yaw_cost_recomputed','all512_worlds11_bodies3_backends3_property_snapshots_recomputed',
-            'loaded_model_and_optimizer_before_after_recomputed','cleanup_and_nominal_zero_forces_verified'):
+            'raw_dense_yaw_cost_recomputed',
+            'all512_worlds11_bodies3_backends3_property_snapshots_recomputed',
+            'loaded_model_and_optimizer_before_after_recomputed',
+            'cleanup_and_nominal_zero_forces_verified'):
             assert proof[key],key
+        assert proof['declared_yaw_variant_verified']
+        assert proof['uniform_yaw_weight']==m['uniform_yaw_weight']
         assert proof['original16_control_passed'] == 16
         assert sha(out/'probe_force.json') == m['probe_sha256']
         assert sha(__file__) == m['source_hashes']['tools/train_real_force_payload.py']
@@ -80,22 +89,41 @@ def main():
     else:
         assert args.native_test_log is not None and not out.exists()
         tests = args.native_test_log.read_text()
-        assert '1104 passed, 52 warnings' in tests and ' failed' not in tests and 'ERROR ' not in tests
+        assert ('1106 passed, 52 warnings' in tests
+                and ' failed' not in tests and 'ERROR ' not in tests)
         old = root/'outputs/robust68_cycle_lateral_drift_weight1_20261029'
         verified83 = root/'outputs/diag83_parent68_ground_force_pairs_20261029'
-        assert sha(verified83/'independent_review.json') == '2a7eb92e1dfaaef36cdbb167f1a82bee37a311e9ea8886a96e0322dd42efe922'
-        assert sha(old/'manifest.json') == 'b4f4138ad2f5f8501bc6f931fdb03c13b9a714e13c94c114956403c062eb7d34'
+        assert sha(verified83/'independent_review.json') == (
+            '2a7eb92e1dfaaef36cdbb167f1a82bee37a311e9ea8886a96e0322dd42efe922')
+        assert sha(old/'manifest.json') == (
+            'b4f4138ad2f5f8501bc6f931fdb03c13b9a714e13c94c114956403c062eb7d34')
         parent = json.loads((old/'manifest.json').read_text())
         assert sha(parent['candidate']) == PARENT
+        motivating_reviews = []
+        if args.uniform_yaw_weight==0.:
+            for folder,digest in (
+                ('robust84r2_real_force_dense_yaw_20261029',
+                 '7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761'),
+                ('diag85_camera_policy68_vs84_20261029',
+                 '4044180c4f548f095c9547a130fa7504d345f5ce6dbe5788d08d6a8dacea200e'),
+            ):
+                previous = root/'outputs'/folder
+                assert sha(previous/'independent_review.json')==digest
+                checked = json.loads((previous/'independent_review.json').read_text())
+                assert checked['manifest_sha256']==sha(previous/'manifest.json')
+                assert checked['accepted'] is False and checked['hardware_qualified'] is False
+                motivating_reviews.append(previous)
         out.mkdir()
         frozen,hashes,environment = freeze_source(root,out)
         assets = frozen/'outputs/payload63_estimates'
         assets.mkdir()
-        original_assets = root/'outputs/diag76_middle_roi_controller68_line_matrix_20261029/frozen/outputs/payload63_estimates'
+        original_assets = (root/'outputs/diag76_middle_roi_controller68_line_matrix_20261029'
+                           /'frozen/outputs/payload63_estimates')
         for name,digest in zip(CASE_NAMES,METADATA_HASHES,strict=True):
             source = original_assets/(name+'.json')
             assert sha(source) == digest
-            assert sha(source.with_suffix('.usd')) == json.loads(source.read_text())['payload_sha256']
+            assert sha(source.with_suffix('.usd')) == json.loads(
+                source.read_text())['payload_sha256']
             shutil.copy2(source,assets/source.name)
             shutil.copy2(source.with_suffix('.usd'),assets/source.with_suffix('.usd').name)
         checkpoint = frozen/'outputs/robust_inputs/parent68_real_force84.pt'
@@ -103,6 +131,9 @@ def main():
         shutil.copy2(parent['candidate'],checkpoint)
         shutil.copy2(args.native_test_log,out/'native_tests.log')
         shutil.copy2(verified83/'independent_review.json',out/'contact83_review.json')
+        for previous in motivating_reviews:
+            for filename in ('manifest.json','independent_review.json'):
+                shutil.copy2(previous/filename,out/(previous.name+'_'+filename))
         runtime = out/'runtime_sources'
         runtime.mkdir()
         site = Path(sysconfig.get_path('purelib'))
@@ -113,17 +144,21 @@ def main():
         seed,settings = setup(assets/'centered_full_box.usd')
         settings += ['env.events.payload_distribution.params.metadata_directory='+str(assets),
             'env.rewards.cycle_lateral_drift.weight=-1.0',
-            'env.force_receipt_directory='+str(frozen/'outputs/force_training_receipts')]
+            'env.force_receipt_directory='+str(frozen/'outputs/force_training_receipts'),
+            'env.rewards.normalized_body_yaw.weight='+str(args.uniform_yaw_weight)]
         basic,extended = evaluation_cases(assets)
         m = dict(status='preflight',source_commit=subprocess.check_output(
             ['git','rev-parse','HEAD'],cwd=root,text=True).strip(),source_hashes=hashes,
             parent_sha256=PARENT,checkpoint=str(checkpoint),training_task='DoubleFeet-RealForceCycleWalk-v16',
             training_seed=seed,iterations=600,training_num_envs=512,rollout_steps=48,
+            uniform_yaw_weight=args.uniform_yaw_weight,native_tests_passed=1106,
             training_overrides=settings,cases=basic,extended_cases=extended,
             force_cases=contact_force_cases(assets),results=[],actor_dimension=270,critic_dimension=47,
             accepted=False,hardware_qualified=False,recovery_enabled=False,independent3600_unconsumed=True,
-            scope='Two declared interventions: bounded actual COM-force domain and dense normalized '
-                  'body-yaw reward. Original192 gates/controller76 and512 auxiliary retained, '
+            scope=('Force-only control: extra uniform yaw term disabled; original support-yaw '
+                   'reward unchanged. ' if args.uniform_yaw_weight==0. else
+                   'Actual COM forces plus extra uniform yaw penalty. ')+
+                  'Original192 gates/controller76 and512 auxiliary retained, '
                   'plus128 exposed paired force starts. Not full sim2real or get-up qualification.')
 
     def save():
@@ -142,7 +177,8 @@ def main():
             command = evaluation_command(sys.executable,case,checkpoint,rp)+[
                 '--initial-state-audit','--motion-trace',str(mp)]
             if force:
-                command += ['--contact-force-mode',case['mode'],'--contact-force-trace',str(out/(name+'_force.npz'))]
+                command += ['--contact-force-mode',case['mode'],'--contact-force-trace',
+                            str(out/(name+'_force.npz'))]
             run(name,command)
             report = json.loads(rp.read_text())
             result = assess(case,report,checkpoint)
@@ -159,6 +195,7 @@ def main():
         if not args.continue_reviewed:
             run('probe_force',[sys.executable,'-u','-m','tools.probe_real_force',
                 '--checkpoint',m['checkpoint'],'--checkpoint-sha256',PARENT,
+                '--uniform-yaw-weight',str(m['uniform_yaw_weight']),
                 '--output',str(out/'probe_force.json'),
                 *[arg for item in settings for arg in ('--override',item)]])
             p = json.loads((out/'probe_force.json').read_text())
@@ -179,9 +216,11 @@ def main():
         candidate = Path(inner['checkpoint'])
         import torch
 
-        audit = terminal_checkpoint(torch.load(m['checkpoint'],map_location='cpu',weights_only=False),
-                                    torch.load(candidate,map_location='cpu',weights_only=False))
-        m.update(status='evaluating',candidate=str(candidate),candidate_sha256=sha(candidate),terminal_checkpoint_audit=audit)
+        audit = terminal_checkpoint(
+            torch.load(m['checkpoint'],map_location='cpu',weights_only=False),
+            torch.load(candidate,map_location='cpu',weights_only=False))
+        m.update(status='evaluating',candidate=str(candidate),candidate_sha256=sha(candidate),
+                 terminal_checkpoint_audit=audit)
         evaluate('after',candidate,m['cases'])
         evaluate('after_extended',candidate,m['extended_cases'])
         evaluate('after_force',candidate,m['force_cases'],force=True)
