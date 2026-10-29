@@ -3,6 +3,21 @@
 import gymnasium as gym
 
 gym.register(
+    id="DoubleFeet-PrivilegedMemoryWalk-v14",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "default_agent": "rsl_rl",
+        "env_cfg_entry_point": (
+            "doublefeet_rl.tasks.privileged_critic_env_cfg:PrivilegedMemoryWalkEnvCfg"
+        ),
+        "rsl_rl_cfg_entry_point": (
+            "doublefeet_rl.tasks.privileged_critic_env_cfg:PrivilegedPPORunnerCfg"
+        ),
+    },
+)
+
+gym.register(
     id="DoubleFeet-CycleStateMemoryWalk-v13",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,

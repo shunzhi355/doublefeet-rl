@@ -38,6 +38,7 @@ def main():
             "DoubleFeet-InertiaMixtureMemoryWalk-v11",
             "DoubleFeet-CycleDriftMemoryWalk-v12",
             "DoubleFeet-CycleStateMemoryWalk-v13",
+            "DoubleFeet-PrivilegedMemoryWalk-v14",
             "DoubleFeet-MemoryRobustWalk-v5",
             "DoubleFeet-MemoryRobustLineFollow-v5",
         ),
@@ -99,6 +100,7 @@ def main():
         args.task in (
             "DoubleFeet-InertiaMixtureMemoryWalk-v11", "DoubleFeet-CycleDriftMemoryWalk-v12",
             "DoubleFeet-CycleStateMemoryWalk-v13",
+            "DoubleFeet-PrivilegedMemoryWalk-v14",
         )
     ):
         parser.error("The opt-in mixture task requires its three reviewed metadata files")
@@ -182,7 +184,8 @@ def main():
     cfg.events.physics_material.params["stratify_at"] = args.mu_split
     cfg.events.physics_material.params["endpoint_focus"] = args.mu_endpoint_focus
     cfg.seed = 3290
-    if args.task in ("DoubleFeet-CycleDriftMemoryWalk-v12", "DoubleFeet-CycleStateMemoryWalk-v13"):
+    if args.task in ("DoubleFeet-CycleDriftMemoryWalk-v12", "DoubleFeet-CycleStateMemoryWalk-v13",
+                     "DoubleFeet-PrivilegedMemoryWalk-v14"):
         cfg.commands.gait.frequency_hz = (1., 1.)
     cfg.episode_length_s = 20
     cfg.validate()
@@ -192,7 +195,8 @@ def main():
             env = wrapped.unwrapped
             obs, _ = wrapped.reset()
             assert obs["policy"].shape == (count_envs, 270 if "Memory" in args.task else 220)
-            critic_width = 98 if args.task == "DoubleFeet-CycleStateMemoryWalk-v13" else 47
+            critic_width = {"DoubleFeet-CycleStateMemoryWalk-v13": 98,
+                            "DoubleFeet-PrivilegedMemoryWalk-v14": 208}.get(args.task, 47)
             assert obs["critic"].shape == (count_envs, critic_width)
             robot = env.scene["robot"]
             motor = robot.actuators["motors"]

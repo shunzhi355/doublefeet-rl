@@ -60,3 +60,16 @@ def expand_cycle_checkpoint(original):
     return changed
 
 
+def expand_privileged_checkpoint(original):
+    changed = resize_critic(original, 47, 208)
+    changed['infos'] = dict(original.get('infos') or {}) | {
+        'actor_dimension': 270, 'critic_dimension': 208,
+        'critic_layout': 'v14_47+51cycle+50requests+2summary+53domain+5contact',
+        'critic_new_columns_zero_initialized': True, 'optimizer_state_reset': False,
+    }
+    restored = resize_critic(changed, 208, 47)
+    restored['infos'] = deepcopy(original.get('infos'))
+    assert_exact_tree(original, restored)
+    return changed
+
+

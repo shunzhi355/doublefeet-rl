@@ -1,4 +1,4 @@
-"""Load the known98-input training critic variant through native actor-only inference."""
+"""Keep full98/208-input training checkpoints and use native actor-only inference."""
 
 import torch
 
@@ -14,19 +14,20 @@ def load_inference_checkpoint(runner, path):
         return None
     infos = checkpoint.get("infos") or {}
     # Native RSL save() writes infos=None unless its caller supplies metadata.
-    #98 is this project's fixed cycle-state layout; validate both full networks.
-    if (width != 98 or current_width != 47 or infos.get("critic_dimension", 98) != 98
+    #98/208 are fixed training layouts; validate both full networks.
+    if (width not in (98, 208) or current_width != 47
+            or infos.get("critic_dimension", width) != width
             or infos.get("actor_dimension", 270) != 270):
         raise ValueError("Unsupported actor/critic checkpoint combination")
-    _validate_mlp(checkpoint["critic_state_dict"], 98, 1, False)
+    _validate_mlp(checkpoint["critic_state_dict"], width, 1, False)
     _validate_mlp(checkpoint["actor_state_dict"], 270, 10, True)
     _validate_mlp(runner.alg._raw_actor.state_dict(), 270, 10, True)
     if not all(torch.isfinite(v).all() for v in checkpoint["actor_state_dict"].values()):
         raise ValueError("Nonfinite actor")
-    # The full98-input critic/Adam remain in the immutable checkpoint. Evaluation
+    # The full training critic/Adam remain in the immutable checkpoint. Evaluation
     # uses only deterministic actor inference and never calls or trains the critic.
     runner.load(str(path), load_cfg={
         "actor": True, "critic": False, "optimizer": False, "iteration": False, "rnd": False,
     })
-    return dict(actor_only=True, actor_dimension=270, training_critic_dimension=98,
+    return dict(actor_only=True, actor_dimension=270, training_critic_dimension=width,
                 evaluation_critic_unused=True, optimizer_loaded=False)
