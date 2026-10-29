@@ -1,6 +1,6 @@
 {
-  "status": "native1084_passed52_warnings_history_and_export_contract_integrated_512x200_preflight_pending",
-  "native_tests": {"source_commit": "f39ab8a687d628359997b3426308eb2784af59c4", "passed": 1084, "warnings": 52, "seconds": 39.10},
+  "status": "native1088_passed_independent_history_export_physics_preflight_accepted_600update_training_running",
+  "native_tests": {"source_commit": "c20049f877c746895b7f3e785382712bae28a7bb", "passed": 1088, "warnings": 52, "seconds": 39.92},
   "parent_policy": "68",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
   "rationale": "77 already fails original development gates: exposed point-estimate straight13/16,positive15/16,negative11/16,line2/8. A wider training-only critic has not solved these cases. Finish and preserve all77 outcomes before choosing a training continuation. Test whether more causal actor history helps infer delayed response/inertia; this is a hypothesis, not a claimed diagnosis or improvement.",
@@ -19,7 +19,7 @@
   "planned_evaluation": "All192 exposed development starts and512 auxiliary starts retain old seeds/durations/physics/numeric gates; only explicit matching long-history task IDs change.32 line cases retain76 middle-ROI controller. Terminal checkpoint only, no favorable reruns or checkpoint selection.",
   "deployment": "2700 is a new contract. The old270-input packer/export must reject it. Same camera/IMU/joint feedback and previous issued targets; needs50 causal sample buffers and matching checked export. No OrangePi timing or hardware validation is claimed.",
   "unchanged_trial_scope": "Same68 domains/reward. More context and wider-network initialization can change RNG draws; not an identical-stream causal experiment. Stronger actual-force/material/sensor and independent qualification remain required for the full objective.",
-  "training_started": false,
+  "training_started": true,
   "accepted": false,
   "hardware_qualified": false,
   "recovery_enabled": false,
