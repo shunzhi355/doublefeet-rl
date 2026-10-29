@@ -3,6 +3,17 @@
 import gymnasium as gym
 
 gym.register(
+    id='DoubleFeet-ParentAnchoredRealForceWalk-v17',
+    entry_point='doublefeet_rl.real_force_env:RealForceEnv',
+    disable_env_checker=True,
+    kwargs={
+        'default_agent': 'rsl_rl',
+        'env_cfg_entry_point': 'doublefeet_rl.tasks.real_force_env_cfg:RealForceCycleWalkEnvCfg',
+        'rsl_rl_cfg_entry_point': 'doublefeet_rl.tasks.parent_anchor_cfg:ParentAnchorRunnerCfg',
+    },
+)
+
+gym.register(
     id='DoubleFeet-RealForceCycleWalk-v16',
     entry_point='doublefeet_rl.real_force_env:RealForceEnv',
     disable_env_checker=True,
