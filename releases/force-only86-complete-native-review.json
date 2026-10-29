@@ -1,0 +1,32 @@
+{
+  "status": "native_terminal_review_complete_rejected_local_archive_transfer_in_progress",
+  "run": "robust86_force_only_control_20261029",
+  "frozen_source_commit": "51e6115d7bab9e5bbaf9ea8c4e705e2fc1132b86",
+  "source_files_verified": 584,
+  "manifest_sha256": "3c02607bb93cd2f45ac727afdd7036a2fd3bd36e162f3e65ec6e94016650a529",
+  "review_sha256": "7f22d36649e1a21e056f83cc8608443a2f36ba3aa44bc2665c041684c64cc025",
+  "candidate_sha256": "6b3cac279aa7a31df447c19a7735a1e646703ac38bb6756e13ae0c0f62a757a9",
+  "training": {"updates": 600, "worlds": 512, "rollout_steps": 48, "seconds": 900.62, "actor_dimension": 270, "critic_dimension": 47, "all16_adam_step_increments": 12000, "all600_logged_std03": true},
+  "development": {"passed": 135, "attempts": 192, "survivors": 192},
+  "fixed_commands": {"passed": 125, "attempts": 160, "survivors": 160},
+  "line": {"passed": 10, "attempts": 32, "survivors": 32},
+  "force": {
+    "off": {"passed": 56, "attempts": 64, "survivors": 64},
+    "on": {"passed": 55, "attempts": 64, "survivors": 64}
+  },
+  "auxiliary": {"passed": 416, "attempts": 512, "survivors": 512, "report_sha256": "ba118984ad673ef9c581a7734ff0b415514791ff4fc1fde9760a5c0dd09b7896", "reported_metric_gates_recomputed": true, "raw_motion_trace_available": false, "observations_corruption": false},
+  "original_raw_gate_rows_recomputed": 336,
+  "maximum_metric_roundtrip_error": 0.0000010000000000287557,
+  "criterion_occurrences_in_stage_and_line_fields": {
+    "development": {"yaw_rate_rmse_rad_s": 54, "cross_track_mean_m": 11, "swing_clear_fraction": 12, "mean_yaw_tracking": 1, "individual_joint_saturation": 1, "mean_speed_tracking": 1},
+    "force": {"swing_clear_fraction": 3, "yaw_rate_rmse_rad_s": 10, "individual_joint_saturation": 4},
+    "scope": "Overlapping criterion occurrences; the same line yaw failure can occur in stage and line fields. These are not unique failed-start counts."
+  },
+  "archive": {"name": "robust86_force_only_control_20261029.tar.gz", "bytes": 420127972, "files": 722, "sha256": "9086a5741368da216a18cf5985848a9c4494da849eace211dac0bd31eeed9fdc", "native_verified": true, "local_verified": false, "local_transfer_in_progress": true, "github_digest_and_size_verified": false},
+  "conclusion": "Reject86. Removing the extra normalized-yaw reward does not restore the original gait or line behavior. This does not identify a unique cause. Preserve all failures and retain original10687 rollback and parent68 references. Do not continue from86 as an accepted model.",
+  "next_analysis": "Four exposed parent68/candidate86 closed-loop runs capture the exact cached270 policy inputs, with a single original inference call per step. Compare three frozen actors on identical actual inputs offline; preserve original gates and numerical replay differences. No hidden qualification consumed.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

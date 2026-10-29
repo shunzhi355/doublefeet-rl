@@ -1,0 +1,22 @@
+{
+  "status": "finite_prescribed_pose_static_screen_complete_not_recovery_execution",
+  "source_commit": "25574e7e3cde58952fc7440e3aa2c10e91d785ec",
+  "report_sha256": "08970cc3b1883f10ba0a978b7f9deba45305955a0a42ab3d558cfb265c1e4092",
+  "artifact": "releases/evidence/static87/report.json.gz",
+  "artifact_sha256": "aaab4426bf8345053fc1a03653cce5370ee60172f4749a91da530fb4923c1eee",
+  "artifact_bytes": 99802,
+  "poses": 300,
+  "static_screen_passed": 300,
+  "geometry": "Two arm families,25 crouch parameters from0 to1.2rad,three existing1kg payload estimates and assumed friction0.3/0.65; all eight sole corners prescribed coplanar. Full link collision-vertex ground clearances checked. Self-collision is not certified.",
+  "prescribed_root_height_range_m": [0.14333319944822132, 0.18127281022505706],
+  "native_sole_corner_values_compared": 400,
+  "maximum_native_fk_error_m": 0.000002128185649066111,
+  "maximum_peak_fraction_of_assumed_derated_stall_limit": 0.2870018020452124,
+  "maximum_equilibrium_residual": 0.00000000000003319566843629218,
+  "meaningful_tests": ["All ten joint gravity generalized forces match finite-difference potential gradients", "Unactuated floating-base moment balance rejects CoM outside a block's support polygon"],
+  "limitations": "Necessary static screen under current estimates, not dynamic execution, a fallen-to-standing path, a walking handoff, calibrated PLA/PVC friction or continuous-duty servo qualification. The conservative inner friction pyramid is sufficient for sampled static support, while failure would not prove mechanical impossibility. Payload inertia does not enter static gravity balance.",
+  "followup_cancelled_by_user": "User subsequently cancelled get-up training, including further crouch-extension or recovery-handoff experiments. Preserve this completed screen as historical evidence only. No subsequent recovery work is planned.",
+  "accepted": false,
+  "recovery_qualified": false,
+  "hardware_qualified": false
+}

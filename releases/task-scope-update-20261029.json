@@ -1,0 +1,12 @@
+{
+  "status": "user_cancelled_getup_training_keep_walking_line_and_robustness_goal_active",
+  "user_instruction": "不训练倒地自起了，现在训练的咋样了",
+  "cancelled": ["Further fallen-to-standing policy training", "Further get-up trajectory searches", "Further crouch-extension or recovery-handoff experiments"],
+  "historical_evidence": "Preserve already completed recovery failures and the completed static87 support screen as historical evidence. No historical result is promoted to a get-up capability.",
+  "remaining_objective": "Retain original1kg10687 rollback and failures; improve stable walking, camera line following and bounded robustness to contact/friction, force, load, actuator and sensor differences. Recompute unchanged development gates, then use frozen independent qualification and deliver reproducible simulation artifacts with explicit limitations.",
+  "recovery_enabled": false,
+  "recovery_qualification_required_for_remaining_goal": false,
+  "hardware_operations_authorized": false,
+  "independent3600_unconsumed": true,
+  "goal_remains_active": true
+}
