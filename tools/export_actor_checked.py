@@ -1,4 +1,4 @@
-"""Export verified220/270input deterministic actor means; never drive hardware or qualify."""
+"""Export explicit220/270/2700 deterministic actor means; no hardware qualification."""
 
 import argparse
 import importlib.metadata
@@ -11,7 +11,8 @@ import torch
 from doublefeet_rl.command_scaling import _validate_mlp, mlp_output
 from tools.train_payload import sha
 
-CONTRACTS = {"v2_scaled_220": 220, "v5_requested_action_memory_270": 270}
+CONTRACTS = {"v2_scaled_220": 220, "v5_requested_action_memory_270": 270,
+             "v15_long_history50_2700": 2700}
 
 
 def actor_module(state, contract):

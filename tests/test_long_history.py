@@ -1,4 +1,7 @@
 import copy
+import importlib.util
+from dataclasses import fields
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -72,3 +75,60 @@ def test_missing_or_ambiguous_actor_optimizer_state_is_rejected():
     old['optimizer_state_dict']['state'].pop(0)
     with pytest.raises(ValueError, match='exactly one'):
         expand_long_history_checkpoint(old)
+
+
+def test_long_checkpoint_requires_matching_host_contract_for_actor_only_loading(tmp_path):
+    from tools.inference_loading import load_inference_checkpoint
+
+    old = checkpoint()
+    value = expand_long_history_checkpoint(old)
+    value['infos'] = None
+    path = tmp_path/'long.pt'
+    torch.save(value, path)
+    calls = []
+    runner = SimpleNamespace(alg=SimpleNamespace(
+        _raw_actor=SimpleNamespace(state_dict=lambda: value['actor_state_dict']),
+        _raw_critic=SimpleNamespace(state_dict=lambda: old['critic_state_dict'])),
+        load=lambda path, load_cfg: calls.append((path, load_cfg)))
+    proof = load_inference_checkpoint(runner, path)
+    assert proof['actor_dimension'] == 2700 and proof['training_critic_dimension'] == 208
+    assert calls[0][1] == dict(actor=True, critic=False, optimizer=False,
+                               iteration=False, rnd=False)
+    runner.alg._raw_actor.state_dict = lambda: old['actor_state_dict']
+    with pytest.raises(ValueError):
+        load_inference_checkpoint(runner, path)
+    assert_exact_tree(torch.load(path, weights_only=False), value)
+
+
+def test_long_export_and_host_history_need_explicit2700_contract():
+    from tools.export_actor_checked import actor_module
+
+    value = expand_long_history_checkpoint(checkpoint())
+    model = actor_module(value['actor_state_dict'], 'v15_long_history50_2700')
+    scripted = torch.jit.script(model)
+    x = torch.zeros(1, LONG_ACTOR_DIM)
+    torch.testing.assert_close(scripted(x), mlp_output(value['actor_state_dict'], x))
+    with pytest.raises(ValueError):
+        actor_module(value['actor_state_dict'], 'v5_requested_action_memory_270')
+
+
+@pytest.mark.skipif(importlib.util.find_spec('isaaclab') is None, reason='Native stack required')
+@pytest.mark.parametrize('name,reference', [
+    ('LongPrivilegedWalkEnvCfg', 'PrivilegedMemoryWalkEnvCfg'),
+    ('LongNominalWalkEnvCfg', 'MemoryNominalWalkEnvCfg'),
+    ('LongRobustWalkEnvCfg', 'MemoryRobustWalkEnvCfg'),
+    ('LongNominalLineEnvCfg', 'MemoryNominalLineEnvCfg'),
+    ('LongRobustLineEnvCfg', 'MemoryRobustLineEnvCfg'),
+])
+def test_long_configs_change_only_policy_history_and_preserve_every_physical_field(name, reference):
+    from doublefeet_rl.tasks import long_history_env_cfg as module
+
+    old, new = getattr(module, reference)(), getattr(module, name)()
+    for field in fields(old):
+        if field.name != 'observations':
+            assert getattr(old, field.name) == getattr(new, field.name), field.name
+    assert vars(old.observations.critic) == vars(new.observations.critic)
+    assert old.observations.policy.history_length == 5
+    assert new.observations.policy.history_length == 50
+    a = vars(old.observations.policy)|{'history_length': 50}
+    assert a == vars(new.observations.policy)
