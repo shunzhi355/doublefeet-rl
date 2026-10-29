@@ -16,6 +16,9 @@ class ContactForceTrace:
 
         self.wp = wp
         self.env = env
+        assert env.cfg.events.push_robot is None
+        self.event_terms = {mode:list(names) for mode, names in env.event_manager.active_terms.items()}
+        assert all('push_robot' not in names for names in self.event_terms.values())
         self.schedule = FirstEpisodePulses(env.num_envs, mode, env.device)
         self.observer = PhysicsObserver(env)
         self.hook = FirstEpisodeForceHook(env, self.schedule)
@@ -107,6 +110,7 @@ class ContactForceTrace:
             scheduling_cpu_and_cuda_rng_unchanged_checks=self.scheduling_rng_checks,
             source_sha256={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in sources},
             all_arrays_finite=finite, old_root_velocity_push_disabled=True,
+            registered_event_terms=self.event_terms,
             includes_startup_and_first_failing_physics_step=True, first_episode_mask='active',
             accepted=False, hardware_qualified=False,
             scope='500Hz sampled net normal/contact force, modeled motor effort and actual joint velocity. '

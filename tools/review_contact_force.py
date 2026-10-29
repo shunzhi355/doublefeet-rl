@@ -24,6 +24,7 @@ def review_force(path, report, motion, mode, frozen):
     assert meta['status'] == 'completed' and meta['mode'] == mode
     assert meta['physics_dt_s'] == .002 and meta['policy_dt_s'] == .02 and meta['num_envs'] == 16
     assert meta['old_root_velocity_push_disabled'] and meta['all_arrays_finite']
+    assert all('push_robot' not in names for names in meta['registered_event_terms'].values())
     assert meta['includes_startup_and_first_failing_physics_step']
     assert all(sha(frozen/name) == digest for name, digest in meta['source_sha256'].items())
     assert all(np.isfinite(value).all() for value in raw.values())
