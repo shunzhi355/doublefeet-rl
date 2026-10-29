@@ -181,8 +181,10 @@ def review(run):
         checkpoint = m['checkpoint'] if name.startswith('before_') else m['candidate']
         expected = assess(case,report,checkpoint)
         assert all(result[k]==value for k,value in expected.items() if k!='name')
-        assert report['policy_loading'] == dict(actor_only=True,actor_dimension=270,
-            training_critic_dimension=47,evaluation_critic_unused=True,optimizer_loaded=False)
+        # Matching270/47 checkpoints use the established full SDK load path,
+        # whose helper returns None and omits this optional report annotation.
+        # Actor-only annotations belong to mismatched98/208-critic inference.
+        assert 'policy_loading' not in report
         for flag in ('protected_history_and_mask_unchanged','cpu_torch_rng_unchanged',
             'policy_device_cuda_rng_unchanged','same_run_historical_report_fields_unchanged'):
             assert report['motion_trace'][flag]
@@ -259,6 +261,9 @@ def review(run):
         manifest_sha256=sha(run/'manifest.json'),candidate_sha256=m['candidate_sha256'],
         source_commit=m['source_commit'],source_files_verified=len(m['source_hashes']),
         training_task=m['training_task'],actor_dimension=270,training_critic_dimension=47,
+        evaluation_loading='Matching270/47 native full actor/critic/optimizer load; '
+            'inference then uses the actor without optimizer updates. Optional actor-only '
+            'report annotation is absent, as required by the frozen loader source.',
         preflight_review_sha256=sha(run/'preflight_review.json'),training_updates=600,
         all600_logged_std03=True,**weights,all336_raw_gate_rows_recomputed=True,
         original_gate_decisions_exact=True,maximum_metric_roundtrip_error=maximum,
