@@ -88,11 +88,11 @@ class WorldComForceWriter:
     def write(self, step):
         if step == self.last_submitted_step:
             return self.pulse.last_force.clone()
+        composer = self.robot.instantaneous_wrench_composer
+        if composer.active:
+            raise ValueError('Unexpected existing instantaneous wrench provider')
         force = self.pulse.advance(step)
         if force.any():
-            composer = self.robot.instantaneous_wrench_composer
-            if composer.active:
-                raise ValueError('Unexpected existing instantaneous wrench provider')
             # Keep Torch inputs alive through native asynchronous submission.
             self._force_payload = force[:, None]
             self._torque_payload = torch.zeros_like(self._force_payload)
