@@ -1,0 +1,25 @@
+{
+  "status": "four_case_diagnostic_started_terminal_state_recheck_pending",
+  "run": "diag85_camera_policy68_vs84_20261029",
+  "frozen_source_commit": "2c43fc5690d97764b5e3038275a093834ebe9d44",
+  "native_controller_pid": 3506460,
+  "reference84_review_sha256": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761",
+  "models": {"parent68": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed", "candidate84": "1b358ea2ffe043f61b93ec214acb30718d37010ea8bd76408b4eb4cfd142535e"},
+  "cases": "Each model runs mixed3311 and nominal3312 for150s with8 starts;32 fresh starts total. Same original76 controller, all original gates and original mixed-domain root-velocity pushes. Actual-force qualification remains separate84 evidence.",
+  "captured_evidence": "Read existing50Hz controller/frame buffers and already-rendered RGB/cache snapshots every0.4s. World pose remains diagnostic-only. No controller modification or optimizer updates.",
+  "tests": {"local_passed": 2, "native_passed": 2, "scope": "Historical comparison must preserve numeric/trajectory changes and explicitly record shorter failed replays rather than projecting them away."},
+  "last_observed_progress": {
+    "time_utc": "2026-10-29 05:45",
+    "controller_live": true,
+    "current_job": "candidate84_mixed_line",
+    "completed": [{"name": "parent68_mixed_line", "passed": 8, "attempts": 8, "saved_images": 3000}, {"name": "parent68_nominal_line", "passed": 8, "attempts": 8, "saved_images": 3000}],
+    "historical_reports_and_raw_buffers_exact": false,
+    "scope": "Initial physical/state/actor/RNG pairings match, but historical trajectories have replay differences. Keep original reports and raw-difference summaries; these fresh runs do not replace historical gate results. A later SSH observation timeout does not establish that the controller stopped."
+  },
+  "review_preparation": "Independent saved-pixel, ground-ray, controller-recurrence and original-gate reviewer committed as f735352476a76c3d5bfccf2aa27224d0dee34ce4. Upload/observer launch not yet confirmed because the new SSH handshake timed out while the existing archive transfer continued. Recheck the original native controller before acting; never restart solely for an observation timeout.",
+  "no_training": true,
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}

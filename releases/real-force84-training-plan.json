@@ -1,5 +1,7 @@
 {
-  "status": "84r2_all600_updates_completed_original_and_force_evaluations_running_not_qualified",
+  "status": "84r2_native_complete_review_rejected138_of192_all_survive_archive_download_running",
+  "terminal_review_file": "real-force84-complete-review.json",
+  "terminal_review_sha256": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761",
   "run": "robust84r2_real_force_dense_yaw_20261029",
   "frozen_source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
   "preflight_review_source_commit": "3d8684f9d069f9e96956e655e76e809dd1c6895f",

@@ -1,0 +1,49 @@
+{
+  "status": "native_terminal_review_complete_rejected_archive_download_in_progress",
+  "run": "robust84r2_real_force_dense_yaw_20261029",
+  "frozen_source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
+  "source_files_verified": 564,
+  "manifest_sha256": "1254c9a66ced6bfaaa40a0a80404291fad0a7bbfde268787b832751bc4ea2a95",
+  "review_sha256": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761",
+  "candidate_sha256": "1b358ea2ffe043f61b93ec214acb30718d37010ea8bd76408b4eb4cfd142535e",
+  "training": {"updates": 600, "worlds": 512, "rollout_steps": 48, "seed": 119, "seconds": 905.6, "actor_dimension": 270, "critic_dimension": 47, "effective_std": 0.03, "stored_std": 0.04, "all16_adam_step_increments": 12000},
+  "development": {"passed": 138, "attempts": 192, "survivors": 192},
+  "fixed_commands": {"passed": 129, "attempts": 160, "survivors": 160},
+  "line": {"passed": 9, "attempts": 32, "survivors": 32},
+  "force": {
+    "off": {"passed": 60, "attempts": 64, "survivors": 64},
+    "on": {"passed": 60, "attempts": 64, "survivors": 64}
+  },
+  "auxiliary": {"passed": 427, "attempts": 512, "survivors": 512, "report_sha256": "8955465122850218b3c83793c536d45932c8a4a3f8fe7855c9707efb61eaae1d", "reported_metric_gates_recomputed": true, "raw_motion_trace_available": false, "observations_corruption": false},
+  "criterion_occurrences_in_stage_and_line_fields": {
+    "development": {"yaw_rate_rmse_rad_s": 45, "cross_track_mean_m": 16, "swing_clear_fraction": 12, "mean_speed_tracking": 1, "mean_yaw_tracking": 2},
+    "force": {"swing_clear_fraction": 4, "yaw_rate_rmse_rad_s": 4},
+    "scope": "Counts overlap across criteria; a line start can carry the same yaw criterion in both stage and line fields. These are not counts of unique failed starts."
+  },
+  "verification": {
+    "all336_raw_gate_rows_recomputed": true,
+    "original_gate_decisions_exact": true,
+    "maximum_metric_roundtrip_error": 1.0000000000287557e-6,
+    "all600_logged_std03": true,
+    "before_after_initial_pairing_exact": true,
+    "force_off_on_initial_pairings_exact": true,
+    "evaluation_loading": "Matching270/47 checkpoint uses native full actor/critic/optimizer loading, followed by deterministic actor inference. The optional actor-only annotation is absent; it belongs to mismatched98/208-critic evaluation.",
+    "preserved_reviewer_failures": "Original observer/reviewer sources, logs and the corrected matching-dimension load check are retained. No physics, weights, acceptance gates or evaluations were rerun to correct these review-only issues."
+  },
+  "archive": {
+    "name": "robust84r2_real_force_dense_yaw_20261029.tar.gz",
+    "bytes": 421002226,
+    "files": 706,
+    "sha256": "99bc6e086dd255ea14e31890ae2ada5ca7ce7318c1163beeb47bf6924cefcdbd",
+    "native_verified": true,
+    "local_verified": false,
+    "github_digest_and_size_verified": false,
+    "local_transfer_in_progress": true
+  },
+  "conclusion": "Reject84r2. All tested starts survive, but gait and line gates regress. The bounded force domain and9.09..10% increase of an existing yaw cost changed together. The paired force totals do not improve over the exposed parent83 totals; unchanged counts alone do not prove identical failed starts. Preserve terminal weights as evidence and retain68 plus original10687 rollback as references. Do not continue from84 as an accepted model.",
+  "next_analysis": "Four fresh150s exposed3311/3312 cases compare parent68 and terminal84 under the identical76 controller, with cached RGB/controller/frame diagnostics. Initial pairings and any historical replay differences remain explicit. Diagnose the sustained line bias before choosing another PPO intervention.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
