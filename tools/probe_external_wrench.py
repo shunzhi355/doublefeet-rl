@@ -31,7 +31,7 @@ def main():
     task = 'DoubleFeet-MemoryRobustWalk-v5'
     cfg, _ = resolve_task_config(task, 'rsl_rl_cfg_entry_point', overrides=[
         'physics=newton_mjwarp', 'env.scene.robot.spawn.usd_path='+str(args.usd.resolve())])
-    cfg.scene.num_envs, cfg.seed, cfg.nominal_fraction = 8, 3395, 1.
+    cfg.scene.num_envs, cfg.seed, cfg.nominal_fraction = 8, 3395, .25
     cfg.scene.robot.init_state.pos = (0., 0., 5.)
     cfg.scene.robot.init_state.rot = (0., 0., math.sin(.35), math.cos(.35))
     cfg.events.reset_base = None
@@ -39,6 +39,7 @@ def main():
     cfg.validate()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     report = dict(task=task, status='running', accepted_preflight=False, accepted=False,
+        nominal_fraction=cfg.nominal_fraction,
         hardware_qualified=False, no_learning=True, no_policy_loaded=True,
         no_reset_during_measurement=True, usd_sha256=args.usd_sha256,
         force_point='base_link center of mass, no positional torque',
