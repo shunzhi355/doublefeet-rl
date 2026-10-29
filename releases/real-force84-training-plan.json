@@ -1,5 +1,5 @@
 {
-  "status": "design_after_independent83_contact_force_proof_not_implemented_or_started",
+  "status": "v16_controller_task_dense_yaw_and12s_preflight_review_gate_implemented_local12_related_tests_passed_native_pending",
   "evidence": "83 OFF60/64 and ON60/64; all128 complete30s. The same four starts fail yaw-RMS in both members; no new/resolved failed start. All5600 nonzero force samples occur with ground contact. Audited500Hz bindings and unchanged old128 numerical gate rows support moving to real-force training, not policy acceptance.",
   "parent_policy": "68",
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
