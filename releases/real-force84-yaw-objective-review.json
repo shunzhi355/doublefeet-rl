@@ -1,0 +1,33 @@
+{
+  "status": "existing_and_added_base_yaw_costs_identical_on_all_recorded_preflight_errors",
+  "run": "robust84r2_real_force_dense_yaw_20261029",
+  "frozen_source_commit": "24eb21137bda9d63020419d31d4d4fb36eeebe82",
+  "candidate_sha256": "1b358ea2ffe043f61b93ec214acb30718d37010ea8bd76408b4eb4cfd142535e",
+  "input_scope": "The600x512 actual body-yaw errors in the no-learning12s preflight raw trace; this is algebra review, not a continuous reward trace from PPO.",
+  "recorded_error_values": 307200,
+  "base_costs_bitwise_equal_in_independent_cpu_replay": true,
+  "maximum_base_cost_difference": 0.0,
+  "actual_training_reward_manager_rows": [
+    "yaw_error weight -5.0",
+    "normalized_body_yaw weight -0.5"
+  ],
+  "algebra": {
+    "base_cost_B": "min((body_z_rate_error/0.06)^2,25)",
+    "support_gate_G": "max(product(1-exp(-(foot_load/0.5)^2)),product(clamp(desired_contacts,0,1))); bounded0..1",
+    "old_combined_yaw_reward": "-(5+0.5*G)*B",
+    "v16_combined_yaw_reward": "-(5.5+0.5*G)*B",
+    "relative_penalty_increase_when_B_positive": "0.5/(5+0.5*G), between9.0909% and10%",
+    "scope": "Exact-arithmetic identity; separate native float32 reward replay already covers the added term. No new error variable, observation or physical stability constraint is introduced."
+  },
+  "source_sha256": {
+    "src/doublefeet_rl/real_force.py": "667ef07da857d40e669f90913b2e6f47d58befbb014e63f5479604d903090f08",
+    "src/doublefeet_rl/gait_math.py": "5444d4bbc845765c4f4056ebf1f7db94156cd4dd6c9618f90dc5659c51766814",
+    "src/doublefeet_rl/support_yaw.py": "027c9bab509eb4e70a31f01ddcf7bc98b5a41c354ed6b06f8f08f20dd4a47e32",
+    "src/doublefeet_rl/tasks/mdp/support_yaw_reward.py": "73e061c72b51bcf0cb000f953cdfa0a7b5971554cf51c83637a4568244a3b98e"
+  },
+  "interpretation": "84r2 changes the force domain and increases the existing yaw-cost coefficient. It must not be described as introducing a new stability error criterion. Partial auxiliary427/512, mixed walk15/16, nominal walk16/16, mixed line5/8 and nominal line0/8 already preclude acceptance. All original and force cases continue; this two-intervention trial cannot uniquely attribute performance changes to force or reward weight.",
+  "gates_changed": false,
+  "simulation_or_training_restarted": false,
+  "accepted": false,
+  "hardware_qualified": false
+}
