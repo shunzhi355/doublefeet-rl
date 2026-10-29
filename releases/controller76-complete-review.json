@@ -1,5 +1,5 @@
 {
-  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "status": "complete_rejected_native_local_and_github_verified",
   "run": "diag76_middle_roi_controller68_line_matrix_20261029",
   "source_commit": "f156826134a2114f966cd0c14bde4eb9d09a1482",
   "source_files": 513,
@@ -111,7 +111,8 @@
     "inventory_files": 12561,
     "native_verified": true,
     "local_verified": true,
-    "github_digest_and_size_verified": false
+    "github_digest_and_size_verified": true,
+    "github_asset_id": 686772268
   },
   "conclusion": "Reject promotion. Middle-ROI pursuit resolves all32 original cross-track gates, but5 body-yaw RMS failures remain, alongside68's6 older fixed-command yaw failures. Preserve the0.060071 failure against0.06. All32 complete150s. Continue targeted low-level work before full development, auxiliary, expanded-force/sensor and independent qualification.",
   "accepted": false,
