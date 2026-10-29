@@ -27,6 +27,9 @@ class PolicyCapture:
         self.outputs.append(output.detach().clone())
         return output
 
+    def reset(self, *args, **kwargs):
+        return self.policy.reset(*args, **kwargs)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

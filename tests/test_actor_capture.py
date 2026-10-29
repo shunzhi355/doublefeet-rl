@@ -31,3 +31,23 @@ def test_capture_rejects_wrong_input_contract_before_invoking_policy():
     capture = PolicyCapture(policy)
     with pytest.raises(ValueError,match='native270'):
         capture({'policy':torch.zeros(1,220)})
+
+
+def test_capture_delegates_original_policy_reset_exactly_once_with_same_arguments():
+    marker = object()
+    mask = torch.tensor([False,True])
+
+    class Policy:
+        def __init__(self):
+            self.calls = []
+
+        def reset(self,done,**kwargs):
+            self.calls.append((done,kwargs))
+            return marker
+
+    policy = Policy()
+    capture = PolicyCapture(policy)
+    assert capture.reset(mask,hidden_state=None) is marker
+    assert len(policy.calls)==1 and policy.calls[0][0] is mask
+    assert policy.calls[0][1]=={'hidden_state':None}
+    assert not capture.inputs and not capture.outputs
