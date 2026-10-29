@@ -1,5 +1,5 @@
 {
-  "status": "terminal27of32_all32_complete150s_independent_review_running",
+  "status": "complete_rejected_native_and_local_verified_all32_cross_track_pass5_yaw_failures",
   "frozen_source_commit": "f156826134a2114f966cd0c14bde4eb9d09a1482",
   "frozen_source_files": 513,
   "native_tests": {"passed": 1056, "warnings": 50, "seconds": 38.16},

@@ -1,0 +1,121 @@
+{
+  "status": "complete_rejected_native_and_local_verified_github_pending",
+  "run": "diag76_middle_roi_controller68_line_matrix_20261029",
+  "source_commit": "f156826134a2114f966cd0c14bde4eb9d09a1482",
+  "source_files": 513,
+  "candidate_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
+  "manifest_sha256": "1e802fb39e9ca0ad3d01f9f97c284a96b415cba544aa70cca312bc2b31c6f3e0",
+  "review_sha256": "30de1c57112c2d4c4681453f3d3c3bc847247038a2ca8fa7e88944d333ef53fe",
+  "review_source_sha256": "e846916ade94d5724cae53336509efce358a34360103ea24ff74ab7df5d9f903",
+  "no_training": true,
+  "passed": 27,
+  "attempts": 32,
+  "survivors": 32,
+  "all32_fresh_under_new_middle_roi": true,
+  "all32_original_cross_track_mean_and_p95_gates_pass": true,
+  "baseline75": {
+    "passed": 15,
+    "attempts": 32,
+    "fresh_attempts": 24,
+    "reused_attempts": 8
+  },
+  "results": [
+    {
+      "name": "mixed_line",
+      "passed": 7,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.02032289281487465,
+      "failures": [
+        {
+          "env": 3,
+          "yaw_rms": 0.060071,
+          "gates": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nominal_line",
+      "passed": 8,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.024403627961874008,
+      "failures": []
+    },
+    {
+      "name": "original_point_line",
+      "passed": 6,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.019775472581386566,
+      "failures": [
+        {
+          "env": 2,
+          "yaw_rms": 0.064253,
+          "gates": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "env": 3,
+          "yaw_rms": 0.065568,
+          "gates": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "centered_half_box_line",
+      "passed": 6,
+      "attempts": 8,
+      "survivors": 8,
+      "mean_absolute_cross_track_m": 0.02078264392912388,
+      "failures": [
+        {
+          "env": 2,
+          "yaw_rms": 0.063424,
+          "gates": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        },
+        {
+          "env": 3,
+          "yaw_rms": 0.067881,
+          "gates": [
+            "yaw_rate_rmse_rad_s"
+          ]
+        }
+      ]
+    }
+  ],
+  "native_review": {
+    "all12561_inventory_files513_sources32_original_scores_verified": true,
+    "all12000_images_selected_middle_rays_and_unchanged_integral_rays_reviewed": true,
+    "all240000_controller_updates_reconstructed": true,
+    "all11904_quality_camera_poses_match_current_root": true,
+    "all_geometry_validity_matches": true,
+    "physical_initial_state_domain_rng_and_actor_outside_command_history_paired_with75": true
+  },
+  "native_tests": {
+    "passed": 1056,
+    "warnings": 50,
+    "seconds": 38.16
+  },
+  "archive": {
+    "name": "diag76_middle_roi_controller68_line_matrix_20261029.tar.gz",
+    "sha256": "9eca30917db948bb0898d6e611945259335c5550ac9f2cc9df24fda6990f1941",
+    "bytes": 153124259,
+    "inventory_files": 12561,
+    "native_verified": true,
+    "local_verified": true,
+    "github_digest_and_size_verified": false
+  },
+  "conclusion": "Reject promotion. Middle-ROI pursuit resolves all32 original cross-track gates, but5 body-yaw RMS failures remain, alongside68's6 older fixed-command yaw failures. Preserve the0.060071 failure against0.06. All32 complete150s. Continue targeted low-level work before full development, auxiliary, expanded-force/sensor and independent qualification.",
+  "accepted": false,
+  "hardware_qualified": false,
+  "recovery_enabled": false,
+  "independent3600_unconsumed": true
+}
