@@ -1,5 +1,5 @@
 {
-  "status": "four_case_diagnostic_started_terminal_state_recheck_pending",
+  "status": "all_four_cases_completed_no_training_independent_pixel_and_controller_review_pending",
   "run": "diag85_camera_policy68_vs84_20261029",
   "frozen_source_commit": "2c43fc5690d97764b5e3038275a093834ebe9d44",
   "native_controller_pid": 3506460,
@@ -9,12 +9,12 @@
   "captured_evidence": "Read existing50Hz controller/frame buffers and already-rendered RGB/cache snapshots every0.4s. World pose remains diagnostic-only. No controller modification or optimizer updates.",
   "tests": {"local_passed": 2, "native_passed": 2, "scope": "Historical comparison must preserve numeric/trajectory changes and explicitly record shorter failed replays rather than projecting them away."},
   "last_observed_progress": {
-    "time_utc": "2026-10-29 05:45",
-    "controller_live": true,
-    "current_job": "candidate84_mixed_line",
-    "completed": [{"name": "parent68_mixed_line", "passed": 8, "attempts": 8, "saved_images": 3000}, {"name": "parent68_nominal_line", "passed": 8, "attempts": 8, "saved_images": 3000}],
+    "time_utc": "2026-10-29 05:55:39",
+    "controller_live": false,
+    "native_status": "awaiting_analysis",
+    "completed": [{"name": "parent68_mixed_line", "passed": 8, "attempts": 8, "survivors": 8, "saved_images": 3000}, {"name": "parent68_nominal_line", "passed": 8, "attempts": 8, "survivors": 8, "saved_images": 3000}, {"name": "candidate84_mixed_line", "passed": 5, "attempts": 8, "survivors": 8, "saved_images": 3000}, {"name": "candidate84_nominal_line", "passed": 0, "attempts": 8, "survivors": 8, "saved_images": 3000}],
     "historical_reports_and_raw_buffers_exact": false,
-    "scope": "Initial physical/state/actor/RNG pairings match, but historical trajectories have replay differences. Keep original reports and raw-difference summaries; these fresh runs do not replace historical gate results. A later SSH observation timeout does not establish that the controller stopped."
+    "scope": "Terminal state is now authoritatively confirmed. All32 fresh starts survive and complete one lap. Initial physical/state/actor/RNG pairings match, but historical trajectories have replay differences. Keep original reports and raw-difference summaries; these fresh runs do not replace historical gate results."
   },
   "review_preparation": "Independent saved-pixel, ground-ray, controller-recurrence and original-gate reviewer committed as f735352476a76c3d5bfccf2aa27224d0dee34ce4. Upload/observer launch not yet confirmed because the new SSH handshake timed out while the existing archive transfer continued. Recheck the original native controller before acting; never restart solely for an observation timeout.",
   "no_training": true,
