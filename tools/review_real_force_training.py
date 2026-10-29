@@ -322,12 +322,15 @@ def main():
         shutil.copy2(source,target)
     result['runtime_source_hashes'] = {
         p.name:sha(p) for p in (run/'runtime_sources').glob('*.py')}
+    control86 = result['source_commit']=='51e6115d7bab9e5bbaf9ea8c4e705e2fc1132b86'
+    prefix = '/tmp/doublefeet_force86' if control86 else '/tmp/doublefeet_realforce84r2'
+    review_log = '_preflight_review.log' if control86 else '_preflight_review_v2.log'
     for source_name,target_name in (
-        ('/tmp/doublefeet_realforce84r2_preflight_launch.sh','preflight_launch.sh'),
-        ('/tmp/doublefeet_realforce84r2_train_launch.sh','training_launch.sh'),
-        ('/tmp/doublefeet_realforce84r2_preflight_launch.log','preflight_launcher.log'),
-        ('/tmp/doublefeet_realforce84r2_train_launch.log','training_launcher.log'),
-        ('/tmp/doublefeet_realforce84r2_preflight_review_v2.log','preflight_review_v2.log'),
+        (prefix+'_preflight_launch.sh','preflight_launch.sh'),
+        (prefix+'_train_launch.sh','training_launch.sh'),
+        (prefix+'_preflight_launch.log','preflight_launcher.log'),
+        (prefix+'_train_launch.log','training_launcher.log'),
+        (prefix+review_log,'preflight_review.log' if control86 else 'preflight_review_v2.log'),
     ):
         assert not (run/target_name).exists()
         shutil.copy2(source_name,run/target_name)
