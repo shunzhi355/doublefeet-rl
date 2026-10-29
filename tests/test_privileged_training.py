@@ -98,3 +98,18 @@ def test_long_training_requires_history_shadow_actor_and_export_proofs(tmp_path,
     path.write_text(json.dumps(review))
     with pytest.raises(AssertionError):
         validate_preflight_review(tmp_path, path, sha(path), manifest)
+
+
+def test_variance_seed_cannot_train_without_its_independent_recomputation(tmp_path):
+    manifest, review, path = reviewed_preflight(tmp_path)
+    manifest['actor_variance_seed'] = True
+    for filename in ('manifest.json', 'preflight_manifest.json'):
+        (tmp_path/filename).write_text(json.dumps(manifest))
+    review['preflight_manifest_sha256'] = sha(tmp_path/'preflight_manifest.json')
+    review['new_actor_variance_seed_independently_recomputed'] = False
+    path.write_text(json.dumps(review))
+    with pytest.raises(AssertionError):
+        validate_preflight_review(tmp_path, path, sha(path), manifest)
+    review['new_actor_variance_seed_independently_recomputed'] = True
+    path.write_text(json.dumps(review))
+    validate_preflight_review(tmp_path, path, sha(path), manifest)

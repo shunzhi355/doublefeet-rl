@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+from functools import partial
 from pathlib import Path
 
 
@@ -28,7 +29,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--override', action='append', default=[])
     parser.add_argument('--long-history', action='store_true')
+    parser.add_argument('--actor-variance-seed', action='store_true')
     args = parser.parse_args()
+    if args.actor_variance_seed and not args.long_history:
+        parser.error('Actor variance seeding requires the explicit long-history contract')
     npz = args.output.with_suffix('.npz')
     if args.output.exists() or npz.exists():
         parser.error('Fresh JSON and NPZ destinations required')
@@ -66,7 +70,9 @@ def main():
         )
         from tools.long_history_checkpoint import expand_long_history_checkpoint
 
-        expand, mirror, actor_dimension = expand_long_history_checkpoint, augment_long_mirror, 2700
+        expand = partial(expand_long_history_checkpoint,
+                         actor_variance_seed=args.actor_variance_seed)
+        mirror, actor_dimension = augment_long_mirror, 2700
     torch.set_num_threads(1)
     assert sha(args.source_checkpoint) == args.source_sha256
     assert sha(args.checkpoint) == args.checkpoint_sha256
@@ -220,6 +226,7 @@ def main():
                 accepted=False, hardware_qualified=False)
             if args.long_history:
                 result.update(history_samples=50, actor_history_hash_samples=201,
+                    actor_variance_seed=args.actor_variance_seed,
                     all201x512x2700_host_packing_bitwise_equal=True,
                     same_observation_parent270_output_maximum_float32_error=maximum_parent_output_error,
                     actor_trace_scope='Reset plus200 ticks: raw latest44 states/10 requests and '

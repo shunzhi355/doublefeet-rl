@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import sys
+from functools import partial
 from pathlib import Path
 
 from doublefeet_rl.inertia_mixture import CASE_NAMES, METADATA_HASHES
@@ -20,6 +21,7 @@ PARENT_SHA = '4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed'
 REVIEW76_SHA = '30de1c57112c2d4c4681453f3d3c3bc847247038a2ca8fa7e88944d333ef53fe'
 REVIEW77_SHA = '3d2ca3da3cadcc10f2f4e9af03bcf66a166bca318c1e6971dd39556cd8a5ac51'
 FORCE78_REVIEW_SHA = 'c1162b1a27e27fc25e0a5de66fbce00b330edeb45a0872f9a5cf187e3745070e'
+REVIEW79_SHA = '496b85b1ff0702a095f55a37e6989035d4c5763f5b9d378b1fc23d47d8cd0e41'
 LONG_TASKS = {
     'DoubleFeet-MemoryCommandWalk-v5': 'DoubleFeet-LongMemoryCommandWalk-v15',
     'DoubleFeet-MemoryRobustWalk-v5': 'DoubleFeet-LongMemoryRobustWalk-v15',
@@ -72,6 +74,8 @@ def validate_preflight_review(out, review_path, review_digest, manifest):
                     'old_actor270_on_same_latest5_outputs_verified', 'export2700_checked'):
             assert proof[key]
         assert sha(out/'parent_export/manifest.json') == manifest['parent_export_sha256']
+    if manifest.get('actor_variance_seed'):
+        assert proof['new_actor_variance_seed_independently_recomputed']
     return proof
 
 
@@ -118,7 +122,10 @@ def main():
     parser.add_argument('--continue-reviewed', type=Path)
     parser.add_argument('--review-sha256')
     parser.add_argument('--long-history', action='store_true')
+    parser.add_argument('--actor-variance-seed', action='store_true')
     args = parser.parse_args()
+    if args.actor_variance_seed and not args.long_history:
+        parser.error('Actor variance seeding requires the explicit long-history contract')
     if not args.name.replace('_', '').isalnum():
         parser.error('Safe explicit run name required')
     root = Path(__file__).resolve().parents[1]
@@ -130,6 +137,7 @@ def main():
         assert args.native_test_log is None and out.is_dir()
         m = json.loads((out/'manifest.json').read_text())
         assert args.long_history == m.get('long_history', False)
+        assert args.actor_variance_seed == m.get('actor_variance_seed', False)
         validate_preflight_review(out, args.continue_reviewed, args.review_sha256, m)
         frozen = out/'frozen'
         environment = dict(os.environ, PYTHONPATH=str(frozen/'src')+os.pathsep+str(frozen))
@@ -144,7 +152,8 @@ def main():
         if args.long_history:
             from tools.long_history_checkpoint import expand_long_history_checkpoint
 
-            expand = expand_long_history_checkpoint
+            expand = partial(expand_long_history_checkpoint,
+                             actor_variance_seed=args.actor_variance_seed)
             previous = root/'outputs/robust77_privileged208_yaw_20261029'
             force = root/'outputs/diag78r2_external_force_fdt_20261029'
             assert sha(previous/'independent_review.json') == REVIEW77_SHA
@@ -159,6 +168,16 @@ def main():
                 extra_receipts.append((base/'independent_review.json',
                                        'complete77_review.json' if base == previous
                                        else 'force78r2_review.json'))
+            if args.actor_variance_seed:
+                failed_long = root/'outputs/robust79_long_history50_20261029'
+                assert sha(failed_long/'independent_review.json') == REVIEW79_SHA
+                failed_review = json.loads((failed_long/'independent_review.json').read_text())
+                assert failed_review['attempts'] == 192 and failed_review['passed'] == 0
+                assert failed_review['actor_dimension'] == 2700
+                assert failed_review['all208_raw_metric_records_recomputed']
+                assert sha(failed_long/'manifest.json') == failed_review['manifest_sha256']
+                extra_receipts.append((failed_long/'independent_review.json',
+                                       'complete79_review.json'))
         assert args.native_test_log is not None and not out.exists()
         tests = args.native_test_log.read_text()
         assert ' passed' in tests and ' failed' not in tests and 'ERROR ' not in tests
@@ -191,6 +210,8 @@ def main():
         source = inputs/'parent68_critic47.pt'
         resume = inputs/('parent68_actor2700_critic208.pt' if args.long_history
                          else 'parent68_critic208.pt')
+        if args.actor_variance_seed:
+            resume = inputs/'parent68_actor2700_critic208_variance_seed.pt'
         shutil.copy2(old['candidate'], source)
         torch.save(expand(
             torch.load(source, map_location='cpu', weights_only=False)), resume)
@@ -214,6 +235,7 @@ def main():
             training_task=training_task, training_seed=seed,
             training_num_envs=512, iterations=600, rollout_steps=48,
             actor_dimension=actor_dimension, long_history=args.long_history,
+            actor_variance_seed=args.actor_variance_seed,
             training_critic_dimension=208, cycle_lateral_drift_weight=-1.,
             training_overrides=settings, cases=basic, extended_cases=extended, results=[],
             parent76_review_sha256=REVIEW76_SHA, native_tests_sha256=sha(out/'native_tests.log'),
@@ -231,6 +253,11 @@ def main():
                 scope=m['scope']+' New2700 actor requires50 causal samples per existing term. '
                     'No new sensor/latent-domain actor input. Force78 is API proof only; '
                     'this controlled history trial keeps original velocity impulses.')
+        if args.actor_variance_seed:
+            m.update(previous79_review_sha256=REVIEW79_SHA,
+                scope=m['scope']+' Only new actor Adam variances use a same-feature max5 prior. '
+                    'All original parameters/moments/counters/groups remain unchanged. '
+                    'Seeded values are heuristic priors, not measured new-coordinate history.')
 
     def save():
         (out/'manifest.json').write_text(json.dumps(m, indent=2, allow_nan=False)+'\n')
@@ -269,6 +296,7 @@ def main():
                 '--checkpoint', str(resume), '--checkpoint-sha256', m['resume_sha256'],
                 '--output', str(out/'probe_privileged.json'),
                 *(['--long-history'] if args.long_history else []),
+                *(['--actor-variance-seed'] if args.actor_variance_seed else []),
                 *[arg for item in settings for arg in ('--override', item)]])
             p = json.loads((out/'probe_privileged.json').read_text())
             assert p['accepted_preflight'] and p['no_optimizer_update']
