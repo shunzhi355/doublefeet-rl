@@ -1,5 +1,5 @@
 {
-  "status": "native_and_local_independent_reviews_complete_github_upload_running",
+  "status": "native_and_local_independent_reviews_complete_all_three_archive_copies_verified",
   "run": "diag85_camera_policy68_vs84_20261029",
   "source_commit": "2c43fc5690d97764b5e3038275a093834ebe9d44",
   "source_files_verified": 572,
@@ -16,7 +16,7 @@
     {"name": "candidate84_mixed_line", "passed": 5, "attempts": 8, "survivors": 8, "mean_speed_m_s": 0.054460834711790085, "mean_absolute_cross_track_m": 0.029163600876927376, "mean_heading_error_rad_s": -0.0016276786352794593, "mean_visual_error_m": 0.031913486551673975, "integral_saturated_fraction": 0.5198993288590604},
     {"name": "candidate84_nominal_line", "passed": 0, "attempts": 8, "survivors": 8, "mean_speed_m_s": 0.05512785539031029, "mean_absolute_cross_track_m": 0.03485504910349846, "mean_heading_error_rad_s": -0.006092931899443463, "mean_visual_error_m": 0.03625067833090655, "integral_saturated_fraction": 0.5668959731543625}
   ],
-  "archive": {"name": "diag85_camera_policy68_vs84_20261029.tar.gz", "bytes": 228532347, "files": 12625, "sha256": "16504a4edeec96d54e2966c2cdef7293d785f788739ad3e386ecf4b40cec529b", "native_verified": true, "local_verified": true, "github_digest_and_size_verified": false, "local_transfer_in_progress": false},
+  "archive": {"name": "diag85_camera_policy68_vs84_20261029.tar.gz", "bytes": 228532347, "files": 12625, "sha256": "16504a4edeec96d54e2966c2cdef7293d785f788739ad3e386ecf4b40cec529b", "native_verified": true, "local_verified": true, "github_digest_and_size_verified": true, "local_transfer_in_progress": false, "github_asset_id": 687633543, "upload_response_note": "CLI POST response ended with EOF, but subsequent authoritative asset metadata reports state uploaded and the exact228532347-byte size/SHA256 digest. No duplicate upload or asset deletion."},
   "local_review": {"all12625_inventory_files_verified": true, "all572_sources_match_git_blobs": true, "raw_gate_rows_recomputed": 32, "decoded_images": 12000, "controller_samples_replayed": 240000, "all_original_gate_decisions_exact": true, "maximum_native_local_numeric_difference": 2.9802322387695312e-8, "historical_nonexact_buffer_count": 120, "historical_replay_differences_independently_confirmed": true, "source_sha256": "2076367f9c53938e17e0c1606006f56f31819018fe45265ea0babcfbefcaff3a"},
   "interpretation": "Candidate84 has lower speed and larger sustained line bias under the same76 controller. Its visual integral saturates more often. These are observed associations, not proof that the extra yaw weight alone caused the regression; force-domain adaptation changed simultaneously. Historical replay differences remain explicit despite matching initial states, observations and RNG snapshots. No reference score is overwritten and no policy is qualified by this exposed diagnostic.",
   "next_experiment": "Fresh force-only control from68: preserve actual force/domain/budget and original support-conditioned yaw cost; disable only the extra uniform yaw term. Requires separate source/config/preflight review before PPO. No continuation from rejected84.",

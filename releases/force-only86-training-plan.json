@@ -1,5 +1,10 @@
 {
-  "status": "bounded_zero_extra_yaw_variant_implemented_native_tests_and_preflight_pending",
+  "status": "bounded_zero_extra_yaw_variant_native_full_tests_and_review_gated_preflight_started",
+  "run": "robust86_force_only_control_20261029",
+  "source_commit": "51e6115d7bab9e5bbaf9ea8c4e705e2fc1132b86",
+  "native_stage_controller_pid": 3915123,
+  "local_checks": {"related_passed": 5, "native_only_skipped": 1, "ruff_passed": true, "syntax_passed": true},
+  "stage_scope": "Native full tests, then fresh12s512-world no-learning probe, original16-start control and independent raw preflight review. PPO is not launched by this stage and requires a separately pinned accepted review checksum.",
   "motivation": "84r2 rejected138/192 with auxiliary427/512. Paired85 shows lower forward speed, increased line bias and integral saturation. Actual-force domain and9.09..10% extra yaw penalty changed together. Isolate the latter before another reward-weight adjustment; do not claim a unique cause from84/85 alone.",
   "prerequisite_reviews": {"complete84": "7da5b4c36591340279dc4e0f3fa810cea8eacb5a03dea09e15e01bbc441d8761", "complete85": "4044180c4f548f095c9547a130fa7504d345f5ce6dbe5788d08d6a8dacea200e"},
   "parent_sha256": "4bfd4c9f690a0ba0f518888817616ba43e5db592153b3786e379585933c0a5ed",
