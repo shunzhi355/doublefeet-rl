@@ -1,5 +1,5 @@
 {
-  "status": "native128_gate_rows_and8_contact_force_traces_independently_reviewed_archived_local_transfer_pending",
+  "status": "native_local_all609_inventory554_sources128_gate_rows_and120000_force_ticks_verified_github_digest_and_size_verified",
   "run": "diag83_parent68_ground_force_pairs_20261029",
   "source_commit": "d789d90b30d0bcf78a0815d384698f6764479eb1",
   "source_files_verified": 554,
@@ -68,9 +68,13 @@
     "files": 609,
     "sha256": "1146d49f85d4a3f9cdab9b50eb4afd4bd7758d956a6c272241308c7d66dd78fe",
     "native_verified": true,
-    "local_verified": false,
-    "github_digest_and_size_verified": false,
-    "local_transfer_in_progress": true
+    "local_verified": true,
+    "github_digest_and_size_verified": true,
+    "local_transfer_in_progress": false,
+    "github_asset_id": 687352039,
+    "local_reviewer_source_sha256": "5fb808d7482b0bf418b99d1f9b108e99fbf4a2a2335c0de0eb55a25e2c33a115",
+    "local_all128_gate_decisions_exact": true,
+    "local_maximum_metric_roundtrip_error": 0.0
   },
   "conclusion": "Audited small COM-force path works during ground contact without new/resolved failed starts in these four exposed paired seeds. Both members still fail the same four yaw-RMS starts. This is not a force-trained policy, broader perturbation guarantee or frozen independent qualification. Preserve startup22ms force spike and all failures; next controlled training proposal adds actual-force domain and dense normalized body-yaw cost.",
   "accepted_preflight": true,
